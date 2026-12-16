@@ -29,14 +29,15 @@ curl -fsS http://127.0.0.1:7316/api/health
 
 ## 개발 및 실습
 
-전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [04 CAD 연결](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`는 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
+전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [04 CAD 연결](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`와 `match_footprint`는 원본 분석 API와 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 export PYTHONPATH=.
-python -m pytest -q tests/test_identity.py -k resolve_instance
+python -m pytest -q tests/test_identity.py
+python -m lab.run 04
 ```
 
 기본 회귀와 애플리케이션 실행은 다음 명령을 사용합니다.

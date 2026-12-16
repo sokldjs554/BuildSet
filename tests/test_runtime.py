@@ -128,10 +128,54 @@ def test_full_bundle():
     assert [r["status"] for r in x["records"]] == ["within", "excluded"]
     assert x["records"][0]["discrepancy"]
     assert x["anchors"]["R27"]["pcb"] == 3849
+    for ref, anchor in x["anchors"].items():
+        assert anchor["symbol_uuid"] == facts["parts"][ref]["symbol"]["uuid"]
+        assert anchor["footprint_uuid"] == facts["parts"][ref]["board"]["uuid"]
     assert x["sources"]["pcb"] == facts["sources"]["gateAkicad_pcb"]["sha256"]
     assert "R27" in files["pcb"].decode().splitlines()[3857]
     binding["project"] = "wrong"
     assert invoke(Path("data/what-if.csv").read_bytes()).status_code == 422
+    binding["project"] = facts["project"]
+    # Keep the right reference but add a conflicting one on the same root.
+    original = files["schematic"]
+    line = b'(path "/' + facts["root"].encode() + b'"'
+    start = original.index(facts["parts"]["R26"]["symbol"]["uuid"].encode())
+    offset = original.index(line, start)
+    files["schematic"] = (
+        original[:offset] + line + b' (reference "X99") (unit 1))\n' + original[offset:]
+    )
+    assert invoke(Path("data/what-if.csv").read_bytes()).status_code == 422
+
+
+@pytest.mark.skipif(
+    not (raw / "gateAkicad_sch").exists(), reason="pinned raw sources unavailable"
+)
+def test_gatemate_whole_board_bindings():
+    from collections import Counter
+    from lab.identity import match_footprint, resolve_instance
+
+    sch = native((raw / "gateAkicad_sch").read_text(), "sch")
+    boards = native((raw / "gateAkicad_pcb").read_text(), "pcb")["objects"]
+    linked = []
+    unmatched = Counter()
+    for symbol in sch["objects"]:
+        case = dict(
+            project=facts["project"], root=sch["root"], symbol=symbol, candidates=boards
+        )
+        uuid = match_footprint(case)
+        if uuid is not None:
+            linked.append(uuid)
+        else:
+            ref = resolve_instance(case)
+            assert ref is not None
+            if not ref.startswith("#"):
+                unmatched[ref] += 1
+    assert len(linked) == len(set(linked)) == 297
+    assert set(linked) == {b["uuid"] for b in boards if b["path"]}
+    markings = [b["ref"] for b in boards if not b["path"]]
+    assert len(markings) == 7
+    assert all(ref.startswith(("Sign_", "Logo_")) for ref in markings)
+    assert unmatched == {"U1": 7, "RM1": 3, "RM2": 3, "RM3": 3}
 
 
 def test_graph_relations():

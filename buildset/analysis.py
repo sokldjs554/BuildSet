@@ -1,6 +1,7 @@
 """Check one explicitly scoped single-sheet bundle. Reject ambiguous evidence."""
 
 from pydantic import BaseModel, Field, ConfigDict
+from lab.identity import match_footprint
 from .adapters import native, bom
 from .documents import candidates, page_region
 from hashlib import sha256
@@ -25,6 +26,8 @@ def prepare(binding: Binding, documents):
     rules = [x for x in candidates(spec["text"]) if x.get("op") == ">"]
     if len(rules) != 1 or binding.device not in spec["text"]:
         raise ValueError("no unique device limit")
+    if not sch["root"]:
+        raise ValueError("missing schematic root")
     parts = {}
     anchors = {}
     for ref in [binding.driver, binding.connector, *binding.pulls]:
@@ -32,21 +35,26 @@ def prepare(binding: Binding, documents):
         if len(footprints) != 1 or ref in parts:
             raise ValueError("ambiguous component")
         f = footprints[0]
-        symbols = [
-            o
-            for o in sch["objects"]
-            if "/" + o["uuid"] == f["path"]
-            and any(
-                i["project"] == binding.project
-                and i["path"] == "/" + sch["root"]
-                and i["ref"] == ref
-                for i in o["instances"]
-            )
-        ]
+        # A multi-unit symbol may have several units sharing the same reference.
+        symbols = [s for s in sch["objects"] if "/" + s["uuid"] == f["path"]]
         if len(symbols) != 1:
             raise ValueError("single sheet binding not confirmed")
+        case = dict(
+            project=binding.project,
+            root=sch["root"],
+            symbol=symbols[0],
+            candidates=footprints,
+        )
+        footprint_uuid = match_footprint(case)
+        if footprint_uuid is None or footprint_uuid != f["uuid"]:
+            raise ValueError("ambiguous or invalid footprint binding")
         parts[ref] = {"board": f}
-        anchors[ref] = dict(symbol=symbols[0]["start"], pcb=f["atLine"])
+        anchors[ref] = dict(
+            symbol=symbols[0]["start"],
+            pcb=f["atLine"],
+            symbol_uuid=symbols[0]["uuid"],
+            footprint_uuid=footprint_uuid,
+        )
     if not all(ref in rows for ref in binding.pulls):
         raise ValueError("missing BOM row")
     mounts = {

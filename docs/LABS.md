@@ -54,9 +54,9 @@
 
 ## 04 CAD 연결 · 잘못된 병합 방지 / KiCad 계층
 
-- **진행 상태** `resolve_instance`는 구현을 마쳤습니다. `python -m pytest -q tests/test_identity.py -k resolve_instance`로 확인하세요. 이 함수는 루트 시트의 단일 경로를 대상으로 하며, 하위 시트 경로는 일치하지 않습니다.
+- **진행 상태** 두 함수를 구현하고 `POST /api/analyze`에 연결했습니다. 루트 시트만 지원합니다. 임의의 하위 시트나 여러 유닛의 전기적 역할을 자동 추론하지 않습니다.
 
-- **다음 단계** `match_footprint`에서 심볼 UUID, PCB 후보의 path, 후보 자체의 UUID를 구분하세요. 유일한 후보가 없으면 `None`을 반환합니다.
+- **원본 대조** GateMate Rev A에서 경로가 있는 풋프린트 297개가 각각 하나의 심볼에 연결됐습니다. 경로가 없는 7개는 표시와 로고입니다. 별도 경로가 없는 U1의 7개 유닛과 RM1·RM2·RM3의 각 3개 유닛은 독립된 풋프린트로 세지 않습니다. 이 수치는 해당 보드의 구조를 대조한 결과입니다.
 
 - **입력** [lab/cases/04.json](../lab/cases/04.json) · resolve_instance, match_footprint · R33과 instance 경로 → R26
 
@@ -70,7 +70,7 @@
 
 - **분석** 왜 UUID 하나 또는 이름 하나로 부족한가
 
-- **통합** `python -m lab.run 04`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+- **통합** `python -m lab.run 04`으로 본인 출력을 생성합니다. 원본을 받은 뒤 `python -m pytest -q tests/test_runtime.py -k "full_bundle or whole_board"`로 API 연결과 기판 전체를 검증하세요.
 
 ## 05 Ontology · 계보 검증 / DB 관계
 
@@ -90,7 +90,7 @@
 
 ## 06 BusReach · PCB 경로 / BFS·회로
 
-- **입력** [lab/cases/06.json](../lab/cases/06.json) · trace_path · U5.17 → SCL, R26, UEXT1.5
+- **입력** [lab/cases/06.json](../lab/cases/06.json) · trace_path · U5.17 ↔ /UEXT_SCL ↔ UEXT1.5 · 풀업 분기 R26
 
 - **구현** [lab/paths.py](../lab/paths.py) · 순서 있는 주경로와 별도 풀업 분기. 물리 배선과 동작 가능성을 구분하세요.
 
