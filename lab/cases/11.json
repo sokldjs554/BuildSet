@@ -1,0 +1,15 @@
+{
+  "before": {
+    "mount": {
+      "R26": "on"
+    }
+  },
+  "events": [
+    {
+      "field": "mount",
+      "key": "R26",
+      "value": "off",
+      "kind": "assumption"
+    }
+  ]
+}

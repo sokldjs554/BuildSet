@@ -1,0 +1,92 @@
+# BuildSet
+Engineering Design Consistency & Change Intelligence
+
+[공개 Workstation](https://buildset-workstation.ykh13571.chatgpt.site) · [실습 11개](docs/LABS.md) · [실험 기록](reports/RESULTS.md) · [진행 상태](docs/STATUS.md)
+
+![Workstation](docs/workstation.png)
+
+PCB의 한 실장 조건을 바꾸면 어느 전기 경고가 사라지고 어떤 증빙이 더 필요한지 확인하는 개발판입니다. 회로, 배선, BOM, 원문 위치를 연결합니다. 실제 생산 승인이나 장착값을 보장하지 않습니다.
+
+## 첫 검토
+
+1. R26과 R27을 번갈아 선택하고 SCL/SDA, TI 원문, PCB 위치를 확인합니다. R26의 단순 회로도 표기는 R33입니다. 현재 프로젝트 인스턴스가 R26을 지정합니다.
+2. 조건 검토에서 R27만 미실장으로 바꾸세요. R26의 충돌이 유지됩니다. 이어서 BOM 불러오기로 [가상 수정 BOM](data/what-if.csv)을 넣으면 R26이 56 kΩ으로 바뀝니다. 실제 생산 기록은 미확인 상태로 남습니다.
+3. 변경 분석에서 Artix 전압을 3.3 V에서 1.8 V로 바꾸고 두 정격 여유와 재계산 항목을 확인합니다. R5의 출하일, C26 풋프린트, Libelle·ESP32·MicroDuck 대조 결과도 같은 화면에서 봅니다.
+4. 검토·인계에 미결 항목과 요청 메모를 기록합니다. 새로고침하면 세션 기록이 사라집니다.
+
+공개판은 브라우저에서 web/engine.mjs를 실행합니다. CSV는 지정된 두 위치의 수정 입력입니다. 공개판의 검색은 선택 가능한 6개 위치로 한정됩니다. 로컬 설치판은 같은 규칙을 FastAPI와 Node로 실행하고 원본 분석, 문서 인식, 구조화된 그래프와 근거 검색 API를 제공합니다. 업로드한 새 기판의 SVG 자동 생성은 아직 지원하지 않습니다.
+
+## Docker로 실행
+
+Docker Compose v2와 Linux 컨테이너가 필요합니다. Apple Silicon은 네이티브 ARM64 기반 이미지를 선택하도록 구성했으며 실기기 확인은 남아 있습니다. Linux amd64에서 실행을 확인했습니다.
+
+```sh
+docker compose up --build -d --wait
+curl -fsS http://127.0.0.1:7316/api/health
+```
+
+브라우저에서 http://127.0.0.1:7316 을 엽니다. API 문서는 /docs 에 있습니다. 포트 충돌 시 BUILDSET_PORT로 변경합니다. 종료는 `docker compose down`입니다. Git 체크아웃에서 빌드할 때 `BUILD_SHA=$(git rev-parse HEAD)`를 환경변수로 내보내면 상태 응답에 포함됩니다.
+
+## 개발 및 실습
+
+Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. 실습의 시작점은 [04 CAD 연결](docs/LABS.md)입니다. 별도 구현할 18개 함수는 lab/에만 있고 모두 비워 두었습니다. 실습 코드를 작성할 때까지 --lab 테스트가 실패하는 것이 정상입니다.
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+export PYTHONPATH=.
+python -m pytest --lab -q tests/test_identity.py
+```
+
+기본 회귀와 애플리케이션 실행은 다음 명령을 사용합니다.
+
+```sh
+python -m pytest -q
+node --test tests/*.test.mjs
+python -m playwright install chromium
+python tests/workstation.py
+python -m uvicorn buildset.api:app --host 127.0.0.1 --port 7316
+```
+
+원본이 없으면 대용량 원본 테스트 하나가 추가로 건너뛰어집니다. 브라우저 테스트는 FastAPI에 직접 연결해 페이지와 API를 검사합니다. 공개 주소의 실제 브라우저 클릭 시험과는 구분합니다.
+
+## 원본 문서에서 판정까지
+
+아래 명령은 저장소 루트에서 실행합니다. [원본 명세](data/sources.json)에서 25개 파일을 받아 SHA-256이 다른 경우 중단합니다. 네트워크 없이도 미리 추출한 facts.json으로 기본 검토가 가능합니다. 이미 실행 중인 서버는 새 추출물 반영 후 다시 시작합니다.
+
+```sh
+export PYTHONPATH=.
+python scripts/prepare.py --fetch
+python -m pytest -q tests/test_runtime.py
+curl -fsS http://127.0.0.1:7316/api/analyze \
+ -F schematic=@raw/gateAkicad_sch -F pcb=@raw/gateAkicad_pcb \
+ -F bom=@data/what-if.csv -F datasheet=@raw/g3 -F 'binding=<data/binding.json'
+```
+
+이 경로는 단일 시트의 명시적 부품 매핑과 영어 데이터시트의 단일 엄격 저항 하한에 한정됩니다. 다른 설계에서는 binding의 프로젝트, 핀 연결을 확인할 소자·커넥터·저항, 레일, 소자명, PDF 페이지를 지정합니다. 바인딩이 모호하면 422를 반환합니다. BOM 값과 설계값을 각각 돌려줍니다. R26은 within, R27은 excluded가 기대값입니다.
+
+|경로|입력 및 결과|
+|---|---|
+|POST /api/documents/pcb, sch, bom, pdf|형식에 맞는 파일 바이트를 요청 본문에 전송합니다. PDF는 page, query, ocr=true로 텍스트·위치·OCR을 확인합니다.|
+|POST /api/analyze|위의 4개 문서와 검토 범위를 multipart로 전송합니다.|
+|POST /api/check|state와 선택 항목 before를 JSON으로 보내 조건 영향, 근거와 실행 집합을 비교합니다.|
+|GET /api/graph|범위별 식별자, 패드, 넷, 원천, 이력과 조건을 조회합니다.|
+|GET /api/search?q=R26|BM25, 저차원 SVD 또는 hybrid 검색과 선택적 1단계 그래프 확장 및 추출형 답변입니다.|
+
+## 실험 재현
+
+기본 실행에는 외부 모델 API 키가 필요 없습니다. 비전·검색 모델 실험은 로컬 전용입니다. 모델 가중치는 약 0.7 GB입니다. Linux CPU 환경에서는 PyTorch의 CPU 빌드를 먼저 설치하세요. macOS에서는 기본 PyTorch 휠을 사용합니다. 원본을 먼저 받으세요.
+
+```sh
+export PYTHONPATH=.
+python -m pip install -r requirements-model.txt
+python scripts/models.py
+python scripts/vision.py
+python scripts/retrieve.py
+node scripts/measure.mjs
+python scripts/report.py
+python scripts/live.py https://buildset-workstation.ykh13571.chatgpt.site
+```
+
+인식 실험은 라벨을 이용한 위치 상한 시험을 따로 표시합니다. 원시 결과와 새 실행의 성능값은 하드웨어에 따라 달라집니다. [출처 고지](web/NOTICE.txt)를 확인하세요. 데모 배포 커밋은 별도 Sites 저장소의 3bed538fd90b7beac910fef8ac770fca302547ea입니다. 이 SHA는 GitHub에서 확인한 값이 아닙니다.

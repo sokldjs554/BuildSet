@@ -1,0 +1,7 @@
+services:
+  workstation:
+    build:
+      secrets: [ca]
+secrets:
+  ca:
+    file: ${CA_FILE:-/etc/ssl/certs/ca-certificates.crt}

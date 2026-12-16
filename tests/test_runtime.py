@@ -1,0 +1,151 @@
+import json, os
+from pathlib import Path
+import pytest
+from fastapi.testclient import TestClient
+from buildset.api import app, facts
+from buildset.adapters import native, bom
+from buildset.documents import candidates
+from scripts.prepare import supply_annotation
+
+client = TestClient(app)
+raw = Path(os.getenv("RAW", "raw"))
+
+
+def test_source_anchors():
+    for ref, prop, at, pin, net, line in [
+        ("R26", "R33", 3050, "17", "/UEXT_SCL", 11432),
+        ("R27", "R34", 3849, "16", "/UEXT_SDA", 11430),
+    ]:
+        part = facts["parts"][ref]
+        assert part["board"]["atLine"] == at
+        assert part["symbol"]["ref"] == prop
+        assert part["symbol"]["uuid"] == part["board"]["path"][1:]
+        row = client.post("/api/check", json={"state": {}}).json()["results"][
+            "pull/" + ref
+        ]
+        a = row["paths"][0]
+        assert (a["net"], a["driver"]["pin"], a["driver"]["line"]) == (net, pin, line)
+        assert len(row["paths"]) == 1
+
+
+def test_input_changes_and_scope():
+    before = {"ohms": {"R26": 50000}}
+    first = client.post("/api/check", json={"state": before}).json()
+    assert first["conflicts"] == ["R26", "R27"]
+    after = {"ohms": {"R26": 50001}}
+    update = client.post("/api/check", json={"state": after, "before": before}).json()
+    assert update["ran"] == ["pull/R26"] and update["conflicts"] == ["R27"]
+    assert (
+        update["results"]
+        == client.post("/api/check", json={"state": after}).json()["results"]
+    )
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {"ohms": {"R26": -1}},
+        {"mount": {"R1": "off"}},
+        {"lot": "2024-02-31"},
+        {"supply": -1},
+        {"drive": "wild"},
+    ],
+)
+def test_input_errors(body):
+    assert client.post("/api/check", json={"state": body}).status_code == 422
+
+
+def test_schematic_references():
+    s = native(
+        '(kicad_sch (uuid root)(symbol (uuid s1)(property "Reference" "R9")(instances (project "rev" (path "/root" (reference "R3"))))))',
+        "sch",
+    )
+    assert s["objects"][0]["instances"][0]["ref"] == "R3"
+    with pytest.raises(ValueError):
+        native("(kicad_sch", "sch")
+
+
+def test_input_formats():
+    assert (
+        client.post("/api/documents/bom", content=b"Ref,Value\nZ2,1k").json()[
+            "observations"
+        ]["Z2"]["line"]
+        == 2
+    )
+    for kind in ["bom", "pcb", "sch", "pdf"]:
+        assert client.post("/api/documents/" + kind, content=b"bad").status_code == 422
+    with pytest.raises(ValueError):
+        bom("Ref,Value\nA,1\nA,2")
+    p = client.post(
+        "/api/documents/pcb",
+        content=b'(kicad_pcb (footprint "E" (property "Reference" "Y4") (pad "9" smd rect (net "AA"))))',
+    ).json()
+    assert p["observations"]["connections"] == {"AA": [["Y4", "9", 1]]}
+
+
+def test_supply_annotation_not_first():
+    s = '(kicad_sch (text "1.8V/3A" (at 4 1))(text "3.3V/3A" (at 40 41))(global_label "P" (shape output) (at 42 41)))'
+    assert supply_annotation(s, "P")["nominal"] == 3.3
+    with pytest.raises(ValueError):
+        supply_annotation(s.replace("4 1", "40 42"), "P")
+
+
+def test_unscoped_limits_not_accepted():
+    assert not candidates("Supply Voltage VCC 1.3 to 1.8 V")
+    r = candidates("Operating Ranges\nSupply Voltage VCC 1200 to 1800 mV")
+    assert r[0]["high"] == 1.8 and candidates("higher than 2kΩ")[0]["limit"] == 2000
+
+
+def test_search_abstention_and_citation():
+    assert (
+        client.get("/api/search", params={"q": "R26"}).json()["hits"][0]["id"] == "R26"
+    )
+    assert client.get("/api/search?q=notacircuitterm").json()["hits"] == []
+    assert client.get("/api/search?q=R26&method=invalid").status_code == 422
+
+
+@pytest.mark.skipif(
+    not (raw / "gateAkicad_sch").exists(), reason="pinned raw sources unavailable"
+)
+def test_full_bundle():
+    files = {
+        k: (raw / v).read_bytes()
+        for k, v in dict(
+            schematic="gateAkicad_sch", pcb="gateAkicad_pcb", datasheet="g3"
+        ).items()
+    }
+    binding = json.loads(Path("data/binding.json").read_text())
+
+    def invoke(csv):
+        return client.post(
+            "/api/analyze",
+            files={**files, "bom": csv},
+            data={"binding": json.dumps(binding)},
+        )
+
+    x = invoke(Path("data/what-if.csv").read_bytes()).json()
+    assert x["limits"][0]["limit"] == 50000 and x["page"] == 17
+    assert [r["status"] for r in x["records"]] == ["within", "excluded"]
+    assert x["records"][0]["discrepancy"]
+    assert x["anchors"]["R27"]["pcb"] == 3849
+    assert x["sources"]["pcb"] == facts["sources"]["gateAkicad_pcb"]["sha256"]
+    assert "R27" in files["pcb"].decode().splitlines()[3857]
+    binding["project"] = "wrong"
+    assert invoke(Path("data/what-if.csv").read_bytes()).status_code == 422
+
+
+def test_graph_relations():
+    g = client.get("/api/graph").json()
+    ids = {n["id"] for n in g["nodes"]}
+    assert len(ids) == len(g["nodes"])
+    assert all(e["source"] in ids and e["target"] in ids for e in g["edges"])
+    assert (
+        len({e["target"] for e in g["edges"] if e["relation"] == "derived_from"}) == 2
+    )
+    assert len({n["id"] for n in g["nodes"] if n.get("ref") == "U5"}) == 2
+
+
+def test_explicit_reference_pair():
+    assert {
+        h["id"] for h in client.get("/api/search?q=R26%20R27").json()["hits"][:2]
+    } == {"R26", "R27"}

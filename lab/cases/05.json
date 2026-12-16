@@ -1,0 +1,18 @@
+{
+  "origins": {
+    "dfullbom": "head/full",
+    "dfullpos": "head/full",
+    "dbasebom": "head/base",
+    "dbasepos": "head/base"
+  },
+  "edges": [
+    [
+      "dfullbom",
+      "head/full"
+    ],
+    [
+      "dfullpos",
+      "head/full"
+    ]
+  ]
+}

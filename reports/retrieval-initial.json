@@ -1,0 +1,555 @@
+{
+  "logs": [
+    {
+      "q": "R26 풀업 조건",
+      "expected": [
+        "R26",
+        "pull-spec"
+      ],
+      "ranks": {
+        "BM25": [
+          "R26",
+          "pull-spec",
+          "U5",
+          "R27",
+          "UEXT1"
+        ],
+        "MiniLM": [
+          "notice",
+          "R26",
+          "R27",
+          "flash-U5",
+          "R5"
+        ],
+        "Hybrid": [
+          "R26",
+          "pull-spec",
+          "notice",
+          "R27",
+          "flash-U5"
+        ],
+        "CrossEncoder": [
+          "notice",
+          "pull-spec",
+          "flash-U5",
+          "flash-U4",
+          "flash-U3"
+        ],
+        "Graph": [
+          "R26",
+          "U5",
+          "pull-spec",
+          "R27",
+          "absolute"
+        ],
+        "Flat": [
+          "R26",
+          "pull-spec",
+          "R27",
+          "absolute",
+          "R5"
+        ]
+      },
+      "wall_ms": 291.522
+    },
+    {
+      "q": "R27 SDA",
+      "expected": [
+        "R27"
+      ],
+      "ranks": {
+        "BM25": [
+          "R27",
+          "UEXT1",
+          "U5",
+          "pull-spec",
+          "R26"
+        ],
+        "MiniLM": [
+          "R27",
+          "R26",
+          "R5",
+          "notice",
+          "gfixpcb"
+        ],
+        "Hybrid": [
+          "R27",
+          "R26",
+          "R5",
+          "notice",
+          "U5"
+        ],
+        "CrossEncoder": [
+          "R27",
+          "R26",
+          "UEXT1",
+          "U5",
+          "notice"
+        ],
+        "Graph": [
+          "R27",
+          "U5",
+          "pull-spec",
+          "R26",
+          "UEXT1"
+        ],
+        "Flat": [
+          "R27",
+          "R26",
+          "UEXT1",
+          "U5",
+          "absolute"
+        ]
+      },
+      "wall_ms": 149.864
+    },
+    {
+      "q": "R5 출하 수정",
+      "expected": [
+        "R5",
+        "notice"
+      ],
+      "ranks": {
+        "BM25": [
+          "notice",
+          "R5",
+          "pull-spec",
+          "U5",
+          "R27"
+        ],
+        "MiniLM": [
+          "notice",
+          "R5",
+          "R26",
+          "flash-U5",
+          "R27"
+        ],
+        "Hybrid": [
+          "notice",
+          "R5",
+          "R26",
+          "flash-U5",
+          "R27"
+        ],
+        "CrossEncoder": [
+          "notice",
+          "flash-U5",
+          "pull-spec",
+          "flash-U4",
+          "flash-U3"
+        ],
+        "Graph": [
+          "notice",
+          "R5",
+          "operating",
+          "R27",
+          "R26"
+        ],
+        "Flat": [
+          "notice",
+          "R5",
+          "operating",
+          "R27",
+          "R26"
+        ]
+      },
+      "wall_ms": 205.251
+    },
+    {
+      "q": "U2 supply voltage",
+      "expected": [
+        "flash-U2",
+        "operating",
+        "absolute"
+      ],
+      "ranks": {
+        "BM25": [
+          "absolute",
+          "operating",
+          "flash-U2",
+          "pull-spec",
+          "UEXT1"
+        ],
+        "MiniLM": [
+          "R27",
+          "flash-U2",
+          "R26",
+          "flash-U4",
+          "flash-U3"
+        ],
+        "Hybrid": [
+          "absolute",
+          "operating",
+          "flash-U2",
+          "R27",
+          "R26"
+        ],
+        "CrossEncoder": [
+          "operating",
+          "absolute",
+          "flash-U2",
+          "R26",
+          "R27"
+        ],
+        "Graph": [
+          "flash-U2",
+          "absolute",
+          "operating",
+          "flash-U5",
+          "flash-U3"
+        ],
+        "Flat": [
+          "flash-U2",
+          "absolute",
+          "operating",
+          "flash-U5",
+          "flash-U3"
+        ]
+      },
+      "wall_ms": 119.995
+    },
+    {
+      "q": "U3 VCC3V3",
+      "expected": [
+        "flash-U3",
+        "operating",
+        "absolute"
+      ],
+      "ranks": {
+        "BM25": [
+          "flash-U3",
+          "flash-U5",
+          "flash-U4",
+          "flash-U2",
+          "pull-spec"
+        ],
+        "MiniLM": [
+          "flash-U3",
+          "flash-U5",
+          "flash-U4",
+          "flash-U2",
+          "R27"
+        ],
+        "Hybrid": [
+          "flash-U3",
+          "flash-U5",
+          "flash-U4",
+          "flash-U2",
+          "R27"
+        ],
+        "CrossEncoder": [
+          "flash-U3",
+          "flash-U4",
+          "flash-U5",
+          "flash-U2",
+          "R26"
+        ],
+        "Graph": [
+          "flash-U3",
+          "absolute",
+          "operating",
+          "flash-U5",
+          "flash-U4"
+        ],
+        "Flat": [
+          "flash-U3",
+          "flash-U5",
+          "flash-U4",
+          "flash-U2",
+          "absolute"
+        ]
+      },
+      "wall_ms": 66.392
+    },
+    {
+      "q": "C26 패키지 변경",
+      "expected": [
+        "gg2pcb",
+        "gfixpcb"
+      ],
+      "ranks": {
+        "BM25": [
+          "gfixpcb",
+          "gg2pcb",
+          "pull-spec",
+          "U5",
+          "UEXT1"
+        ],
+        "MiniLM": [
+          "gfixpcb",
+          "gg2pcb",
+          "notice",
+          "U6",
+          "flash-U2"
+        ],
+        "Hybrid": [
+          "gfixpcb",
+          "gg2pcb",
+          "notice",
+          "U6",
+          "flash-U2"
+        ],
+        "CrossEncoder": [
+          "notice",
+          "pull-spec",
+          "flash-U5",
+          "flash-U4",
+          "flash-U3"
+        ],
+        "Graph": [
+          "gg2pcb",
+          "gfixpcb",
+          "operating",
+          "flash-U4",
+          "flash-U3"
+        ],
+        "Flat": [
+          "gg2pcb",
+          "gfixpcb",
+          "operating",
+          "flash-U4",
+          "flash-U3"
+        ]
+      },
+      "wall_ms": 144.13
+    },
+    {
+      "q": "TXB0108 external pullup",
+      "expected": [
+        "pull-spec"
+      ],
+      "ranks": {
+        "BM25": [
+          "pull-spec",
+          "U5",
+          "R26",
+          "R27",
+          "UEXT1"
+        ],
+        "MiniLM": [
+          "pull-spec",
+          "U5",
+          "UEXT1",
+          "U6",
+          "R27"
+        ],
+        "Hybrid": [
+          "pull-spec",
+          "U5",
+          "UEXT1",
+          "U6",
+          "R27"
+        ],
+        "CrossEncoder": [
+          "pull-spec",
+          "U5",
+          "U6",
+          "R26",
+          "R27"
+        ],
+        "Graph": [
+          "pull-spec",
+          "R26",
+          "R27",
+          "R5",
+          "UEXT1"
+        ],
+        "Flat": [
+          "pull-spec",
+          "R5",
+          "UEXT1",
+          "U5",
+          "gg2pcb"
+        ]
+      },
+      "wall_ms": 116.716
+    },
+    {
+      "q": "W25Q32JWSSIQ absolute maximum",
+      "expected": [
+        "absolute"
+      ],
+      "ranks": {
+        "BM25": [
+          "absolute",
+          "flash-U2",
+          "flash-U5",
+          "flash-U4",
+          "flash-U3"
+        ],
+        "MiniLM": [
+          "operating",
+          "absolute",
+          "flash-U4",
+          "flash-U2",
+          "flash-U3"
+        ],
+        "Hybrid": [
+          "absolute",
+          "operating",
+          "flash-U4",
+          "flash-U2",
+          "flash-U3"
+        ],
+        "CrossEncoder": [
+          "absolute",
+          "operating",
+          "flash-U5",
+          "flash-U3",
+          "flash-U4"
+        ],
+        "Graph": [
+          "absolute",
+          "flash-U2",
+          "flash-U3",
+          "flash-U4",
+          "flash-U5"
+        ],
+        "Flat": [
+          "absolute",
+          "flash-U5",
+          "flash-U4",
+          "flash-U3",
+          "flash-U2"
+        ]
+      },
+      "wall_ms": 129.853
+    },
+    {
+      "q": "R26 R27",
+      "expected": [
+        "R26",
+        "R27"
+      ],
+      "ranks": {
+        "BM25": [
+          "R27",
+          "R26",
+          "U5",
+          "pull-spec",
+          "UEXT1"
+        ],
+        "MiniLM": [
+          "R26",
+          "R27",
+          "notice",
+          "R5",
+          "gfixpcb"
+        ],
+        "Hybrid": [
+          "R26",
+          "R27",
+          "notice",
+          "R5",
+          "gfixpcb"
+        ],
+        "CrossEncoder": [
+          "R26",
+          "R27",
+          "notice",
+          "R5",
+          "gfixpcb"
+        ],
+        "Graph": [
+          "R26",
+          "U5",
+          "pull-spec",
+          "R27",
+          "absolute"
+        ],
+        "Flat": [
+          "R26",
+          "R27",
+          "absolute",
+          "R5",
+          "UEXT1"
+        ]
+      },
+      "wall_ms": 136.25
+    },
+    {
+      "q": "U6",
+      "expected": [
+        "U6"
+      ],
+      "ranks": {
+        "BM25": [
+          "U6",
+          "pull-spec",
+          "R26",
+          "U5",
+          "R27"
+        ],
+        "MiniLM": [
+          "U6",
+          "U5",
+          "flash-U4",
+          "flash-U5",
+          "gfixpcb"
+        ],
+        "Hybrid": [
+          "U6",
+          "U5",
+          "flash-U4",
+          "flash-U5",
+          "gfixpcb"
+        ],
+        "CrossEncoder": [
+          "U6",
+          "flash-U5",
+          "U5",
+          "flash-U4",
+          "flash-U3"
+        ],
+        "Graph": [
+          "U6",
+          "flash-U2",
+          "flash-U3",
+          "flash-U4",
+          "absolute"
+        ],
+        "Flat": [
+          "U6",
+          "flash-U2",
+          "flash-U3",
+          "flash-U4",
+          "absolute"
+        ]
+      },
+      "wall_ms": 192.809
+    }
+  ],
+  "summary": {
+    "BM25": {
+      "recall5": 0.9333,
+      "bundle3": 0.9,
+      "mrr5": 1.0
+    },
+    "MiniLM": {
+      "recall5": 0.8167,
+      "bundle3": 0.7,
+      "mrr5": 0.85
+    },
+    "Hybrid": {
+      "recall5": 0.9333,
+      "bundle3": 0.9,
+      "mrr5": 1.0
+    },
+    "CrossEncoder": {
+      "recall5": 0.7333,
+      "bundle3": 0.6,
+      "mrr5": 0.85
+    },
+    "Graph": {
+      "recall5": 1.0,
+      "bundle3": 0.9,
+      "mrr5": 1.0
+    },
+    "Flat": {
+      "recall5": 0.9667,
+      "bundle3": 0.9,
+      "mrr5": 1.0
+    }
+  },
+  "peak_kib": 591484
+}

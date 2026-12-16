@@ -1,0 +1,12 @@
+services:
+  workstation:
+    build:
+      context: .
+      args:
+        BUILD_SHA: ${BUILD_SHA:-local}
+    ports: ["127.0.0.1:${BUILDSET_PORT:-7316}:3000"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 2g

@@ -1,0 +1,119 @@
+{
+  "root": "284a97db-b878-4d19-9282-298636eac808",
+  "project": "GateMateA1-EVB_Rev_A",
+  "symbol": {
+    "ref": "R33",
+    "value": "2.2k/R0402",
+    "mpn": "",
+    "at": [
+      30.48,
+      257.81,
+      270.0
+    ],
+    "uuid": "58de5174-87ea-4d90-b47e-47580ea31da5",
+    "start": 33168,
+    "end": 33206,
+    "symbol": "OLIMEX_RCL:R",
+    "instances": [
+      {
+        "project": "Neo6502_Rev_B",
+        "path": "/1230497c-5a92-46d4-83ba-77789e1ec180",
+        "ref": "R33"
+      },
+      {
+        "project": "GateMateA1-EVB_Rev_A",
+        "path": "/284a97db-b878-4d19-9282-298636eac808",
+        "ref": "R26"
+      }
+    ],
+    "dnp": "no",
+    "pins": [
+      "1",
+      "2"
+    ]
+  },
+  "candidates": [
+    {
+      "ref": "R26",
+      "value": "2.2k/R0402",
+      "mpn": "",
+      "at": [
+        186.8,
+        117.0,
+        -90.0
+      ],
+      "uuid": "1fe7fee0-4710-4d29-9188-13ef962655c3",
+      "start": 3048,
+      "end": 3100,
+      "atLine": 3050,
+      "package": "OLIMEX_RLC-FP:R_0402_5MIL_DWS",
+      "layer": "F.Cu",
+      "path": "/58de5174-87ea-4d90-b47e-47580ea31da5",
+      "pads": [
+        {
+          "pin": "1",
+          "role": "",
+          "net": "+3V3",
+          "line": 3092,
+          "at": [
+            -0.508,
+            0.0,
+            90.0
+          ]
+        },
+        {
+          "pin": "2",
+          "role": "",
+          "net": "/UEXT_SCL",
+          "line": 3094,
+          "at": [
+            0.508,
+            0.0,
+            270.0
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R27",
+      "value": "2.2k/R0402",
+      "mpn": "",
+      "at": [
+        185.7,
+        117.0,
+        -90.0
+      ],
+      "uuid": "2aecc760-53dc-47e2-a157-d6e01ac6b536",
+      "start": 3847,
+      "end": 3899,
+      "atLine": 3849,
+      "package": "OLIMEX_RLC-FP:R_0402_5MIL_DWS",
+      "layer": "F.Cu",
+      "path": "/7c9b0924-24ec-4f48-86f1-f0af81b7856a",
+      "pads": [
+        {
+          "pin": "1",
+          "role": "",
+          "net": "+3V3",
+          "line": 3891,
+          "at": [
+            -0.508,
+            0.0,
+            90.0
+          ]
+        },
+        {
+          "pin": "2",
+          "role": "",
+          "net": "/UEXT_SDA",
+          "line": 3893,
+          "at": [
+            0.508,
+            0.0,
+            270.0
+          ]
+        }
+      ]
+    }
+  ]
+}

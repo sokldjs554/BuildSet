@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: buildset
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: buildset}
+  template:
+    metadata:
+      labels: {app: buildset}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+      - name: workstation
+        image: buildset-workstation:local
+        imagePullPolicy: IfNotPresent
+        ports: [{containerPort: 3000}]
+        resources:
+          requests: {cpu: "500m", memory: 512Mi}
+          limits: {cpu: "2", memory: 2Gi}
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities: {drop: [ALL]}
+        volumeMounts:
+        - {mountPath: /tmp, name: scratch}
+        readinessProbe:
+          httpGet: {path: /api/health, port: 3000}
+        livenessProbe:
+          httpGet: {path: /api/health, port: 3000}
+          periodSeconds: 30
+      volumes:
+      - name: scratch
+        emptyDir: {sizeLimit: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: buildset}
+spec:
+  type: ClusterIP
+  selector: {app: buildset}
+  ports: [{port: 80, targetPort: 3000}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: buildset-no-egress}
+spec:
+  podSelector:
+    matchLabels: {app: buildset}
+  policyTypes: [Egress]
+  egress: []

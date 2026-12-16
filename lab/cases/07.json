@@ -1,0 +1,114 @@
+{
+  "volts": 3.3,
+  "tolerance": 0,
+  "ratings": [
+    {
+      "kind": "absolute",
+      "signal": "VCC",
+      "guard": "",
+      "low": -0.6,
+      "high": 2.5,
+      "unit": "V",
+      "quote": "Supply Voltage VCC -0.6 to 2.5 V"
+    },
+    {
+      "kind": "operating",
+      "signal": "VCC",
+      "guard": "FR = 133MHz, fR = 50MHz",
+      "low": 1.7,
+      "high": 1.95,
+      "unit": "V",
+      "quote": "Supply Voltage(1) VCC FR = 133MHz, fR = 50MHz 1.7 1.95 V"
+    }
+  ],
+  "pin": [
+    {
+      "pin": "1",
+      "role": "~{CS}",
+      "net": "QSPIB2_CS_N",
+      "line": 425155,
+      "at": [
+        -3.601,
+        -1.905,
+        180.0
+      ]
+    },
+    {
+      "pin": "2",
+      "role": "SO/IO1",
+      "net": "QSPIB2_D1",
+      "line": 425165,
+      "at": [
+        -3.601,
+        -0.635,
+        180.0
+      ]
+    },
+    {
+      "pin": "3",
+      "role": "~{WP}/IO2",
+      "net": "QSPIB2_D2",
+      "line": 425175,
+      "at": [
+        -3.601,
+        0.633,
+        180.0
+      ]
+    },
+    {
+      "pin": "4",
+      "role": "VSS",
+      "net": "GND",
+      "line": 425185,
+      "at": [
+        -3.601,
+        1.904,
+        180.0
+      ]
+    },
+    {
+      "pin": "5",
+      "role": "SI/IO0",
+      "net": "QSPIB2_D0",
+      "line": 425195,
+      "at": [
+        3.6,
+        1.904,
+        180.0
+      ]
+    },
+    {
+      "pin": "6",
+      "role": "SCLK",
+      "net": "QSPIB_CLK",
+      "line": 425205,
+      "at": [
+        3.6,
+        0.633,
+        180.0
+      ]
+    },
+    {
+      "pin": "7",
+      "role": "~{HOLD}/IO3",
+      "net": "QSPIB2_D3",
+      "line": 425215,
+      "at": [
+        3.6,
+        -0.635,
+        180.0
+      ]
+    },
+    {
+      "pin": "8",
+      "role": "VCC",
+      "net": "VCC3V3",
+      "line": 425225,
+      "at": [
+        3.6,
+        -1.905,
+        180.0
+      ]
+    }
+  ]
+}

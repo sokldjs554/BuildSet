@@ -1,0 +1,185 @@
+# BuildSet 실습
+
+먼저 04 → 06 → 07 → 08 순서로 진행하세요. 저장소 루트에서 Python 3.12 가상환경을 활성화하고 `python -m pip install -r requirements-dev.txt`를 실행합니다. 각 입력은 `web/facts.json`의 추출물과 명시적인 시험 조건입니다. 원문은 `data/sources.json`에서 찾습니다.
+
+핵심 함수의 본문은 모두 비어 있습니다. 각 함수는 해당 JSON 전체를 인수 하나로 받으며 원본을 변경하면 안 됩니다. 구현 전 아래 명령으로 실패를 재현하세요. 기본 CI에서는 미구현 과제를 분리합니다. 먼저 본인 테스트를 추가하고 수동 정답과 오답 기록을 남기세요.
+
+## 01 표 구조 복원 · 단위 상속 / 좌표·행렬
+
+- **입력** [lab/cases/01.json](../lab/cases/01.json) · align_cells, inherit_headers · Winbond 9.2 셀 → VCC max 1.95 V
+
+- **구현** [lab/table.py](../lab/table.py) · 표 좌표 정렬 → 동작 상한 선택
+
+- **테스트** 병합 헤더 복원 / 다른 표의 2.5 유입 거부. 같은 머리글을 다른 섹션으로 옮기면 어떻게 되는지 확인하세요.
+
+- **실행** `python -m pytest --lab -q tests/test_table.py`
+
+- **판정** 0.001 V 오차 미만. 기대 출력은 테스트에서 확인합니다.
+
+- **분석** GriTS가 높아도 조건을 잃는 이유는 무엇인가
+
+- **통합** `python -m lab.run 01`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+
+## 02 단위·조건 정규화 · 부호 보존 / 차원·구간
+
+- **입력** [lab/cases/02.json](../lab/cases/02.json) · parse_quantity, parse_guard · 2k2 → 2200 Ω, higher than → 엄격한 초과
+
+- **구현** [lab/units.py](../lab/units.py) · SI 값 → 경계값의 통과 여부
+
+- **테스트** 50.001 kΩ 통과 / 50 kΩ 실패, 단위 누락 보류. 단위 없는 수치와 음수 범위의 보류를 추가하세요.
+
+- **실행** `python -m pytest --lab -q tests/test_units.py`
+
+- **판정** 이상과 초과 구분. 기대 출력은 테스트에서 확인합니다.
+
+- **분석** 음수 범위와 여유율의 분모를 어떻게 정했는가
+
+- **통합** `python -m lab.run 02`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+
+## 03 OCR·VLM 검증 · 오독 방지 / 문자 정렬
+
+- **입력** [lab/cases/03.json](../lab/cases/03.json) · reconcile_readings · 1.95/195 후보 → 재판독 범위
+
+- **구현** [lab/reading.py](../lab/reading.py) · 불일치 시 review, 동일하면 accept
+
+- **테스트** 동일 표기 병합 / 소수점 충돌 자동 확정 거부. 동일 문자열과 단위만 다른 후보를 비교하세요.
+
+- **실행** `python -m pytest --lab -q tests/test_reading.py`
+
+- **판정** 소수점 충돌 자동 수락 0건. 기대 출력은 테스트에서 확인합니다.
+
+- **분석** 재시도 한 번이 줄인 오류와 늘린 비용은 얼마인가
+
+- **통합** `python -m lab.run 03`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+
+## 04 CAD 연결 · 잘못된 병합 방지 / KiCad 계층
+
+- **입력** [lab/cases/04.json](../lab/cases/04.json) · resolve_instance, match_footprint · R33과 instance 경로 → R26
+
+- **구현** [lab/identity.py](../lab/identity.py) · 현재 프로젝트의 ref 문자열 → 후보 중 일치하는 footprint UUID. 입력 순서를 바꿔도 같아야 합니다.
+
+- **테스트** UUID 일치 / 다른 루트와 중복 Ref 거부. 루트가 다른 Neo6502 인스턴스와 중복 footprint를 각각 추가해 None 보류를 검증하세요.
+
+- **실행** `python -m pytest --lab -q tests/test_identity.py`
+
+- **판정** 원본 33168~33206행과 PCB 3048행부터 교차 확인. 기대 출력은 테스트에서 확인합니다.
+
+- **분석** 왜 UUID 하나 또는 이름 하나로 부족한가
+
+- **통합** `python -m lab.run 04`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+
+## 05 Ontology · 계보 검증 / DB 관계
+
+- **입력** [lab/cases/05.json](../lab/cases/05.json) · validate_edges, group_lineage · 공통 CAD의 PDF·BOM → 한 원천
+
+- **구현** [lab/graph.py](../lab/graph.py) · 그래프 유효성 bool → origins의 고유 원천 수
+
+- **테스트** 두 파일 비교 유지 / 파생 순환 거부. 두 노드의 역방향 간선을 추가해 순환 거부를 검사하세요.
+
+- **실행** `python -m pytest --lab -q tests/test_graph.py`
+
+- **판정** 계보를 묶어도 BOM과 배치표 비교는 유지. 기대 출력은 테스트에서 확인합니다.
+
+- **분석** 동일 원천에서 발견한 불일치를 왜 무시하면 안 되는가
+
+- **통합** `python -m lab.run 05`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+
+## 06 BusReach · PCB 경로 / BFS·회로
+
+- **입력** [lab/cases/06.json](../lab/cases/06.json) · trace_path · U5.17 → SCL, R26, UEXT1.5
+
+- **구현** [lab/paths.py](../lab/paths.py) · 순서 있는 주경로와 별도 풀업 분기. 물리 배선과 동작 가능성을 구분하세요.
+
+- **테스트** 정상 경로 복원 / +3V3를 통한 U6 확장 금지. R26 미실장 시 branches만 비웁니다. U6 및 전원 넷을 통한 경로를 거부하는 테스트를 추가하세요.
+
+- **실행** `python -m pytest --lab -q tests/test_paths.py`
+
+- **판정** U5 11432행·R26 3094행·UEXT1 6578행을 따라 수동 스케치와 대조. 기대 출력은 테스트에서 확인합니다.
+
+- **분석** 0 Ω 점퍼, 풀업, 레벨 시프터의 통과 규칙은 어떻게 다른가
+
+- **통합** `python -m lab.run 06`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+
+## 07 AltLimit · 부품 대체 / 전자회로·공차
+
+- **입력** [lab/cases/07.json](../lab/cases/07.json) · check_limits · JW 3.3 V → 상한 두 종류 위반
+
+- **구현** [lab/limits.py](../lab/limits.py) · 조건별 최악의 부호 있는 여유 V를 소수점 6자리로 반환. 적용 조건 미확인 시 별도 미결 기록.
+
+- **테스트** ±8 V와 −7.6 V는 명목 범위 / 과도 미상은 별도. 1.95 V와 1.951 V, 단위 미상, 공차 및 과도 조건 누락을 각각 테스트하세요.
+
+- **실행** `python -m pytest --lab -q tests/test_limits.py`
+
+- **판정** PDF 58쪽 두 행을 구분하고 위험 위치를 공통 변경으로 묶기. 기대 출력은 테스트에서 확인합니다.
+
+- **분석** 같은 풋프린트가 왜 충분하지 않은가
+
+- **통합** `python -m lab.run 07`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+
+## 08 변경 전파 · 누락 방지 / 증분 계산
+
+- **입력** [lab/cases/08.json](../lab/cases/08.json) · affected_checks · C26 패키지 변경 → 제조 검토 항목
+
+- **구현** [lab/impact.py](../lab/impact.py) · 다시 계산할 검사 키를 오름차순 배열로 반환. 같은 입력이면 빈 배열.
+
+- **테스트** 관련 출력 만료 / 새 넷·삭제 처리, 전체와 동등. 삭제된 관계만 참조하는 검사와 새 관계를 참조하는 검사를 동시에 추가하세요.
+
+- **실행** `python -m pytest --lab -q tests/test_impact.py`
+
+- **판정** 변경 전후 전체 실행과 판정·근거 일치, 전기 검사 불필요 실행 0건. 기대 출력은 테스트에서 확인합니다.
+
+- **분석** 기존 의존성만 읽으면 놓치는 것은 무엇인가
+
+- **통합** `python -m lab.run 08`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+
+## 09 검색·재정렬 · 근거 묶음 / 정보검색
+
+- **입력** [lab/cases/09.json](../lab/cases/09.json) · fuse_ranks, rank_evidence · R26 질문 → 설계+표+R27 반례
+
+- **구현** [lab/retrieval.py](../lab/retrieval.py) · 융합 1위 → 필요한 최소 근거 ID 배열
+
+- **테스트** 정확 품번 우선 / 다른 고객·판본 제외. 다른 테넌트의 고득점 후보를 제외하세요.
+
+- **실행** `python -m pytest --lab -q tests/test_retrieval.py`
+
+- **판정** 잘못된 판본 유입 0건. 기대 출력은 테스트에서 확인합니다.
+
+- **분석** 정답 한 조각의 순위가 높아져도 왜 답은 나빠지는가
+
+- **통합** `python -m lab.run 09`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+
+## 10 평가·오류 분석 · 공정한 비교 / 통계
+
+- **입력** [lab/cases/10.json](../lab/cases/10.json) · score_bundle, audit_split · 위치·근거 예측 → 사건별 분자와 분모
+
+- **구현** [lab/eval.py](../lab/eval.py) · 사건 수 → 분할 유효성 bool
+
+- **테스트** 중복 위치 집계 / 변경판 누출 차단. 겹치지 않는 신규 프로젝트로 분할을 반복하세요.
+
+- **실행** `python -m pytest --lab -q tests/test_eval.py`
+
+- **판정** 위치 네 개를 사건 한 건으로 계산. 기대 출력은 테스트에서 확인합니다.
+
+- **분석** 실제 오류가 두 건일 때 F1을 어떻게 설명할 것인가
+
+- **통합** `python -m lab.run 10`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+
+## 11 피드백 환류 · 범위 보존 / 이벤트 모델
+
+- **입력** [lab/cases/11.json](../lab/cases/11.json) · apply_review, replay_snapshot · 가정 수정 → 새 결과와 이전 판정
+
+- **구현** [lab/review.py](../lab/review.py) · 1회 적용 스냅샷 → 전체 재생 결과
+
+- **테스트** 사용 조건만 갱신 / 기한 만료 예외 재검토. 만료된 예외는 보류하고 원본을 변경하지 않는지 검사하세요.
+
+- **실행** `python -m pytest --lab -q tests/test_review.py`
+
+- **판정** 재생 결정성 및 원본 불변. 기대 출력은 테스트에서 확인합니다.
+
+- **분석** 교정과 승인 예외가 섞이지 않았음을 어떻게 증명하는가
+
+- **통합** `python -m lab.run 11`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+
+## 통합 절차
+
+lab.run은 별도 프로세스에서 공개 입력에 한해 실행하고 결과를 표준 출력으로 기록합니다. 각 과제의 계약을 원본 JSON으로 고정하고 `python -m pytest -q`와 `node --test tests/*.test.mjs`도 함께 실행합니다. 04는 추출 결과의 식별자, 06은 pull의 paths와 branches, 07은 supply의 margins, 08은 ran과 전체 실행 결과를 비교합니다. 01~03은 documents, 05는 evidence 계보, 09는 search, 10은 실험 보고서, 11은 변경 스냅샷과 비교합니다. 불일치 사례를 tests에 먼저 고정하고 새 구현을 운영 경로에 연결하는 변경을 별도 커밋으로 남깁니다. 현재 운영부에 실습 정답이나 자동 승격 기능은 없습니다.

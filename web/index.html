@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BuildSet · Workstation  /  GateMate A1</title><link rel="stylesheet" href="./style.css"></head><body>
+<header><div class="brand row"><svg viewBox="0 0 36 36" width="29" stroke="white" stroke-width="3" fill="none"><path d="M3 6H18L24 12H33M3 16H14L20 22H33M3 26H10L16 32H33"/><circle cx="3" cy="6" r="1.7"/><circle cx="32" cy="22" r="1.7"/></svg>BuildSet</div>
+<div class="project">GateMateA1-EVB <span> / </span> Rev A</div>
+<nav><button data-nav="main" onclick="go('main')">설계 검토</button><button data-nav="change" onclick="go('change')">변경 분석</button><button data-nav="review" onclick="go('review')">검토·인계</button></nav>
+<div class="row headtools"><button class="dark" onclick="historyBox()"><i data-i="history"></i> <span>판정 이력</span><b id="hnum"></b></button><span class="flag" id="overall">검토 보류</span></div></header>
+<div id="tools" class="row"></div>
+<div id="layout">
+<div id="veil" onclick="hideFloat()"></div>
+<aside id="tree"><div class="sideTitle spread"><label>DESIGN TREE</label><button title="부품 목록 접기" onclick="toggleSide('left')"><i data-i="left"></i></button></div>
+<div class="search row"><i data-i="search"></i><input id="q" aria-label="부품 검색" placeholder="부품 · 신호 검색" oninput="filterTree()" onkeydown="if(event.key=='Enter')document.querySelector('#treeList button')?.click()"><kbd>/</kbd></div>
+<div id="treeList"></div><div class="sideTitle label">EVIDENCE</div><div id="sources"></div>
+</aside><div id="leftGrip" class="grip x" data-grip="left" title="부품 목록 너비 조절"></div>
+<main id="work">
+<section id="topPane"><div id="views"><article id="sch" class="sheet"></article><div class="grip x" data-grip="dual" title="회로도와 PCB 너비 조절"></div><article id="pcb" class="sheet"></article></div><div id="extra" hidden></div></section>
+<div id="rowGrip" class="grip y" data-grip="bottom" title="부품표 높이 조절"></div><article id="bom"></article>
+</main>
+<div id="rightGrip" class="grip x" data-grip="right" title="판정 패널 너비 조절"></div>
+<aside id="inspector" aria-live="polite"></aside>
+<section id="other" hidden></section></div>
+<footer class="spread"><div class="row"><span class="statusDot"></span><span id="status"></span></div><div class="row"><span class="meta">KiCad 9.0.2 내보내기</span><button onclick="about()">검증 범위 및 출처 ⓘ</button><button onclick="resetAll()">초기화 ↺</button></div></footer>
+<dialog id="modal"><div class="modalTop spread"><b id="modalTitle"></b><button title="닫기" onclick="closeBox()">✕</button></div><div id="modalBody"></div></dialog><div id="notice" role="status"></div>
+<script src="./ui.js"></script><script src="./app.js"></script><script src="./start.js"></script></body></html>

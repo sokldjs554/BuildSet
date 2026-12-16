@@ -1,0 +1,103 @@
+{
+  "before": {
+    "ref": "C26",
+    "value": "4.7uF",
+    "mpn": "GRM155R60J475ME87D",
+    "at": [
+      131.345,
+      95.875,
+      180.0
+    ],
+    "uuid": "69a67af4-15b9-49f0-ae93-e4ffcc576ec9",
+    "start": 11093,
+    "end": 11355,
+    "atLine": 11096,
+    "package": "Capacitor_SMD:C_0402_1005Metric",
+    "layer": "B.Cu",
+    "path": "/19a00b21-074e-424c-a1c5-30dcc5a3df4e",
+    "pads": [
+      {
+        "pin": "1",
+        "role": "",
+        "net": "Net-(J1-VCOMH)",
+        "line": 11330,
+        "at": [
+          -0.48,
+          0.0,
+          180.0
+        ]
+      },
+      {
+        "pin": "2",
+        "role": "",
+        "net": "/GND",
+        "line": 11339,
+        "at": [
+          0.48,
+          0.0,
+          180.0
+        ]
+      }
+    ]
+  },
+  "after": {
+    "ref": "C26",
+    "value": "4.7uF",
+    "mpn": "",
+    "at": [
+      131.384,
+      93.389,
+      90.0
+    ],
+    "uuid": "69a67af4-15b9-49f0-ae93-e4ffcc576ec9",
+    "start": 10442,
+    "end": 10704,
+    "atLine": 10445,
+    "package": "Capacitor_SMD:C_1206_3216Metric",
+    "layer": "B.Cu",
+    "path": "/19a00b21-074e-424c-a1c5-30dcc5a3df4e",
+    "pads": [
+      {
+        "pin": "1",
+        "role": "",
+        "net": "Net-(J1-VCOMH)",
+        "line": 10679,
+        "at": [
+          -1.475,
+          0.0,
+          90.0
+        ]
+      },
+      {
+        "pin": "2",
+        "role": "",
+        "net": "/GND",
+        "line": 10688,
+        "at": [
+          1.475,
+          0.0,
+          90.0
+        ]
+      }
+    ]
+  },
+  "reads": {
+    "placement": [
+      "package",
+      "at",
+      "layer"
+    ],
+    "stencil": [
+      "package",
+      "layer"
+    ],
+    "bom": [
+      "mpn",
+      "value",
+      "package"
+    ],
+    "electrical": [
+      "value"
+    ]
+  }
+}

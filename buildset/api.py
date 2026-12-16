@@ -1,0 +1,188 @@
+"""Single-user local API. No external requests or paid inference."""
+
+import hashlib, json, os, subprocess, datetime
+from pathlib import Path
+from typing import Literal
+from threading import Lock
+from collections import OrderedDict
+from .analysis import prepare, Binding
+from fastapi import Form, UploadFile, FastAPI, HTTPException, Request, Query
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict, Field
+from starlette.concurrency import run_in_threadpool
+from .adapters import native, bom, copper
+from .documents import candidates, page_region
+from .evidence import Index
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB = ROOT / "web"
+facts = json.loads((WEB / "facts.json").read_text())
+index = Index(facts)
+app = FastAPI(title="BuildSet", version="0.1.0")
+MAX_BYTES = 50 * 1024 * 1024
+
+
+class Inputs(BaseModel):
+    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+    mount: dict[str, Literal["on", "off", "unknown"]] = Field(
+        default_factory=dict, max_length=50
+    )
+    ohms: dict[str, float] = Field(default_factory=dict, max_length=50)
+    drive: Literal["open-drain", "push-pull", "unknown"] = "unknown"
+    supply: float = Field(default=facts["voltage"]["nominal"], ge=0, le=30)
+    lot: datetime.date | Literal[""] = ""
+    rev: Literal["A", "B", "C"] = "A"
+
+
+class Run(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    state: Inputs
+    before: Inputs | None = None
+
+
+@app.get("/api/health")
+def health():
+    return dict(
+        status="ok",
+        commit=os.getenv("BUILD_SHA", "local"),
+        sources=len(facts["sources"]),
+    )
+
+
+memos = OrderedDict()
+guard = Lock()
+
+
+def node(payload):
+    try:
+        result = subprocess.run(
+            ["node", str(ROOT / "scripts/solve.mjs")],
+            input=json.dumps(payload),
+            capture_output=True,
+            text=True,
+            timeout=8,
+            check=True,
+        )
+    except (subprocess.SubprocessError, OSError):
+        raise HTTPException(503, "validator unavailable")
+    return json.loads(result.stdout)
+
+
+@app.post("/api/check")
+def execute(request: Run):
+    for state in [request.state, request.before]:
+        if state and (
+            (set(state.ohms) | set(state.mount)) - set(facts["scope"]["pulls"])
+            or any(not 0 <= x <= 1e9 for x in state.ohms.values())
+        ):
+            raise HTTPException(422, "unknown reference or unsafe range")
+    with guard:
+        prior = memos.get(request.before.model_dump_json()) if request.before else None
+    output = node(dict(state=request.state.model_dump(mode="json"), prior=prior))
+    with guard:
+        memos[request.state.model_dump_json()] = output["memo"]
+        if len(memos) > 32:
+            memos.popitem(last=False)
+    return output["result"]
+
+
+@app.post("/api/analyze")
+def analyze(
+    schematic: UploadFile,
+    pcb: UploadFile,
+    bom: UploadFile,
+    datasheet: UploadFile,
+    binding: str = Form(),
+):
+    files = dict(schematic=schematic, pcb=pcb, bom=bom, datasheet=datasheet)
+    if sum(v.size or MAX_BYTES for v in files.values()) > MAX_BYTES:
+        raise HTTPException(413, "50 MiB total")
+    try:
+        custom, mount, info = prepare(
+            Binding.model_validate_json(binding),
+            {k: v.file.read() for k, v in files.items()},
+        )
+        report = node(dict(state=Inputs(mount=mount).model_dump(), custom=custom))
+        return {**info, **report}
+    except (ValueError, KeyError, RuntimeError, IndexError, TypeError):
+        raise HTTPException(
+            422,
+            "check project, BOM references, single sheet paths, and specification page",
+        )
+
+
+@app.get("/api/search")
+def search(
+    q: str = Query(min_length=1, max_length=180),
+    method: Literal["dense", "hybrid", "bm25"] = "hybrid",
+    graph: bool = True,
+):
+    return index.search(q, method, graph)
+
+
+def ingest(payload, kind, page, ocr, query):
+    digest = hashlib.sha256(payload).hexdigest()
+    if kind == "pdf":
+        if not payload.startswith(b"%PDF-"):
+            raise ValueError("wrong MIME")
+        obj = page_region(payload, page, query, ocr)
+        obj["limits"] = candidates(obj["text"] or obj.get("ocr", ""))
+    else:
+        text = payload.decode("utf-8-sig")
+        if kind == "bom":
+            obj = bom(text)
+        else:
+            obj = native(text, kind)
+            if kind == "pcb":
+                obj["connections"] = copper(obj)
+    if not obj or kind in ("pcb", "sch") and not obj.get("objects"):
+        raise ValueError("no usable objects")
+    return dict(digest=digest, adapter=kind, observations=obj)
+
+
+@app.post("/api/documents/{kind}")
+async def parse(
+    request: Request,
+    kind: Literal["bom", "pcb", "sch", "pdf"],
+    page: int = Query(default=1, ge=1),
+    ocr: bool = False,
+    query: str = Query(default="", max_length=64),
+):
+    payload = bytearray()
+    async for chunk in request.stream():
+        if len(payload) + len(chunk) > MAX_BYTES:
+            raise HTTPException(413, "50 MiB limit")
+        payload.extend(chunk)
+    try:
+        return await run_in_threadpool(ingest, bytes(payload), kind, page, ocr, query)
+    except subprocess.TimeoutExpired:
+        raise HTTPException(504, "OCR timeout")
+    except (
+        ValueError,
+        IndexError,
+        KeyError,
+        TypeError,
+        RuntimeError,
+        subprocess.SubprocessError,
+    ) as exc:
+        raise HTTPException(422, "cannot parse document or region") from exc
+
+
+@app.get("/")
+def home():
+    return HTMLResponse(
+        (WEB / "index.html")
+        .read_text()
+        .replace("<head>", '<head><meta name="buildset-api" content="1">')
+    )
+
+
+@app.get("/api/graph")
+def graph():
+    from .graph import materialize
+
+    return materialize(facts)
+
+
+app.mount("/", StaticFiles(directory=WEB), name="workstation")

@@ -1,0 +1,102 @@
+{
+  "gateAkicad_pcb": {
+    "url": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.A/GateMateA1-EVB_Rev_A.kicad_pcb",
+    "sha256": "79feb3c5916ac97b1dcf257f249fd78ac277d7b08f50caf9388cf4b7393bce2d"
+  },
+  "gateAkicad_sch": {
+    "url": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.A/GateMateA1-EVB_Rev_A.kicad_sch",
+    "sha256": "c34ad051dc8b465271584b1298de8dc7a4bb5311a3adba4e9b325945253fd73c"
+  },
+  "gateAtxt": {
+    "url": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.A/IMPORTANT-NOTE.txt",
+    "sha256": "5cfaaa458df4b0e83bed3120dc564d9ab6406154bbd4aecbc3dc82634d93f7b4"
+  },
+  "gateBcsv": {
+    "url": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.B/GateMateA1-EVB_Rev_B_BOM.csv",
+    "sha256": "71cd1c1f27243528326992317ead484566c519df69888bc3f33f6d0fa2321401"
+  },
+  "gateCkicad_pcb": {
+    "url": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.C/GateMateA1-EVB_Rev_C.kicad_pcb",
+    "sha256": "fec9176c052449e2734660eafab9743db5ba8b80ce83f94b2f4400be31c2b31d"
+  },
+  "g3": {
+    "url": "https://www.ti.com/lit/ds/symlink/txb0108.pdf",
+    "sha256": "8f8720b78129d8b4f2ba45ec53cfa16cb511185019ae24eb25253422cf650556"
+  },
+  "z1": {
+    "url": "https://www.mouser.com/datasheet/2/949/w25q32jw_spi_revf_09042018-1489621.pdf",
+    "sha256": "9a415ac03a22d18364a8af3fe27bc7e474d6bf11ddadec4f7c9f8303112025d8"
+  },
+  "z2": {
+    "url": "https://raw.githubusercontent.com/antmicro/artix-dc-scm/b9856f78179fce0739a4955dd4ed5f912619efe6/artix-dc-scm.kicad_pcb",
+    "sha256": "9c7ad947959a9b51814baeadee1b6113ca8c6211550489c26422b2dd4649f965"
+  },
+  "z7": {
+    "url": "https://raw.githubusercontent.com/antmicro/artix-dc-scm/b9856f78179fce0739a4955dd4ed5f912619efe6/power-supply.kicad_sch",
+    "sha256": "617de3c33f1dc80466af0e97e5686dc0c29a74339a41b692f19439429172e53a"
+  },
+  "z8": {
+    "url": "https://github.com/antmicro/artix-dc-scm/commit/d77d204.patch",
+    "sha256": "f0287504ffd87b7442df3fd2338532301a6d14ecbc8b143f246a58c515a6e2a5"
+  },
+  "b20": {
+    "url": "https://raw.githubusercontent.com/antmicro/artix-dc-scm/b9856f78179fce0739a4955dd4ed5f912619efe6/rot.kicad_sch",
+    "sha256": "9caa8db864c116cabbe3b6cd93916398480c33d8979d2cf295ab8fc1dd661390"
+  },
+  "gg2pcb": {
+    "url": "https://raw.githubusercontent.com/bitaxeorg/bonanzaDisplay/138d98085072a3ec8b454743443c368a64705ac3/bonanzaDisplay.kicad_pcb",
+    "sha256": "569dd920fbeec7c1530c580c242311a60de7c4c5e4ddc04253ad7334fa2e314b"
+  },
+  "gfixpcb": {
+    "url": "https://raw.githubusercontent.com/bitaxeorg/bonanzaDisplay/72f574b31f454c2da597cdfbb2de53fac2dd011d/bonanzaDisplay.kicad_pcb",
+    "sha256": "93d5cd803aa9090b0b3ed3a678655fbe47574958d4be2ca43bd39e047d0b7b34"
+  },
+  "gfixsch": {
+    "url": "https://raw.githubusercontent.com/bitaxeorg/bonanzaDisplay/72f574b31f454c2da597cdfbb2de53fac2dd011d/bonanzaDisplay.kicad_sch",
+    "sha256": "be622fb45ceb85ac4e8026c89e05a3a8b17c1e5a5b295d2c3da1753e35877085"
+  },
+  "flLibelle": {
+    "url": "https://raw.githubusercontent.com/NorthernWidget/Project-Libelle/0ee42776a1c8ffa233ee1cf96dedcbd586bbf9ff/Hardware/Libelle.sch",
+    "sha256": "fcab25d917c99866f8a6917c3611d3ca578ecbfbe0851df2399e269e49201503"
+  },
+  "flLibelle_BOM": {
+    "url": "https://raw.githubusercontent.com/NorthernWidget/Project-Libelle/0ee42776a1c8ffa233ee1cf96dedcbd586bbf9ff/Hardware/Libelle_BOM.csv",
+    "sha256": "373ffaec86e7dc7e8cc3db33514a9853429b1b8284a712a144f28e0b3a33e2c9"
+  },
+  "flLibelle_SmallBoard": {
+    "url": "https://raw.githubusercontent.com/NorthernWidget/Project-Libelle/0ee42776a1c8ffa233ee1cf96dedcbd586bbf9ff/Hardware/Libelle_SmallBoard.sch",
+    "sha256": "fc94f523e251840114dd1e38049e350dcff3f1991eb5696a86299edd7adcc659"
+  },
+  "a16bom1": {
+    "url": "https://raw.githubusercontent.com/OLIMEX/ESP32-POE/deb38a377d50eadb04ddc7118a17a5ae58b1ee53/HARDWARE/ESP32-PoE-hardware-revision-L1/ESP32-PoE_Rev_L1-BOM(WROOM)%20.pdf",
+    "sha256": "30e2e7c881d9a7c74cd95b1a63af4ac2ac7ae623ea05ec16e9faaf5ad19f3e9a"
+  },
+  "a16bom2": {
+    "url": "https://raw.githubusercontent.com/OLIMEX/ESP32-POE/deb38a377d50eadb04ddc7118a17a5ae58b1ee53/HARDWARE/ESP32-PoE-hardware-revision-L1/ESP32-PoE_Rev_L1-BOM(WROVER).pdf",
+    "sha256": "3aad0e1fed00a2c56fae98e8e989bb9e0c96beece068b3e3e69ae9197ffd964b"
+  },
+  "dfullbom": {
+    "url": "https://raw.githubusercontent.com/maakleerplek/microduck/d2ea31f89ccae2428975316f340792f2c7b83b76/hardware/head/fab/variant_full/microduck_head_full_bom.csv",
+    "sha256": "184ae039d6276dbabc6a82e5dcf3b1bbf8a66bac676e92678dd5e8243d3d49ab"
+  },
+  "dfullpos": {
+    "url": "https://raw.githubusercontent.com/maakleerplek/microduck/d2ea31f89ccae2428975316f340792f2c7b83b76/hardware/head/fab/variant_full/microduck_head_full_pos.csv",
+    "sha256": "9a4d9741876b1f763fa185f9b8f5ae497ff94d343599c50a34fe8c8e40ca27e1"
+  },
+  "dbasebom": {
+    "url": "https://raw.githubusercontent.com/maakleerplek/microduck/d2ea31f89ccae2428975316f340792f2c7b83b76/hardware/head/fab/variant_base/microduck_head_base_bom.csv",
+    "sha256": "f3890e3240b384ef4c8154473c35164c59596e5d89b585cbc89b626f128e0cd5"
+  },
+  "dbasepos": {
+    "url": "https://raw.githubusercontent.com/maakleerplek/microduck/d2ea31f89ccae2428975316f340792f2c7b83b76/hardware/head/fab/variant_base/microduck_head_base_pos.csv",
+    "sha256": "5f08cce0a6857cda93f7ea9f425c295445523cabd9a51c062486cb3b67ce37fe"
+  },
+  "dexport": {
+    "url": "https://raw.githubusercontent.com/maakleerplek/microduck/d2ea31f89ccae2428975316f340792f2c7b83b76/hardware/gen/export.sh",
+    "sha256": "5a56d75c1f3cfacbb0a2cd0ca00586125c23fe581972db1b0cc11ae34118f0fa"
+  },
+  "dnotes": {
+    "url": "https://raw.githubusercontent.com/maakleerplek/microduck/d2ea31f89ccae2428975316f340792f2c7b83b76/docs/head-power.md",
+    "sha256": "5500a03ebf4832977be74ef794fca88d69a7e8bedaa1e14c3d984236efeade2a"
+  }
+}

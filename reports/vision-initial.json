@@ -1,0 +1,198 @@
+{
+  "cpu_threads": 3,
+  "peak_kib": 1929452,
+  "rows": [
+    {
+      "doc": "z1",
+      "page": 58,
+      "box": [
+        70,
+        150,
+        538,
+        184
+      ],
+      "field": "absolute maximum supply voltage",
+      "gold": "2.5",
+      "method": "ocr_page",
+      "detected": true,
+      "seconds": 1.6925,
+      "excerpt": "GE UNIT\nSupply Voltage VCC -0.6 to 2.5 V\nVoltage Applied to Any Pin VIO R"
+    },
+    {
+      "doc": "z1",
+      "page": 58,
+      "box": [
+        70,
+        150,
+        538,
+        184
+      ],
+      "field": "absolute maximum supply voltage",
+      "gold": "2.5",
+      "method": "ocr_row",
+      "detected": false,
+      "seconds": 0.1805,
+      "excerpt": "FPARANIECLTENS VInNiDVUL VYUNVITIVUNG RANGE UNIT"
+    },
+    {
+      "doc": "z1",
+      "page": 58,
+      "box": [
+        70,
+        150,
+        538,
+        184
+      ],
+      "field": "absolute maximum supply voltage",
+      "gold": "2.5",
+      "method": "vlm_row",
+      "detected": false,
+      "seconds": 1.9804,
+      "excerpt": "The absolute maximum supply voltage in this image is 130V."
+    },
+    {
+      "doc": "z1",
+      "page": 58,
+      "box": [
+        70,
+        150,
+        538,
+        184
+      ],
+      "field": "absolute maximum supply voltage",
+      "gold": "2.5",
+      "method": "vlm_retry",
+      "detected": false,
+      "seconds": 2.1341,
+      "excerpt": "{'header': ['PLANERS', 'SMALL', 'BUILT', 'VOLUME', '130', ''], 'rows"
+    },
+    {
+      "doc": "z1",
+      "page": 58,
+      "box": [
+        70,
+        444,
+        540,
+        475
+      ],
+      "field": "upper supply voltage",
+      "gold": "1.95",
+      "method": "ocr_page",
+      "detected": true,
+      "seconds": 1.9189,
+      "excerpt": "age) vcc Fr=133MHz, fR = 50MHz 1.7 1.95 Vv\nAmbient Temperature, | +, | ind"
+    },
+    {
+      "doc": "z1",
+      "page": 58,
+      "box": [
+        70,
+        444,
+        540,
+        475
+      ],
+      "field": "upper supply voltage",
+      "gold": "1.95",
+      "method": "ocr_row",
+      "detected": true,
+      "seconds": 0.1779,
+      "excerpt": "| Supply Voltage) | vcc | Fe= 139M fR = 50MHz | 1.7 | 1.95 | Vv |"
+    },
+    {
+      "doc": "z1",
+      "page": 58,
+      "box": [
+        70,
+        444,
+        540,
+        475
+      ],
+      "field": "upper supply voltage",
+      "gold": "1.95",
+      "method": "vlm_row",
+      "detected": false,
+      "seconds": 1.0724,
+      "excerpt": "100"
+    },
+    {
+      "doc": "z1",
+      "page": 58,
+      "box": [
+        70,
+        444,
+        540,
+        475
+      ],
+      "field": "upper supply voltage",
+      "gold": "1.95",
+      "method": "vlm_retry",
+      "detected": false,
+      "seconds": 2.0575,
+      "excerpt": "{'header': ['', '1', '2', '3', '4', '5', '6', '7', '8', '9',"
+    },
+    {
+      "doc": "g3",
+      "page": 17,
+      "box": [
+        49,
+        341,
+        556,
+        361
+      ],
+      "field": "pullup resistance in kOhm",
+      "gold": "50",
+      "method": "ocr_page",
+      "detected": true,
+      "seconds": 3.3155,
+      "excerpt": "ir values must be\nkept higher than 50kQ to ensure that they do not conte"
+    },
+    {
+      "doc": "g3",
+      "page": 17,
+      "box": [
+        49,
+        341,
+        556,
+        361
+      ],
+      "field": "pullup resistance in kOhm",
+      "gold": "50",
+      "method": "ocr_row",
+      "detected": true,
+      "seconds": 0.2392,
+      "excerpt": "kept higher than 50kQ to ensure that they do not contend with the output drivers of the TXB0108. For the same"
+    },
+    {
+      "doc": "g3",
+      "page": 17,
+      "box": [
+        49,
+        341,
+        556,
+        361
+      ],
+      "field": "pullup resistance in kOhm",
+      "gold": "50",
+      "method": "vlm_row",
+      "detected": false,
+      "seconds": 1.8166,
+      "excerpt": "1.2320277780535504"
+    },
+    {
+      "doc": "g3",
+      "page": 17,
+      "box": [
+        49,
+        341,
+        556,
+        361
+      ],
+      "field": "pullup resistance in kOhm",
+      "gold": "50",
+      "method": "vlm_retry",
+      "detected": false,
+      "seconds": 2.7476,
+      "excerpt": "[[\"1999\", \"1999\", \"1999\", \"1999\", \"1999\", \""
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "rows": [
+    {
+      "kind": "absolute",
+      "signal": "VCC",
+      "guard": "",
+      "low": -0.6,
+      "high": 2.5,
+      "unit": "V",
+      "quote": "Supply Voltage VCC -0.6 to 2.5 V"
+    },
+    {
+      "kind": "operating",
+      "signal": "VCC",
+      "guard": "FR = 133MHz, fR = 50MHz",
+      "low": 1.7,
+      "high": 1.95,
+      "unit": "V",
+      "quote": "Supply Voltage(1) VCC FR = 133MHz, fR = 50MHz 1.7 1.95 V"
+    }
+  ],
+  "boxes": [
+    [
+      84.63203430175781,
+      164.03948974609375,
+      150.91583251953125,
+      173.56121826171875
+    ],
+    [
+      84.63203430175781,
+      455.6894836425781,
+      150.91583251953125,
+      465.21124267578125
+    ]
+  ]
+}

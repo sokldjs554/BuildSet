@@ -1,0 +1,73 @@
+// Portable deterministic baseline. Keep the learner's solver plugins separate.
+export function defaults(data) {
+ return {mount:{},ohms:{},drive:'unknown',supply:data.voltage.nominal,lot:'',rev:'A'}
+}
+export function resistance(value) {
+ const m=String(value).split('/')[0].trim().match(/^(\d+(?:\.\d+)?)\s*([RkKMΩ]?)(?:Ω|ohms?)?$/)
+ return m?Number(m[1])*({k:1e3,K:1e3,M:1e6}[m[2]]??1):null
+}
+const names=Object.keys
+const diff=(a,b)=>[...new Set([...names(a),...names(b)])].filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k]))
+export function validate(data,state,cache=new Map()){
+ const {parts,scope:s,voltage:v,shipping,revision,identity,variants,outputs}=data
+ const ran=[],results={},live=new Set()
+ function check(id,inputs,compute){
+  const key=JSON.stringify(inputs)
+  if(cache.get(id)?.key!==key){
+   cache.set(id,{key,result:compute()})
+   ran.push(id)
+  }
+  live.add(id);results[id]=cache.get(id).result
+ }
+ const device=parts[s.driver].board,connector=parts[s.connector].board
+ const rule=s.source.rows.find(r=>r.kind==='minimum'&&r.unit==='Ω'&&r.op==='>')
+ for(const ref of s.pulls){
+  const r=parts[ref].board
+  const fitted=state.mount[ref]??'unknown',value=state.ohms[ref]??resistance(r.value)
+  check('pull/'+ref,[r,device,connector,s,fitted,value],()=>{
+   const paths=r.pads.filter(p=>p.net!==s.rail).flatMap(pin=>
+     device.pads.filter(a=>a.net===pin.net).flatMap(a=>
+       connector.pads.filter(b=>b.net===a.net).map(b=>({net:a.net,driver:a,connector:b,resistor:pin}))))
+   const valid=paths.length===1&&r.pads.some(p=>p.net===s.rail)&&device.value.startsWith(s.device)&&!!rule
+   const status=fitted==='off'?'excluded':!valid||value===null?'unknown':value<=rule.limit?'conflict':'within'
+   return {ref,status,value,fitted,paths,threshold:rule?.limit,source:s.source.doc}
+  })
+ }
+ check('mode',[state.drive,s,device.value],()=>({status:!device.value.startsWith(s.device)||state.drive==='unknown'?'unknown':state.drive==='open-drain'?'discouraged':'excluded'}))
+ for(const [id,component] of Object.entries(v.pins)){
+  check('supply/'+id,[component,v.source,v.rail,v.mpn,state.supply],()=>{
+   const pin=component.pads.find(p=>p.net===v.rail&&p.role==='VCC')
+   const limits=v.source.rows.filter(l=>l.unit==='V'&&l.signal===pin?.role&&component.mpn===v.mpn)
+   const margins=limits.map(l=>({...l,margin:+Math.min(state.supply-l.low,l.high-state.supply).toFixed(6)}))
+   return {ref:id,pin,margins,status:margins.some(m=>m.margin<0)?'conflict':margins.length===2?'nominal':'unknown'}
+  })
+ }
+ check('lot',[state.lot,state.rev,shipping],()=>({status:state.rev!=='A'?'outside':!state.lot?'unknown':state.lot<shipping.before?'affected':'later',asBuilt:null}))
+ check('fab',revision,()=>{
+  const [a,b]=revision
+  const fields=diff(a,b).filter(f=>['package','at','layer','value','mpn'].includes(f))
+  return {fields,status:a.path&&a.path===b.path?'linked':'unknown',outputs:[...new Set(fields.flatMap(f=>({package:['BOM','스텐실','실장 좌표','AOI'],at:['실장 좌표','AOI'],layer:['스텐실','실장 좌표'],value:['BOM'],mpn:['BOM','발주서']})[f]))]}
+ })
+ check('scope',identity,()=>identity.slice(0,-1).map(x=>x.doc===identity.at(-1).board?(x.value===identity.at(-1).value?'match':'disagree'):'outside'))
+ check('options',variants,()=>variants.map(x=>/\bNA\(/.test(x.row)?'excluded':'fitted'))
+ for(const k of names(outputs).filter(k=>k.endsWith('bom'))){
+  const pos=k.slice(0,-3)+'pos'
+  const rows=outputs[k],xy=outputs[pos]
+  check('production/'+k,[rows,xy,data.origins],()=>{
+   const mounted=names(rows).filter(ref=>rows[ref].dnp!=='DNP')
+   const missing=mounted.filter(ref=>!Object.hasOwn(xy,ref))
+   const extra=names(xy).filter(ref=>!mounted.includes(ref))
+   return {count:mounted.length,placed:names(xy).length,missing,extra,independent:new Set([data.origins[pos],data.origins[k]]).size}
+  })
+ }
+ for (const k of cache.keys()) if(!live.has(k)) cache.delete(k)
+ const pulls=s.pulls.map(r=>results['pull/'+r])
+ const conflicts=pulls.filter(p=>p.status==='conflict').map(r=>r.ref)
+ const todo=pulls.map(r=>r.ref+' · '+({unknown:'실장 기록 확인',off:'미실장 지시 확인',on:'실장값 확인'})[r.fitted])
+ if(pulls.some(p=>p.fitted==='off'))todo.push('BOM · 실장 좌표 재발행 확인')
+ if(pulls.some(p=>p.status==='unknown'))todo.push('신호 경로와 값 확인')
+ if(results.mode.status!=='excluded')todo.push(state.drive==='unknown'?'구동 방식 확인':'오픈드레인 적합성 검토')
+ todo.push('외부 풀업 조건 확인')
+ return {results,ran,conflicts,todo}
+}
+

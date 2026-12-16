@@ -1,0 +1,12 @@
+{
+  "query": "R26",
+  "sparse": [
+    "R26",
+    "R27"
+  ],
+  "dense": [
+    "pull-spec",
+    "R26"
+  ],
+  "scope": "Rev A"
+}

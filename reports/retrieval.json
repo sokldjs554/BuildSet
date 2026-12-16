@@ -1,0 +1,705 @@
+{
+  "logs": [
+    {
+      "q": "R26 풀업 조건",
+      "expected": [
+        "R26",
+        "pull-spec"
+      ],
+      "ranks": {
+        "BM25": [
+          "R26",
+          "pull-spec",
+          "U5",
+          "R27",
+          "UEXT1"
+        ],
+        "MiniLM": [
+          "notice",
+          "R26",
+          "R27",
+          "flash-U5",
+          "R5"
+        ],
+        "Hybrid": [
+          "R26",
+          "pull-spec",
+          "notice",
+          "R27",
+          "flash-U5"
+        ],
+        "CrossEncoder": [
+          "notice",
+          "pull-spec",
+          "flash-U5",
+          "flash-U4",
+          "flash-U3"
+        ],
+        "HybridCrossExact": [
+          "R26",
+          "pull-spec",
+          "notice",
+          "flash-U5",
+          "flash-U2"
+        ],
+        "Graph": [
+          "R26",
+          "U5",
+          "pull-spec",
+          "R27",
+          "absolute"
+        ],
+        "Flat": [
+          "R26",
+          "pull-spec",
+          "R27",
+          "absolute",
+          "R5"
+        ],
+        "GraphExplicit": [
+          "R26",
+          "U5",
+          "pull-spec",
+          "R27",
+          "absolute"
+        ]
+      },
+      "wall_ms": 234.973
+    },
+    {
+      "q": "R27 SDA",
+      "expected": [
+        "R27"
+      ],
+      "ranks": {
+        "BM25": [
+          "R27",
+          "UEXT1",
+          "U5",
+          "pull-spec",
+          "R26"
+        ],
+        "MiniLM": [
+          "R27",
+          "R26",
+          "R5",
+          "notice",
+          "gfixpcb"
+        ],
+        "Hybrid": [
+          "R27",
+          "R26",
+          "R5",
+          "notice",
+          "U5"
+        ],
+        "CrossEncoder": [
+          "R27",
+          "R26",
+          "UEXT1",
+          "U5",
+          "notice"
+        ],
+        "HybridCrossExact": [
+          "R27",
+          "R26",
+          "UEXT1",
+          "U5",
+          "R5"
+        ],
+        "Graph": [
+          "R27",
+          "U5",
+          "pull-spec",
+          "R26",
+          "UEXT1"
+        ],
+        "Flat": [
+          "R27",
+          "R26",
+          "UEXT1",
+          "U5",
+          "absolute"
+        ],
+        "GraphExplicit": [
+          "R27",
+          "U5",
+          "pull-spec",
+          "R26",
+          "UEXT1"
+        ]
+      },
+      "wall_ms": 171.312
+    },
+    {
+      "q": "R5 출하 수정",
+      "expected": [
+        "R5",
+        "notice"
+      ],
+      "ranks": {
+        "BM25": [
+          "notice",
+          "R5",
+          "pull-spec",
+          "U5",
+          "R27"
+        ],
+        "MiniLM": [
+          "notice",
+          "R5",
+          "R26",
+          "flash-U5",
+          "R27"
+        ],
+        "Hybrid": [
+          "notice",
+          "R5",
+          "R26",
+          "flash-U5",
+          "R27"
+        ],
+        "CrossEncoder": [
+          "notice",
+          "flash-U5",
+          "pull-spec",
+          "flash-U4",
+          "flash-U3"
+        ],
+        "HybridCrossExact": [
+          "notice",
+          "R5",
+          "flash-U5",
+          "pull-spec",
+          "flash-U4"
+        ],
+        "Graph": [
+          "notice",
+          "R5",
+          "operating",
+          "R27",
+          "R26"
+        ],
+        "Flat": [
+          "notice",
+          "R5",
+          "operating",
+          "R27",
+          "R26"
+        ],
+        "GraphExplicit": [
+          "R5",
+          "notice",
+          "operating",
+          "R27",
+          "R26"
+        ]
+      },
+      "wall_ms": 233.461
+    },
+    {
+      "q": "U2 supply voltage",
+      "expected": [
+        "flash-U2",
+        "operating",
+        "absolute"
+      ],
+      "ranks": {
+        "BM25": [
+          "absolute",
+          "operating",
+          "flash-U2",
+          "pull-spec",
+          "UEXT1"
+        ],
+        "MiniLM": [
+          "R27",
+          "flash-U2",
+          "R26",
+          "flash-U4",
+          "flash-U3"
+        ],
+        "Hybrid": [
+          "absolute",
+          "operating",
+          "flash-U2",
+          "R27",
+          "R26"
+        ],
+        "CrossEncoder": [
+          "operating",
+          "absolute",
+          "flash-U2",
+          "R26",
+          "R27"
+        ],
+        "HybridCrossExact": [
+          "flash-U2",
+          "absolute",
+          "operating",
+          "R26",
+          "R27"
+        ],
+        "Graph": [
+          "flash-U2",
+          "absolute",
+          "operating",
+          "flash-U5",
+          "flash-U3"
+        ],
+        "Flat": [
+          "flash-U2",
+          "absolute",
+          "operating",
+          "flash-U5",
+          "flash-U3"
+        ],
+        "GraphExplicit": [
+          "flash-U2",
+          "absolute",
+          "operating",
+          "flash-U5",
+          "flash-U3"
+        ]
+      },
+      "wall_ms": 176.329
+    },
+    {
+      "q": "U3 VCC3V3",
+      "expected": [
+        "flash-U3",
+        "operating",
+        "absolute"
+      ],
+      "ranks": {
+        "BM25": [
+          "flash-U3",
+          "flash-U5",
+          "flash-U4",
+          "flash-U2",
+          "pull-spec"
+        ],
+        "MiniLM": [
+          "flash-U3",
+          "flash-U5",
+          "flash-U4",
+          "flash-U2",
+          "R27"
+        ],
+        "Hybrid": [
+          "flash-U3",
+          "flash-U5",
+          "flash-U4",
+          "flash-U2",
+          "R27"
+        ],
+        "CrossEncoder": [
+          "flash-U3",
+          "flash-U4",
+          "flash-U5",
+          "flash-U2",
+          "R26"
+        ],
+        "HybridCrossExact": [
+          "flash-U3",
+          "flash-U5",
+          "flash-U4",
+          "flash-U2",
+          "R27"
+        ],
+        "Graph": [
+          "flash-U3",
+          "absolute",
+          "operating",
+          "flash-U5",
+          "flash-U4"
+        ],
+        "Flat": [
+          "flash-U3",
+          "flash-U5",
+          "flash-U4",
+          "flash-U2",
+          "absolute"
+        ],
+        "GraphExplicit": [
+          "flash-U3",
+          "absolute",
+          "operating",
+          "flash-U5",
+          "flash-U4"
+        ]
+      },
+      "wall_ms": 116.91
+    },
+    {
+      "q": "C26 패키지 변경",
+      "expected": [
+        "gg2pcb",
+        "gfixpcb"
+      ],
+      "ranks": {
+        "BM25": [
+          "gfixpcb",
+          "gg2pcb",
+          "pull-spec",
+          "U5",
+          "UEXT1"
+        ],
+        "MiniLM": [
+          "gfixpcb",
+          "gg2pcb",
+          "notice",
+          "U6",
+          "flash-U2"
+        ],
+        "Hybrid": [
+          "gfixpcb",
+          "gg2pcb",
+          "notice",
+          "U6",
+          "flash-U2"
+        ],
+        "CrossEncoder": [
+          "notice",
+          "pull-spec",
+          "flash-U5",
+          "flash-U4",
+          "flash-U3"
+        ],
+        "HybridCrossExact": [
+          "gfixpcb",
+          "gg2pcb",
+          "notice",
+          "pull-spec",
+          "flash-U5"
+        ],
+        "Graph": [
+          "gg2pcb",
+          "gfixpcb",
+          "operating",
+          "flash-U4",
+          "flash-U3"
+        ],
+        "Flat": [
+          "gg2pcb",
+          "gfixpcb",
+          "operating",
+          "flash-U4",
+          "flash-U3"
+        ],
+        "GraphExplicit": [
+          "gg2pcb",
+          "gfixpcb",
+          "operating",
+          "flash-U4",
+          "flash-U3"
+        ]
+      },
+      "wall_ms": 264.315
+    },
+    {
+      "q": "TXB0108 external pullup",
+      "expected": [
+        "pull-spec"
+      ],
+      "ranks": {
+        "BM25": [
+          "pull-spec",
+          "U5",
+          "R26",
+          "R27",
+          "UEXT1"
+        ],
+        "MiniLM": [
+          "pull-spec",
+          "U5",
+          "UEXT1",
+          "U6",
+          "R27"
+        ],
+        "Hybrid": [
+          "pull-spec",
+          "U5",
+          "UEXT1",
+          "U6",
+          "R27"
+        ],
+        "CrossEncoder": [
+          "pull-spec",
+          "U5",
+          "U6",
+          "R26",
+          "R27"
+        ],
+        "HybridCrossExact": [
+          "pull-spec",
+          "U5",
+          "U6",
+          "UEXT1",
+          "R27"
+        ],
+        "Graph": [
+          "pull-spec",
+          "R26",
+          "R27",
+          "R5",
+          "UEXT1"
+        ],
+        "Flat": [
+          "pull-spec",
+          "R5",
+          "UEXT1",
+          "U5",
+          "gg2pcb"
+        ],
+        "GraphExplicit": [
+          "pull-spec",
+          "R26",
+          "R27",
+          "R5",
+          "UEXT1"
+        ]
+      },
+      "wall_ms": 182.653
+    },
+    {
+      "q": "W25Q32JWSSIQ absolute maximum",
+      "expected": [
+        "absolute"
+      ],
+      "ranks": {
+        "BM25": [
+          "absolute",
+          "flash-U2",
+          "flash-U5",
+          "flash-U4",
+          "flash-U3"
+        ],
+        "MiniLM": [
+          "operating",
+          "absolute",
+          "flash-U4",
+          "flash-U2",
+          "flash-U3"
+        ],
+        "Hybrid": [
+          "absolute",
+          "operating",
+          "flash-U4",
+          "flash-U2",
+          "flash-U3"
+        ],
+        "CrossEncoder": [
+          "absolute",
+          "operating",
+          "flash-U5",
+          "flash-U3",
+          "flash-U4"
+        ],
+        "HybridCrossExact": [
+          "absolute",
+          "operating",
+          "flash-U4",
+          "flash-U3",
+          "flash-U2"
+        ],
+        "Graph": [
+          "absolute",
+          "flash-U2",
+          "flash-U3",
+          "flash-U4",
+          "flash-U5"
+        ],
+        "Flat": [
+          "absolute",
+          "flash-U5",
+          "flash-U4",
+          "flash-U3",
+          "flash-U2"
+        ],
+        "GraphExplicit": [
+          "absolute",
+          "flash-U2",
+          "flash-U3",
+          "flash-U4",
+          "flash-U5"
+        ]
+      },
+      "wall_ms": 186.551
+    },
+    {
+      "q": "R26 R27",
+      "expected": [
+        "R26",
+        "R27"
+      ],
+      "ranks": {
+        "BM25": [
+          "R27",
+          "R26",
+          "U5",
+          "pull-spec",
+          "UEXT1"
+        ],
+        "MiniLM": [
+          "R26",
+          "R27",
+          "notice",
+          "R5",
+          "gfixpcb"
+        ],
+        "Hybrid": [
+          "R26",
+          "R27",
+          "notice",
+          "R5",
+          "gfixpcb"
+        ],
+        "CrossEncoder": [
+          "R26",
+          "R27",
+          "notice",
+          "R5",
+          "gfixpcb"
+        ],
+        "HybridCrossExact": [
+          "R26",
+          "R27",
+          "notice",
+          "R5",
+          "gfixpcb"
+        ],
+        "Graph": [
+          "R26",
+          "U5",
+          "pull-spec",
+          "R27",
+          "absolute"
+        ],
+        "Flat": [
+          "R26",
+          "R27",
+          "absolute",
+          "R5",
+          "UEXT1"
+        ],
+        "GraphExplicit": [
+          "R26",
+          "R27",
+          "U5",
+          "pull-spec",
+          "absolute"
+        ]
+      },
+      "wall_ms": 229.149
+    },
+    {
+      "q": "U6",
+      "expected": [
+        "U6"
+      ],
+      "ranks": {
+        "BM25": [
+          "U6",
+          "pull-spec",
+          "R26",
+          "U5",
+          "R27"
+        ],
+        "MiniLM": [
+          "U6",
+          "U5",
+          "flash-U4",
+          "flash-U5",
+          "gfixpcb"
+        ],
+        "Hybrid": [
+          "U6",
+          "U5",
+          "flash-U4",
+          "flash-U5",
+          "gfixpcb"
+        ],
+        "CrossEncoder": [
+          "U6",
+          "flash-U5",
+          "U5",
+          "flash-U4",
+          "flash-U3"
+        ],
+        "HybridCrossExact": [
+          "U6",
+          "U5",
+          "flash-U5",
+          "flash-U4",
+          "R26"
+        ],
+        "Graph": [
+          "U6",
+          "flash-U2",
+          "flash-U3",
+          "flash-U4",
+          "absolute"
+        ],
+        "Flat": [
+          "U6",
+          "flash-U2",
+          "flash-U3",
+          "flash-U4",
+          "absolute"
+        ],
+        "GraphExplicit": [
+          "U6",
+          "flash-U2",
+          "flash-U3",
+          "flash-U4",
+          "absolute"
+        ]
+      },
+      "wall_ms": 249.043
+    }
+  ],
+  "summary": {
+    "BM25": {
+      "recall5": 0.9333,
+      "bundle3": 0.9,
+      "mrr5": 1.0
+    },
+    "MiniLM": {
+      "recall5": 0.8167,
+      "bundle3": 0.7,
+      "mrr5": 0.85
+    },
+    "Hybrid": {
+      "recall5": 0.9333,
+      "bundle3": 0.9,
+      "mrr5": 1.0
+    },
+    "CrossEncoder": {
+      "recall5": 0.7333,
+      "bundle3": 0.6,
+      "mrr5": 0.85
+    },
+    "HybridCrossExact": {
+      "recall5": 0.9333,
+      "bundle3": 0.9,
+      "mrr5": 1.0
+    },
+    "Graph": {
+      "recall5": 1.0,
+      "bundle3": 0.9,
+      "mrr5": 1.0
+    },
+    "Flat": {
+      "recall5": 0.9667,
+      "bundle3": 0.9,
+      "mrr5": 1.0
+    },
+    "GraphExplicit": {
+      "recall5": 1.0,
+      "bundle3": 1.0,
+      "mrr5": 1.0
+    }
+  },
+  "peak_kib": 586004
+}

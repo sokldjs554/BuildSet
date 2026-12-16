@@ -1,0 +1,129 @@
+let fixture,data,engine,state,last,result,initial,server=false,cache=new Map()
+const statusText={conflict:'조건 충돌',excluded:'검사 제외',within:'범위 내',unknown:'미확인'}
+const channel=()=>result.conflicts
+const pending=()=>result.todo
+const isOff=id=>state.mount[id]==='off'
+const mountText=(id,s=state)=>({on:'실장',off:'미실장',unknown:'미상'}[s.mount[id]||'unknown'])
+const mode=(s=state)=>({'open-drain':'오픈드레인','push-pull':'푸시풀',unknown:'방식 미상'})[s.drive]
+const label=(s=state)=>res.map(id=>id+' '+mountText(id,s)).join(' · ')+' / '+mode(s)
+const branch=id=>result.results['pull/'+id]
+const driveText=()=>({discouraged:'오픈드레인 사용 비권장',unknown:'구동 방식이 확인되지 않았습니다.',excluded:'푸시풀 가정 · 오픈드레인 경고 제외'})[result.results.mode.status]
+const fmt=v=>v==null?'값 미상':v>=1000?v/1000+' kΩ':v+' Ω'
+const valueText=id=>fmt(branch(id).value)
+function reading(id=sel){
+ const d=parts[id]
+ if(id===data.scope.filter)return ['이력 확인','출하 범위를 확인하세요',d.mpn,'Rev A 설계값','제조사 수정 공지 '+fmt(data.shipping.fix),'개별 보드의 실장 기록 필요']
+ if(id===data.scope.sibling)return ['다른 경로','선택한 신호의 검사 범위 밖입니다','별도 넷',d.mpn,'동일 품번만으로 판정하지 않습니다.','구동 조건 확인 필요']
+ const items=(res.includes(id)?[id]:res).map(branch)
+ const bad=items.filter(r=>r.status==='conflict'),active=items.filter(r=>r.status!=='excluded')
+ const r=bad[0]||active[0]||items[0],status=bad.length?'conflict':!active.length?'excluded':active.some(a=>a.status==='unknown')?'unknown':'within'
+ const title={conflict:bad.map(x=>parts[x.ref].kind).join(' · ')+' 풀업이 허용 조건을 벗어납니다',excluded:(items.length>1?'두 저항':id)+' 미실장으로 검사를 제외했습니다',within:'저항값이 하한을 초과합니다',unknown:'연결 또는 값 확인 필요'}[status]
+ const message=status==='excluded'?(channel().length?channel().join(' · ')+' 충돌은 남아 있습니다.':'외부 모듈의 풀업은 별도 확인합니다.'):'데이터시트 기준 '+fmt(r.threshold)+' 초과 · '+(r.fitted==='unknown'?'실장 미확인':'입력 가정')
+ return [statusText[status],title,status==='excluded'?'미실장':valueText(r.ref),r.ref+' · '+parts[r.ref].net+(state.ohms[r.ref]!==undefined?' 수정값':' 설계값'),message,driveText()]
+}
+function sourceScreen(){
+ const {symbol:s,board:b}=data.parts[sel]
+ const r=branch(sel),detail=r?.paths[0],quote=data.scope.source.rows[0].quote
+ return `<div class="spread title"><b>원문 대조 · ${sel}</b>${btn('도면 복귀',"setView('dual')")}</div>
+ <div class="split compact"><div class=paper><label>OLIMEX　 /　 REV A</label><h3>${sel} · ${b.value}</h3>
+ ${info('표기 → 인스턴스',s.ref+' → '+sel)}${info('심볼 UUID',s.uuid.slice(0,12)+'…')}
+ ${info('신호',detail?.net||parts[sel].net)}${detail?info('핀','U5.'+detail.driver.pin+' ↔ UEXT1.'+detail.connector.pin):''}
+ <p>${sourceRef(sel,true)}　${sourceRef()}</p></div><div class=paper>${sel===data.scope.filter?`<label>OLIMEX / 생산 공지</label><h3>${data.shipping.before} 이전 출하분</h3><p>수정값 ${fmt(data.shipping.fix)}</p>${src('gateAtxt','공지 원문')}`:`<label>TI　/　SCES643L　·　P.17</label><h3>TXB0108 · §7.3.5</h3><p class=quote><mark>${quote}</mark></p><p>${reading()[1]} · ${reading()[2]}</p><p>${reading()[5]}</p>${src('g3','제조사 PDF · 17쪽','page=17')}`}</div></div>`
+}
+async function compute(s,before){
+ if(!server)return engine.validate(data,s,before===null?new Map():cache)
+ const resp=await fetch('/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({state:s,before})})
+ if(!resp.ok)throw Error('검증 요청 실패 · 입력값 확인')
+ return resp.json()
+}
+function conditions(){
+ draft=structuredClone(state)
+ const opt=(v,n,c)=>`<option value="${v}" ${v===c?'selected':''}>${n}</option>`
+ showBox('조립 조건 검토',`<form id="edit"><p>저항값은 Ω 단위입니다. 실장 미상일 때는 설계 위험을 표시합니다.</p>
+ ${res.map(id=>`<div class="line spread"><b>${id} · ${parts[id].kind}</b><div class=row><input aria-label="${id} Ω" type=number min=0 max=1000000000 step=any required value="${branch(id).value}" name="${id}"><select aria-label="${id} 실장" name=m${id}>${['unknown','on','off'].map(k=>opt(k,mountText(id,{mount:{[id]:k}}),state.mount[id]||'unknown')).join('')}</select></div></div>`).join('')}
+ <div class="line spread">구동 방식<select name=drive>${['unknown','open-drain','push-pull'].map(k=>opt(k,mode({drive:k}),state.drive)).join('')}</select></div>
+ <div class="paper" id=delta></div><div class="actions"><button type=button onclick="closeBox()">취소</button><button class=primary>적용 및 재검증</button></div></form>`)
+ const form=$('#edit')
+ form.oninput=()=>{
+  const f=new FormData(form);draft.drive=f.get('drive')
+  for(const id of res){
+   draft.mount[id]=f.get('m'+id)
+   const v=Number(f.get(id))
+   if(v===engine.resistance(data.parts[id].board.value))delete draft.ohms[id]
+   else draft.ohms[id]=v
+  }
+  const check=engine.validate(data,draft)
+  put('#delta',info('저항 충돌',channel().length+'건 → '+check.conflicts.length+'건')+info('남은 경고',check.conflicts.join(' · ')||'없음')+info('구동',mode(draft))+'<p>'+check.todo.join(' / ')+'</p>')
+ }
+ form.oninput()
+ form.onsubmit=e=>{e.preventDefault();applyState(draft)}
+}
+let busy=false
+async function applyState(s,reason='검토 조건 변경'){
+ if(busy)return
+ busy=true
+ try{
+  const computed=await compute(s,state)
+  last=state;state=s;result=computed;revision++
+  log.unshift({title:reason,txt:label()+' · '+result.ran.join(', '),snapshot:structuredClone(state)})
+  audit=[];reviewed='';closeBox();refresh()
+  if(innerWidth<=940&&page==='main')layout.classList.add('rightOpen')
+  flash('재계산 '+result.ran.length+'건 · 저항 충돌 '+channel().length+'건')
+ }catch(e){flash(e.message)}finally{busy=false}
+}
+function historyBox(){
+ showBox('검토 이력',`<p>현재 탭의 입력과 재계산 항목입니다.</p>`+log.map((item,i)=>`<div class=timeline><b>${item.title}</b><p>${safe(item.txt)}</p>${item.snapshot?btn('이 조건 복원',`applyState(structuredClone(log[${i}].snapshot),'조건 복원')`):''}</div>`).join('')+btn('설계 기준 복원',"applyState(structuredClone(initial),'기준 복원')"))
+}
+function resetAll(){location.reload()}
+function citation(k,name,line=''){
+ let u=data.sources[k].url
+ if(line)u=u.replace(/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\//,'github.com/$1/blob/')+'#'+line
+ return `<a class=src target=_blank rel=noreferrer href="${u}">${name} ↗</a>`
+}
+function otherPage(){
+ tools()
+ if(page==='review'){put('#other',reviewPage());countTasks();return}
+ const v=data.voltage,r=result.results
+ const tabs={variant:'UEXT 조립 조건',power:'Artix 전압',lot:'R5 출하 이력',pcb:'C26 기판 개정',production:'생산 대조'}
+ const table=(heads,rows)=>`<table class=changes><thead><tr>${heads.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table>`
+ let body='',tasks=[],links='',actions=''
+ if(changeCase==='variant'){
+  body=table(['대상','이전','현재','판정'],res.map(id=>[id,mountText(id,last)+' · '+fmt(last.ohms[id]??engine.resistance(data.parts[id].board.value)),mountText(id)+' · '+valueText(id),reading(id)[0]]).concat([['구동',mode(last),mode(),driveText()]]))
+  tasks=pending()
+  links=res.map(k=>sourceRef(k)).join('　')
+  actions=btn('조건 변경','conditions()','primary')+btn('검토서 열기',"go('review')")
+ }else if(changeCase==='power'){
+  const rows=Object.keys(v.pins).sort().map(id=>r['supply/'+id])
+  body=`<div class=compact><b>${v.previous} → ${v.mpn}</b><p>${v.rail} · 설계 주석 ${v.nominal} V · 개별 측정값 미확인</p></div>`+table(['참조','공급 넷','동작 여유','절대최대 여유'],rows.map(x=>[citation('z2',x.ref,'L'+x.pin.line),x.pin.net,...['operating','absolute'].map(k=>{const t=x.margins.find(a=>a.kind===k);return t?pill(t.margin+' V',t.margin<0?'':'ok'):'미상'})]))+`<div class=compact>${v.source.rows.map(l=>'<p>'+l.quote+'</p>').join('')}</div>`
+  tasks=['공통 변경 1건 · 충돌 '+rows.filter(x=>x.status==='conflict').length+'개 위치','발주 BOM과 실장값 확인','I/O 뱅크와 과도 전압 별도 확인']
+  actions=`<form onsubmit="event.preventDefault();applyState({...state,supply:this.elements.volts.valueAsNumber},'전압 변경')"><input aria-label="VCC" required name=volts step=any type=number min=0 max=30 value="${state.supply}"> V　<button class=primary>전압 재검증</button></form>`
+  links=[citation('z1','Winbond p.58','page=58'),citation('z7','전원 주석','L'+v.annotation),citation('z7','출력 라벨','L'+v.label),citation('z8','변경 패치')].join('　')
+ }else if(changeCase==='lot'){
+  const sh=data.shipping
+  body=table(['판본','설계값','적용 범위'],[['A',data.parts[sh.target].board.value,sh.before+' 이전 출하 · 수정 '+fmt(sh.fix)],['B',sh.B.value,'공지 범위 외'],['C',sh.C.value,'공지 범위 외']])
+  tasks=[{affected:'공지 범위에 해당',later:'수정 이후 출하',unknown:'출하일 미상',outside:'판본 범위 외'}[r.lot.status],'일련번호별 실제 장착값 확인']
+  actions=`<label>Rev A 출하일　<input type=date value="${state.lot}" onchange="applyState({...state,lot:this.value},'출하일 변경')"></label>`
+  links=[citation('gateAtxt','공지'),citation('gateBcsv','Rev B','L'+sh.B.line),citation('gateCkicad_pcb','Rev C','L'+sh.C.start)].join('　')
+ }else if(changeCase==='pcb'){
+  const [a,b]=data.revision
+  body=table(['bonanzaDisplay · '+a.ref,'이전','현재'],['package','at','mpn','layer','value'].map(k=>[k,a[k]||'미기재',b[k]||'미기재']))
+  tasks=r.fab.outputs.map(t=>t+' 검토')
+  links=citation('gg2pcb','이전 PCB','L'+a.start)+'　'+citation('gfixpcb','수정 PCB','L'+b.start)
+  actions='좌표 단위 mm · 회전 ° · 제조 파일 재발행 증빙 필요'
+ }else{
+  const rows=Object.keys(data.outputs).filter(k=>k.endsWith('bom')).map(k=>{const a=r['production/'+k];return [citation(k,data.origins[k]),a.count+' / '+a.placed,'누락 '+a.missing.length+' · 초과 '+a.extra.length,'원천 '+a.independent]})
+  body=table(['MicroDuck','BOM / 배치','차이','계보'],rows)+table(['ESP32-PoE','원본 행','실장 규칙'],data.variants.map((a,i)=>[citation(a.doc,['WROOM','WROVER'][i],'page='+a.page),a.row,r.options[i]==='excluded'?'NA · 제외':'실장']))+table(['Libelle','설계값','BOM 비교'],data.identity.slice(0,2).map((a,i)=>[citation(a.doc,a.ref,'L'+a.line),a.value,{outside:'다른 보드',match:'일치',disagree:'불일치'}[r.scope[i]]]))
+  tasks=['MicroDuck 파생 파일의 독립성 확인','NA 표기는 이 BOM에만 적용','Libelle 보드 범위 분리']
+  links=citation('dexport','생성기')+'　'+citation('flLibelle_BOM','Libelle BOM')
+ }
+ put('.project',({power:'Antmicro · Artix DC-SCM',pcb:'bonanzaDisplay',production:'생산 자료'})[changeCase]||'GateMateA1-EVB')
+ $('#overall').textContent=changeCase==='variant'?'저항 충돌 '+channel().length:'생산 확인 보류'
+ put('#other',`<section><div class="wideTitle spread"><h1>변경 영향 분석</h1><div class="subtabs wrap">${Object.entries(tabs).map(([k,n])=>btn(n,`changeCase='${k}';otherPage()`,k===changeCase?'on':'')).join('')}</div></div>
+ <div class=casegrid><div class=stack><div class=box><div class=bar>${tabs[changeCase]}</div>${body}<div class=compact>${links}</div></div><div class="box compact row wrap">${actions}</div></div>
+ <div class=stack><div class=box><div class=bar>검토 항목</div><div class=compact>${tasks.map(t=>`<div class=todo>${t}</div>`).join('')}</div></div><div class="box compact"><b>최근 실행 · 전체 프로젝트</b><p>${result.ran.length} / ${Object.keys(r).length}개 계산</p><p class=small>${result.ran.join(' · ')||'값 변경 없음'}</p>${btn('전체 재검증과 대조','compareFull()','primary full')}<p id=match></p></div></div></div></section>`)
+}
+async function compareFull(){
+ const full=await compute(state,null)
+ $('#match').textContent=JSON.stringify(full.results)===JSON.stringify(result.results)?'전체 판정 및 근거 일치':'불일치 · 검토 필요'
+}
+

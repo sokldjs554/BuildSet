@@ -1,0 +1,15 @@
+{
+  "event": "voltage-change",
+  "refs": [
+    "U5",
+    "U4",
+    "U2",
+    "U3"
+  ],
+  "test": [
+    "voltage-change"
+  ],
+  "train": [
+    "voltage-change"
+  ]
+}
