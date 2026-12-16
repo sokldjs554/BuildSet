@@ -2,7 +2,7 @@
 
 먼저 04 → 06 → 07 → 08 순서로 진행하세요. 저장소 루트에서 Python 3.12 가상환경을 활성화하고 `python -m pip install -r requirements-dev.txt`를 실행합니다. 각 입력은 `web/facts.json`의 추출물과 명시적인 시험 조건입니다. 원문은 `data/sources.json`에서 찾습니다.
 
-핵심 함수의 본문은 모두 비어 있습니다. 각 함수는 해당 JSON 전체를 인수 하나로 받으며 원본을 변경하면 안 됩니다. 구현 전 아래 명령으로 실패를 재현하세요. 기본 CI에서는 미구현 과제를 분리합니다. 먼저 본인 테스트를 추가하고 수동 정답과 오답 기록을 남기세요.
+각 함수는 해당 JSON 전체를 인수 하나로 받으며 원본을 변경하면 안 됩니다. 구현 전 아래 명령으로 실패를 재현하세요. 기본 CI에서는 미구현 과제를 분리합니다. 먼저 본인 테스트를 추가하고 수동 정답과 오답 기록을 남기세요. 검증이 끝난 테스트에 `@pytest.mark.lab_ready`를 붙이면 기본 회귀 검사에도 포함됩니다.
 
 ## 01 표 구조 복원 · 단위 상속 / 좌표·행렬
 
@@ -53,6 +53,10 @@
 - **통합** `python -m lab.run 03`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
 
 ## 04 CAD 연결 · 잘못된 병합 방지 / KiCad 계층
+
+- **진행 상태** `resolve_instance`는 구현을 마쳤습니다. `python -m pytest -q tests/test_identity.py -k resolve_instance`로 확인하세요. 이 함수는 루트 시트의 단일 경로를 대상으로 하며, 하위 시트 경로는 일치하지 않습니다.
+
+- **다음 단계** `match_footprint`에서 심볼 UUID, PCB 후보의 path, 후보 자체의 UUID를 구분하세요. 유일한 후보가 없으면 `None`을 반환합니다.
 
 - **입력** [lab/cases/04.json](../lab/cases/04.json) · resolve_instance, match_footprint · R33과 instance 경로 → R26
 
