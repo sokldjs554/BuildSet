@@ -16,6 +16,8 @@ PCB의 한 실장 조건을 바꾸면 어느 전기 경고가 사라지고 어�
 
 공개판은 브라우저에서 web/engine.mjs를 실행합니다. CSV는 지정된 두 위치의 수정 입력입니다. 공개판의 검색은 선택 가능한 6개 위치로 한정됩니다. 로컬 설치판은 같은 규칙을 FastAPI와 Node로 실행하고 원본 분석, 문서 인식, 구조화된 그래프와 근거 검색 API를 제공합니다. 업로드한 새 기판의 SVG 자동 생성은 아직 지원하지 않습니다.
 
+로컬 변경 분석의 **Artix 전압**에서 공차를 백분율로 입력합니다. 1.8 V에 ±5%를 적용하면 최악의 동작 여유는 +0.010 V이고 ±6%로 바꾸면 −0.008 V입니다. `POST /api/check`에서는 `{"state":{"supply":1.8,"tolerance":0.05}}`처럼 상대 비율을 사용합니다. 로컬 API의 Artix 입력 범위는 0~30 V와 0~100%이며 공차 생략 시 0%로 가정합니다. 공개판은 명목 전압만 검사합니다. 주파수 조건, 과도 전압과 개별 보드 실측은 별도 확인해야 합니다.
+
 ## Docker로 실행
 
 Docker Compose v2와 Linux 컨테이너가 필요합니다. Apple Silicon은 네이티브 ARM64 기반 이미지를 선택하도록 구성했으며 실기기 확인은 남아 있습니다. Linux amd64에서 실행을 확인했습니다.
@@ -29,16 +31,17 @@ curl -fsS http://127.0.0.1:7316/api/health
 
 ## 개발 및 실습
 
-전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [04 CAD 연결과 06 BusReach](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API와 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
+전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [04 CAD 연결, 06 BusReach, 07 AltLimit](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API에, `check_limits`는 로컬 전압 검사 API에 연결했습니다. 네 함수 모두 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 export PYTHONPATH=.
-python -m pytest -q tests/test_identity.py tests/test_paths.py
+python -m pytest -q tests/test_identity.py tests/test_paths.py tests/test_limits.py
 python -m lab.run 04
 python -m lab.run 06
+python -m lab.run 07
 ```
 
 기본 회귀와 애플리케이션 실행은 다음 명령을 사용합니다.

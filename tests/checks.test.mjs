@@ -60,3 +60,9 @@ test('incremental vs full, 108 transitions including unknown states',()=>{
   assert.deepEqual(validate(data,s,cache).results,validate(data,s).results)
  }
 })
+test('standalone nominal limits preserve tiny violations and reject unsupported tolerance',()=>{
+ const row=validate(data,{...base,supply:1.95000001}).results['supply/U2']
+ assert.equal(row.status,'conflict')
+ assert.equal(row.margins.find(m=>m.kind==='operating').margin,-0.000001)
+ assert.throws(()=>validate(data,{...base,tolerance:0.01}),/공차/)
+})

@@ -8,7 +8,8 @@ export function resistance(value) {
 }
 const names=Object.keys
 const diff=(a,b)=>[...new Set([...names(a),...names(b)])].filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k]))
-export function validate(data,state,cache=new Map()){
+export function validate(data,state,cache=new Map(),altLimit){
+ if(state.tolerance && !altLimit)throw Error('공차 검증에는 로컬 API가 필요합니다.')
  const {parts,scope:s,voltage:v,shipping,revision,identity,variants,outputs}=data
  const ran=[],results={},live=new Set()
  function check(id,inputs,compute){
@@ -35,11 +36,17 @@ export function validate(data,state,cache=new Map()){
  }
  check('mode',[state.drive,s,device.value],()=>({status:!device.value.startsWith(s.device)||state.drive==='unknown'?'unknown':state.drive==='open-drain'?'discouraged':'excluded'}))
  for(const [id,component] of Object.entries(v.pins)){
-  check('supply/'+id,[component,v.source,v.rail,v.mpn,state.supply],()=>{
+  check('supply/'+id,[component,v.source,v.rail,v.mpn,state.supply,state.tolerance??0,altLimit],()=>{
    const pin=component.pads.find(p=>p.net===v.rail&&p.role==='VCC')
    const limits=v.source.rows.filter(l=>l.unit==='V'&&l.signal===pin?.role&&component.mpn===v.mpn)
-   const margins=limits.map(l=>({...l,margin:+Math.min(state.supply-l.low,l.high-state.supply).toFixed(6)}))
-   return {ref:id,pin,margins,status:margins.some(m=>m.margin<0)?'conflict':margins.length===2?'nominal':'unknown'}
+   const margins=limits.map(l=>{
+    if(altLimit)return {...l,margin:altLimit[l.signal]?.[l.kind]??null}
+    const raw=Math.min(state.supply-l.low,l.high-state.supply)
+    const rounded=+raw.toFixed(6)
+    return {...l,margin:raw<0 && rounded===0?-0.000001:rounded}
+   })
+   const covered=['operating','absolute'].every(k=>margins.some(m=>m.kind===k&&Number.isFinite(m.margin)))
+   return {ref:id,pin,margins,status:margins.some(m=>m.margin<0)?'conflict':covered?'nominal':'unknown'}
   })
  }
  check('lot',[state.lot,state.rev,shipping],()=>({status:state.rev!=='A'?'outside':!state.lot?'unknown':state.lot<shipping.before?'affected':'later',asBuilt:null}))

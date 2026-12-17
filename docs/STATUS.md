@@ -17,7 +17,7 @@ PART 2의 공개 문서 조사와 이번 작동 결과를 대조했습니다. �
 |기준|현재 강점과 부족한 점|다음 검증|
 |---|---|---|
 |[KiCAD Prism](https://github.com/krishna-swaroop/KiCAD-Prism)|BOM·미실장 표시 자체는 기존 기능입니다. BuildSet은 한 저항을 제외할 때 다른 분기와 구동 경고가 남는 이유를 추적합니다.|표시 기능을 제외한 조건 수정 시간과 누락 수를 비교합니다.|
-|[DeepERC](https://github.com/deeperc/deeperc)|핀·정격 검사는 기존 도구가 강합니다. BuildSet 전압 비교는 현재 초깃값 기준입니다.|부품 변경과 전원 변경을 분리하고 공차·열·모드 미상 보류를 검증합니다.|
+|[DeepERC](https://github.com/deeperc/deeperc)|핀·정격 검사는 기존 도구가 강합니다. 로컬 Artix 화면에서는 명목값과 상대 공차를 입력하고 동작 범위와 절대최대 정격을 각각 확인할 수 있습니다.|부품 변경과 전원 변경을 분리하고 열·모드 미상 보류를 검증합니다.|
 |[KiCad Preflight](https://github.com/RakTikoo/kicad-preflight)|BOM·PCB 불일치 검사만으로 우위를 주장할 수 없습니다.|파생 파일 투표를 묶되 파일 간 실제 차이를 놓치지 않는 변이 평가를 추가합니다.|
 |[SECA](https://secalabs.com/kr/solutions)|온톨로지와 증거 기반 검증은 공개 제품과 겹칩니다. 공개 자료에서 재현할 수 있는 핵심은 출하 적용일, 조건 수정 전후, 전체 계산 대조입니다.|독립 문서 충돌과 정상 설계 차이를 보지 않은 보드로 분리 평가합니다.|
 

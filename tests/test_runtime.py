@@ -49,6 +49,10 @@ def test_input_changes_and_scope():
         {"mount": {"R1": "off"}},
         {"lot": "2024-02-31"},
         {"supply": -1},
+        {"supply": True},
+        {"tolerance": -0.01},
+        {"tolerance": 5},
+        {"tolerance": False},
         {"drive": "wild"},
     ],
 )
@@ -231,3 +235,61 @@ def test_explicit_reference_pair():
     assert {
         h["id"] for h in client.get("/api/search?q=R26%20R27").json()["hits"][:2]
     } == {"R26", "R27"}
+
+
+@pytest.mark.skipif(not (raw / "z1").exists(), reason="pinned Winbond PDF unavailable")
+def test_altlimit_original():
+    from buildset.documents import page_region
+
+    source = facts["voltage"]["source"]
+    pdf = page_region((raw / source["doc"]).read_bytes(), 58, "Supply Voltage")
+    assert source["page"] == 58 and len(pdf["boxes"]) == 2
+    assert (
+        candidates(pdf["text"])
+        == source["rows"]
+        == json.loads(Path("lab/cases/07.json").read_text())["ratings"]
+    )
+
+
+def test_altlimit_selective_recheck(monkeypatch):
+    from buildset import api
+
+    calls = []
+    original = api.check_limits
+
+    def observe(case):
+        calls.append((case["volts"], case["tolerance"]))
+        return original(case)
+
+    monkeypatch.setattr(api, "check_limits", observe)
+
+    def check(state, before=None):
+        response = client.post("/api/check", json=dict(state=state, before=before))
+        assert response.status_code == 200, response.text
+        return response.json()
+
+    before = {"supply": 1.8, "tolerance": 0.05}
+    after = dict(before, tolerance=0.06)
+    refs = {"supply/" + ref for ref in facts["voltage"]["pins"]}
+    first = check(before)
+    changed = check(after, before)
+    assert set(changed["ran"]) == refs and len(refs) == 4
+    for key in refs:
+        assert first["results"][key]["status"] == "nominal"
+        row = changed["results"][key]
+        assert row["status"] == "conflict"
+        assert {m["kind"]: m["margin"] for m in row["margins"]} == {
+            "operating": -0.008,
+            "absolute": 0.592,
+        }
+    other = check(dict(after, ohms={"R26": 12345}), after)
+    assert other["ran"] == ["pull/R26"]
+    assert calls == [(1.8, 0.05), (1.8, 0.06)]
+    assert changed["results"] == check(after)["results"]
+    assert calls[-1] == (1.8, 0.06) and len(calls) == 3
+    u2 = check({"supply": 2.2})["results"]["supply/U2"]
+    assert u2["status"] == "conflict" and u2["pin"]["line"] == 425225
+    assert {m["kind"]: m["margin"] for m in u2["margins"]} == {
+        "operating": -0.25,
+        "absolute": 0.3,
+    }

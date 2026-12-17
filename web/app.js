@@ -52,13 +52,24 @@ function conditions(){
    if(v===engine.resistance(data.parts[id].board.value))delete draft.ohms[id]
    else draft.ohms[id]=v
   }
-  const check=engine.validate(data,draft)
+  // Local preview reads only pull-up results. applyState retains the full draft.
+  const check=engine.validate(data,{...draft,tolerance:0})
   put('#delta',info('저항 충돌',channel().length+'건 → '+check.conflicts.length+'건')+info('남은 경고',check.conflicts.join(' · ')||'없음')+info('구동',mode(draft))+'<p>'+check.todo.join(' / ')+'</p>')
  }
  form.oninput()
  form.onsubmit=e=>{e.preventDefault();applyState(draft)}
 }
 let busy=false
+// Move the decimal point without introducing a second binary rounding at a limit.
+function shiftDecimal(value,places){
+ const [digits,exp=0]=String(value).split('e')
+ return Number(digits+'e'+(Number(exp)+places))
+}
+function applyPower(form){
+ const supply=form.elements.volts.valueAsNumber
+ const tolerance=server?shiftDecimal(form.elements.percent.valueAsNumber,-2):0
+ return applyState({...state,supply,tolerance},'전압 변경 · '+supply+' V ±'+shiftDecimal(tolerance,2)+'%')
+}
 async function applyState(s,reason='검토 조건 변경'){
  if(busy)return
  busy=true
@@ -68,7 +79,9 @@ async function applyState(s,reason='검토 조건 변경'){
   log.unshift({title:reason,txt:label()+' · '+result.ran.join(', '),snapshot:structuredClone(state)})
   audit=[];reviewed='';closeBox();refresh()
   if(innerWidth<=940&&page==='main')layout.classList.add('rightOpen')
-  flash('재계산 '+result.ran.length+'건 · 저항 충돌 '+channel().length+'건')
+  const powerChanged=state.supply!==last.supply||(state.tolerance??0)!==(last.tolerance??0)
+  const summary=powerChanged?'전압 충돌 '+supplyRows().filter(x=>x.status==='conflict').length+'곳':'저항 충돌 '+channel().length+'건'
+  flash('재계산 '+result.ran.length+'건 · '+summary)
  }catch(e){flash(e.message)}finally{busy=false}
 }
 function historyBox(){
@@ -79,6 +92,9 @@ function citation(k,name,line=''){
  let u=data.sources[k].url
  if(line)u=u.replace(/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\//,'github.com/$1/blob/')+'#'+line
  return `<a class=src target=_blank rel=noreferrer href="${u}">${name} ↗</a>`
+}
+function supplyRows(){
+ return Object.keys(data.voltage.pins).sort().map(id=>result.results['supply/'+id])
 }
 function otherPage(){
  tools()
@@ -93,10 +109,15 @@ function otherPage(){
   links=res.map(k=>sourceRef(k)).join('　')
   actions=btn('조건 변경','conditions()','primary')+btn('검토서 열기',"go('review')")
  }else if(changeCase==='power'){
-  const rows=Object.keys(v.pins).sort().map(id=>r['supply/'+id])
-  body=`<div class=compact><b>${v.previous} → ${v.mpn}</b><p>${v.rail} · 설계 주석 ${v.nominal} V · 개별 측정값 미확인</p></div>`+table(['참조','공급 넷','동작 여유','절대최대 여유'],rows.map(x=>[citation('z2',x.ref,'L'+x.pin.line),x.pin.net,...['operating','absolute'].map(k=>{const t=x.margins.find(a=>a.kind===k);return t?pill(t.margin+' V',t.margin<0?'':'ok'):'미상'})]))+`<div class=compact>${v.source.rows.map(l=>'<p>'+l.quote+'</p>').join('')}</div>`
-  tasks=['공통 변경 1건 · 충돌 '+rows.filter(x=>x.status==='conflict').length+'개 위치','발주 BOM과 실장값 확인','I/O 뱅크와 과도 전압 별도 확인']
-  actions=`<form onsubmit="event.preventDefault();applyState({...state,supply:this.elements.volts.valueAsNumber},'전압 변경')"><input aria-label="VCC" required name=volts step=any type=number min=0 max=30 value="${state.supply}"> V　<button class=primary>전압 재검증</button></form>`
+  const rows=supplyRows()
+  body=`<div class=compact><b>${v.previous} → ${v.mpn}</b><p>${v.rail} · 설계 주석 ${v.nominal} V · 개별 측정값 미확인</p></div>`+table(['참조','공급 넷','동작 여유','절대최대 여유'],rows.map(x=>[citation('z2',x.ref,'L'+x.pin.line),x.pin.net,...['operating','absolute'].map(k=>{const t=x.margins.find(a=>a.kind===k);return Number.isFinite(t?.margin)?pill(t.margin+' V',t.margin<0?'':'ok'):'미상'})]))+`<div class=compact>${v.source.rows.map(l=>'<p>'+l.quote+'</p>').join('')}</div>`
+  const exceeded=k=>rows.some(x=>x.margins.some(m=>m.kind===k&&m.margin<0))
+  const verdict=exceeded('absolute')?'절대최대 정격 위반 · 대체 보류':exceeded('operating')?'정상 동작 범위 이탈 · 대체 보류':rows.some(x=>x.status==='unknown')?'정격 근거 부족':'전압 범위 충족 · 추가 조건 확인 필요'
+  body+='<div class=compact><b>'+verdict+'</b><p>적용 전압 '+state.supply+' V ±'+shiftDecimal(state.tolerance??0,2)+'% · 공차 양끝 중 작은 여유</p></div>'
+  tasks=['공통 변경 1건 · 충돌 '+rows.filter(x=>x.status==='conflict').length+'개 위치','동작 주파수와 정격 적용 조건 확인','발주 BOM과 실장값 확인','I/O 뱅크와 과도 전압 별도 확인']
+  actions=`<form class="row wrap" onsubmit="event.preventDefault();applyPower(this)"><label>VCC <input aria-label="VCC" required name=volts step=any type=number min=0 max=30 value="${state.supply}"> V</label>
+   ${server?`<label>공차 ± <input aria-label="공차 %" required name=percent step=any type=number min=0 max=100 value="${shiftDecimal(state.tolerance??0,2)}"> %</label>`:''}
+   <button class=primary>전압 재검증</button></form>`
   links=[citation('z1','Winbond p.58','page=58'),citation('z7','전원 주석','L'+v.annotation),citation('z7','출력 라벨','L'+v.label),citation('z8','변경 패치')].join('　')
  }else if(changeCase==='lot'){
   const sh=data.shipping

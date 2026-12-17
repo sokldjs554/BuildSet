@@ -80,10 +80,25 @@ def run():
             if tab == "Artix":
                 assert "-1.35 V" in page.locator("#other").inner_text()
                 screen("flash")
-                page.fill("[name=volts]", "1.8")
+                page.fill("[name=volts]", "2.2")
                 button("#other", "전압 재검증")
                 page.wait_for_function("revision===3")
-                assert "-1.35 V" not in page.locator("#other").inner_text()
+                assert "정상 동작 범위 이탈" in page.locator("#other").inner_text()
+                assert page.get_by_text("-0.25 V", exact=True).count() == 4
+                assert page.get_by_text("0.3 V", exact=True).count() == 4
+                page.fill("[name=volts]", "1.8")
+                page.fill("[name=percent]", "5")
+                button("#other", "전압 재검증")
+                page.wait_for_function("revision===4")
+                assert "전압 범위 충족" in page.locator("#other").inner_text()
+                assert page.get_by_text("0.01 V", exact=True).count() == 4
+                page.fill("[name=percent]", "6")
+                button("#other", "전압 재검증")
+                page.wait_for_function("revision===5")
+                assert page.get_by_text("-0.008 V", exact=True).count() == 4
+                assert len(page.evaluate("result.ran")) == 4
+                assert "전압 충돌 4곳" in page.locator("body").inner_text()
+                screen("tolerance")
             button("#other", "전체 재검증")
             page.wait_for_selector('#match:text("근거 일치")')
         click("[data-nav=review]")
@@ -92,6 +107,11 @@ def run():
         button("#other", "인계 초안 기록")
         assert "작업 기록 요청" in page.locator("#other").inner_text()
         click("[data-nav=main]")
+        button("#tools", "조건 검토")
+        assert "저항 충돌" in page.locator("#delta").inner_text()
+        button("#edit", "적용")
+        page.wait_for_function("revision===6")
+        assert page.evaluate("state.tolerance") == 0.06
         button("#sources", "근거 검색")
         page.wait_for_selector("#hits .task")
         page.keyboard.press("Escape")

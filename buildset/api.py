@@ -14,6 +14,7 @@ from starlette.concurrency import run_in_threadpool
 from .adapters import native, bom, copper
 from .documents import candidates, page_region
 from .evidence import Index
+from lab.limits import check_limits
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
@@ -30,7 +31,14 @@ class Inputs(BaseModel):
     )
     ohms: dict[str, float] = Field(default_factory=dict, max_length=50)
     drive: Literal["open-drain", "push-pull", "unknown"] = "unknown"
-    supply: float = Field(default=facts["voltage"]["nominal"], ge=0, le=30)
+    supply: float = Field(default=facts["voltage"]["nominal"], strict=True, ge=0, le=30)
+    tolerance: float = Field(
+        default=0.0,
+        strict=True,
+        ge=0,
+        le=1,
+        description="Relative supply tolerance, e.g. 0.05 for ±5%",
+    )
     lot: datetime.date | Literal[""] = ""
     rev: Literal["A", "B", "C"] = "A"
 
@@ -69,6 +77,20 @@ def node(payload):
     return json.loads(result.stdout)
 
 
+def supply_margins(state: Inputs):
+    # The pinned revision has one operating condition. Never pool different rails.
+    groups = {}
+    for row in facts["voltage"]["source"]["rows"]:
+        if row["unit"] == "V":
+            groups.setdefault(row["signal"], []).append(row)
+    return {
+        signal: check_limits(
+            dict(volts=state.supply, tolerance=state.tolerance, ratings=rows)
+        )
+        for signal, rows in groups.items()
+    }
+
+
 @app.post("/api/check")
 def execute(request: Run):
     for state in [request.state, request.before]:
@@ -78,10 +100,25 @@ def execute(request: Run):
         ):
             raise HTTPException(422, "unknown reference or unsafe range")
     with guard:
-        prior = memos.get(request.before.model_dump_json()) if request.before else None
-    output = node(dict(state=request.state.model_dump(mode="json"), prior=prior))
+        cached = memos.get(request.before.model_dump_json()) if request.before else None
+    state, before = request.state, request.before
+    if (
+        cached
+        and before
+        and (before.supply, before.tolerance) == (state.supply, state.tolerance)
+    ):
+        margins = cached[1]
+    else:
+        margins = supply_margins(state)
+    output = node(
+        dict(
+            state=state.model_dump(mode="json"),
+            prior=cached[0] if cached else None,
+            altLimit=margins,
+        )
+    )
     with guard:
-        memos[request.state.model_dump_json()] = output["memo"]
+        memos[state.model_dump_json()] = (output["memo"], margins)
         if len(memos) > 32:
             memos.popitem(last=False)
     return output["result"]
