@@ -18,6 +18,8 @@ PCB의 한 실장 조건을 바꾸면 어느 전기 경고가 사라지고 어�
 
 로컬 변경 분석의 **Artix 전압**에서 공차를 백분율로 입력합니다. 1.8 V에 ±5%를 적용하면 최악의 동작 여유는 +0.010 V이고 ±6%로 바꾸면 −0.008 V입니다. `POST /api/check`에서는 `{"state":{"supply":1.8,"tolerance":0.05}}`처럼 상대 비율을 사용합니다. 로컬 API의 Artix 입력 범위는 0~30 V와 0~100%이며 공차 생략 시 0%로 가정합니다. 공개판은 명목 전압만 검사합니다. 주파수 조건, 과도 전압과 개별 보드 실측은 별도 확인해야 합니다.
 
+로컬 **변경 분석 → C26 기판 개정 → 기판 파일 두 개 비교**에서 같은 설계의 KiCad PCB 판본 두 개를 선택합니다. 변경된 필드의 전후 값과 원문 행, 재계산·재사용·폐기한 검사를 표시합니다. 전체 실행과의 대조도 포함합니다. 이 기능은 BOM·실장·스텐실·전기 검사의 입력을 비교합니다. 실제 제조 파일 재발행이나 부품 적합성은 별도 확인해야 합니다.
+
 ## Docker로 실행
 
 Docker Compose v2와 Linux 컨테이너가 필요합니다. Apple Silicon은 네이티브 ARM64 기반 이미지를 선택하도록 구성했으며 실기기 확인은 남아 있습니다. Linux amd64에서 실행을 확인했습니다.
@@ -31,17 +33,18 @@ curl -fsS http://127.0.0.1:7316/api/health
 
 ## 개발 및 실습
 
-전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [04 CAD 연결, 06 BusReach, 07 AltLimit](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API에, `check_limits`는 로컬 전압 검사 API에 연결했습니다. 네 함수 모두 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
+전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [04 CAD 연결, 06 BusReach, 07 AltLimit, 08 변경 전파](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API에, `check_limits`는 로컬 전압 검사 API에, `affected_checks`는 기판 개정 비교 API에 연결했습니다. 다섯 함수 모두 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 export PYTHONPATH=.
-python -m pytest -q tests/test_identity.py tests/test_paths.py tests/test_limits.py
+python -m pytest -q tests/test_identity.py tests/test_paths.py tests/test_limits.py tests/test_impact.py
 python -m lab.run 04
 python -m lab.run 06
 python -m lab.run 07
+python -m lab.run 08
 ```
 
 기본 회귀와 애플리케이션 실행은 다음 명령을 사용합니다.
@@ -54,7 +57,7 @@ python tests/workstation.py
 python -m uvicorn buildset.api:app --host 127.0.0.1 --port 7316
 ```
 
-원본이 없으면 대용량 원본 테스트 하나가 추가로 건너뛰어집니다. 브라우저 테스트는 FastAPI에 직접 연결해 페이지와 API를 검사합니다. 공개 주소의 실제 브라우저 클릭 시험과는 구분합니다.
+원본이 없으면 해당 파일에 의존하는 통합 테스트를 건너뜁니다. 브라우저 테스트는 FastAPI에 직접 연결해 페이지와 API를 검사합니다. 공개 주소의 실제 브라우저 클릭 시험과는 구분합니다.
 
 ## 원본 문서에서 판정까지
 
@@ -63,13 +66,15 @@ python -m uvicorn buildset.api:app --host 127.0.0.1 --port 7316
 ```sh
 export PYTHONPATH=.
 python scripts/prepare.py --fetch
-python -m pytest -q tests/test_runtime.py
+python -m pytest -q tests/test_runtime.py tests/test_revisions.py
+python -m scripts.verify_impact
+curl -fsS http://127.0.0.1:7316/api/impact -F before=@raw/gg2pcb -F after=@raw/gfixpcb
 curl -fsS http://127.0.0.1:7316/api/analyze \
  -F schematic=@raw/gateAkicad_sch -F pcb=@raw/gateAkicad_pcb \
  -F bom=@data/what-if.csv -F datasheet=@raw/g3 -F 'binding=<data/binding.json'
 ```
 
-이 경로는 단일 시트의 명시적 부품 매핑과 영어 데이터시트의 단일 엄격 저항 하한에 한정됩니다. 다른 설계에서는 binding의 프로젝트, 핀 연결을 확인할 소자·커넥터·저항, 레일, 소자명, PDF 페이지를 지정합니다. 바인딩이 모호하면 422를 반환합니다. BOM 값과 설계값을 각각 돌려줍니다. R26은 within, R27은 excluded가 기대값입니다.
+위의 `/api/analyze` 경로는 단일 시트의 명시적 부품 매핑과 영어 데이터시트의 단일 엄격 저항 하한에 한정됩니다. 다른 설계에서는 binding의 프로젝트, 핀 연결을 확인할 소자·커넥터·저항, 레일, 소자명, PDF 페이지를 지정합니다. 바인딩이 모호하면 422를 반환합니다. BOM 값과 설계값을 각각 돌려줍니다. R26은 within, R27은 excluded가 기대값입니다.
 
 각 원본 분석 결과의 `records[].busreach`는 같은 넷에서 확인한 핀 경로 `path`, BOM에 실장으로 명시된 분기 `branches`, 실장 여부가 비어 있는 분기 `unknown_branches`를 구분합니다. 미실장 분기는 반환하지 않습니다. 실장 미상인 경우 저항값 판정은 장착을 가정한 위험입니다. `binding.stop`에 검토 범위 내 추가 전원과 접지 넷을 지정하세요. `rail`과 GND는 기본 제외합니다. 정적 공개판은 기존 브라우저용 규칙을 사용합니다.
 

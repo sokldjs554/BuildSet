@@ -99,6 +99,32 @@ def run():
                 assert len(page.evaluate("result.ran")) == 4
                 assert "전압 충돌 4곳" in page.locator("body").inner_text()
                 screen("tolerance")
+            if tab == "C26":
+                assert "재계산 3 / 4건" in page.locator("#other").inner_text()
+                assert "제조사 부품번호 미기재" in page.locator("#other").inner_text()
+                screen("c26")
+                button("#other", "기판 파일 두 개 비교")
+                for field, value in [("before", "1uF"), ("after", "10uF")]:
+                    payload = f'(kicad_pcb (footprint "0805" (uuid one) (path "/stable") (property "Reference" "C42") (property "Value" "{value}")))'
+                    page.set_input_files(
+                        f"#pcbPair [name={field}]",
+                        dict(
+                            name=field + ".kicad_pcb",
+                            mimeType="application/octet-stream",
+                            buffer=payload.encode(),
+                        ),
+                    )
+                button("#pcbPair", "영향 분석 실행")
+                page.wait_for_selector("#impactResult details")
+                assert (
+                    "C42 · 변경 · BOM · 값·핀 연결"
+                    in page.locator("#impactResult").inner_text()
+                )
+                click("#impactResult summary")
+                assert "원문 행 1 → 1" in page.locator("#impactResult").inner_text()
+                assert "1uF → 10uF" in page.locator("#impactResult").inner_text()
+                screen("upload08")
+                page.keyboard.press("Escape")
             button("#other", "전체 재검증")
             page.wait_for_selector('#match:text("근거 일치")')
         click("[data-nav=review]")

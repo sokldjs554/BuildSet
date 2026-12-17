@@ -1,0 +1,112 @@
+"""Compare two KiCad snapshots. Validate source inputs, not fabricated outputs."""
+
+from math import isfinite
+from lab.impact import affected_checks
+
+# Keep process inputs separate from source positions, which move on every export.
+READS = {
+    "bom": ("ref", "package", "value", "mpn"),
+    "placement": ("ref", "package", "at", "layer"),
+    "stencil": ("package", "layer", "at", "pad_positions"),
+    "electrical": ("value", "connections"),
+}
+
+
+def index(rows):
+    result = {}
+    for part in rows:
+        uuid = part["uuid"]
+        if not uuid.strip() or uuid in result:
+            raise ValueError("missing or duplicate footprint UUID")
+        result[uuid] = part
+    return result
+
+
+def inputs(row):
+    if row is None:
+        return {}
+    points = [row["at"], *(p["at"] for p in row["pads"])]
+    if not all(isfinite(x) for p in points for x in p):
+        raise ValueError("non-finite coordinates")
+    return {
+        **{k: row[k] for k in ("ref", "package", "layer", "at", "mpn", "value")},
+        "connections": sorted([p["pin"], p["role"], p["net"]] for p in row["pads"]),
+        "pad_positions": sorted(p["at"] for p in row["pads"]),
+    }
+
+
+def evaluate(fields, part):
+    evidence = {key: part[key] for key in fields}
+    missing = [key for key, value in evidence.items() if not value]
+    if "at" in evidence and len(evidence["at"]) not in (0, 2, 3):
+        missing.append("at")
+    return dict(
+        status="review" if missing else "present", missing=missing, evidence=evidence
+    )
+
+
+def compare(before, after):
+    old, new = index(before), index(after)
+    common = old.keys() & new.keys()
+    if not common or any(
+        not old[k]["path"] or old[k]["path"] != new[k]["path"] for k in common
+    ):
+        raise ValueError("cannot establish shared footprint identity")
+
+    rows = []
+    mismatches = []
+    for uid in sorted(old.keys() | new.keys()):
+        a, b = old.get(uid), new.get(uid)
+        left, right = inputs(a), inputs(b)
+        affected = affected_checks(dict(before=left, after=right, reads=READS))
+        prior = {k: evaluate(fields, left) for k, fields in READS.items()} if a else {}
+        # A removal evicts old checks. It must never create a new production row.
+        actual = dict(prior)
+        for key in affected:
+            if b:
+                actual[key] = evaluate(READS[key], right)
+            else:
+                actual.pop(key, None)
+        # Audit the complete new snapshot independently of the invalidation plan.
+        full = {k: evaluate(fields, right) for k, fields in READS.items()} if b else {}
+        for key in READS:
+            if actual.get(key) != full.get(key):
+                mismatches.append(dict(uuid=uid, check=key))
+        rows.append(
+            dict(
+                uuid=uid,
+                ref=(b or a)["ref"],
+                change="removed"
+                if not b
+                else "added"
+                if not a
+                else "modified"
+                if left != right
+                else "unchanged",
+                changes={
+                    field: [left.get(field), right.get(field)]
+                    for field in sorted(left.keys() | right.keys())
+                    if left.get(field) != right.get(field)
+                },
+                before_line=a["start"] if a else None,
+                after_line=b["start"] if b else None,
+                ran=affected if b else [],
+                retired=affected if not b else [],
+                reused=sorted(actual.keys() - set(affected)),
+                checks=actual,
+            )
+        )
+    return dict(
+        counts=dict(
+            matched=len(common),
+            added=len(new) - len(common),
+            removed=len(old) - len(common),
+            ran=sum(len(r["ran"]) for r in rows),
+            retired=sum(len(r["retired"]) for r in rows),
+            reused=sum(len(r["reused"]) for r in rows),
+            full=len(new) * len(READS),
+        ),
+        matches_full=not mismatches,
+        mismatches=mismatches,
+        rows=rows,
+    )

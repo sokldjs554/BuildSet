@@ -1,0 +1,393 @@
+{
+  "sha256": {
+    "gg2pcb": "569dd920fbeec7c1530c580c242311a60de7c4c5e4ddc04253ad7334fa2e314b",
+    "gfixpcb": "93d5cd803aa9090b0b3ed3a678655fbe47574958d4be2ca43bd39e047d0b7b34"
+  },
+  "counts": {
+    "matched": 68,
+    "added": 1,
+    "removed": 9,
+    "ran": 34,
+    "retired": 36,
+    "reused": 242,
+    "full": 276
+  },
+  "matches_full": true,
+  "mismatches": [],
+  "changed": [
+    {
+      "ref": "D2",
+      "uuid": "0805256b-41b5-4c5a-8e0d-8eb48d122fcf",
+      "change": "modified",
+      "before_line": 1354,
+      "after_line": 1354,
+      "ran": [
+        "placement",
+        "stencil"
+      ],
+      "retired": [],
+      "reused": [
+        "bom",
+        "electrical"
+      ]
+    },
+    {
+      "ref": "D3",
+      "uuid": "135a4522-b881-4398-b9b1-2062f393fc9a",
+      "change": "modified",
+      "before_line": 2381,
+      "after_line": 2381,
+      "ran": [
+        "placement",
+        "stencil"
+      ],
+      "retired": [],
+      "reused": [
+        "bom",
+        "electrical"
+      ]
+    },
+    {
+      "ref": "C21",
+      "uuid": "22426bad-1ef5-4cd6-8cc3-ea6a3220d523",
+      "change": "modified",
+      "before_line": 3277,
+      "after_line": 3277,
+      "ran": [
+        "electrical",
+        "placement",
+        "stencil"
+      ],
+      "retired": [],
+      "reused": [
+        "bom"
+      ]
+    },
+    {
+      "ref": "C35",
+      "uuid": "23c82c86-f421-4a53-91a9-6c30ce8bb52c",
+      "change": "modified",
+      "before_line": 3725,
+      "after_line": 3725,
+      "ran": [
+        "placement",
+        "stencil"
+      ],
+      "retired": [],
+      "reused": [
+        "bom",
+        "electrical"
+      ]
+    },
+    {
+      "ref": "J1",
+      "uuid": "28d77a4b-6354-4991-a3ef-6b4e89b7ba50",
+      "change": "modified",
+      "before_line": 4556,
+      "after_line": 4556,
+      "ran": [
+        "bom",
+        "electrical"
+      ],
+      "retired": [],
+      "reused": [
+        "placement",
+        "stencil"
+      ]
+    },
+    {
+      "ref": "J5",
+      "uuid": "2e39bd1c-e7c7-42d9-9223-7dd7cec2d4d2",
+      "change": "modified",
+      "before_line": 5301,
+      "after_line": 5310,
+      "ran": [
+        "bom",
+        "electrical"
+      ],
+      "retired": [],
+      "reused": [
+        "placement",
+        "stencil"
+      ]
+    },
+    {
+      "ref": "R35",
+      "uuid": "31e0c380-36f5-429b-9a12-75d876677cc7",
+      "change": "modified",
+      "before_line": 6209,
+      "after_line": 6218,
+      "ran": [
+        "placement",
+        "stencil"
+      ],
+      "retired": [],
+      "reused": [
+        "bom",
+        "electrical"
+      ]
+    },
+    {
+      "ref": "C17",
+      "uuid": "364402be-ce02-4e32-aa03-e4ec6c5dbf03",
+      "change": "modified",
+      "before_line": 6685,
+      "after_line": 6694,
+      "ran": [
+        "bom",
+        "electrical"
+      ],
+      "retired": [],
+      "reused": [
+        "placement",
+        "stencil"
+      ]
+    },
+    {
+      "ref": "U3",
+      "uuid": "45d2cfaa-470b-416d-9954-586f29ea46fb",
+      "change": "removed",
+      "before_line": 7474,
+      "after_line": null,
+      "ran": [],
+      "retired": [
+        "bom",
+        "electrical",
+        "placement",
+        "stencil"
+      ],
+      "reused": []
+    },
+    {
+      "ref": "C39",
+      "uuid": "4e42e939-93a5-4371-9db6-cd614af4d77c",
+      "change": "removed",
+      "before_line": 8437,
+      "after_line": null,
+      "ran": [],
+      "retired": [
+        "bom",
+        "electrical",
+        "placement",
+        "stencil"
+      ],
+      "reused": []
+    },
+    {
+      "ref": "R40",
+      "uuid": "4e960118-8389-4801-9040-0d7ba730ca8d",
+      "change": "added",
+      "before_line": null,
+      "after_line": 8029,
+      "ran": [
+        "bom",
+        "electrical",
+        "placement",
+        "stencil"
+      ],
+      "retired": [],
+      "reused": []
+    },
+    {
+      "ref": "C16",
+      "uuid": "58b8287e-e763-4f94-85ee-c80abd6f2397",
+      "change": "modified",
+      "before_line": 9383,
+      "after_line": 8967,
+      "ran": [
+        "bom",
+        "electrical"
+      ],
+      "retired": [],
+      "reused": [
+        "placement",
+        "stencil"
+      ]
+    },
+    {
+      "ref": "C40",
+      "uuid": "6876b658-d87f-4931-ac6a-3f045bc5d905",
+      "change": "removed",
+      "before_line": 10301,
+      "after_line": null,
+      "ran": [],
+      "retired": [
+        "bom",
+        "electrical",
+        "placement",
+        "stencil"
+      ],
+      "reused": []
+    },
+    {
+      "ref": "C26",
+      "uuid": "69a67af4-15b9-49f0-ae93-e4ffcc576ec9",
+      "change": "modified",
+      "before_line": 11093,
+      "after_line": 10442,
+      "ran": [
+        "bom",
+        "placement",
+        "stencil"
+      ],
+      "retired": [],
+      "reused": [
+        "electrical"
+      ]
+    },
+    {
+      "ref": "TP16",
+      "uuid": "6fdcde4f-4d6b-4af7-ae32-952eabcc0546",
+      "change": "removed",
+      "before_line": 11633,
+      "after_line": null,
+      "ran": [],
+      "retired": [
+        "bom",
+        "electrical",
+        "placement",
+        "stencil"
+      ],
+      "reused": []
+    },
+    {
+      "ref": "R34",
+      "uuid": "7be581ad-19eb-4c91-83a5-4dd2d054dfa0",
+      "change": "modified",
+      "before_line": 12615,
+      "after_line": 11751,
+      "ran": [
+        "placement",
+        "stencil"
+      ],
+      "retired": [],
+      "reused": [
+        "bom",
+        "electrical"
+      ]
+    },
+    {
+      "ref": "TP18",
+      "uuid": "845875f7-697e-44b5-9dc2-89a6e10a33ba",
+      "change": "removed",
+      "before_line": 13127,
+      "after_line": null,
+      "ran": [],
+      "retired": [
+        "bom",
+        "electrical",
+        "placement",
+        "stencil"
+      ],
+      "reused": []
+    },
+    {
+      "ref": "R39",
+      "uuid": "85af8264-883e-4eac-8f3a-d8411f6d5852",
+      "change": "removed",
+      "before_line": 13340,
+      "after_line": null,
+      "ran": [],
+      "retired": [
+        "bom",
+        "electrical",
+        "placement",
+        "stencil"
+      ],
+      "reused": []
+    },
+    {
+      "ref": "C38",
+      "uuid": "89c6a51d-09e1-4704-881c-124b25a75efd",
+      "change": "removed",
+      "before_line": 14182,
+      "after_line": null,
+      "ran": [],
+      "retired": [
+        "bom",
+        "electrical",
+        "placement",
+        "stencil"
+      ],
+      "reused": []
+    },
+    {
+      "ref": "C22",
+      "uuid": "8d99adf1-d44d-4378-aa59-97c73f007311",
+      "change": "modified",
+      "before_line": 14459,
+      "after_line": 12842,
+      "ran": [
+        "placement",
+        "stencil"
+      ],
+      "retired": [],
+      "reused": [
+        "bom",
+        "electrical"
+      ]
+    },
+    {
+      "ref": "SW2",
+      "uuid": "b65fed7f-71e3-496e-9e0d-ab64cefec923",
+      "change": "modified",
+      "before_line": 17113,
+      "after_line": 15496,
+      "ran": [
+        "electrical"
+      ],
+      "retired": [],
+      "reused": [
+        "bom",
+        "placement",
+        "stencil"
+      ]
+    },
+    {
+      "ref": "TP15",
+      "uuid": "ca3c4a75-f945-491e-bee3-ca4192911156",
+      "change": "removed",
+      "before_line": 17910,
+      "after_line": null,
+      "ran": [],
+      "retired": [
+        "bom",
+        "electrical",
+        "placement",
+        "stencil"
+      ],
+      "reused": []
+    },
+    {
+      "ref": "U2",
+      "uuid": "dcd4e370-f521-49ac-bc5f-bb4039902fd2",
+      "change": "removed",
+      "before_line": 19800,
+      "after_line": null,
+      "ran": [],
+      "retired": [
+        "bom",
+        "electrical",
+        "placement",
+        "stencil"
+      ],
+      "reused": []
+    },
+    {
+      "ref": "C19",
+      "uuid": "ec8c59a2-99d9-46f5-8f52-b51b763a1e41",
+      "change": "modified",
+      "before_line": 20799,
+      "after_line": 18538,
+      "ran": [
+        "electrical",
+        "placement",
+        "stencil"
+      ],
+      "retired": [],
+      "reused": [
+        "bom"
+      ]
+    }
+  ]
+}

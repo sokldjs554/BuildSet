@@ -131,6 +131,14 @@ function otherPage(){
   tasks=r.fab.outputs.map(t=>t+' 검토')
   links=citation('gg2pcb','이전 PCB','L'+a.start)+'　'+citation('gfixpcb','수정 PCB','L'+b.start)
   actions='좌표 단위 mm · 회전 ° · 제조 파일 재발행 증빙 필요'
+  if(server){
+   const report=r.fab.impact,change=report.rows[0]
+   body+=`<div class=compact><b>재계산 ${change.ran.length} / ${report.counts.full}건 · ${impactList(change.ran)}</b>
+    <p>재사용　${impactList(change.reused)}　 /　${report.matches_full?'전체 검사와 근거 일치':'불일치 · 검토 필요'}</p>
+    <p>전기 검사는 부품값과 핀별 넷 연결만 비교합니다. 정격과 대체 적합성은 별도 검토가 필요합니다.</p></div>`
+   if(change.checks.bom.missing.includes('mpn'))tasks.unshift('수정 판본의 제조사 부품번호 미기재')
+   actions=btn('기판 파일 두 개 비교','openImpact()','primary')+' '+actions
+  }
  }else{
   const rows=Object.keys(data.outputs).filter(k=>k.endsWith('bom')).map(k=>{const a=r['production/'+k];return [citation(k,data.origins[k]),a.count+' / '+a.placed,'누락 '+a.missing.length+' · 초과 '+a.extra.length,'원천 '+a.independent]})
   body=table(['MicroDuck','BOM / 배치','차이','계보'],rows)+table(['ESP32-PoE','원본 행','실장 규칙'],data.variants.map((a,i)=>[citation(a.doc,['WROOM','WROVER'][i],'page='+a.page),a.row,r.options[i]==='excluded'?'NA · 제외':'실장']))+table(['Libelle','설계값','BOM 비교'],data.identity.slice(0,2).map((a,i)=>[citation(a.doc,a.ref,'L'+a.line),a.value,{outside:'다른 보드',match:'일치',disagree:'불일치'}[r.scope[i]]]))
@@ -148,3 +156,47 @@ async function compareFull(){
  $('#match').textContent=JSON.stringify(full.results)===JSON.stringify(result.results)?'전체 판정 및 근거 일치':'불일치 · 검토 필요'
 }
 
+
+const impactLabels={bom:'BOM',placement:'실장 좌표',stencil:'스텐실',electrical:'값·핀 연결'}
+const impactList=keys=>keys.map(k=>impactLabels[k]).join(' · ')||'없음'
+const impactFields={ref:'참조',at:'위치·각도',mpn:'제조사 부품번호',value:'부품값',package:'패키지',layer:'레이어',connections:'핀 연결',pad_positions:'패드 위치'}
+function openImpact(){
+ showBox('KiCad 기판 개정 비교',`<form id="pcbPair" class=stack>
+ <p>같은 설계의 .kicad_pcb 파일 두 개를 선택하세요. UUID와 심볼 경로로 부품을 연결합니다. 두 파일 합계 50 MiB까지 지원합니다.</p>
+ <label>이전 기판　<input type=file name=before accept=".kicad_pcb" required></label>
+ <label>수정 기판　<input type=file name=after accept=".kicad_pcb" required></label>
+ <button class=primary>영향 분석 실행</button></form><div id=impactResult aria-live=polite></div>`)
+ const form=$('#pcbPair'),target=$('#impactResult')
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const files=new FormData(form)
+  form.querySelector('button').disabled=true
+  target.textContent='기판 비교 중…'
+  try{
+   const response=await fetch('/api/impact',{method:'POST',body:files})
+   if(!response.ok)throw Error(response.status===413?'두 파일 합계가 50 MiB를 초과합니다.':'파일 형식, 중복 UUID와 두 판본의 공통 심볼 경로를 확인하세요.')
+   const {counts:c,rows,matches_full}=await response.json()
+   const labels={modified:'변경',removed:'삭제',added:'추가'}
+   target.innerHTML=`<p><b>${matches_full?'전체 검사와 근거 일치':'불일치 · 검토 필요'}</b></p>
+    <p>공통 ${c.matched}개 · 추가 ${c.added}개 · 삭제 ${c.removed}개<br>재계산 ${c.ran} / ${c.full}건 · 재사용 ${c.reused}건 · 폐기 ${c.retired}건</p>
+    <p>등록된 입력 항목만 비교합니다. 실제 제조 파일과 전기적 적합성은 별도 확인하세요.</p>`
+   for(const row of rows.filter(r=>r.change!=='unchanged')){
+    const detail=document.createElement('details'),title=document.createElement('summary')
+    title.textContent=row.ref+' · '+labels[row.change]+' · '+impactList([...row.ran,...row.retired])
+    detail.append(title)
+    const notes=document.createElement('p')
+    const missing=Object.values(row.checks).flatMap(check=>check.missing)
+    notes.textContent='원문 행 '+(row.before_line??'—')+' → '+(row.after_line??'—')+' / 재사용 '+impactList(row.reused)+(missing.length?' / 미기재 '+[...new Set(missing)].map(k=>impactFields[k]).join(', '):'')
+    detail.append(notes)
+    for(const [field,pair] of Object.entries(row.changes)){
+     const line=document.createElement('div')
+     line.style.overflowWrap='anywhere'
+     line.textContent=impactFields[field]+'　'+pair.map(x=>x===null?'—':x===''?'미기재':Array.isArray(x)?JSON.stringify(x):x).join(' → ')
+     detail.append(line)
+    }
+    target.append(detail)
+   }
+  }catch(error){target.textContent=error.message}
+  finally{form.querySelector('button').disabled=false}
+ }
+}

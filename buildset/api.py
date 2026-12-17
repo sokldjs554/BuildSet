@@ -14,6 +14,7 @@ from starlette.concurrency import run_in_threadpool
 from .adapters import native, bom, copper
 from .documents import candidates, page_region
 from .evidence import Index
+from .revisions import compare
 from lab.limits import check_limits
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -117,11 +118,34 @@ def execute(request: Run):
             altLimit=margins,
         )
     )
+    # The scoped pair is constant for the lifetime of this facts snapshot.
+    a, b = facts["revision"]
+    impact = cached[2] if cached else compare([a], [b])
+    output["result"]["results"]["fab"]["impact"] = impact
     with guard:
-        memos[state.model_dump_json()] = (output["memo"], margins)
+        memos[state.model_dump_json()] = (output["memo"], margins, impact)
         if len(memos) > 32:
             memos.popitem(last=False)
     return output["result"]
+
+
+@app.post("/api/impact")
+def pcb_impact(before: UploadFile, after: UploadFile):
+    files = (before, after)
+    if sum(f.size if f.size is not None else MAX_BYTES for f in files) > MAX_BYTES:
+        raise HTTPException(413, "50 MiB total")
+    try:
+        sources = [f.file.read() for f in files]
+        boards = [
+            native(blob.decode("utf-8-sig"), "pcb")["objects"] for blob in sources
+        ]
+        report = compare(*boards)
+        report["sha256"] = [hashlib.sha256(blob).hexdigest() for blob in sources]
+        return report
+    except (ValueError, KeyError, TypeError, IndexError, OverflowError):
+        raise HTTPException(
+            422, "check KiCad files, unique footprint UUIDs and shared symbol paths"
+        )
 
 
 @app.post("/api/analyze")
