@@ -638,6 +638,9 @@
   },
   "stop": [
     "+3V3",
+    "+2V5",
+    "VDD_CORE",
+    "/VDD_PLL",
     "GND"
   ],
   "mount": {

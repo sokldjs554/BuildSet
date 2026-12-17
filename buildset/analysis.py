@@ -2,6 +2,7 @@
 
 from pydantic import BaseModel, Field, ConfigDict
 from lab.identity import match_footprint
+from lab.paths import trace_path
 from .adapters import native, bom
 from .documents import candidates, page_region
 from hashlib import sha256
@@ -15,6 +16,7 @@ class Binding(BaseModel):
     pulls: list[str] = Field(min_length=1, max_length=100)
     device: str = Field(min_length=2)
     rail: str = Field(min_length=1)
+    stop: list[str] = Field(default_factory=list, max_length=100)
     page: int = Field(ge=1)
 
 
@@ -74,3 +76,37 @@ def prepare(binding: Binding, documents):
             sources={k: sha256(b).hexdigest() for k, b in documents.items()},
         ),
     )
+
+
+def attach_busreach(custom, mounts, records):
+    """Check the candidate net against both endpoints and BOM population."""
+    scope = custom["scope"]
+    driver, connector = scope["driver"], scope["connector"]
+    pads = {ref: p["board"]["pads"] for ref, p in custom["parts"].items()}
+    stop = set(scope["stop"]) | {scope["rail"], "GND"}
+    # The exercise accepts Boolean mounts. Keep the API's third state separate.
+    mounted = {ref: value == "on" for ref, value in mounts.items()}
+    for endpoint in (driver, connector):
+        if custom["bom"].get(endpoint, {}).get("dnp") == "DNP":
+            mounted[endpoint] = False
+    for row in records:
+        trace = {"path": [], "branches": [], "unknown_branches": []}
+        if len(row["paths"]) == 1:
+            candidate = row["paths"][0]
+            case = dict(
+                pads=pads,
+                stop=stop,
+                start=[driver, candidate["driver"]["pin"]],
+                target=[connector, candidate["connector"]["pin"]],
+            )
+            trace.update(trace_path({**case, "mount": mounted}))
+            if trace["path"]:
+                design = trace_path(case)
+                trace["unknown_branches"] = [
+                    ref for ref in design["branches"] if mounts.get(ref) == "unknown"
+                ]
+        row["busreach"] = trace
+        if row["fitted"] != "off" and row["ref"] not in (
+            trace["branches"] + trace["unknown_branches"]
+        ):
+            row["status"] = "unknown"

@@ -29,15 +29,16 @@ curl -fsS http://127.0.0.1:7316/api/health
 
 ## 개발 및 실습
 
-전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [04 CAD 연결](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`와 `match_footprint`는 원본 분석 API와 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
+전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [04 CAD 연결과 06 BusReach](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API와 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 export PYTHONPATH=.
-python -m pytest -q tests/test_identity.py
+python -m pytest -q tests/test_identity.py tests/test_paths.py
 python -m lab.run 04
+python -m lab.run 06
 ```
 
 기본 회귀와 애플리케이션 실행은 다음 명령을 사용합니다.
@@ -66,6 +67,8 @@ curl -fsS http://127.0.0.1:7316/api/analyze \
 ```
 
 이 경로는 단일 시트의 명시적 부품 매핑과 영어 데이터시트의 단일 엄격 저항 하한에 한정됩니다. 다른 설계에서는 binding의 프로젝트, 핀 연결을 확인할 소자·커넥터·저항, 레일, 소자명, PDF 페이지를 지정합니다. 바인딩이 모호하면 422를 반환합니다. BOM 값과 설계값을 각각 돌려줍니다. R26은 within, R27은 excluded가 기대값입니다.
+
+각 원본 분석 결과의 `records[].busreach`는 같은 넷에서 확인한 핀 경로 `path`, BOM에 실장으로 명시된 분기 `branches`, 실장 여부가 비어 있는 분기 `unknown_branches`를 구분합니다. 미실장 분기는 반환하지 않습니다. 실장 미상인 경우 저항값 판정은 장착을 가정한 위험입니다. `binding.stop`에 검토 범위 내 추가 전원과 접지 넷을 지정하세요. `rail`과 GND는 기본 제외합니다. 정적 공개판은 기존 브라우저용 규칙을 사용합니다.
 
 |경로|입력 및 결과|
 |---|---|

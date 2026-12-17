@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Literal
 from threading import Lock
 from collections import OrderedDict
-from .analysis import prepare, Binding
+from .analysis import prepare, Binding, attach_busreach
 from fastapi import Form, UploadFile, FastAPI, HTTPException, Request, Query
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
@@ -104,6 +104,7 @@ def analyze(
             {k: v.file.read() for k, v in files.items()},
         )
         report = node(dict(state=Inputs(mount=mount).model_dump(), custom=custom))
+        attach_busreach(custom, mount, report["records"])
         return {**info, **report}
     except (ValueError, KeyError, RuntimeError, IndexError, TypeError):
         raise HTTPException(

@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 from buildset.api import app, facts
+from buildset.analysis import attach_busreach
 from buildset.adapters import native, bom
 from buildset.documents import candidates
 from scripts.prepare import supply_annotation
@@ -126,6 +127,25 @@ def test_full_bundle():
     x = invoke(Path("data/what-if.csv").read_bytes()).json()
     assert x["limits"][0]["limit"] == 50000 and x["page"] == 17
     assert [r["status"] for r in x["records"]] == ["within", "excluded"]
+    scl, sda = x["records"]
+    assert scl["busreach"] == {
+        "path": ["U5.17", "/UEXT_SCL", "UEXT1.5"],
+        "branches": ["R26"],
+        "unknown_branches": [],
+    }
+    assert sda["busreach"] == {
+        "path": ["U5.16", "/UEXT_SDA", "UEXT1.6"],
+        "branches": [],
+        "unknown_branches": [],
+    }
+    changed = invoke(b"Ref,Value,DNP\nR26,56k,DNP\nR27,2.2k,\n").json()
+    clock, data = changed["records"]
+    assert clock["status"] == "excluded"
+    assert clock["busreach"]["path"] == scl["busreach"]["path"]
+    assert clock["busreach"]["branches"] == []
+    assert data["fitted"] == "unknown"
+    assert data["busreach"]["branches"] == []
+    assert data["busreach"]["unknown_branches"] == ["R27"]
     assert x["records"][0]["discrepancy"]
     assert x["anchors"]["R27"]["pcb"] == 3849
     for ref, anchor in x["anchors"].items():
@@ -145,6 +165,24 @@ def test_full_bundle():
         original[:offset] + line + b' (reference "X99") (unit 1))\n' + original[offset:]
     )
     assert invoke(Path("data/what-if.csv").read_bytes()).status_code == 422
+
+
+@pytest.mark.parametrize("block", ["connector_dnp", "stop", "ambiguous"])
+def test_busreach_rejects_unavailable_routes(block):
+    scope = json.loads(Path("data/binding.json").read_text())
+    custom = dict(scope=scope, parts=facts["parts"], bom={})
+    result = client.post("/api/check", json={"state": {"mount": {"R26": "on"}}})
+    record = result.json()["results"]["pull/R26"]
+    assert record["status"] == "conflict"
+    if block == "connector_dnp":
+        custom["bom"]["UEXT1"] = {"dnp": "DNP"}
+    elif block == "stop":
+        scope["stop"].append("/UEXT_SCL")
+    else:
+        record["paths"].append(record["paths"][0].copy())
+    attach_busreach(custom, {"R26": "on", "R27": "on"}, [record])
+    assert record["status"] == "unknown"
+    assert record["busreach"] == {"path": [], "branches": [], "unknown_branches": []}
 
 
 @pytest.mark.skipif(
