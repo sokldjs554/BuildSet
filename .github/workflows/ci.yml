@@ -27,3 +27,25 @@ jobs:
       - run: curl -fsS http://127.0.0.1:7316/api/health | grep -F "${{ github.sha }}"
       - if: always()
         run: docker compose down
+  apple-silicon:
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: arm64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          architecture: arm64
+      - run: |
+          test "$(uname -m)" = arm64
+          python -c "import platform; assert platform.machine() == 'arm64'"
+          node -e "if (process.arch !== 'arm64') process.exit(1)"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q -rs
+      - run: node --test tests/*.test.mjs
