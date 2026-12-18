@@ -129,3 +129,23 @@ footer{background:#22374d;color:#f0f6ff;padding:0 15px;font-size:11px}footer but
 .probeSide small{margin-left:auto;font:11px system-ui;color:#52647b;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .stackLayers i{height:10px;width:10px;border-radius:2px}
 .pinRows button{border-bottom:1px solid var(--line)}
+
+#sheetCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#sch .level{min-width:69px}
+#sch .paneFoot{padding:0 6px;gap:2px}
+#sch .paneFoot code{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#sch .pcbOptions{gap:1px}
+#sch .pcbOptions button{font-size:11px;border:none;background:transparent;white-space:nowrap;color:#586b82}
+#sch .pcbOptions [aria-pressed=true]{background:#e4eefa;color:#164e9a}
+#schTip{position:absolute;z-index:3;pointer-events:none;max-width:98%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font:11px/1.6 monospace;color:white;background:#0c1425ef;border:1px solid #697684;padding:3px 7px;border-radius:3px}
+#schFind{width:100%}
+#schMatches,.pcbContacts{max-height:46vh;overflow:auto}
+#schMatches button{display:flex;align-items:center;width:100%;gap:12px;padding:8px;border:none;border-bottom:1px solid var(--line);text-align:left;border-radius:0;overflow-wrap:anywhere}
+#schMatches b{font:600 12px monospace;color:#0756aa}
+#sheetDock{display:none}
+#sch .hud button{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media(min-width:970px){
+ #layout.focus #sch{grid-template-columns:minmax(0,1fr) 238px}
+ #layout.focus #sch .paneTop,#layout.focus #sch .paneFoot{grid-column:1/-1}
+ #layout.focus #sheetDock{display:block;grid-row:2;grid-column:2;overflow:auto;background:#f8fafc;border-left:1px solid var(--line)}
+}

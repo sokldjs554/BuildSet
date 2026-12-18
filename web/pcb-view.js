@@ -68,11 +68,11 @@ function pointerInfo(e){
  tip.style.top=(y+44<box.height?y+15:y-tip.offsetHeight-12)+'px'
 }
 function clearProbe(){
- probe=null;hover=null
+ sheetSelection=null;probe=null;hover=null;draw('sch')
  $('#pcbTip').hidden=true
  draw('pcb')
 }
-function inspectCopper(item,move=false){
+function inspectCopper(item,move=false,fromSheet=false){
  if(!item){clearProbe();return}
  const id=item.ref
  $('#pcbTip').hidden=true
@@ -86,6 +86,7 @@ function inspectCopper(item,move=false){
   if(!move){Object.assign(pos.pcb,camera);switchLayer(oldLayer)}
  }
  probe=item
+ if(!fromSheet)linkFromBoard(item)
  if(move){
   const next=item.layer||item.sides?.find(s=>pcbModel.layers.includes(s))||layer
   if(next!==layer)switchLayer(next)
@@ -198,7 +199,7 @@ function updateDock(){
   <div class="spread"><label>PCB　/　${safe(id)}</label>${probe?'<button onclick="clearProbe()" class="flat">선택 해제</button>':''}</div>
   <h3>${safe(net||part?.value||'연결망 없음')}</h3>
   <p>${safe(describe(selected))}<br>${part?safe(part.pkg)+'<br>':''}${src('gateAkicad_pcb','PCB L'+selected.line,'L'+selected.line)}</p>
-  ${target?'<p class="probeScope">PCB 단독 검사 · 회로도와 BOM 판정은 '+sel+' 기준</p>':''}
+  ${target?'<p class="probeScope">도면 검사 · BOM과 전기 판정은 '+sel+' 기준</p>':''}
   <div class="spread"><label>구리층</label><small>상면 투영</small></div>
   <div class="stackLayers">${pcbModel.layers.map((l,i)=>'<button data-side="'+i+'" aria-pressed="'+(l===layer)+'"><i style="background:'+colors[i]+'"></i>'+safe(l)+'<small>'+wires.filter(t=>t.layer===l).length+'개 배선</small></button>').join('')}</div>
   <div class="spread"><label>패드 ${pins.length} · 비아 ${holes.length}</label><button class="flat" onclick="boardDetails()">원문 대조 ↗</button></div>

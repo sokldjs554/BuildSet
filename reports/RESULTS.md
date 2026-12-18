@@ -199,3 +199,11 @@ MicroDuck base·full 공개 자료로 184회 대조했습니다. [재현 스크�
 ```sh
 PYTHONPATH=. python scripts/verify_quantity_trace.py --fetch | diff -u reports/quantity-trace.json -
 ```
+
+## KiCad 원본 회로도 대조
+
+[GateMate Rev A 비교 결과](schematic.json) · [검증 스크립트](../scripts/verify_sheet.py)
+
+GateMate Rev A를 Eeschema 9.0.2로 내보낸 XML 넷리스트와 브라우저 파서의 결과를 대조했습니다. 연결망별로 참조번호와 핀 번호의 전체 목록을 정렬해 비교했으며 단일 핀도 포함했습니다. 처음에는 전원 입력 핀이 숨겨진 VDD_CORE가 분리되어 287개 중 286개가 일치했습니다. 숨긴 전원 입력 핀의 이름으로 연결하는 규칙을 반영한 뒤 1,192개 핀이 속한 287개 연결망 모두 구성이 일치했습니다. 원본이 명시한 이름 206개도 일치했습니다. KiCad가 자동 부여한 이름은 비교하지 않았습니다.
+
+단일 공개 시트에서 발견한 차이를 수정한 뒤 같은 시트로 재검증한 결과입니다. 다른 고객의 기판에 대한 정확도나 도면 픽셀 일치를 측정한 결과로 해석할 수 없습니다.

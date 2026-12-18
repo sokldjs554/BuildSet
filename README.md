@@ -7,6 +7,17 @@ Engineering Design Consistency & Change Intelligence
 
 PCB의 한 실장 조건을 바꾸면 어느 전기 경고가 사라지고 어떤 증빙이 더 필요한지 확인하는 개발판입니다. 회로, 배선, BOM, 원문 위치를 연결합니다. 실제 생산 승인이나 장착값을 보장하지 않습니다.
 
+## 회로도 검사
+
+[전체 시트](https://buildset-workstation.ykh13571.chatgpt.site/#sch) · [R26.2와 SCL 경로](https://buildset-workstation.ykh13571.chatgpt.site/#sch/R26.2/net) · [R27.2와 SDA 경로](https://buildset-workstation.ykh13571.chatgpt.site/#sch/R27.2/net)
+
+![GateMate 회로도와 실제 연결 지점](docs/schematic.png)
+
+- 회로도 돋보기에서 참조, 품명, 핀 또는 신호를 검색합니다. 핀이나 배선을 누르면 전기적으로 연결된 구간을 강조합니다. 상단의 연결망 이름을 누르면 심볼과 라이브러리 정의의 원본 행, 연결 핀, 경로 맞춤이 열립니다. 전체 화면에서는 같은 정보를 오른쪽에 표시합니다.
+- 원본 `.kicad_sch`를 브라우저에서 복원하고 SHA-256을 확인합니다. 내장 라이브러리 45개 정의와 559개 심볼, 1,638개 배선, 390개 접합점, 397개 라벨을 해석합니다. 기본 Reference와 현재 프로젝트 및 루트 경로의 인스턴스 표기를 구분합니다. PCB와 경로·참조가 일치하는 심볼 297개를 연결하며, 전기 판정과 BOM 연동은 검토용 6개 위치에 적용합니다.
+- GateMate Rev A 단일 시트가 대상입니다. 기호, 버스와 버스 진입선, 주석, 삽입 이미지를 그립니다. 버스 전체를 단락시키지 않습니다. 계층 시트 탐색과 임의의 업로드 파일로 메인 시트를 교체하는 기능은 지원하지 않습니다. 글꼴, 표제란과 일부 기호 장식은 KiCad의 인쇄 결과와 다를 수 있습니다.
+- [넷리스트 비교 결과](reports/schematic.json)를 재현하려면 KiCad CLI 9.0.2와 Node.js를 설치하고 저장소 루트에서 `PYTHONPATH=. python scripts/verify_sheet.py --fetch`를 실행하세요. 이 비교는 회로도만 파싱하므로 PCB 연결 정보를 사용하지 않습니다. `node --test tests/schematic.test.mjs`는 원본 해시, 인스턴스 중복, 회전, 교차 배선과 접합점도 검사합니다.
+
 ## PCB 검사
 
 [GateMate 전체 기판](https://buildset-workstation.ykh13571.chatgpt.site/#pcb) · [R26.2 패드](https://buildset-workstation.ykh13571.chatgpt.site/#pcb/R26.2) · [R27.2 패드](https://buildset-workstation.ykh13571.chatgpt.site/#pcb/R27.2)
@@ -16,7 +27,7 @@ PCB의 한 실장 조건을 바꾸면 어느 전기 경고가 사라지고 어�
 - PCB 제목 옆 확대 버튼으로 전체 화면을 엽니다. 돋보기로 참조·품명·패키지·연결망을 검색하고, 휠로 확대해 패드·배선·비아를 선택합니다. 연결망 이름을 누르면 핀별 좌표와 원본 행을 확인할 수 있습니다. 화면 너비 970px 이상에서는 전체 화면에 구리층과 연결 지점 목록이 함께 표시됩니다.
 - R26의 1번 패드를 누르면 `+3V3`, 2번은 `/UEXT_SCL`이 강조됩니다. 선택한 연결망에 속하는 도체와 비아를 표시합니다. 구리층은 모두 위에서 내려다본 좌표이며, 저장된 채움 영역을 사용합니다. 접촉 여부를 다시 계산하거나 DRC를 실행하지 않습니다.
 - 원본은 OLIMEX GateMate Rev A입니다. `web/draw.json`의 `pcb.gzip`을 base64와 gzip 순서로 풀면 원본과 같은 바이트가 복원됩니다. `PYTHONPATH=. python scripts/pack_pcb.py --fetch`로 갱신하고 `node --test tests/copper.test.mjs`로 SHA-256과 형상 개수, 실제 핀 위치, 다른 입력의 회전을 검사합니다.
-- 이 기판은 풋프린트 304개, 구리 패드 1,237개, 비아 1,322개, 직선 8,908개, 원호 396개, 채움 다각형 1,547개입니다. 페이스트 전용 541개는 제외합니다. 실크와 회로도는 KiCad SVG입니다. 구리층 보기는 이 판본에 사용된 형상을 지원하며 임의의 기판에 대한 제조 출력용 뷰어로 검증하지 않았습니다.
+- 이 기판은 풋프린트 304개, 구리 패드 1,237개, 비아 1,322개, 직선 8,908개, 원호 396개, 채움 다각형 1,547개입니다. 페이스트 전용 541개는 제외합니다. PCB 실크에만 KiCad SVG를 사용합니다. 구리층 보기는 이 판본에 사용된 형상을 지원하며 임의의 기판에 대한 제조 출력용 뷰어로 검증하지 않았습니다.
 
 ## 첫 검토
 

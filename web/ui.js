@@ -8,12 +8,12 @@ const info=(k,v)=>`<div class="prop"><span class=muted>${k}</span><b>${v}</b></d
 const pickButton=(id,txt=id,style='')=>btn(txt,`pick('${id}')`,style)
 const src=(k,txt,line='')=>{let u=fixture.sources[k];if(line.startsWith('L'))u=u.replace('raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/','github.com/OLIMEX/GateMateA1-EVB/blob/').replace('raw.githubusercontent.com/bitaxeorg/bonanzaDisplay/','github.com/bitaxeorg/bonanzaDisplay/blob/');return `<a class="src" target="_blank" rel="noreferrer" href="${u}${line?'#'+line:''}">${txt} ↗</a>`}
 const parts={
-U5:{kind:'변환기',mpn:'TXB0108PWR',pkg:'TSSOP-20',net:'SCL · SDA',s:[114.3,261.62,20.3,26],sch:'32509-L32519',pcb:'11347-L11438',desc:'B3 · B4　/　17 · 16'},
-R26:{kind:'SCL',mpn:'2.2 kΩ',pkg:'0402',net:'UEXT_SCL',s:[30.48,257.81,4.7,8.4],sch:'33168-L33206',pcb:'3050-L3094',desc:'R26.2 → U5.17 → UEXT1.5',n:258,pin:17,ext:5,port:'B3'},
-R27:{kind:'SDA',mpn:'2.2 kΩ',pkg:'0402',net:'UEXT_SDA',s:[60.96,257.81,4.7,8.4],sch:'35096-L35133',pcb:'3849-L3893',desc:'R27.2 → U5.16 → UEXT1.6',n:259,pin:16,ext:6,port:'B4'},
-UEXT1:{kind:'커넥터',mpn:'P-B-V-10-LF',pkg:'2 × 5',net:'SCL · SDA',s:[45.72,266.7,14,14],sch:'38082-L38127',pcb:'6327-L6587',desc:'5 · 6　/　SCL · SDA'},
-U6:{kind:'변환기',mpn:'TXB0108PWR',pkg:'TSSOP-20',net:'다른 경로',s:[114.3,304.8,20.3,26],sch:'34334-L34344',pcb:'15914-L16004',desc:'U5와 동일 품번 · 별도 위치'},
-R5:{kind:'PLL',mpn:'1.3 Ω',pkg:'0402',net:'VDD_PLL',s:[316.23,40.64,8.7,3.9],sch:'28744-L28754',pcb:'14398-L14444',desc:'VDD_CORE → R5 → VDD_PLL',n:192}}
+U5:{kind:'변환기',mpn:'TXB0108PWR',pkg:'TSSOP-20',net:'SCL · SDA',desc:'B3 · B4　/　17 · 16'},
+R26:{kind:'SCL',mpn:'2.2 kΩ',pkg:'0402',net:'UEXT_SCL',desc:'R26.2 → U5.17 → UEXT1.5',n:258,pin:17,ext:5,port:'B3'},
+R27:{kind:'SDA',mpn:'2.2 kΩ',pkg:'0402',net:'UEXT_SDA',desc:'R27.2 → U5.16 → UEXT1.6',n:259,pin:16,ext:6,port:'B4'},
+UEXT1:{kind:'커넥터',mpn:'P-B-V-10-LF',pkg:'2 × 5',net:'SCL · SDA',desc:'5 · 6　/　SCL · SDA'},
+U6:{kind:'변환기',mpn:'TXB0108PWR',pkg:'TSSOP-20',net:'다른 경로',desc:'U5와 동일 품번 · 별도 위치'},
+R5:{kind:'PLL',mpn:'1.3 Ω',pkg:'0402',net:'VDD_PLL',desc:'VDD_CORE → R5 → VDD_PLL',n:192}}
 const refs=Object.keys(parts),res=['R26','R27'],layout=$('#layout'),modal=$('#modal')
 let sel='R26',page='main',view='dual',single='',layer='F.Cu',silk=false,highlight=true,sub='R26',revision=0,reviewed='',log=[],focus='',bomClosed=false,changeCase='variant',lot='unknown',note='',owner='전기 설계',changeSeen={},audit=[],draft=0,small=innerWidth<=700,images={},loaded=false
 const focusNet=()=>res.includes(sel)?sel:sub
@@ -32,10 +32,12 @@ async function unpack(b){
  return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
 }
 async function loadDrawings(){
- await Promise.all([mountBoard(),...Object.entries(fixture.assets).map(async([k,b])=>{
+ await Promise.all([mountBoard(),mountSheet(),...Object.entries(fixture.assets).map(async([k,b])=>{
   images[k]=URL.createObjectURL(new Blob([await unpack(b)],{type:'image/svg+xml'}))
  })])
- put('#schstage .cad',`<image href="${images.sch}" width="419.989" height="594.0044"/>`)
+ linkSheet()
+ for(const id of refs)if(!symById(id)?.board)throw Error('회로도와 기판 연결 실패 '+id)
+ sheetHome()
  loaded=true
  all('.loading').forEach(l=>l.hidden=true)
  redraw()
@@ -45,56 +47,25 @@ function switchLayer(l){
  if(plot)draw('pcb')
 }
 function center(k,whole=false){
- if(k==='pcb')return pcbHome(whole)
- const p=pos.sch,[x,y]=parts[sel].s
- let [cx,cy,w,h]=whole?[210,297,425,602]:res.includes(sel)?[sel=='R26'?43:49,265,57,37]:sel=='UEXT1'?[46,264,65,42]:sel=='R5'?[320,41,56,36]:[x-4,y,55,43]
- Object.assign(p,{x:cx,y:cy,w,h,z:1,whole})
- draw(k)
+ if(k==='pcb')pcbHome(whole)
+ else sheetHome(whole)
 }
 function draw(k){
- const elem=$('#'+k+'stage'),p=pos[k],r=parts[sel],sch=k=='sch',a=elem.clientWidth,b=elem.clientHeight
+ const elem=$('#'+k+'stage'),p=pos[k],a=elem.clientWidth,b=elem.clientHeight
  if(!a||!b||!p.w)return
- const s=Math.min(a/p.w,b/p.h)*p.z;p.scale=s
- if(!sch)return paintBoard()
- const v=[p.x-a/(s*2),p.y-b/(s*2),a/s,b/s].join(' ')
- elem.querySelectorAll('svg.cad,svg.marks').forEach(e=>e.setAttribute('viewBox',v))
- elem.querySelector('.level').textContent=Math.round(p.z*100)+'%'
- elem.querySelector('.hud').innerHTML=res.map(i=>btn(parts[i].kind,`pick('${i}')`,sel==i?'selected':'' )).join('')+btn(sel,`center('${k}')`,'selected','선택 위치 복귀')
- if(['R5','U6'].includes(sel))elem.querySelector('.hud').innerHTML=btn(sel,`center('${k}')`,'selected')
- const msg=elem.querySelector('.stageMsg')
- msg.hidden=!p.whole;msg.textContent='전체 보기'
- const id='s',data=r.s
- put('#sch .paneFoot',`<code>${data[0].toFixed(2)} / ${data[1].toFixed(2)} mm</code>`+btn(highlight?'신호 표시 ✓':'신호 표시','togglePath()','flat'))
- let svg=''
- const routes=sel=='U6'?[]:sel=='R5'?['R5']:res.includes(sel)?[sel]:[sub,res.find(id=>id!==sub)]
- const schPaths={R26:'M30.48 261.62V266.7H38.1M30.48 266.7H20.32V281.94H78.74V259.08H104.14',R27:'M60.96 261.62V266.7M53.34 266.7H73.66V261.62H104.14',R5:'M320.04 40.64H347.98'}
- if(highlight)routes.forEach((id,i)=>{
-  const color=i?'#078789':'#1465eb'
-  svg+=`<path data-net="${id}" d="${schPaths[id]}" stroke="${color}" fill="none" style="pointer-events:stroke" stroke-width=".76" opacity=".67" stroke-linejoin="round"/>`
- })
- for(const ref of refs){
-  const [x,y,w,h]=parts[ref][id],active=ref==sel,c='#065bce'
-  svg+=`<rect data-ref="${ref}" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${Math.min(w,h)*.1}" fill="${active?c+'15':'transparent'}" stroke="${active?c:'transparent'}" stroke-width="${active?2/s:1/s}"><title>${ref} · ${parts[ref].net}</title></rect>`
-  if(isOff(ref))svg+=`<path d="M${x-w/2} ${y-h/2}l${w} ${h}m0 -${h}l-${w} ${h}" stroke="#ae3b29" stroke-width="${2/s}"/>`
- }
- const [x,y,w,h]=data,dx=(sel=='R27'?-1:1)*(-1),sc=1/s
- if(!p.whole){
- const end=x+dx*(w/2+19*sc),ey=y-(res.includes(sel)?17:6)*sc,tag=sel+(isOff(sel)?' ×':''),tw=tag.length*7+14
- svg+=`<path d="M${x+dx*w/2} ${y}L${end} ${ey}" stroke="#075bce" stroke-width="${1.6*sc}"/><g transform="translate(${end} ${ey}) scale(${sc})"><rect x="${dx>0?0:-tw}" y="-10" width="${tw}" height="20" rx="3" fill="#135dbd"/><text text-anchor="middle" x="${dx*tw/2}" y="4" font-size="12" font-family="monospace" font-weight="bold" fill="white">${tag}</text></g>`
- }
- elem.querySelector('.marks').innerHTML=svg
+ p.scale=Math.min(a/p.w,b/p.h)*p.z
+ if(k==='pcb')paintBoard()
+ else drawSheet()
 }
-function togglePath(){highlight=!highlight;redraw()}
-
 function redraw(){draw('sch');draw('pcb')}
 function zoom(k,f,x=0,y=0){const p=pos[k],z=p.z;p.z=Math.max(.32,Math.min(48,z*f));p.x+=x*(1-z/p.z)/p.scale;p.y+=y*(1-z/p.z)/p.scale;draw(k)}
 for(const k in pos){
  const el=$('#'+k+'stage');let start
  el.addEventListener('wheel',e=>{e.preventDefault();const b=el.getBoundingClientRect();zoom(k,e.deltaY<0?1.2:1/1.2,e.clientX-b.x-b.width/2,e.clientY-b.y-b.height/2)},{passive:false})
- el.onpointerdown=e=>{if(e.target.closest('button'))return;const ref=e.target.closest('[data-ref],[data-net]')?.dataset
- start={x:e.clientX,y:e.clientY,ox:pos[k].x,oy:pos[k].y,id:ref?.ref||ref?.net};el.setPointerCapture(e.pointerId)}
- el.onpointermove=e=>{if(!start){if(k==='pcb'&&plot)pointerInfo(e);return}if(k==='pcb')$('#pcbTip').hidden=true;pos[k].x=start.ox+(start.x-e.clientX)/pos[k].scale;pos[k].y=start.oy+(start.y-e.clientY)/pos[k].scale;draw(k)}
- el.onpointerup=e=>{const a=start;start=null;if(a&&Math.hypot(a.x-e.clientX,a.y-e.clientY)<5){if(k==='pcb')inspectCopper(boardHit(e));else if(a.id)pick(a.id)}}
+ el.onpointerdown=e=>{if(!loaded||e.target.closest('button'))return
+ start={x:e.clientX,y:e.clientY,ox:pos[k].x,oy:pos[k].y};el.setPointerCapture(e.pointerId)}
+ el.onpointermove=e=>{if(!start){if(k==='pcb'&&plot)pointerInfo(e);else if(k==='sch')sheetPointer(e);return}$('#'+k+'Tip').hidden=true;pos[k].x=start.ox+(start.x-e.clientX)/pos[k].scale;pos[k].y=start.oy+(start.y-e.clientY)/pos[k].scale;draw(k)}
+ el.onpointerup=e=>{const a=start;start=null;if(a&&Math.hypot(a.x-e.clientX,a.y-e.clientY)<5){if(k==='pcb')inspectCopper(boardHit(e));else selectOnSheet(sheetHit(e))}}
  el.onpointercancel=()=>start=null
  new ResizeObserver(()=>draw(k)).observe(el)
 }
@@ -114,7 +85,10 @@ function filterTree(){
   const find=document.createElement('button')
   find.className='treeItem blue';find.textContent='PCB 전체에서 검색 ↗'
   find.onclick=()=>{hideFloat();if(!['dual','pcb'].includes(view))setView('pcb');findOnBoard(q)}
-  $('#treeList').append(find)
+  const schFind=find.cloneNode()
+  schFind.textContent='회로도 전체에서 검색 ↗'
+  schFind.onclick=()=>{hideFloat();if(!['dual','sch'].includes(view))setView('sch');searchSheet(q)}
+  $('#treeList').append(schFind,find)
  }
 }
 function trees(){
@@ -185,15 +159,15 @@ function refresh(resetCam=false){
  if(resetCam){center('sch');center('pcb')}else redraw()
 }
 function pick(id){
- probe=null
+ sheetSelection=null;probe=null
  sel=id;if(res.includes(id))sub=id
  if(page!='main'){page='main';view=small?'pcb':'dual';focus=''}
  if(layer!='F.Cu')switchLayer('F.Cu')
  $('#q').value='';hideFloat();refresh(true)
 }
 function go(v){page=v;focus='';hideFloat();if(page=='main')view=small?'pcb':'dual';if(page=='change')changeCase=sel=='R5'?'lot':'variant';refresh();$('#other').scrollTop=0}
-function setView(k){if(!['pcb','dual'].includes(k))probe=null;hideFloat();page='main';focus='';view=k=='dual'&&small?'pcb':k;refresh();if(k==='pcb')pcbHome(true)}
-function maximize(k){hideFloat();if(focus==k||(!focus&&k=='bom'&&view=='bom')){focus='';view=small?(k=='sch'?'sch':'pcb'):'dual'}else focus=k;refresh();if(focus==='pcb')pcbHome(true)}
+function setView(k){if(!['pcb','dual','sch'].includes(k)){probe=null;sheetSelection=null}hideFloat();page='main';focus='';view=k=='dual'&&small?'pcb':k;refresh();if(k==='pcb')pcbHome(!probe);if(k==='sch')sheetHome()}
+function maximize(k){hideFloat();if(focus==k||(!focus&&k=='bom'&&view=='bom')){focus='';view=small?(k=='sch'?'sch':'pcb'):'dual'}else focus=k;refresh();if(focus==='pcb')pcbHome(!probe);if(focus==='sch')sheetHome()}
 function collapseBom(){if(view=='bom'){view=small?'pcb':'dual';bomClosed=true}else bomClosed=!bomClosed;refresh()}
 function showBox(title,html){$('#modalTitle').textContent=title;put('#modalBody',html);if(!modal.open)modal.showModal();modal.scrollTop=0}
 function closeBox(){modal.close()}
@@ -202,7 +176,7 @@ function flash(t){$('#notice').textContent=t;$('#notice').classList.add('visible
 function about(){
  showBox('BuildSet　 /　 Workstation',`<p>원본에서 추출한 설계값을 기준으로 계산합니다. 실물 측정과 출하 승인은 별도입니다. 새로고침 시 입력 내용이 지워집니다.</p>
  <p><b>OLIMEX GateMateA1-EVB Rev A</b> · a2b3e41</p>
- <p>기판은 KiCad 원본의 좌표, 패드, 배선, 비아, 저장된 채움 영역을 상면에서 표시합니다. 회로도와 선택 가능한 실크는 KiCad CLI 9.0.2의 SVG입니다. PCB 검색은 전체 풋프린트와 연결망을 지원합니다. 회로도·BOM 검증 연동은 U5, R26, R27, UEXT1, U6, R5에 적용됩니다.</p>
+ <p>기판은 KiCad 원본의 좌표, 패드, 배선, 비아, 저장된 채움 영역을 상면에서 표시합니다. 회로도는 KiCad 원본의 심볼 정의, 프로젝트별 인스턴스와 배선을 직접 해석합니다. PCB 실크는 KiCad CLI 9.0.2의 SVG입니다. PCB 검색은 전체 풋프린트와 연결망을 지원합니다. 회로도·BOM 검증 연동은 U5, R26, R27, UEXT1, U6, R5에 적용됩니다.</p>
  <p>${src('gateAkicad_sch','KiCad 회로도')}　${src('gateAkicad_pcb','PCB')}　${src('gateApdf','발행 도면')}</p>
  <p class=tiny>© OLIMEX Ltd. · <a class=src href="https://github.com/OLIMEX/GateMateA1-EVB" target="_blank" rel="noreferrer">설계 원본 및 고지</a> · CERN-OHL-S v2 / 문서 CC BY-SA 3.0. 시각화용 색상·강조 수정. 제조용 출력에 사용하지 마세요. <a href='./NOTICE.txt' target='_blank' class='src'>출처</a></p>
  <p>휠로 확대·축소, 드래그로 이동, / 키로 부품 검색, Esc로 복귀합니다. 패널 경계선을 끌면 크기가 바뀝니다.</p><div class=actions>${btn('닫기','closeBox()','primary')}</div>`)

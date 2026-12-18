@@ -64,6 +64,41 @@ def run(public=False):
                 page.screenshot(path=os.environ["CAPTURE"] + "/" + n + ".png")
 
         screen("home")
+        assert page.evaluate("sheet.parts.filter(p=>p.board).length") == 297
+        assert page.locator("#schstage image").count() == 0
+        assert page.evaluate("sheetGroup().name") == "/UEXT_SCL"
+        click("[data-max=sch]")
+        page.wait_for_function("focus==='sch'")
+        # Physical clicks test the transform and hit testing separately from search.
+        for y, net, contact in [(254.0, "+3V3", "1"), (261.62, "/UEXT_SCL", "2")]:
+            page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))")
+            point = page.evaluate("""y=>{
+                const b=document.querySelector('#sheetCanvas').getBoundingClientRect(),p=pos.sch
+                return [b.x+b.width/2+(30.48-p.x)*p.scale,b.y+b.height/2+(y-p.y)*p.scale]
+            }""", y)
+            page.mouse.click(*point)
+            assert page.evaluate("[sel, sheetGroup()?.name, boardNet(),probe?.pin]") == ["R26",net,net,contact]
+        assert "UEXT1.5" in page.locator("#sheetDock").inner_text()
+        screen("schematic")
+        button("#sheetDock","경로 맞춤")
+        page.wait_for_timeout(120)
+        screen("signal")
+        button("#sheetDock","U5.17")
+        assert page.evaluate("sel==='U5' && probe.pin==='17' && sheetSelection.pin==='17'")
+        click("#sch [title='회로도 부품·신호 검색']")
+        page.fill("#schFind","R27.2")
+        page.press("#schFind","Enter")
+        assert page.evaluate("sel==='R27' && boardNet()==='/UEXT_SDA' && sheetGroup().name===boardNet()")
+        click("#sheetBadge")
+        assert "R34" in page.locator("#modalBody").inner_text()
+        button("#modalBody","UEXT1.6")
+        assert page.evaluate("sel==='UEXT1' && probe.pin==='6'")
+        for flag in ["notes","grid","pinText","highlight"]:
+            click(f"#sch [data-sch-option={flag}]")
+            click(f"#sch [data-sch-option={flag}]")
+        click("#sch [title='전체 보기']")
+        assert page.evaluate("pos.sch.whole")
+        page.keyboard.press("Escape")
         click("[data-pick=R27]")
         assert "3849" in page.locator("#inspector").inner_text()
         button("#tools", "원문 대조")
@@ -103,6 +138,7 @@ def run(public=False):
             }""", y)
             page.mouse.click(x_px, y_px)
             assert page.evaluate("[sel,boardNet(),probe?.line]") == ["R26", net, line]
+            assert page.evaluate("sheetGroup()?.name===boardNet() && sheetSelection.pin===probe.pin")
         assert "U5.17" in page.locator("#boardDock").inner_text()
         screen("native-detail")
         click("#netBadge")

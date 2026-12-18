@@ -9,6 +9,9 @@ const at=row=>(children(row,'at')[0]??[]).slice(1,4).filter(x=>x!=='locked').map
 })
 export function visitBoard(text,types,visit){
  if(!/^\s*\(kicad_pcb\s/.test(text))fail()
+ visitForms(text,types,visit)
+}
+export function visitForms(text,types,visit){
  const stack=[]
  let depth=0,line=1,root=false,skipping=false,tokens=0
  const regex=/\s+|\(|\)|"(?:[^"\\]|\\.)*"|[^\s()"]+/gy
@@ -29,6 +32,7 @@ export function visitBoard(text,types,visit){
    if(depth>1&&!skipping){
     const row=stack.pop()
     if(!row.length)fail()
+    row.end=line
     if(stack.length)stack.at(-1).push(row)
     else visit(row)
    }

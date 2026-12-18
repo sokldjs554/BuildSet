@@ -40,7 +40,7 @@ export function copper(text){
   }else if(kind==='footprint'||kind==='module'){
    const [x,y]=xy(r,'at'),rad=angle(r),cos=Math.cos(rad),sin=Math.sin(rad)
    const prop=k=>all(r,'property').find(a=>a[1]===k)?.[2]??all(r,'fp_text').find(a=>a[1]===k.toLowerCase())?.[2]??''
-   const part={kind,ref:prop('Reference'),value:prop('Value'),pkg:r[1],layer,x,y,line,index:parts.length,pads:[]}
+   const part={kind,path:field(r,'path'),ref:prop('Reference'),value:prop('Value'),pkg:r[1],layer,x,y,line,index:parts.length,pads:[]}
    const points=[]
    for(const p of all(r,'pad')){
     const sides=one(p,'layers').slice(1)

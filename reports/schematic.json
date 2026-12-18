@@ -1,0 +1,10 @@
+{
+  "sha256": "c34ad051dc8b465271584b1298de8dc7a4bb5311a3adba4e9b325945253fd73c",
+  "tool": "Eeschema 9.0.2+dfsg-1",
+  "expected_nets": 287,
+  "exported_pins": 1192,
+  "exact_pin_groups": 287,
+  "explicit_names_matched": 206,
+  "missing": [],
+  "mismatches": []
+}
