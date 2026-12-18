@@ -64,3 +64,9 @@ footer{background:#22374d;color:#f0f6ff;padding:0 15px;font-size:11px}footer but
 #edit .actions{position:sticky;bottom:0;background:white;padding:8px 0 4px}
 #assumption label{font:500 12px/1.4 system-ui,sans-serif;letter-spacing:normal;text-transform:none}
 #assumption input{font:normal 13px system-ui,sans-serif}
+#cellReview{padding:12px;font-size:13px}
+#cellReview.needsReview{background:#fff9ed;border-color:#e3b45c;color:#754308}
+.readerValues{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}
+.readerValues img{width:116px;max-height:76px;object-fit:contain;border:1px solid var(--line);background:white}
+.readerValues div{flex:1;min-width:72px;overflow-wrap:anywhere}
+.readerValues strong{display:block;font:600 15px/1.6 ui-monospace,monospace}

@@ -4,6 +4,7 @@ from fastapi.testclient import TestClient
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlsplit
 from buildset.api import app
+from unittest.mock import patch
 import shutil, os
 from pathlib import Path
 
@@ -138,7 +139,28 @@ def run():
                         "9.2 Operating Ranges"
                         in page.locator("#ratingEvidence").inner_text()
                     )
+                    page.wait_for_selector('#cellReview:has-text("판독 일치")')
+                    assert page.locator("#cellReview img").evaluate(
+                        "el=>el.naturalWidth > 0"
+                    )
                     screen("table01")
+                    # Controlled decimal-point loss. No change to the real PDF.
+                    with (
+                        patch("buildset.readings.read_ocr", return_value="195"),
+                        patch("buildset.readings.read_vlm", return_value="1.95"),
+                    ):
+                        page.check("#ratingsForm [name=vlm]")
+                        button("#ratingsForm", "표와 동작 여유 확인")
+                        page.wait_for_selector('#cellReview:has-text("판독 보류")')
+                        assert page.locator(
+                            "#cellReview strong"
+                        ).all_text_contents() == ["1.95", "195", "1.95"]
+                        assert (
+                            "-0.25 V"
+                            not in page.locator("#ratingEvidence").inner_text()
+                        )
+                        screen("conflict03")
+                    page.uncheck("#ratingsForm [name=vlm]")
                     page.fill("#ratingsForm [name=page]", "1")
                     button("#ratingsForm", "표와 동작 여유 확인")
                     page.wait_for_selector('#ratingEvidence:has-text("판정 보류")')

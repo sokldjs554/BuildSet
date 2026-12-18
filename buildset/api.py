@@ -16,7 +16,7 @@ from .documents import candidates, page_region
 from .evidence import Index
 from .fusion import BoardSearch
 from .revisions import compare
-from . import reviews
+from . import reviews, readings
 from .resistors import pull_checks, assess
 from .evaluation import Evaluation, evaluate, voltage_summary
 from lab.limits import check_limits
@@ -275,13 +275,15 @@ def search(
     return index.search(q, method, graph)
 
 
-def ingest(payload, kind, page, ocr, query):
+def ingest(payload, kind, page, ocr, query, verify=False, vlm=False):
     digest = hashlib.sha256(payload).hexdigest()
     if kind == "pdf":
         if not payload.startswith(b"%PDF-"):
             raise ValueError("wrong MIME")
         obj = page_region(payload, page, query, ocr, tables=True)
         obj["limits"] = candidates(obj["text"] or obj.get("ocr", ""))
+        if verify or vlm or ocr:
+            readings.verify_max(payload, digest, obj, vlm=vlm)
     else:
         text = payload.decode("utf-8-sig")
         if kind == "bom":
@@ -301,10 +303,13 @@ async def parse(
     kind: Literal["bom", "pcb", "sch", "pdf"],
     page: int = Query(default=1, ge=1),
     ocr: bool = False,
+    vlm: bool = False,
     query: str = Query(default="", max_length=64),
     supply: float | None = Query(default=None, ge=0, le=30),
     tolerance: float = Query(default=0, ge=0, le=1),
 ):
+    if vlm and kind != "pdf":
+        raise HTTPException(422, "VLM requires a PDF")
     if (supply is not None and kind != "pdf") or (tolerance and supply is None):
         raise HTTPException(422, "voltage comparison requires PDF and supply")
     payload = bytearray()
@@ -314,7 +319,7 @@ async def parse(
         payload.extend(chunk)
     try:
         response = await run_in_threadpool(
-            ingest, bytes(payload), kind, page, ocr, query
+            ingest, bytes(payload), kind, page, ocr, query, supply is not None, vlm
         )
         if supply is not None:
             evidence = response["observations"]["vcc_table"]

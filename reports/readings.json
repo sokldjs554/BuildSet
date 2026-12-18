@@ -1,0 +1,100 @@
+{
+  "independent_cells": 1,
+  "document": "z1",
+  "source": {
+    "document": "9a415ac03a22d18364a8af3fe27bc7e474d6bf11ddadec4f7c9f8303112025d8",
+    "page": 58,
+    "box": [
+      456.1959533691406,
+      451.0281066894531,
+      488.1004333496094,
+      468.20928955078125
+    ],
+    "field": "VCC.operating.MAX",
+    "unit": "V",
+    "image": "44eae4e24f518d0ed9b549d39b9c5ca220d9ec88ae43e79241ecfe3d1e2569a9"
+  },
+  "tesseract": "tesseract 5.5.0",
+  "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+  "expected": "1.95",
+  "observed": {
+    "name": "local_inference",
+    "values": {
+      "native": "1.95",
+      "ocr": "1.95",
+      "vlm": "1.95"
+    },
+    "majority_value": "1.95",
+    "decision": "accept",
+    "majority_false_accept": false,
+    "agreement_false_accept": false
+  },
+  "synthetic": [
+    {
+      "name": "ocr_decimal_loss",
+      "values": {
+        "native": "1.95",
+        "ocr": "195",
+        "vlm": "1.95"
+      },
+      "majority_value": "1.95",
+      "decision": "review",
+      "majority_false_accept": false,
+      "agreement_false_accept": false
+    },
+    {
+      "name": "vlm_decimal_loss",
+      "values": {
+        "native": "1.95",
+        "ocr": "1.95",
+        "vlm": "195"
+      },
+      "majority_value": "1.95",
+      "decision": "review",
+      "majority_false_accept": false,
+      "agreement_false_accept": false
+    },
+    {
+      "name": "shared_image_decimal_loss",
+      "values": {
+        "native": "1.95",
+        "ocr": "195",
+        "vlm": "195"
+      },
+      "majority_value": "195",
+      "decision": "review",
+      "majority_false_accept": true,
+      "agreement_false_accept": false
+    },
+    {
+      "name": "unavailable_requested_vlm",
+      "values": {
+        "native": "1.95",
+        "ocr": "1.95",
+        "vlm": null
+      },
+      "majority_value": "1.95",
+      "decision": "review",
+      "majority_false_accept": false,
+      "agreement_false_accept": false
+    },
+    {
+      "name": "unanimous_error",
+      "values": {
+        "native": "195",
+        "ocr": "195",
+        "vlm": "195"
+      },
+      "majority_value": "195",
+      "decision": "accept",
+      "majority_false_accept": true,
+      "agreement_false_accept": true
+    }
+  ],
+  "synthetic_counts": {
+    "total": 5,
+    "review": 4,
+    "majority_false_accept": 2,
+    "agreement_false_accept": 1
+  }
+}

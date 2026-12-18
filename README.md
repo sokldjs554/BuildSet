@@ -30,7 +30,11 @@ JSON에는 해당 요청의 입력과 결과 상태, 근거 문구가 평문으�
 
 로컬 **변경 분석 → Artix 전압**에서 2.2 V와 공차 0%로 재검증한 후 **PDF 정격 대조**를 엽니다. [Winbond 원본](https://www.mouser.com/datasheet/2/949/w25q32jw_spi_revf_09042018-1489621.pdf)의 PDF 58쪽(인쇄 57쪽)을 지정합니다. 9.2절의 동작 상한 후보는 1.95 V이며 여유는 −0.25 V입니다. 원문 제목과 행 좌표를 확인하세요. 다른 PDF도 시험할 수 있습니다. 비교 결과는 대체 승인이나 현재 보드 규칙에 자동 반영되지 않습니다.
 
-이 기능은 텍스트가 포함된 한 페이지에서 영어 표 제목과 VCC 행, 열 머리글이 연결되는 형식을 지원합니다. 스캔 이미지, 페이지를 넘는 표, 복수의 동작 범위와 누락된 조건은 검토가 필요합니다. OCR 텍스트는 별도 후보로 남습니다. 주파수 및 각주가 실물에 적용되는지는 검토자가 확인해야 합니다.
+**판독 대조**에서 PDF 텍스트와 Tesseract가 읽은 숫자, 셀 이미지와 좌표를 확인합니다. **로컬 VLM 추가 대조**를 선택하면 같은 이미지를 SmolVLM에 전달합니다. 결과가 다르거나 요청한 판독이 빠지면 전압 여유 계산을 보류합니다. 판독 일치는 숫자 문자열의 일치만 의미합니다. 단위는 원문 표에서 가져옵니다. 셀과 단위가 올바른지 원문에서 확인하세요.
+
+기본 Docker 이미지에는 Tesseract가 포함됩니다. VLM을 사용하려면 아래 실험 환경에서 모델을 준비하고 `BUILDSET_VISION_DIR`을 설정한 터미널에서 로컬 API를 시작하세요. 기본 이미지에서 VLM을 요청하면 해당 판독이 실행 불가로 표시되며 검토 상태가 유지됩니다. 외부 추론 API로 전송하지 않습니다.
+
+이 기능은 텍스트가 포함된 한 페이지에서 영어 표 제목과 VCC 행, 열 머리글이 연결되는 형식을 지원합니다. 스캔 이미지, 페이지를 넘는 표, 복수의 동작 범위와 누락된 조건은 검토가 필요합니다. 전체 페이지 OCR은 별도 후보로 남습니다. VCC 동작 상한을 대조할 때는 표의 MAX 셀 하나를 잘라 OCR과 비교합니다. 주파수 및 각주가 실물에 적용되는지는 검토자가 확인해야 합니다.
 
 로컬 **근거 검색**의 기본 선택은 현재 기판의 RRF와 회로 연결입니다. `R26의 풀업 저항값은 왜 문제가 되는가?`를 검색해 보세요. **검색 순위 확인**을 열면 BM25·SVD의 순위와 RRF 1위, 정확한 ID를 우선한 두 후보를 볼 수 있습니다. 후보만 보는 모드와 전체 사례 Hybrid 검색으로 전환할 수 있습니다. 이 화면의 출처는 원본 설계입니다. 세션에서 변경한 실장 가정이나 수정 BOM의 검증 결과는 설계 검토에서 확인합니다.
 
@@ -47,16 +51,17 @@ curl -fsS http://127.0.0.1:7316/api/health
 
 ## 개발 및 실습
 
-전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [01 표 구조 복원, 02 저항 조건, 04 CAD 연결, 06 BusReach, 07 AltLimit, 08 변경 전파, 09 근거 검색, 10 사건 평가, 11 검토 이력](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API에, `check_limits`는 로컬 전압 검사 API에, `affected_checks`는 기판 개정 비교 API에 연결했습니다. `fuse_ranks`와 `rank_evidence`는 현재 기판의 RRF 검색에 연결했습니다. `score_bundle`과 `audit_split`은 사건 집계와 평가 분할 검사에 사용합니다. 실장 가정 적용과 이력 재실행은 `apply_review`와 `replay_snapshot`을 호출합니다. PDF 정격 대조는 `align_cells`와 `inherit_headers`를 호출합니다. 저항 조건 대조와 풀업 검사는 `parse_quantity`와 `parse_guard`를 사용합니다. 아홉 과제의 열다섯 함수 모두 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
+전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [01 표 구조 복원, 02 저항 조건, 03 판독 대조, 04 CAD 연결, 06 BusReach, 07 AltLimit, 08 변경 전파, 09 근거 검색, 10 사건 평가, 11 검토 이력](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API에, `check_limits`는 로컬 전압 검사 API에, `affected_checks`는 기판 개정 비교 API에 연결했습니다. `fuse_ranks`와 `rank_evidence`는 현재 기판의 RRF 검색에 연결했습니다. `score_bundle`과 `audit_split`은 사건 집계와 평가 분할 검사에 사용합니다. 실장 가정 적용과 이력 재실행은 `apply_review`와 `replay_snapshot`을 호출합니다. PDF 정격 대조는 `align_cells`와 `inherit_headers`를 호출합니다. 저항 조건 대조와 풀업 검사는 `parse_quantity`와 `parse_guard`를 사용합니다. PDF의 VCC 동작 상한 판독은 `reconcile_readings`로 대조합니다. 열 과제의 열여섯 함수 모두 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 export PYTHONPATH=.
-python -m pytest -q tests/test_table.py tests/test_units.py tests/test_identity.py tests/test_paths.py tests/test_limits.py tests/test_impact.py tests/test_retrieval.py tests/test_eval.py tests/test_review.py
+python -m pytest -q tests/test_table.py tests/test_units.py tests/test_reading.py tests/test_identity.py tests/test_paths.py tests/test_limits.py tests/test_impact.py tests/test_retrieval.py tests/test_eval.py tests/test_review.py
 python -m lab.run 01
 python -m lab.run 02
+python -m lab.run 03
 python -m lab.run 04
 python -m lab.run 06
 python -m lab.run 07
@@ -96,13 +101,13 @@ curl -fsS http://127.0.0.1:7316/api/analyze \
  -F bom=@data/what-if.csv -F datasheet=@raw/g3 -F 'binding=<data/binding.json'
 ```
 
-위의 `/api/analyze` 경로는 단일 시트의 명시적 부품 매핑과 영어 데이터시트의 단일 엄격 저항 하한에 한정됩니다. 다른 설계에서는 binding의 프로젝트, 핀 연결을 확인할 소자·커넥터·저항, 레일, 소자명, PDF 페이지를 지정합니다. 바인딩이 모호하면 422를 반환합니다. BOM 값과 설계값을 각각 돌려줍니다. R26은 within, R27은 excluded가 기대값입니다.
+위의 `/api/analyze` 경로는 단일 시트의 명시적 부품 매핑과 영어 데이터시트의 단일 저항 하한(초과 또는 이상)에 한정됩니다. 다른 설계에서는 binding의 프로젝트, 핀 연결을 확인할 소자·커넥터·저항, 레일, 소자명, PDF 페이지를 지정합니다. 바인딩이 모호하면 422를 반환합니다. BOM 값과 설계값을 각각 돌려줍니다. R26은 within, R27은 excluded가 기대값입니다.
 
 각 원본 분석 결과의 `records[].busreach`는 같은 넷에서 확인한 핀 경로 `path`, BOM에 실장으로 명시된 분기 `branches`, 실장 여부가 비어 있는 분기 `unknown_branches`를 구분합니다. 미실장 분기는 반환하지 않습니다. 실장 미상인 경우 저항값 판정은 장착을 가정한 위험입니다. `binding.stop`에 검토 범위 내 추가 전원과 접지 넷을 지정하세요. `rail`과 GND는 기본 제외합니다. 정적 공개판은 기존 브라우저용 규칙을 사용합니다.
 
 |경로|입력 및 결과|
 |---|---|
-|POST /api/documents/pcb, sch, bom, pdf|형식에 맞는 파일 바이트를 요청 본문에 전송합니다. PDF는 page, query, ocr=true로 텍스트·위치·OCR을 확인합니다. `/api/documents/pdf?page=58&supply=2.2&tolerance=0`의 observations.vcc_table은 근거와 상태를 반환합니다. 후보가 확정되고 공급 전압을 지정한 경우 comparison.margins에 V 단위 여유가 포함됩니다.|
+|POST /api/documents/pcb, sch, bom, pdf|형식에 맞는 파일 바이트를 요청 본문에 전송합니다. PDF는 page, query, ocr=true로 텍스트·위치·OCR을 확인합니다. `/api/documents/pdf?page=58&supply=2.2&tolerance=0`의 observations.vcc_table은 근거와 상태를 반환합니다. 공급 전압을 지정하면 MAX 셀 판독을 대조합니다. `vlm=true`로 로컬 모델을 추가합니다. readings.decision이 accept일 때만 comparison.margins에 여유가 포함됩니다.|
 |POST /api/analyze|위의 4개 문서와 검토 범위를 multipart로 전송합니다.|
 |POST /api/reviews/apply|프로젝트, 적용 사양, 근거와 실장 가정을 받아 검토 기록과 판정을 반환합니다. [형식과 실행 예](docs/LABS.md#11-피드백-환류--범위-보존--이벤트-모델)|
 |POST /api/reviews/replay|저장한 record와 대상 variant를 받아 전체 검사를 다시 실행합니다. 사양 불일치, 만료, 원본·규칙 또는 판정 차이는 409로 보류합니다.|
@@ -136,6 +141,8 @@ curl -fsS http://127.0.0.1:7316/api/evaluate -H 'Content-Type: application/json'
 export PYTHONPATH=.
 python -m pip install -r requirements-model.txt
 python scripts/models.py
+export BUILDSET_VISION_DIR="$PWD/raw/models/vision"
+python -m scripts.verify_readings
 python scripts/vision.py
 python scripts/retrieve.py
 node scripts/measure.mjs

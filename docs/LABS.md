@@ -48,7 +48,7 @@
 
 ## 03 OCR·VLM 검증 · 오독 방지 / 문자 정렬
 
-- **입력** [lab/cases/03.json](../lab/cases/03.json) · reconcile_readings · 1.95/195 후보 → 재판독 범위
+- **입력** [lab/cases/03.json](../lab/cases/03.json) · reconcile_readings · 1.95/195 후보 → 검토 상태
 
 - **구현** [lab/reading.py](../lab/reading.py) · 불일치 시 review, 동일하면 accept
 
@@ -60,7 +60,13 @@
 
 - **분석** 재시도 한 번이 줄인 오류와 늘린 비용은 얼마인가
 
-- **통합** `python -m lab.run 03`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+- **통합** `python -m lab.run 03`은 review를 반환합니다. `python -m pytest -q tests/test_reading.py tests/test_reading_api.py`로 문자열과 API 처리 경로를 검사합니다. 실험용 모델을 설정하고 `python -m scripts.verify_readings`로 [실행 기록](../reports/readings.json)을 재현합니다.
+
+입력의 native와 ocr은 필수이며 vlm 키는 선택입니다. 요청을 생략한 경우와 요청했으나 빈 결과를 받은 경우를 구분합니다. `accept`는 앞뒤 공백을 제거한 판독 문자열이 모두 같다는 뜻입니다. 숫자의 동치나 물리적 타당성은 검증하지 않습니다. 실습의 boxes는 각 판독이 어느 셀에서 왔는지 보장하지 않습니다.
+
+로컬 API에서는 표 구조를 확인한 뒤 정상 동작 VCC 행의 MAX 토큰을 찾습니다. 단위를 변환하기 전의 숫자와 좌상단 기준 pt 위치를 유지합니다. `buildset/readings.py`가 토큰 주변에 좌우 7 pt, 상하 5 pt 여백을 두고 3배로 렌더링합니다. PDF 해시와 페이지, 필드, 영역 및 PNG 해시를 하나의 원문 기록으로 반환합니다. OCR과 선택한 VLM에 같은 PNG를 전달합니다. 판독별 독립 근거 수를 가산하지 않습니다.
+
+`POST /api/documents/pdf?page=58&supply=2.2&vlm=true`에 PDF 파일을 본문으로 전송합니다. 응답의 `observations.vcc_table.readings`에서 values, source, preview, errors, decision을 확인합니다. review이면 원시 행과 판독값은 남기고 operating_max_v는 null로 비우며 comparison을 생성하지 않습니다. 원문 표와 적용 조건을 확인한 후 다시 실행하세요. OCR·VLM 결과를 이용해 CAD나 생산 사양을 수정하지 않습니다.
 
 ## 04 CAD 연결 · 잘못된 병합 방지 / KiCad 계층
 

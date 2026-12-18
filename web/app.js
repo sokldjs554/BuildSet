@@ -294,12 +294,30 @@ function openImpact(){
  }
 }
 
+function readingPanel(a){
+ if(!a)return ''
+ const agree=a.decision==='accept'
+ const names={native:'PDF 텍스트',ocr:'OCR',vlm:'로컬 VLM'}
+ const evidence=Object.entries(a.values).map(([k,v])=>{
+  const label=a.errors[k]==='timeout'?'시간 초과':a.errors[k]?'실행 불가':v?.trim()||'판독 없음'
+  return `<div><small>${names[k]}</small><strong>${safe(label)}</strong></div>`
+ }).join('')
+ const box=a.source.box.map(x=>x.toFixed(1)).join(', ')
+ return `<section id=cellReview class="paper ${agree?'':'needsReview'}">
+  <b>VCC · MAX　${agree?'판독 일치':'판독 보류 · 원문 재확인'}</b>
+  <div class=readerValues><img alt="PDF의 VCC MAX 원문 셀" src="data:image/png;base64,${a.preview}">${evidence}</div>
+  <small>원문 1건 · 숫자만 대조 · 표 단위 ${safe(a.source.unit)} · 좌상단 기준 [${box}] pt</small>
+  ${agree?'':`<p>${a.errors.vlm?'로컬 VLM 설치와 설정을 확인하세요.':a.errors.ocr?'OCR 실행 환경을 확인하세요.':'소수점과 부호, 누락된 판독을 확인하세요.'} 전압 여유 계산을 보류했습니다.</p>`}
+ </section>`
+}
+
 function openRatings(){
  const supply=state.supply,tolerance=state.tolerance??0
  showBox('데이터시트 · VCC 정격 대조',`<form class=stack id=ratingsForm>
   <p>현재 전압 ${supply} V ±${shiftDecimal(tolerance,2)}%와 대조합니다. 원본 설계와 기존 판정은 유지됩니다.</p>
   <label>텍스트 PDF · 최대 50 MiB　<input type=file name=pdf required accept=".pdf,application/pdf"></label>
   <label>PDF 페이지　<input name=page type=number min=1 required value="${data.voltage.source.page}"></label>
+  <label class=row><input type=checkbox name=vlm>로컬 VLM 추가 대조 · 모델 설정 필요</label>
   <button class=primary>표와 동작 여유 확인</button></form><div id=ratingEvidence class=stack aria-live=polite></div>`)
  const form=$('#ratingsForm'),dest=$('#ratingEvidence')
  form.oninput=()=>{dest.textContent=''}
@@ -307,18 +325,18 @@ function openRatings(){
   e.preventDefault()
   const file=form.elements.pdf.files[0],page=form.elements.page.value
   if(file.size>50*1024*1024){dest.textContent='50 MiB 이하 PDF만 지원합니다.';return}
-  dest.textContent='표 제목과 열 위치를 대조하고 있습니다.'
+  dest.textContent='표 제목과 열 위치를 확인하고 MAX 셀을 판독하고 있습니다.'
   const fields=[...form.elements]
   fields.forEach(el=>el.disabled=true)
   try{
-   const qs=new URLSearchParams({page,supply,tolerance})
+   const qs=new URLSearchParams({page,supply,tolerance,vlm:form.elements.vlm.checked})
    const resp=await fetch('/api/documents/pdf?'+qs,{method:'POST',body:file})
    if(!resp.ok)throw Error()
    const {digest,observations:o}=await resp.json()
    const v=o.vcc_table
-   const message={missing_guard:'동작 조건 미확인',unbound_row:'행과 표 머리글 연결 불확실',no_anchors:'지원하는 VCC 표를 찾지 못함',no_unique_operating_row:'정상 동작 행을 한 개로 특정할 수 없음'}
+   const message={reading_review:'MAX 셀 판독 불일치 또는 누락',missing_guard:'동작 조건 미확인',unbound_row:'행과 표 머리글 연결 불확실',no_anchors:'지원하는 VCC 표를 찾지 못함',no_unique_operating_row:'정상 동작 행을 한 개로 특정할 수 없음'}
    const summary=v.comparison?`동작 상한 후보 ${v.operating_max_v} V · 동작 여유 ${v.comparison.margins.operating} V`:'판정 보류 · '+message[v.status]
-   dest.innerHTML=`<div class=compact><b>${summary}</b><p>PDF p.${o.page} · SHA-256 ${digest.slice(0,12)} · 주파수 및 주석은 별도 확인</p></div>`+
+   dest.innerHTML=`<div class=compact><b>${summary}</b><p>PDF p.${o.page} · SHA-256 ${digest.slice(0,12)} · 주파수 및 주석은 별도 확인</p></div>`+readingPanel(v.readings)+
     v.rows.map(row=>`<div class="box compact"><b>${safe(row.header)}</b>
     <p>${safe(row.quote)}</p><small>제목 y ${row.header_box[1].toFixed(1)} → 행 y ${row.box[1].toFixed(1)} pt · 좌상단 기준</small></div>`).join('')
   }catch{dest.textContent='PDF 형식과 페이지 번호를 확인하세요.'}

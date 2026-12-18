@@ -117,6 +117,10 @@ def vcc_table(page, height):
         ):
             incomplete = True
             continue
+        # Retain the exact printed token before mV conversion or float formatting.
+        row.update(
+            max_box=tokens[-2], max_text=s.split()[-2], printed_unit=s.split()[-1]
+        )
         rows.append(
             dict(row, header=title, header_box=header, box=box, columns=columns.copy())
         )
