@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 from urllib.parse import urlsplit
 from buildset.api import app
 from unittest.mock import patch
-import shutil, os
+import json, shutil, os
 from pathlib import Path
 
 
@@ -213,6 +213,52 @@ def run():
                 assert "1uF → 10uF" in page.locator("#impactResult").inner_text()
                 screen("upload08")
                 page.keyboard.press("Escape")
+            if tab == "생산 대조":
+                assert page.get_by_text("원천 1건", exact=True).count() == 2
+                button("#other", "BOM·배치 CSV 대조")
+                for key, content in [
+                    ("bom", "Ref,Value,DNP\nR1,2k2,\nR2,10k,DNP\n"),
+                    ("placement", "Ref,Val\nR2,10k\n"),
+                ]:
+                    page.set_input_files(
+                        f"#productionForm [name={key}]",
+                        dict(
+                            name=key + ".csv",
+                            mimeType="text/csv",
+                            buffer=content.encode(),
+                        ),
+                    )
+                    for field, val in dict(
+                        project="testboard",
+                        revision="v1",
+                        variant="base",
+                        origin="export1",
+                    ).items():
+                        page.fill(f"[name={key}_{field}]", val)
+                page.fill("[name=placement_variant]", "full")
+                button("#productionForm", "파일 대조 실행")
+                page.wait_for_selector('#productionError:has-text("보류")')
+                assert page.locator("#productionResult").count() == 0
+                page.fill("[name=placement_variant]", "base")
+                screen("inputs05")
+                button("#productionForm", "파일 대조 실행")
+                page.wait_for_selector('#productionResult:has-text("누락 1 · 초과 1")')
+                text = page.locator("#productionResult").inner_text()
+                for value in (
+                    "선언된 원천 1건",
+                    "BOM 2행",
+                    "배치 누락",
+                    "미실장 부품 배치",
+                    "배치 2행",
+                ):
+                    assert value in text
+                screen("result05")
+                with page.expect_download() as event:
+                    button("#productionResult", "전체 결과 JSON 저장")
+                saved = json.loads(event.value.path().read_text())
+                assert saved["source_count"] == 1 and saved["extra"] == ["R2"]
+                button("#productionResult", "대조 기록 지우기")
+                assert page.locator("#productionResult").count() == 0
             button("#other", "전체 재검증")
             page.wait_for_selector('#match:text("근거 일치")')
         click("[data-nav=review]")

@@ -133,7 +133,13 @@ def run():
         re.search("before (\\w+ \\d+)st (\\d{4})", note).expand(r"\1 \2"), "%B %d %Y"
     ).date()
     change = re.search(r"Increasing (\w+) to ([0-9.]+) ohm", note)
-    values = {k: bom(txt(k)) for k in ["dfullbom", "dfullpos", "dbasebom", "dbasepos"]}
+    pairs = json.loads(Path("data/production.json").read_text())
+    origins = {
+        pair[role]: pair["origin"] for pair in pairs for role in ("bom", "placement")
+    }
+    if len(origins) != 2 * len(pairs):
+        raise ValueError("duplicate production document")
+    values = {k: bom(txt(k)) for k in origins}
     facts = dict(
         sources=manifest,
         root=s["root"],
@@ -173,7 +179,8 @@ def run():
         ],
         variants=[pdfrow(k, n, "R45") for k, n in [("a16bom1", 2), ("a16bom2", 1)]],
         outputs=values,
-        origins={k: "head/" + ("base" if "base" in k else "full") for k in values},
+        origins=origins,
+        production_pairs=pairs,
     )
     Path("web/facts.json").write_text(
         json.dumps(facts, ensure_ascii=False, indent=1) + "\n"

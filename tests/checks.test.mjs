@@ -76,3 +76,15 @@ test('strict and inclusive boundaries invalidate the pull check; ambiguous evide
  rules.push({...rules[0]})
  assert.equal(run().status,'unknown')
 })
+test('missing lineage keeps both artifacts and raises a review task',()=>{
+ const d=structuredClone(data)
+ delete d.origins.dbasepos
+ d.outputs.dbasepos.C22=d.outputs.dbasepos.C1
+ delete d.outputs.dbasepos.C1
+ const report=validate(d,base)
+ const pair=report.results['production/dbasebom']
+ assert.equal(pair.source_count,null)
+ assert.deepEqual(pair.missing,['C1'])
+ assert.deepEqual(pair.extra,['C22'])
+ assert.ok(report.todo.some(item=>item.includes('dbasebom')))
+})

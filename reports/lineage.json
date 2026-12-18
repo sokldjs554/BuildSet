@@ -1,0 +1,95 @@
+{
+  "generator": {
+    "sha256": "5a56d75c1f3cfacbb0a2cd0ca00586125c23fe581972db1b0cc11ae34118f0fa",
+    "lines": [
+      37,
+      58
+    ]
+  },
+  "declared": {
+    "valid": true,
+    "document_count": 4,
+    "source_count": 2,
+    "groups": {
+      "head/base": [
+        "dbasebom",
+        "dbasepos"
+      ],
+      "head/full": [
+        "dfullbom",
+        "dfullpos"
+      ]
+    }
+  },
+  "source_pairs": [
+    {
+      "origin": "head/full",
+      "sha256": {
+        "dfullbom": "184ae039d6276dbabc6a82e5dcf3b1bbf8a66bac676e92678dd5e8243d3d49ab",
+        "dfullpos": "9a4d9741876b1f763fa185f9b8f5ae497ff94d343599c50a34fe8c8e40ca27e1"
+      },
+      "mounted": 67,
+      "placed": 67,
+      "dnp": 0,
+      "issues": [],
+      "source_count": 1
+    },
+    {
+      "origin": "head/base",
+      "sha256": {
+        "dbasebom": "f3890e3240b384ef4c8154473c35164c59596e5d89b585cbc89b626f128e0cd5",
+        "dbasepos": "5f08cce0a6857cda93f7ea9f425c295445523cabd9a51c062486cb3b67ce37fe"
+      },
+      "mounted": 49,
+      "placed": 49,
+      "dnp": 18,
+      "issues": [],
+      "source_count": 1
+    }
+  ],
+  "synthetic": {
+    "missing": {
+      "trials": 116,
+      "count_only_detected": 116,
+      "exact": 116,
+      "source_count_one": 116
+    },
+    "dnp_placed": {
+      "trials": 18,
+      "count_only_detected": 18,
+      "exact": 18,
+      "source_count_one": 18
+    },
+    "balanced_swap": {
+      "trials": 882,
+      "count_only_detected": 0,
+      "exact": 882,
+      "source_count_one": 882
+    }
+  },
+  "synthetic_example": {
+    "origin": "head/base",
+    "removed": "C1",
+    "added": "C22",
+    "expected": 49,
+    "placed": 49,
+    "issues": [
+      {
+        "ref": "C1",
+        "reason": "missing",
+        "bom_line": 6,
+        "placement_line": null,
+        "bom_value": null,
+        "placement_value": null
+      },
+      {
+        "ref": "C22",
+        "reason": "dnp_placed",
+        "bom_line": 28,
+        "placement_line": null,
+        "bom_value": null,
+        "placement_value": null
+      }
+    ]
+  }
+}

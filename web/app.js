@@ -233,10 +233,20 @@ function otherPage(){
    actions=btn('기판 파일 두 개 비교','openImpact()','primary')+' '+actions
   }
  }else{
-  const rows=Object.keys(data.outputs).filter(k=>k.endsWith('bom')).map(k=>{const a=r['production/'+k];return [citation(k,data.origins[k]),a.count+' / '+a.placed,'누락 '+a.missing.length+' · 초과 '+a.extra.length,'원천 '+a.independent]})
-  body=table(['MicroDuck','BOM / 배치','차이','계보'],rows)+table(['ESP32-PoE','원본 행','실장 규칙'],data.variants.map((a,i)=>[citation(a.doc,['WROOM','WROVER'][i],'page='+a.page),a.row,r.options[i]==='excluded'?'NA · 제외':'실장']))+table(['Libelle','설계값','BOM 비교'],data.identity.slice(0,2).map((a,i)=>[citation(a.doc,a.ref,'L'+a.line),a.value,{outside:'다른 보드',match:'일치',disagree:'불일치'}[r.scope[i]]]))
+  const rows=data.production_pairs.map(({bom,placement,origin})=>{
+   const a=r['production/'+bom]
+   const count=server?a.source_count:a.independent
+   const delta=a.issues?.filter(i=>['value','package'].includes(i.reason)).length||0
+   return [safe(origin)+'<br>'+citation(bom,'BOM')+' · '+citation(placement,'배치'),a.count+' / '+a.placed,'누락 '+a.missing.length+' · 초과 '+a.extra.length+(delta?' · 표기 차이 '+delta:''),count==null?'원천 미확인':'원천 '+count+'건']
+  })
+  body=table(['MicroDuck','실장 대상 / 배치','차이','계보'],rows)+table(['ESP32-PoE','원본 행','실장 규칙'],data.variants.map((a,i)=>[citation(a.doc,['WROOM','WROVER'][i],'page='+a.page),a.row,r.options[i]==='excluded'?'NA · 제외':'실장']))+table(['Libelle','설계값','BOM 비교'],data.identity.slice(0,2).map((a,i)=>[citation(a.doc,a.ref,'L'+a.line),a.value,{outside:'다른 보드',match:'일치',disagree:'불일치'}[r.scope[i]]]))
   tasks=['MicroDuck 파생 파일의 독립성 확인','NA 표기는 이 BOM에만 적용','Libelle 보드 범위 분리']
-  links=citation('dexport','생성기')+'　'+citation('flLibelle_BOM','Libelle BOM')
+  links=citation('dexport','공통 실장 조건 · 생성기 37–58행','L37-L58')+'　'+citation('flLibelle_BOM','Libelle BOM')
+  if(server){
+   actions=btn('BOM·배치 CSV 대조','openProduction()','primary')+'<small>원천 수와 파일 간 차이를 별도로 검사합니다.</small>'
+   body+=productionSummary()
+   if(lastProduction?.status==='review')tasks.unshift('별도 CSV 대조 · 미결 항목 확인')
+  }
  }
  put('.project',({power:'Antmicro · Artix DC-SCM',pcb:'bonanzaDisplay',production:'생산 자료'})[changeCase]||'GateMateA1-EVB')
  $('#overall').textContent=changeCase==='variant'?'저항 충돌 '+channel().length:'생산 확인 보류'
@@ -378,4 +388,71 @@ function openResistance(){
   }catch(error){if(seq===version)out.textContent=error.message}
  }
  form.requestSubmit()
+}
+
+let lastProduction=null
+function productionSummary(){
+ const a=lastProduction
+ if(!a)return ''
+ const reasons={missing:'배치 누락',extra:'BOM 외 배치',dnp_placed:'미실장 부품 배치',value:'값 표기 차이',package:'패키지 표기 차이'}
+ const line=x=>x==null?'없음':x+'행'
+ const items=a.issues.slice(0,100).map(i=>`<div class=task><b>${safe(i.ref)}</b><div>${reasons[i.reason]}
+  <br><small>BOM ${line(i.bom_line)} · 배치 ${line(i.placement_line)}</small>
+  ${i.bom_value==null?'':'<p>'+safe(i.bom_value)+' → '+safe(i.placement_value)+'</p>'}</div></div>`).join('')
+ const group=a.source_count==null?'원천 미확인':'선언된 원천 '+a.source_count+'건'
+ return `<div class="compact prodResult" id=productionResult>
+  <div class="spread wrap"><b>별도 CSV 대조 · ${safe([a.scope.project,a.scope.revision,a.scope.variant].join(' / '))}</b>
+   ${pill(a.status==='review'?'검토 필요':'비교 항목 일치',a.status==='review'?'':'ok')}</div>
+  <p>${group} · 실장 대상 ${a.count} · 미실장 ${a.dnp.length} · 배치 ${a.placed}</p>
+  <b>누락 ${a.missing.length} · 초과 ${a.extra.length} · 전체 차이 ${a.issues.length}건</b>
+  <p>값 대조 ${a.coverage.value}곳 · 패키지 대조 ${a.coverage.package}곳</p>
+  <small>원천 ID는 입력한 선언을 사용합니다. 양쪽에 있는 값과 패키지의 문자열을 비교하며 좌표와 회전은 검사하지 않습니다.</small>
+  ${items}
+  <details><summary>파일별 원천과 SHA-256</summary>${['bom','placement'].map(k=>'<p>'+(k==='bom'?'BOM':'배치')+' · '+safe(a.origins[k]||'미확인')+'<br>'+a.sha256[k]+'</p>').join('')}</details>
+  <div class="row wrap">${a.issues.length>100?'<small>처음 100건 표시</small>':''}${btn('전체 결과 JSON 저장','saveProduction()')}${btn('대조 기록 지우기','lastProduction=null;otherPage()','flat')}</div>
+ </div>`
+}
+function saveProduction(){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(lastProduction,null,2)],{type:'application/json'}))
+ const link=document.createElement('a')
+ link.href=url;link.download='BuildSet-production-'+lastProduction.sha256.bom.slice(0,10)+'.json'
+ link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+function openProduction(){
+ const fields=[['project','기판 ID'],['revision','판본'],['variant','조립 사양'],['origin','원천 ID (선택)']]
+ const kinds=[['bom','BOM'],['placement','배치 파일']]
+ const columns=kinds.map(([key,name])=>`<fieldset class=stack><legend>${name}</legend>
+  <input type=file name="${key}" aria-label="${name} CSV" required accept=".csv,text/csv">
+  ${fields.map(([field,title])=>`<label>${title}<input name="${key}_${field}" maxlength=160 ${field==='origin'?'':'required'}></label>`).join('')}
+  </fieldset>`).join('')
+ showBox('생산 자료 · BOM과 배치 대조',`<form id=productionForm class=stack>
+  <p>같은 기판·판본·사양의 CSV 두 개를 선택하세요. 같은 설계 내보내기에서 왔다면 양쪽에 같은 원천 ID를 입력하세요. 모르면 비워 두세요.</p>
+  <div class=prodColumns>${columns}</div>
+  <small>합계 50 MiB 이하 · UTF-8 · Ref 또는 References 열 필수. BOM에서 DNP로 표시한 부품을 제외합니다. 새 결과는 이 탭의 이전 CSV 대조를 교체합니다.</small>
+  <div role=alert id=productionError></div><button class=primary>파일 대조 실행</button>
+ </form>`)
+ const form=$('#productionForm'),error=$('#productionError')
+ form.oninput=()=>{error.textContent=''}
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const binding={},body=new FormData()
+  for(const [key] of kinds){
+   body.set(key,form.elements[key].files[0])
+   binding[key]=Object.fromEntries(fields.map(([f])=>[f,form.elements[key+'_'+f].value.trim()||null]))
+  }
+  body.set('binding',JSON.stringify(binding))
+  const controls=Array.from(form.elements)
+  controls.forEach(c=>c.disabled=true)
+  error.textContent='비교 중…'
+  try{
+   const resp=await fetch('/api/production',{method:'POST',body})
+   if(!resp.ok)throw Error(resp.status===409?'기판·판본·조립 사양이 일치하지 않아 비교를 보류했습니다.':resp.status===413?'파일 크기 합계가 50 MiB를 초과했습니다.':'입력 범위와 CSV 열, 중복 참조, DNP 표기를 확인하세요.')
+   const result=await resp.json()
+   if(!form.isConnected||!modal.open)return
+   lastProduction=result
+   closeBox();otherPage()
+   $('#productionResult').scrollIntoView({block:'nearest'})
+  }catch(exc){error.textContent=exc.message}
+  finally{controls.forEach(c=>c.disabled=false)}
+ }
 }

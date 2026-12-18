@@ -16,7 +16,7 @@ from .documents import candidates, page_region
 from .evidence import Index
 from .fusion import BoardSearch
 from .revisions import compare
-from . import reviews, readings
+from . import reviews, readings, production
 from .resistors import pull_checks, assess
 from .evaluation import Evaluation, evaluate, voltage_summary
 from lab.limits import check_limits
@@ -135,6 +135,7 @@ def execute(request: Run):
             altLimit=margins,
             pulls=pull_checks(facts["scope"], facts["parts"], state.ohms),
             pullSource=facts["scope"]["source"],
+            production=production.pinned(facts),
         )
     )
     # The scoped pair is constant for the lifetime of this facts snapshot.
@@ -206,6 +207,33 @@ def replay_assumption(replay: Replay):
     if replayed["record"] != saved.model_dump(mode="json"):
         raise HTTPException(409, "verdict_mismatch")
     return replayed
+
+
+@app.post("/api/lineage")
+def lineage(request: production.Lineage):
+    return production.summarize(request.origins, request.edges)
+
+
+@app.post("/api/production")
+def compare_production(bom: UploadFile, placement: UploadFile, binding: str = Form()):
+    import csv
+
+    if (
+        sum(f.size if f.size is not None else MAX_BYTES for f in (bom, placement))
+        > MAX_BYTES
+    ):
+        raise HTTPException(413, "50 MiB total")
+    try:
+        meta = production.Binding.model_validate_json(binding)
+        return production.compare_files(
+            meta, dict(bom=bom.file.read(), placement=placement.file.read())
+        )
+    except production.ScopeMismatch:
+        raise HTTPException(409, "scope_mismatch")
+    except (ValueError, csv.Error):
+        raise HTTPException(
+            422, "check scope, CSV columns, reference uniqueness and DNP flags"
+        )
 
 
 @app.post("/api/evaluate")

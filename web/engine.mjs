@@ -8,7 +8,7 @@ export function resistance(value) {
 }
 const names=Object.keys
 const diff=(a,b)=>[...new Set([...names(a),...names(b)])].filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k]))
-export function validate(data,state,cache=new Map(),altLimit,pullChecks){
+export function validate(data,state,cache=new Map(),altLimit,pullChecks,production){
  if(state.tolerance && !altLimit)throw Error('공차 검증에는 로컬 API가 필요합니다.')
  const {parts,scope:s,voltage:v,shipping,revision,identity,variants,outputs}=data
  const ran=[],results={},live=new Set()
@@ -60,20 +60,29 @@ export function validate(data,state,cache=new Map(),altLimit,pullChecks){
  })
  check('scope',identity,()=>identity.slice(0,-1).map(x=>x.doc===identity.at(-1).board?(x.value===identity.at(-1).value?'match':'disagree'):'outside'))
  check('options',variants,()=>variants.map(x=>/\bNA\(/.test(x.row)?'excluded':'fitted'))
- for(const k of names(outputs).filter(k=>k.endsWith('bom'))){
-  const pos=k.slice(0,-3)+'pos'
+ for(const {bom:k,placement:pos} of data.production_pairs){
+  if(production){
+   check('production/'+k,production[k],()=>production[k])
+   continue
+  }
   const rows=outputs[k],xy=outputs[pos]
   check('production/'+k,[rows,xy,data.origins],()=>{
    const mounted=names(rows).filter(ref=>rows[ref].dnp!=='DNP')
    const missing=mounted.filter(ref=>!Object.hasOwn(xy,ref))
    const extra=names(xy).filter(ref=>!mounted.includes(ref))
-   return {count:mounted.length,placed:names(xy).length,missing,extra,independent:new Set([data.origins[pos],data.origins[k]]).size}
+   const ids=[data.origins[pos],data.origins[k]]
+   const source_count=ids.every(x=>typeof x==='string'&&x.trim()&&!Object.hasOwn(outputs,x))?new Set(ids).size:null
+   return {count:mounted.length,placed:names(xy).length,missing,extra,source_count,independent:source_count,status:missing.length||extra.length||source_count===null?'review':'match'}
   })
  }
  for (const k of cache.keys()) if(!live.has(k)) cache.delete(k)
  const pulls=s.pulls.map(r=>results['pull/'+r])
  const conflicts=pulls.filter(p=>p.status==='conflict').map(r=>r.ref)
  const todo=pulls.map(r=>r.ref+' · '+({unknown:'실장 기록 확인',off:'미실장 지시 확인',on:'실장값 확인'})[r.fitted])
+ for(const {bom:k} of data.production_pairs){
+  const item=results['production/'+k]
+  if(item.status==='review'||item.missing.length||item.extra.length)todo.push(k+' · 생산 자료와 원천 확인')
+ }
  if(pulls.some(p=>p.fitted==='off'))todo.push('BOM · 실장 좌표 재발행 확인')
  if(pulls.some(p=>p.status==='unknown'))todo.push('신호 경로와 값 확인')
  if(results.mode.status!=='excluded')todo.push(state.drive==='unknown'?'구동 방식 확인':'오픈드레인 적합성 검토')

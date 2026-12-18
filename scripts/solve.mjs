@@ -1,7 +1,7 @@
 import {validate} from '../web/engine.mjs'
 import {readFileSync} from 'node:fs'
 const data=JSON.parse(readFileSync(new URL('../web/facts.json',import.meta.url)))
-const {state,prior,custom,altLimit,pulls,pullSource}=JSON.parse(readFileSync(0,'utf8'))
+const {state,prior,custom,altLimit,pulls,pullSource,production}=JSON.parse(readFileSync(0,'utf8'))
 if(custom){
  const {parts,scope,bom}=custom
  const {results}=validate({...data,parts,scope},state,new Map(),undefined,pulls)
@@ -17,6 +17,6 @@ if(custom){
  const cache=new Map(prior||[])
  // Evaluate and cite the same source snapshot used by the Python comparator.
  const active=pullSource?{...data,scope:{...data.scope,source:pullSource}}:data
- const result=validate(active,state,cache,altLimit,pulls)
+ const result=validate(active,state,cache,altLimit,pulls,production)
  process.stdout.write(JSON.stringify({result,memo:[...cache]}))
 }

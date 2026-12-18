@@ -1,8 +1,8 @@
 # BuildSet 실습
 
-먼저 04 → 06 → 07 → 08 순서로 진행하세요. 저장소 루트에서 Python 3.12 가상환경을 활성화하고 `python -m pip install -r requirements-dev.txt`를 실행합니다. 각 입력은 `web/facts.json`의 추출물과 명시적인 시험 조건입니다. 원문은 `data/sources.json`에서 찾습니다.
+11개 과제의 제출 함수를 통합했습니다. 저장소 루트에서 Python 3.12 가상환경을 활성화하고 `python -m pip install -r requirements-dev.txt`를 실행합니다. 각 입력은 `web/facts.json`의 추출물과 명시적인 시험 조건입니다. 원문은 `data/sources.json`에서 찾습니다.
 
-각 함수는 해당 JSON 전체를 인수 하나로 받으며 원본을 변경하면 안 됩니다. 구현 전 아래 명령으로 실패를 재현하세요. 기본 CI에서는 미구현 과제를 분리합니다. 먼저 본인 테스트를 추가하고 수동 정답과 오답 기록을 남기세요. 검증이 끝난 테스트에 `@pytest.mark.lab_ready`를 붙이면 기본 회귀 검사에도 포함됩니다.
+각 함수는 해당 JSON 전체를 인수 하나로 받으며 원본을 변경하면 안 됩니다. 모든 과제 테스트는 기본 회귀 검사에 포함됩니다. `python -m pytest -q -m lab_ready`로 실습 계약만 실행할 수 있습니다.
 
 ## 01 표 구조 복원 · 단위 상속 / 좌표·행렬
 
@@ -102,7 +102,13 @@
 
 - **분석** 동일 원천에서 발견한 불일치를 왜 무시하면 안 되는가
 
-- **통합** `python -m lab.run 05`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+- **통합** `python -m lab.run 05`로 선언된 관계가 유효하고 원천이 2개인지 확인합니다. `python -m pytest -q tests/test_graph.py tests/test_production.py`는 함수와 API를 검증합니다. 원본을 준비한 뒤 `python -m scripts.verify_lineage`로 [실험 결과](../reports/lineage.json)를 재생성합니다.
+
+`origins`는 문서 ID에서 바로 위 원천 ID로 향하는 선언입니다. `edges`에는 일부 관계만 명시해도 되며 선언에 없는 관계는 거부합니다. 제출 함수는 모든 연결 성분에서 진입 차수가 0인 노드를 순차적으로 제거합니다. 순환, 자기 참조, 정의되지 않은 ID나 방향 충돌은 무효입니다. 비어 있는 유효한 그래프의 원천 수는 0이고 무효인 경우 null입니다. A → B → C이면 직접 원천은 B와 C 두 개입니다. 최상위 조상 수 또는 통계적 독립성은 계산하지 않습니다.
+
+[생산 파일 매핑](../data/production.json)은 BOM과 배치 파일을 사양별로 명시합니다. MicroDuck의 두 사양은 공통 생성 스크립트를 공유합니다. head/base와 head/full은 각각의 내보내기 범위입니다. 원천 수가 달라져도 두 문서의 비교를 수행합니다.
+
+CSV는 Ref 또는 References와 같은 참조 열을 사용합니다. DNP 열에서 DNP로 표시한 부품은 미실장이고 NO, 빈칸 또는 열 생략은 실장 대상으로 가정합니다. 상태가 불명확하면 실장 지시를 확인한 뒤 입력하세요. 부품 참조의 중복을 거부하며 대소문자를 구분합니다. 값(Value 또는 Val)과 패키지(Footprint 또는 Package)는 양쪽에 명시된 문자열을 앞뒤 공백 제거 후 대조합니다. 표기가 다른 동등 부품, 미기재 필드, 좌표와 회전은 별도 검토가 필요합니다. `coverage`는 필드별 실제 비교 수입니다. `source_count`를 원천 수로 사용합니다. 기존 필드 `independent`는 호환용으로 같은 값을 반환합니다.
 
 ## 06 BusReach · PCB 경로 / BFS·회로
 

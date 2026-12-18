@@ -1,0 +1,12 @@
+[
+  {
+    "bom": "dfullbom",
+    "placement": "dfullpos",
+    "origin": "head/full"
+  },
+  {
+    "bom": "dbasebom",
+    "placement": "dbasepos",
+    "origin": "head/base"
+  }
+]

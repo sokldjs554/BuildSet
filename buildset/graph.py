@@ -1,5 +1,7 @@
 """Serializable inspection graph. Identity decisions are inputs, not global ref joins."""
 
+from .production import summarize
+
 
 def materialize(facts):
     nodes = {}
@@ -60,8 +62,11 @@ def materialize(facts):
                 page=src["page"],
                 boxes=src["boxes"],
             )
-    for key, origin in facts["origins"].items():
-        edge(docs[key], "derived_from", node("Export", "microduck", origin))
+    lineage = summarize(facts["origins"])
+    for origin, members in lineage["groups"].items():
+        target = docs.get(origin) or node("Export", "production", origin, name=origin)
+        for key in members:
+            edge(docs[key], "derived_from", target)
     edge(docs["gfixpcb"], "supersedes", docs["gg2pcb"])
     edge(
         docs["gateAtxt"],
@@ -69,4 +74,4 @@ def materialize(facts):
         docs["gateAkicad_pcb"],
         shipped_before=facts["shipping"]["before"],
     )
-    return dict(nodes=list(nodes.values()), edges=edges)
+    return dict(nodes=list(nodes.values()), edges=edges, lineage=lineage)

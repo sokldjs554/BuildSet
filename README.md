@@ -26,6 +26,17 @@ JSON에는 해당 요청의 입력과 결과 상태, 근거 문구가 평문으�
 
 로컬 변경 분석의 **Artix 전압**에서 공차를 백분율로 입력합니다. 1.8 V에 ±5%를 적용하면 최악의 동작 여유는 +0.010 V이고 ±6%로 바꾸면 −0.008 V입니다. `POST /api/check`에서는 `{"state":{"supply":1.8,"tolerance":0.05}}`처럼 상대 비율을 사용합니다. 로컬 API의 Artix 입력 범위는 0~30 V와 0~100%이며 공차 생략 시 0%로 가정합니다. 공개판은 명목 전압만 검사합니다. 주파수 조건, 과도 전압과 개별 보드 실측은 별도 확인해야 합니다.
 
+로컬 **변경 분석 → 생산 대조 → BOM·배치 CSV 대조**에서 두 파일의 기판 ID, 판본, 조립 사양을 각각 입력합니다. 한 항목이라도 다르면 비교를 중지합니다. 두 파일이 같은 내보내기에서 왔다면 동일한 원천 ID를 사용합니다. 원천을 모르면 비워 두세요. 이때도 파일 차이는 확인하며 원천 수는 미확인으로 남습니다. 최근 대조 결과는 탭에서만 유지되며 전체 JSON을 내려받을 수 있습니다. 입력한 사양과 원천 ID의 진위는 사용자가 확인해야 합니다.
+
+[시험용 CSV](data/production-demo)를 사용하려면 두 파일 모두 기판 `testboard`, 판본 `v1`, 사양 `base`, 원천 `export1`을 입력하세요. 총수량은 1개씩이지만 배치 파일에서 R1이 빠지고 미실장 R2가 들어 있어 두 건의 차이가 표시됩니다. 이 예시는 합성 자료입니다. 다음 명령으로 같은 비교를 실행할 수 있습니다.
+
+```sh
+curl -fsS http://127.0.0.1:7316/api/production \
+  -F 'bom=@data/production-demo/bom.csv' \
+  -F 'placement=@data/production-demo/placement.csv' \
+  -F 'binding=<data/production-demo/binding.json'
+```
+
 로컬 **변경 분석 → C26 기판 개정 → 기판 파일 두 개 비교**에서 같은 설계의 KiCad PCB 판본 두 개를 선택합니다. 변경된 필드의 전후 값과 원문 행, 재계산·재사용·폐기한 검사를 표시합니다. 전체 실행과의 대조도 포함합니다. 이 기능은 BOM·실장·스텐실·전기 검사의 입력을 비교합니다. 실제 제조 파일 재발행이나 부품 적합성은 별도 확인해야 합니다.
 
 로컬 **변경 분석 → Artix 전압**에서 2.2 V와 공차 0%로 재검증한 후 **PDF 정격 대조**를 엽니다. [Winbond 원본](https://www.mouser.com/datasheet/2/949/w25q32jw_spi_revf_09042018-1489621.pdf)의 PDF 58쪽(인쇄 57쪽)을 지정합니다. 9.2절의 동작 상한 후보는 1.95 V이며 여유는 −0.25 V입니다. 원문 제목과 행 좌표를 확인하세요. 다른 PDF도 시험할 수 있습니다. 비교 결과는 대체 승인이나 현재 보드 규칙에 자동 반영되지 않습니다.
@@ -51,18 +62,19 @@ curl -fsS http://127.0.0.1:7316/api/health
 
 ## 개발 및 실습
 
-전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [01 표 구조 복원, 02 저항 조건, 03 판독 대조, 04 CAD 연결, 06 BusReach, 07 AltLimit, 08 변경 전파, 09 근거 검색, 10 사건 평가, 11 검토 이력](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API에, `check_limits`는 로컬 전압 검사 API에, `affected_checks`는 기판 개정 비교 API에 연결했습니다. `fuse_ranks`와 `rank_evidence`는 현재 기판의 RRF 검색에 연결했습니다. `score_bundle`과 `audit_split`은 사건 집계와 평가 분할 검사에 사용합니다. 실장 가정 적용과 이력 재실행은 `apply_review`와 `replay_snapshot`을 호출합니다. PDF 정격 대조는 `align_cells`와 `inherit_headers`를 호출합니다. 저항 조건 대조와 풀업 검사는 `parse_quantity`와 `parse_guard`를 사용합니다. PDF의 VCC 동작 상한 판독은 `reconcile_readings`로 대조합니다. 열 과제의 열여섯 함수 모두 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
+전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [01 표 구조 복원, 02 저항 조건, 03 판독 대조, 04 CAD 연결, 05 문서 계보, 06 BusReach, 07 AltLimit, 08 변경 전파, 09 근거 검색, 10 사건 평가, 11 검토 이력](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API에, `check_limits`는 로컬 전압 검사 API에, `affected_checks`는 기판 개정 비교 API에 연결했습니다. `fuse_ranks`와 `rank_evidence`는 현재 기판의 RRF 검색에 연결했습니다. `score_bundle`과 `audit_split`은 사건 집계와 평가 분할 검사에 사용합니다. 실장 가정 적용과 이력 재실행은 `apply_review`와 `replay_snapshot`을 호출합니다. PDF 정격 대조는 `align_cells`와 `inherit_headers`를 호출합니다. 저항 조건 대조와 풀업 검사는 `parse_quantity`와 `parse_guard`를 사용합니다. PDF의 VCC 동작 상한 판독은 `reconcile_readings`로 대조합니다. 문서 계보와 생산 대조는 `validate_edges`, `group_lineage`를 사용합니다. 11개 과제의 18개 함수를 모두 기본 회귀 검사에서 실행합니다. 기존 명령의 `--lab` 옵션도 지원합니다.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 export PYTHONPATH=.
-python -m pytest -q tests/test_table.py tests/test_units.py tests/test_reading.py tests/test_identity.py tests/test_paths.py tests/test_limits.py tests/test_impact.py tests/test_retrieval.py tests/test_eval.py tests/test_review.py
+python -m pytest -q tests/test_table.py tests/test_units.py tests/test_reading.py tests/test_identity.py tests/test_graph.py tests/test_paths.py tests/test_limits.py tests/test_impact.py tests/test_retrieval.py tests/test_eval.py tests/test_review.py
 python -m lab.run 01
 python -m lab.run 02
 python -m lab.run 03
 python -m lab.run 04
+python -m lab.run 05
 python -m lab.run 06
 python -m lab.run 07
 python -m lab.run 08
@@ -114,6 +126,8 @@ curl -fsS http://127.0.0.1:7316/api/analyze \
 |POST /api/resistance|`{"quote":"higher than 50kΩ","notation":"0.05 MΩ"}`의 meets는 false입니다. true는 충족, null은 판정 보류입니다. reusable은 Ω 수치로 저장할 때 정밀도를 보존할 수 있는지 표시합니다.|
 |POST /api/check|state와 선택 항목 before를 JSON으로 보냅니다. voltage_event에 해당 전압 충돌 사건 수와 영향 위치, 미확인 위치가 반환됩니다.|
 |POST /api/evaluate|학습·평가 분할을 검사하고 사건별·위치별 정밀도, 재현율, F1을 반환합니다. 아래 예시를 참고하세요.|
+|POST /api/lineage|origins와 edges를 JSON으로 보냅니다. 유효성, 직접 원천 수 및 그룹별 문서 목록을 반환합니다. [실습 입력](lab/cases/05.json)|
+|POST /api/production|UTF-8 CSV 두 개와 binding을 multipart로 전송합니다. 원천 수와 참조번호별 차이, 각 파일의 SHA-256을 반환합니다. 사양 불일치는 409, 입력 형식 오류는 422입니다.|
 |GET /api/graph|범위별 식별자, 패드, 넷, 원천, 이력과 조건을 조회합니다.|
 |GET /api/search?q=R26|BM25, 저차원 SVD 또는 hybrid 검색과 선택적 1단계 그래프 확장 및 추출형 답변입니다.|
 |GET /api/search?q=R26&method=rrf|현재 기판에서 RRF 검색을 수행합니다. graph=false로 연결 검토 전의 후보를 확인합니다. scope는 현재 프로젝트명 또는 Rev A를 받습니다. 다른 판본은 근거 부족으로 반환합니다.|
