@@ -1,4 +1,4 @@
-let fixture,data,engine,state,last,result,initial,server=false,cache=new Map()
+let portable,fixture,data,engine,state,last,result,initial,server=false,cache=new Map()
 const statusText={conflict:'조건 충돌',excluded:'검사 제외',within:'범위 내',unknown:'미확인'}
 const channel=()=>result.conflicts
 const pending=()=>result.todo
@@ -28,10 +28,10 @@ function sourceScreen(){
  <div class="split compact"><div class=paper><label>OLIMEX　 /　 REV A</label><h3>${sel} · ${b.value}</h3>
  ${info('표기 → 인스턴스',s.ref+' → '+sel)}${info('심볼 UUID',s.uuid.slice(0,12)+'…')}
  ${info('신호',detail?.net||parts[sel].net)}${detail?info('핀','U5.'+detail.driver.pin+' ↔ UEXT1.'+detail.connector.pin):''}
- <p>${sourceRef(sel,true)}　${sourceRef()}</p></div><div class=paper>${sel===data.scope.filter?`<label>OLIMEX / 생산 공지</label><h3>${data.shipping.before} 이전 출하분</h3><p>수정값 ${fmt(data.shipping.fix)}</p>${src('gateAtxt','공지 원문')}`:`<label>TI　/　SCES643L　·　P.17</label><h3>TXB0108 · §7.3.5</h3><p class=quote><mark>${quote}</mark></p><p>${reading()[1]} · ${reading()[2]}</p><p>${reading()[5]}</p>${src('g3','제조사 PDF · 17쪽','page=17')} ${server&&r?btn('저항 조건 대조','openResistance()'):''}`}</div></div>`
+ <p>${sourceRef(sel,true)}　${sourceRef()}</p></div><div class=paper>${sel===data.scope.filter?`<label>OLIMEX / 생산 공지</label><h3>${data.shipping.before} 이전 출하분</h3><p>수정값 ${fmt(data.shipping.fix)}</p>${src('gateAtxt','공지 원문')}`:`<label>TI　/　SCES643L　·　P.17</label><h3>TXB0108 · §7.3.5</h3><p class=quote><mark>${quote}</mark></p><p>${reading()[1]} · ${reading()[2]}</p><p>${reading()[5]}</p>${src('g3','제조사 PDF · 17쪽','page=17')} ${r?btn('저항 조건 대조','openResistance()'):''}`}</div></div>`
 }
 async function compute(s,before){
- if(!server)return engine.validate(data,s,before===null?new Map():cache)
+ if(!server)return portable.evaluate(data,s,before===null?new Map():cache)
  const resp=await fetch('/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({state:s,before})})
  if(!resp.ok)throw Error('검증 요청 실패 · 입력값 확인')
  return resp.json()
@@ -76,7 +76,7 @@ function shiftDecimal(value,places){
 }
 function applyPower(form){
  const supply=form.elements.volts.valueAsNumber
- const tolerance=server?shiftDecimal(form.elements.percent.valueAsNumber,-2):0
+ const tolerance=shiftDecimal(form.elements.percent.valueAsNumber,-2)
  return applyState({...state,supply,tolerance},'전압 변경 · '+supply+' V ±'+shiftDecimal(tolerance,2)+'%')
 }
 async function applyState(s,reason='검토 조건 변경',action=null){
@@ -208,7 +208,7 @@ function otherPage(){
   const summary=event?`전압 충돌 사건 ${event.events}건 · 영향 ${event.conflicts.length}/${event.sites}곳${event.unknown.length?' · 미확인 '+event.unknown.length+'곳':''}`:'충돌 '+rows.filter(x=>x.status==='conflict').length+'개 위치'
   tasks=[summary,'동작 주파수와 정격 적용 조건 확인','발주 BOM과 실장값 확인','I/O 뱅크와 과도 전압 별도 확인']
   actions=`<form class="row wrap" onsubmit="event.preventDefault();applyPower(this)"><label>VCC <input aria-label="VCC" required name=volts step=any type=number min=0 max=30 value="${state.supply}"> V</label>
-   ${server?`<label>공차 ± <input aria-label="공차 %" required name=percent step=any type=number min=0 max=100 value="${shiftDecimal(state.tolerance??0,2)}"> %</label>`:''}
+   <label>공차 ± <input aria-label="공차 %" required name=percent step=any type=number min=0 max=100 value="${shiftDecimal(state.tolerance??0,2)}"> %</label>
    <button class=primary>전압 재검증</button></form>`
   if(server)actions+=btn('PDF 정격 대조','openRatings()')
   links=[citation('z1','Winbond p.58','page=58'),citation('z7','전원 주석','L'+v.annotation),citation('z7','출력 라벨','L'+v.label),citation('z8','변경 패치')].join('　')
@@ -235,14 +235,14 @@ function otherPage(){
  }else{
   const rows=data.production_pairs.map(({bom,placement,origin})=>{
    const a=r['production/'+bom]
-   const count=server?a.source_count:a.independent
+   const count=a.source_count
    const delta=a.issues?.filter(i=>['value','package'].includes(i.reason)).length||0
    return [safe(origin)+'<br>'+citation(bom,'BOM')+' · '+citation(placement,'배치'),a.count+' / '+a.placed,'누락 '+a.missing.length+' · 초과 '+a.extra.length+(delta?' · 표기 차이 '+delta:''),count==null?'원천 미확인':'원천 '+count+'건']
   })
   body=table(['MicroDuck','실장 대상 / 배치','차이','계보'],rows)+table(['ESP32-PoE','원본 행','실장 규칙'],data.variants.map((a,i)=>[citation(a.doc,['WROOM','WROVER'][i],'page='+a.page),a.row,r.options[i]==='excluded'?'NA · 제외':'실장']))+table(['Libelle','설계값','BOM 비교'],data.identity.slice(0,2).map((a,i)=>[citation(a.doc,a.ref,'L'+a.line),a.value,{outside:'다른 보드',match:'일치',disagree:'불일치'}[r.scope[i]]]))
   tasks=['MicroDuck 파생 파일의 독립성 확인','NA 표기는 이 BOM에만 적용','Libelle 보드 범위 분리']
   links=citation('dexport','공통 실장 조건 · 생성기 37–58행','L37-L58')+'　'+citation('flLibelle_BOM','Libelle BOM')
-  if(server){
+  {
    actions=btn('BOM·배치 CSV 대조','openProduction()','primary')+'<small>원천 수와 파일 간 차이를 별도로 검사합니다.</small>'
    body+=productionSummary()
    if(lastProduction?.status==='review')tasks.unshift('별도 CSV 대조 · 미결 항목 확인')
@@ -355,6 +355,7 @@ function openRatings(){
 }
 
 async function compareResistance(quote,notation){
+ if(!server)return portable.assess(quote,notation)
  const response=await fetch('/api/resistance',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({quote,notation})})
  if(!response.ok)throw Error('저항 입력 길이와 연결 상태를 확인하세요.')
  return response.json()
@@ -427,11 +428,24 @@ function openProduction(){
   </fieldset>`).join('')
  showBox('생산 자료 · BOM과 배치 대조',`<form id=productionForm class=stack>
   <p>같은 기판·판본·사양의 CSV 두 개를 선택하세요. 같은 설계 내보내기에서 왔다면 양쪽에 같은 원천 ID를 입력하세요. 모르면 비워 두세요.</p>
+  <div class="row wrap"><button type=button id=examplePair>연습용 CSV 채우기</button><small>MicroDuck에서 배치 수를 유지한 채 한 부품을 미실장 부품으로 바꾼 예제입니다. 원본은 유지됩니다.</small></div>
   <div class=prodColumns>${columns}</div>
-  <small>합계 50 MiB 이하 · UTF-8 · Ref 또는 References 열 필수. BOM에서 DNP로 표시한 부품을 제외합니다. 새 결과는 이 탭의 이전 CSV 대조를 교체합니다.</small>
+  <small>합계 ${server?'50 MiB 이하':'2 MiB 이하 · 파일당 20,000개 부품까지 · 브라우저에서만 처리'} · UTF-8 · Ref 또는 References 열 필수. BOM에서 DNP로 표시한 부품을 제외합니다. 새 결과는 이 탭의 이전 CSV 대조를 교체합니다.</small>
   <div role=alert id=productionError></div><button class=primary>파일 대조 실행</button>
  </form>`)
  const form=$('#productionForm'),error=$('#productionError')
+ $('#examplePair').onclick=async()=>{
+  const {trainingPair}=await import('./production.mjs')
+  const example=trainingPair(data)
+  for(const [key] of kinds){
+   const dt=new DataTransfer()
+   dt.items.add(new File([example[key]],'training-'+key+'.csv',{type:'text/csv'}))
+   form.elements[key].files=dt.files
+   const values={project:'MicroDuck · 합성 실습',revision:'예제',variant:example.origin,origin:example.origin}
+   for(const [field] of fields)form.elements[key+'_'+field].value=values[field]
+  }
+  error.textContent=''
+ }
  form.oninput=()=>{error.textContent=''}
  form.onsubmit=async e=>{
   e.preventDefault()
@@ -445,9 +459,12 @@ function openProduction(){
   controls.forEach(c=>c.disabled=true)
   error.textContent='비교 중…'
   try{
-   const resp=await fetch('/api/production',{method:'POST',body})
-   if(!resp.ok)throw Error(resp.status===409?'기판·판본·조립 사양이 일치하지 않아 비교를 보류했습니다.':resp.status===413?'파일 크기 합계가 50 MiB를 초과했습니다.':'입력 범위와 CSV 열, 중복 참조, DNP 표기를 확인하세요.')
-   const result=await resp.json()
+   let result
+   if(server){
+    const resp=await fetch('/api/production',{method:'POST',body})
+    if(!resp.ok)throw Error(resp.status===409?'기판·판본·조립 사양이 일치하지 않아 비교를 보류했습니다.':resp.status===413?'파일 크기 합계가 50 MiB를 초과했습니다.':'입력 범위와 CSV 열, 중복 참조, DNP 표기를 확인하세요.')
+    result=await resp.json()
+   }else result=await portable.compareFiles(binding,body)
    if(!form.isConnected||!modal.open)return
    lastProduction=result
    closeBox();otherPage()

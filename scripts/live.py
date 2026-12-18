@@ -16,4 +16,15 @@ for p in sorted(Path("web").glob("*")):
             hashlib.sha256(b).hexdigest(),
             flush=True,
         )
-        assert b == p.read_bytes(), p
+        if b != p.read_bytes():
+            raise SystemExit(f"Content mismatch for {p}")
+
+# The host has its own source repository. Bind its release back to the app SHA.
+import json
+import subprocess
+with urllib.request.urlopen(base + "/version.json", timeout=30) as r:
+    deployed = json.load(r)["commit"]
+expected = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+if deployed != expected:
+    raise SystemExit(f"Deployment {deployed} differs from {expected}")
+print("BuildSet", deployed)

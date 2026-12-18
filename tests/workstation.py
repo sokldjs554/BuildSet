@@ -9,7 +9,7 @@ import json, shutil, os
 from pathlib import Path
 
 
-def run():
+def run(public=False):
     with TestClient(app) as client, sync_playwright() as playwright:
         browser = playwright.chromium.launch(
             executable_path=shutil.which("chromium"), args=["--no-sandbox"]
@@ -21,12 +21,22 @@ def run():
             "pageerror", lambda exc: (errors.append(str(exc)), print(exc, flush=True))
         )
 
+        requests = []
+
         def call(route):
             req = route.request
             u = urlsplit(req.url)
             if u.hostname != "testserver":
                 route.abort()
                 return
+            if public:
+                requests.append((req.method,u.path))
+                if u.path == "/":
+                    route.fulfill(path="web/index.html", content_type="text/html")
+                    return
+                if req.method != "GET" or u.path.startswith("/api/"):
+                    route.abort()
+                    return
             res = client.request(
                 req.method,
                 u.path + "?" + u.query,
@@ -40,7 +50,7 @@ def run():
             )
 
         page.route("**/*", call)
-        page.goto("http://testserver/")
+        page.goto("https://testserver/")
         page.wait_for_function("loaded===true")
 
         def click(s):
@@ -50,7 +60,7 @@ def run():
             page.locator(s + " button").filter(has_text=text).first.click()
 
         def screen(n):
-            if os.getenv("CAPTURE"):
+            if not public and os.getenv("CAPTURE"):
                 page.screenshot(path=os.environ["CAPTURE"] + "/" + n + ".png")
 
         screen("home")
@@ -84,9 +94,10 @@ def run():
         page.keyboard.press("Escape")
         button("#tools", "조건 검토")
         page.select_option("[name=mR27]", "off")
-        page.fill("#edit [name=variant]", "Pilot-A")
-        page.fill("#edit [name=evidence]", "REQ-27 · 검토용 <가정>")
-        screen("assumption")
+        if not public:
+            page.fill("#edit [name=variant]", "Pilot-A")
+            page.fill("#edit [name=evidence]", "REQ-27 · 검토용 <가정>")
+            screen("assumption")
         button("#edit", "적용")
         page.wait_for_function("revision===1")
         assert page.evaluate("channel()") == ["R26"]
@@ -116,55 +127,56 @@ def run():
                 assert "정상 동작 범위 이탈" in page.locator("#other").inner_text()
                 assert page.get_by_text("-0.25 V", exact=True).count() == 4
                 assert page.get_by_text("0.3 V", exact=True).count() == 4
-                button("#other", "PDF 정격 대조")
-                pdf = Path(os.environ.get("RAW", "raw")) / "z1"
-                if pdf.exists():
-                    page.set_input_files(
-                        "#ratingsForm [name=pdf]",
-                        dict(
-                            name="voltage.pdf",
-                            mimeType="application/pdf",
-                            buffer=pdf.read_bytes(),
-                        ),
-                    )
-                    button("#ratingsForm", "표와 동작 여유 확인")
-                    page.wait_for_selector(
-                        '#ratingEvidence:has-text("동작 상한 후보 1.95 V · 동작 여유 -0.25 V")'
-                    )
-                    assert (
-                        "9.1 Absolute Maximum"
-                        in page.locator("#ratingEvidence").inner_text()
-                    )
-                    assert (
-                        "9.2 Operating Ranges"
-                        in page.locator("#ratingEvidence").inner_text()
-                    )
-                    page.wait_for_selector('#cellReview:has-text("판독 일치")')
-                    assert page.locator("#cellReview img").evaluate(
-                        "el=>el.naturalWidth > 0"
-                    )
-                    screen("table01")
-                    # Controlled decimal-point loss. No change to the real PDF.
-                    with (
-                        patch("buildset.readings.read_ocr", return_value="195"),
-                        patch("buildset.readings.read_vlm", return_value="1.95"),
-                    ):
-                        page.check("#ratingsForm [name=vlm]")
-                        button("#ratingsForm", "표와 동작 여유 확인")
-                        page.wait_for_selector('#cellReview:has-text("판독 보류")')
-                        assert page.locator(
-                            "#cellReview strong"
-                        ).all_text_contents() == ["1.95", "195", "1.95"]
-                        assert (
-                            "-0.25 V"
-                            not in page.locator("#ratingEvidence").inner_text()
+                if not public:
+                    button("#other", "PDF 정격 대조")
+                    pdf = Path(os.environ.get("RAW", "raw")) / "z1"
+                    if pdf.exists():
+                        page.set_input_files(
+                            "#ratingsForm [name=pdf]",
+                            dict(
+                                name="voltage.pdf",
+                                mimeType="application/pdf",
+                                buffer=pdf.read_bytes(),
+                            ),
                         )
-                        screen("conflict03")
-                    page.uncheck("#ratingsForm [name=vlm]")
-                    page.fill("#ratingsForm [name=page]", "1")
-                    button("#ratingsForm", "표와 동작 여유 확인")
-                    page.wait_for_selector('#ratingEvidence:has-text("판정 보류")')
-                page.keyboard.press("Escape")
+                        button("#ratingsForm", "표와 동작 여유 확인")
+                        page.wait_for_selector(
+                            '#ratingEvidence:has-text("동작 상한 후보 1.95 V · 동작 여유 -0.25 V")'
+                        )
+                        assert (
+                            "9.1 Absolute Maximum"
+                            in page.locator("#ratingEvidence").inner_text()
+                        )
+                        assert (
+                            "9.2 Operating Ranges"
+                            in page.locator("#ratingEvidence").inner_text()
+                        )
+                        page.wait_for_selector('#cellReview:has-text("판독 일치")')
+                        assert page.locator("#cellReview img").evaluate(
+                            "el=>el.naturalWidth > 0"
+                        )
+                        screen("table01")
+                        # Controlled decimal-point loss. No change to the real PDF.
+                        with (
+                            patch("buildset.readings.read_ocr", return_value="195"),
+                            patch("buildset.readings.read_vlm", return_value="1.95"),
+                        ):
+                            page.check("#ratingsForm [name=vlm]")
+                            button("#ratingsForm", "표와 동작 여유 확인")
+                            page.wait_for_selector('#cellReview:has-text("판독 보류")')
+                            assert page.locator(
+                                "#cellReview strong"
+                            ).all_text_contents() == ["1.95", "195", "1.95"]
+                            assert (
+                                "-0.25 V"
+                                not in page.locator("#ratingEvidence").inner_text()
+                            )
+                            screen("conflict03")
+                        page.uncheck("#ratingsForm [name=vlm]")
+                        page.fill("#ratingsForm [name=page]", "1")
+                        button("#ratingsForm", "표와 동작 여유 확인")
+                        page.wait_for_selector('#ratingEvidence:has-text("판정 보류")')
+                    page.keyboard.press("Escape")
                 assert page.evaluate("revision===3")
                 page.fill("[name=volts]", "1.8")
                 page.fill("[name=percent]", "5")
@@ -187,7 +199,7 @@ def run():
                     in page.locator("#other").inner_text()
                 )
                 screen("tolerance")
-            if tab == "C26":
+            if tab == "C26" and not public:
                 assert "재계산 3 / 4건" in page.locator("#other").inner_text()
                 assert "제조사 부품번호 미기재" in page.locator("#other").inner_text()
                 screen("c26")
@@ -215,6 +227,12 @@ def run():
                 page.keyboard.press("Escape")
             if tab == "생산 대조":
                 assert page.get_by_text("원천 1건", exact=True).count() == 2
+                button("#other", "BOM·배치 CSV 대조")
+                button("#productionForm", "연습용 CSV 채우기")
+                button("#productionForm", "파일 대조 실행")
+                page.wait_for_selector('#productionResult:has-text("합성 실습")')
+                assert "누락 1 · 초과 1" in page.locator("#productionResult").inner_text()
+                button("#productionResult", "대조 기록 지우기")
                 button("#other", "BOM·배치 CSV 대조")
                 for key, content in [
                     ("bom", "Ref,Value,DNP\nR1,2k2,\nR2,10k,DNP\n"),
@@ -274,77 +292,82 @@ def run():
         assert page.evaluate("state.tolerance") == 0.06
         button("#sources", "근거 검색")
         page.wait_for_selector("#hits .task")
-        page.fill("#lookup [name=q]", "R26의 풀업 저항값은 왜 문제가 되는가?")
-        button("#lookup", "검색")
-        page.wait_for_selector('#hits .paper:text("/UEXT_SCL")')
-        assert page.locator("#hits .task a").all_text_contents() == [
-            "R26 ↗",
-            "pull-spec ↗",
-        ]
-        assert (
-            page.locator("#hits .task a")
-            .last.get_attribute("href")
-            .endswith("#page=17")
-        )
-        click("#hits summary")
-        screen("rrf")
-        page.fill("#lookup [name=q]", "R27")
-        page.select_option("#lookup select", "flat")
-        page.wait_for_selector('#hits p:text("연결 확인 전 후보")')
-        page.select_option("#lookup select", "rrf")
-        page.wait_for_selector('#hits .paper:text("/UEXT_SDA")')
-        assert page.locator("#hits .task a").all_text_contents() == [
-            "R27 ↗",
-            "pull-spec ↗",
-        ]
-        page.fill("#lookup [name=q]", "R27 Rev B")
-        button("#lookup", "검색")
-        page.wait_for_selector('#hits p:text("판본과 다릅니다")')
-        assert page.locator("#hits .task").count() == 0
-        page.fill("#lookup [name=q]", "C26")
-        page.select_option("#lookup select", "hybrid")
-        page.wait_for_selector("#hits .task")
-        click("#modal .modalTop button")
-        click("button[onclick='historyBox()']")
-        assert "R27 미상 → 미실장" in page.locator("#modalBody").inner_text()
-        assert "REQ-27 · 검토용 <가정>" in page.locator("#modalBody").inner_text()
-        screen("review-history")
-        with page.expect_download() as saved:
-            button("#modalBody", "JSON 저장")
-        record = saved.value.path().read_bytes()
-        button("#modalBody", "기록 재실행")
-        page.wait_for_function("revision===7")
-        assert page.evaluate("state.mount.R27==='off' && channel().join()==='R26'")
-        assert page.evaluate("handoff().includes('Pilot-A')")
-        click("button[onclick='historyBox()']")
-        button("#modalBody", "설계 기준 복원")
-        page.wait_for_function("revision===8")
-        assert page.evaluate("channel().length===2")
-        page.reload()
-        page.wait_for_function("loaded===true")
-        click("button[onclick='historyBox()']")
-        page.set_input_files(
-            "#replayForm [name=file]",
-            dict(name="review.json", mimeType="application/json", buffer=record),
-        )
-        page.fill("#replayForm [name=variant]", "Pilot-B")
-        button("#replayForm", "파일 재실행")
-        page.wait_for_selector('#reviewError:text("일치하지 않습니다")')
-        assert page.evaluate("revision===0 && channel().length===2")
-        page.fill("#replayForm [name=variant]", "Pilot-A")
-        button("#replayForm", "파일 재실행")
-        page.wait_for_function("revision===1")
-        assert page.evaluate("state.mount.R27==='off' && channel().join()==='R26'")
+        if not public:
+            page.fill("#lookup [name=q]", "R26의 풀업 저항값은 왜 문제가 되는가?")
+            button("#lookup", "검색")
+            page.wait_for_selector('#hits .paper:text("/UEXT_SCL")')
+            assert page.locator("#hits .task a").all_text_contents() == [
+                "R26 ↗",
+                "pull-spec ↗",
+            ]
+            assert (
+                page.locator("#hits .task a")
+                .last.get_attribute("href")
+                .endswith("#page=17")
+            )
+            click("#hits summary")
+            screen("rrf")
+            page.fill("#lookup [name=q]", "R27")
+            page.select_option("#lookup select", "flat")
+            page.wait_for_selector('#hits p:text("연결 확인 전 후보")')
+            page.select_option("#lookup select", "rrf")
+            page.wait_for_selector('#hits .paper:text("/UEXT_SDA")')
+            assert page.locator("#hits .task a").all_text_contents() == [
+                "R27 ↗",
+                "pull-spec ↗",
+            ]
+            page.fill("#lookup [name=q]", "R27 Rev B")
+            button("#lookup", "검색")
+            page.wait_for_selector('#hits p:text("판본과 다릅니다")')
+            assert page.locator("#hits .task").count() == 0
+            page.fill("#lookup [name=q]", "C26")
+            page.select_option("#lookup select", "hybrid")
+            page.wait_for_selector("#hits .task")
+            click("#modal .modalTop button")
+            click("button[onclick='historyBox()']")
+            assert "R27 미상 → 미실장" in page.locator("#modalBody").inner_text()
+            assert "REQ-27 · 검토용 <가정>" in page.locator("#modalBody").inner_text()
+            screen("review-history")
+            with page.expect_download() as saved:
+                button("#modalBody", "JSON 저장")
+            record = saved.value.path().read_bytes()
+            button("#modalBody", "기록 재실행")
+            page.wait_for_function("revision===7")
+            assert page.evaluate("state.mount.R27==='off' && channel().join()==='R26'")
+            assert page.evaluate("handoff().includes('Pilot-A')")
+            click("button[onclick='historyBox()']")
+            button("#modalBody", "설계 기준 복원")
+            page.wait_for_function("revision===8")
+            assert page.evaluate("channel().length===2")
+            page.reload()
+            page.wait_for_function("loaded===true")
+            click("button[onclick='historyBox()']")
+            page.set_input_files(
+                "#replayForm [name=file]",
+                dict(name="review.json", mimeType="application/json", buffer=record),
+            )
+            page.fill("#replayForm [name=variant]", "Pilot-B")
+            button("#replayForm", "파일 재실행")
+            page.wait_for_selector('#reviewError:text("일치하지 않습니다")')
+            assert page.evaluate("revision===0 && channel().length===2")
+            page.fill("#replayForm [name=variant]", "Pilot-A")
+            button("#replayForm", "파일 재실행")
+            page.wait_for_function("revision===1")
+            assert page.evaluate("state.mount.R27==='off' && channel().join()==='R26'")
         for w, h in [(1366, 768), (1024, 768), (768, 1024), (390, 844), (320, 640)]:
             page.set_viewport_size({"width": w, "height": h})
             page.wait_for_timeout(180)
             assert page.evaluate(
                 'document.body.scrollWidth<=innerWidth && $("#work").clientWidth<=innerWidth'
             )
+        if public:
+            assert all(m == "GET" and not u.startswith("/api/") for m,u in requests)
+            assert page.evaluate("!server")
         assert not errors, errors
         browser.close()
-        print("Workstation flow passed")
+        print("Workstation flow passed", "public" if public else "API")
 
 
 if __name__ == "__main__":
     run()
+    run(public=True)

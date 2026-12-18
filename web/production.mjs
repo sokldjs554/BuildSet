@@ -1,0 +1,104 @@
+// Static deployment. Documents stay in the tab. Only direct source identifiers count.
+export function comparePair(bom,placement,origins){
+ const ids=Object.values(origins)
+ const valid=ids.every(id=>typeof id==='string'&&id.trim())&&origins.bom!=='bom'&&origins.placement!=='placement'&&
+  !(origins.bom==='placement'&&origins.placement==='bom')
+ const source_count=valid?new Set(ids).size:null
+ const missing=[],extra=[],issues=[],coverage={value:0,package:0}
+ const dnp=Object.keys(bom).filter(r=>bom[r].dnp==='DNP').sort()
+ const expected=new Set(Object.keys(bom).filter(r=>bom[r].dnp!=='DNP'))
+ for(const ref of [...new Set([...expected,...Object.keys(placement)])].sort()){
+  const a=Object.hasOwn(bom,ref)?bom[ref]:null
+  const b=Object.hasOwn(placement,ref)?placement[ref]:null
+  const issue=(reason,bom_value=null,placement_value=null)=>issues.push({ref,reason,bom_line:a?.line??null,placement_line:b?.line??null,bom_value,placement_value})
+  if(!b){missing.push(ref);issue('missing')}
+  else if(!expected.has(ref)){extra.push(ref);issue(a?'dnp_placed':'extra')}
+  else for(const k of Object.keys(coverage)){
+   const x=a[k]?.trim(),y=b[k]?.trim()
+   if(x&&y){coverage[k]++;if(x!==y)issue(k,x,y)}
+  }
+ }
+ return {origins,source_count,independent:source_count,coverage,dnp,missing,extra,issues,count:expected.size,
+  placed:Object.keys(placement).length,status:issues.length||!valid?'review':'match'}
+}
+function invalid(){throw Error('CSV 열, 중복 참조, 따옴표와 DNP 표기를 확인하세요.')}
+function* records(text){
+ let cells=[],value='',quoted=false,closed=false,line=1
+ text=text.replace(/\r\n?/g,'\n')+'\n'
+ for(let i=0;i<text.length;i++){
+  const c=text[i]
+  if(quoted){
+   if(c==='"'){
+    if(text[i+1]==='"'){i++;value+='"'}
+    else{closed=true;quoted=false}
+   }else{value+=c;if(c==='\n')line++}
+  }else if(c===','||c==='\n'){
+   if(cells.length>=256)invalid()
+   if(c===','||cells.length||value||closed)cells.push(value)
+   value='';closed=false
+   if(c==='\n'){if(cells.length)yield [cells,line];cells=[];line++}
+  }else if(closed)invalid()
+  else if(c==='"'){if(value)invalid();quoted=true}
+  else value+=c
+ }
+ if(quoted)invalid()
+}
+export function parseCsv(text,placement=false){
+ const out=Object.create(null)
+ let headers,key,count=0
+ for(const [cells,line] of records(text)){
+  if(!headers){
+   headers=cells
+   const keys=headers.filter(k=>/^(ref|references?|parts|refdes|designator)$/i.test(k))
+   if(keys.length!==1||new Set(headers).size!==headers.length||headers.some(k=>k.trim().toLowerCase()==='dnp'&&k!=='DNP'))invalid()
+   key=keys[0];continue
+  }
+  if(cells.length!==headers.length)invalid()
+  const row=Object.fromEntries(headers.map((k,i)=>[k,cells[i]]))
+  const dnp=row.DNP??''
+  if(!['','NO','DNP'].includes(dnp)||placement&&dnp==='DNP')invalid()
+  const refs=row[key].split(/[,;\s]+/).filter(Boolean)
+  if(!refs.length)invalid()
+  for(const ref of refs){
+   if(Object.hasOwn(out,ref)||++count>20000||ref.length>160)invalid()
+   out[ref]={line,dnp,value:row.Value??row.Val??'',package:row.Footprint??row.Package??''}
+  }
+ }
+ if(!headers||!placement&&!count)invalid()
+ return out
+}
+export async function compareFiles(binding,body){
+ const {origin,...scope}=binding.bom
+ if(Object.keys(scope).some(k=>!scope[k]||scope[k]!==binding.placement[k]))throw Error('기판·판본·조립 사양이 일치하지 않아 비교를 보류했습니다.')
+ if(body.get('bom').size+body.get('placement').size>2*1024*1024)throw Error('파일 크기 합계가 2 MiB를 초과했습니다.')
+ const files={},sha256={}
+ for(const key of ['bom','placement']){
+  const buffer=await body.get(key).arrayBuffer()
+  const hash=await crypto.subtle.digest('SHA-256',buffer)
+  sha256[key]=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
+  files[key]=parseCsv(new TextDecoder('utf-8',{fatal:true}).decode(buffer),key==='placement')
+ }
+ return {...comparePair(files.bom,files.placement,{bom:origin,placement:binding.placement.origin}),scope,sha256}
+}
+
+// Re-encode a pinned export, then swap one fitted reference with a DNP.
+// This synthetic training input is kept separate from the original drawings.
+export function trainingPair(data){
+ const pair=data.production_pairs.find(p=>Object.values(data.outputs[p.bom]).some(r=>r.dnp==='DNP'))
+ if(!pair)return null
+ const rows=data.outputs[pair.bom],placed={...data.outputs[pair.placement]}
+ const removed=Object.keys(placed).sort()[0]
+ const added=Object.keys(rows).sort().find(k=>rows[k].dnp==='DNP')
+ delete placed[removed]
+ placed[added]=rows[added]
+ function encode(items,isBom){
+  const lines=[isBom?'Ref,Value,Package,DNP':'Ref,Value,Package']
+  for(const [ref,r] of Object.entries(items)){
+   const cells=[ref,r.value,r.package]
+   if(isBom)cells.push(r.dnp)
+   lines.push(cells.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(','))
+  }
+  return lines.join('\n')+'\n'
+ }
+ return {bom:encode(rows,true),placement:encode(placed,false),origin:pair.origin,removed,added}
+}
