@@ -35,19 +35,21 @@ curl -fsS http://127.0.0.1:7316/api/health
 
 ## 개발 및 실습
 
-전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [04 CAD 연결, 06 BusReach, 07 AltLimit, 08 변경 전파, 09 근거 검색](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API에, `check_limits`는 로컬 전압 검사 API에, `affected_checks`는 기판 개정 비교 API에 연결했습니다. `fuse_ranks`와 `rank_evidence`는 현재 기판의 RRF 검색에 연결했습니다. 일곱 함수 모두 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
+전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [04 CAD 연결, 06 BusReach, 07 AltLimit, 08 변경 전파, 09 근거 검색, 10 사건 평가](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API에, `check_limits`는 로컬 전압 검사 API에, `affected_checks`는 기판 개정 비교 API에 연결했습니다. `fuse_ranks`와 `rank_evidence`는 현재 기판의 RRF 검색에 연결했습니다. `score_bundle`과 `audit_split`은 사건 집계와 평가 분할 검사에 사용합니다. 아홉 함수 모두 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 export PYTHONPATH=.
-python -m pytest -q tests/test_identity.py tests/test_paths.py tests/test_limits.py tests/test_impact.py tests/test_retrieval.py
+python -m pytest -q tests/test_identity.py tests/test_paths.py tests/test_limits.py tests/test_impact.py tests/test_retrieval.py tests/test_eval.py
 python -m lab.run 04
 python -m lab.run 06
 python -m lab.run 07
 python -m lab.run 08
 python -m lab.run 09
+python -m lab.run 10
+python -m scripts.verify_events
 python -m scripts.verify_fusion
 ```
 
@@ -86,10 +88,26 @@ curl -fsS http://127.0.0.1:7316/api/analyze \
 |---|---|
 |POST /api/documents/pcb, sch, bom, pdf|형식에 맞는 파일 바이트를 요청 본문에 전송합니다. PDF는 page, query, ocr=true로 텍스트·위치·OCR을 확인합니다.|
 |POST /api/analyze|위의 4개 문서와 검토 범위를 multipart로 전송합니다.|
-|POST /api/check|state와 선택 항목 before를 JSON으로 보내 조건 영향, 근거와 실행 집합을 비교합니다.|
+|POST /api/check|state와 선택 항목 before를 JSON으로 보냅니다. voltage_event에 해당 전압 충돌 사건 수와 영향 위치, 미확인 위치가 반환됩니다.|
+|POST /api/evaluate|학습·평가 분할을 검사하고 사건별·위치별 정밀도, 재현율, F1을 반환합니다. 아래 예시를 참고하세요.|
 |GET /api/graph|범위별 식별자, 패드, 넷, 원천, 이력과 조건을 조회합니다.|
 |GET /api/search?q=R26|BM25, 저차원 SVD 또는 hybrid 검색과 선택적 1단계 그래프 확장 및 추출형 답변입니다.|
 |GET /api/search?q=R26&method=rrf|현재 기판에서 RRF 검색을 수행합니다. graph=false로 연결 검토 전의 후보를 확인합니다. scope는 현재 프로젝트명 또는 Rev A를 받습니다. 다른 판본은 근거 부족으로 반환합니다.|
+
+## 사건 단위 평가
+
+로컬 **변경 분석 → Artix 전압**에서 입력 조건에 따른 충돌 사건 수와 영향 위치 수를 함께 확인합니다. 네 위치가 한 변경에서 유래한 사례입니다. 실제 고장이나 출하 이력을 확정하는 수치는 아닙니다.
+
+평가 API는 사용자가 제공한 정답과 예측을 비교합니다. 다음 예시는 서로 다른 프로젝트를 분리한 가상 입력입니다.
+
+```sh
+curl -fsS http://127.0.0.1:7316/api/evaluate -H 'Content-Type: application/json' -d '{
+  "train": [{"project":"A","event":"A-01"}],
+  "test": [{"project":"B","event":"B-01","revision":"2","expected":["X1","X2"],"predicted":["X1"]}]
+}'
+```
+
+이 예시에서 사건은 검출됐지만 영향 위치 한 곳이 빠졌습니다. 사건 F1은 1, 위치 F1은 2/3입니다. 기본값 `split_unit=project`에서는 프로젝트와 사건이 모두 겹치지 않아야 합니다. `split_unit=event`는 동일 프로젝트 내 별도 사건 비교를 허용합니다. 분할이 비었거나 누출이 있으면 `valid=false`와 `metrics=null`을 반환합니다. 같은 원인은 판본이 바뀌어도 같은 전역 사건 ID를 부여해야 합니다. 식별자 앞뒤 공백을 제거하고 대소문자는 구분합니다. [평가 규칙](docs/LABS.md)과 [재현 결과](reports/events.json)를 참고하세요.
 
 ## 실험 재현
 

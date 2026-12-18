@@ -16,6 +16,7 @@ from .documents import candidates, page_region
 from .evidence import Index
 from .fusion import BoardSearch
 from .revisions import compare
+from .evaluation import Evaluation, evaluate, voltage_summary
 from lab.limits import check_limits
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,11 +125,19 @@ def execute(request: Run):
     a, b = facts["revision"]
     impact = cached[2] if cached else compare([a], [b])
     output["result"]["results"]["fab"]["impact"] = impact
+    output["result"]["voltage_event"] = voltage_summary(
+        facts, output["result"]["results"]
+    )
     with guard:
         memos[state.model_dump_json()] = (output["memo"], margins, impact)
         if len(memos) > 32:
             memos.popitem(last=False)
     return output["result"]
+
+
+@app.post("/api/evaluate")
+def evaluation(batch: Evaluation):
+    return evaluate(batch)
 
 
 @app.post("/api/impact")

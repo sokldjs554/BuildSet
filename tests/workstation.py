@@ -79,6 +79,10 @@ def run():
             button("#other", tab)
             if tab == "Artix":
                 assert "-1.35 V" in page.locator("#other").inner_text()
+                assert (
+                    "전압 충돌 사건 1건 · 영향 4/4곳"
+                    in page.locator("#other").inner_text()
+                )
                 screen("flash")
                 page.fill("[name=volts]", "2.2")
                 button("#other", "전압 재검증")
@@ -92,12 +96,20 @@ def run():
                 page.wait_for_function("revision===4")
                 assert "전압 범위 충족" in page.locator("#other").inner_text()
                 assert page.get_by_text("0.01 V", exact=True).count() == 4
+                assert (
+                    "전압 충돌 사건 0건 · 영향 0/4곳"
+                    in page.locator("#other").inner_text()
+                )
                 page.fill("[name=percent]", "6")
                 button("#other", "전압 재검증")
                 page.wait_for_function("revision===5")
                 assert page.get_by_text("-0.008 V", exact=True).count() == 4
                 assert len(page.evaluate("result.ran")) == 4
                 assert "전압 충돌 4곳" in page.locator("body").inner_text()
+                assert (
+                    "전압 충돌 사건 1건 · 영향 4/4곳"
+                    in page.locator("#other").inner_text()
+                )
                 screen("tolerance")
             if tab == "C26":
                 assert "재계산 3 / 4건" in page.locator("#other").inner_text()

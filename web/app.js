@@ -114,7 +114,9 @@ function otherPage(){
   const exceeded=k=>rows.some(x=>x.margins.some(m=>m.kind===k&&m.margin<0))
   const verdict=exceeded('absolute')?'절대최대 정격 위반 · 대체 보류':exceeded('operating')?'정상 동작 범위 이탈 · 대체 보류':rows.some(x=>x.status==='unknown')?'정격 근거 부족':'전압 범위 충족 · 추가 조건 확인 필요'
   body+='<div class=compact><b>'+verdict+'</b><p>적용 전압 '+state.supply+' V ±'+shiftDecimal(state.tolerance??0,2)+'% · 공차 양끝 중 작은 여유</p></div>'
-  tasks=['공통 변경 1건 · 충돌 '+rows.filter(x=>x.status==='conflict').length+'개 위치','동작 주파수와 정격 적용 조건 확인','발주 BOM과 실장값 확인','I/O 뱅크와 과도 전압 별도 확인']
+  const event=result.voltage_event
+  const summary=event?`전압 충돌 사건 ${event.events}건 · 영향 ${event.conflicts.length}/${event.sites}곳${event.unknown.length?' · 미확인 '+event.unknown.length+'곳':''}`:'충돌 '+rows.filter(x=>x.status==='conflict').length+'개 위치'
+  tasks=[summary,'동작 주파수와 정격 적용 조건 확인','발주 BOM과 실장값 확인','I/O 뱅크와 과도 전압 별도 확인']
   actions=`<form class="row wrap" onsubmit="event.preventDefault();applyPower(this)"><label>VCC <input aria-label="VCC" required name=volts step=any type=number min=0 max=30 value="${state.supply}"> V</label>
    ${server?`<label>공차 ± <input aria-label="공차 %" required name=percent step=any type=number min=0 max=100 value="${shiftDecimal(state.tolerance??0,2)}"> %</label>`:''}
    <button class=primary>전압 재검증</button></form>`
@@ -153,7 +155,7 @@ function otherPage(){
 }
 async function compareFull(){
  const full=await compute(state,null)
- $('#match').textContent=JSON.stringify(full.results)===JSON.stringify(result.results)?'전체 판정 및 근거 일치':'불일치 · 검토 필요'
+ $('#match').textContent=JSON.stringify(full.results)===JSON.stringify(result.results)&&JSON.stringify(full.voltage_event)===JSON.stringify(result.voltage_event)?'전체 판정 및 근거 일치':'불일치 · 검토 필요'
 }
 
 

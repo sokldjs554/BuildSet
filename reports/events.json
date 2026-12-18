@@ -1,0 +1,110 @@
+{
+  "model_trained": false,
+  "design": "f0287504ffd87b7442df3fd2338532301a6d14ecbc8b143f246a58c515a6e2a5/W25Q32JVSSIQ/W25Q32JWSSIQ/VCC3V3",
+  "observations": [
+    {
+      "volts": 3.3,
+      "tolerance": 0.0,
+      "event": "f0287504ffd87b7442df3fd2338532301a6d14ecbc8b143f246a58c515a6e2a5/W25Q32JVSSIQ/W25Q32JWSSIQ/VCC3V3",
+      "events": 1,
+      "conflicts": [
+        "U2",
+        "U3",
+        "U4",
+        "U5"
+      ],
+      "sites": 4,
+      "unknown": []
+    },
+    {
+      "volts": 2.2,
+      "tolerance": 0.0,
+      "event": "f0287504ffd87b7442df3fd2338532301a6d14ecbc8b143f246a58c515a6e2a5/W25Q32JVSSIQ/W25Q32JWSSIQ/VCC3V3",
+      "events": 1,
+      "conflicts": [
+        "U2",
+        "U3",
+        "U4",
+        "U5"
+      ],
+      "sites": 4,
+      "unknown": []
+    },
+    {
+      "volts": 1.8,
+      "tolerance": 0.05,
+      "event": "f0287504ffd87b7442df3fd2338532301a6d14ecbc8b143f246a58c515a6e2a5/W25Q32JVSSIQ/W25Q32JWSSIQ/VCC3V3",
+      "events": 0,
+      "conflicts": [],
+      "sites": 4,
+      "unknown": []
+    },
+    {
+      "volts": 1.8,
+      "tolerance": 0.06,
+      "event": "f0287504ffd87b7442df3fd2338532301a6d14ecbc8b143f246a58c515a6e2a5/W25Q32JVSSIQ/W25Q32JWSSIQ/VCC3V3",
+      "events": 1,
+      "conflicts": [
+        "U2",
+        "U3",
+        "U4",
+        "U5"
+      ],
+      "sites": 4,
+      "unknown": []
+    }
+  ],
+  "same_event_control": {
+    "valid": false,
+    "split_unit": "project",
+    "audit": {
+      "event": {
+        "disjoint_nonempty": false,
+        "overlap": [
+          "f0287504ffd87b7442df3fd2338532301a6d14ecbc8b143f246a58c515a6e2a5/W25Q32JVSSIQ/W25Q32JWSSIQ/VCC3V3"
+        ]
+      },
+      "project": {
+        "disjoint_nonempty": false,
+        "overlap": [
+          "antmicro/artix-dc-scm"
+        ]
+      }
+    },
+    "metrics": null
+  },
+  "separate_project_control": {
+    "valid": true,
+    "split_unit": "project",
+    "audit": {
+      "event": {
+        "disjoint_nonempty": true,
+        "overlap": []
+      },
+      "project": {
+        "disjoint_nonempty": true,
+        "overlap": []
+      }
+    },
+    "metrics": {
+      "events": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "locations": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "positive_events": 1,
+      "exact_positive_events": 1
+    }
+  }
+}
