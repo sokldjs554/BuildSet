@@ -93,7 +93,7 @@ async function applyState(s,reason='검토 조건 변경',action=null){
   last=state;state=s;result=computed;revision++
   log.unshift({title:reason,txt:label()+' · '+result.ran.join(', '),record,snapshot:activeReview?null:structuredClone(state)})
   audit=[];reviewed='';closeBox();refresh()
-  if(innerWidth<=940&&page==='main')layout.classList.add('rightOpen')
+  if(innerWidth<=940&&page==='main'&&!focus)layout.classList.add('rightOpen')
   const powerChanged=state.supply!==last.supply||(state.tolerance??0)!==(last.tolerance??0)
   const summary=powerChanged?'전압 충돌 '+supplyRows().filter(x=>x.status==='conflict').length+'곳':'저항 충돌 '+channel().length+'건'
   flash(action?.endpoint==='replay'?'판정 및 근거 일치 · 실장 가정 재현':'재계산 '+result.ran.length+'건 · '+summary)

@@ -27,11 +27,13 @@ export function curve([x,y],[u,v],[a,b]){
 }
 export function copper(text){
  const layers=[],parts=[],pads=[],tracks=[],vias=[],zones=[],edges=[],nets=new Map()
- const types=new Set(['layers','net','footprint','module','segment','arc','via','zone','gr_rect','gr_line','gr_arc'])
+ let thickness=null
+ const types=new Set(['general','layers','net','footprint','module','segment','arc','via','zone','gr_rect','gr_line','gr_arc'])
  visitBoard(text,types,r=>{
   const kind=r[0],layer=field(r,'layer'),line=r.line
   const net=nets.get(field(r,'net'))||one(r,'net')[2]||field(r,'net')||''
-  if(kind==='layers'){
+  if(kind==='general')thickness=num(field(r,'thickness'))
+  else if(kind==='layers'){
    for(const [,name] of r.slice(1))if(name?.endsWith('.Cu'))layers.push(name)
   }else if(kind==='net')nets.set(r[1],r[2])
   else if(kind==='via'){
@@ -75,5 +77,5 @@ export function copper(text){
  })
  if(!layers.length||!parts.length||!edges.length)throw Error('구리층, 부품 또는 외곽 누락')
  const box=bounds(edges.flatMap(e=>[[e.left,e.top],[e.right,e.bottom]]))
- return {layers,parts,pads,vias,tracks,zones,edges,box}
+ return {layers,parts,pads,vias,tracks,zones,edges,box,thickness}
 }

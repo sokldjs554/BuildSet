@@ -1,5 +1,5 @@
 const $=q=>document.querySelector(q),all=q=>Array.from(document.querySelectorAll(q)),put=(id,v)=>$(id).innerHTML=v
-const signs={history:'M3 12a9 9 0 1 0 3-6L3 9M3 4v5h5M12 7v5l3 2',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',left:'M14 5l-7 7 7 7',right:'M10 5l7 7-7 7',panel:'M3 4h18v16H3zM9 4v16',info:'M3 4h18v16H3zM15 4v16',pin:'M2 12h4l2-5 3 10 3-10 3 10 2-5h3',ic:'M6 6h12v12H6zM9 3v3m6-3v3m-6 12v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3',doc:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h6',expand:'M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5',restore:'M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5',target:'M19 12a7 7 0 1 0-14 0 7 7 0 0 0 14 0M12 2v6m0 8v6M2 12h6m8 0h6',graph:'M3 10h5v5H3zM16 3h5v5h-5zM16 16h5v5h-5zM8 12h4V5h4m-4 7v6h4',board:'M3 4h18v16H3zM3 9h7l3 3h8M8 20v-5h4',table:'M3 4h18v16H3zM3 9h18M3 14h18M10 9v11',fit:'M3 5h18v14H3zM6 9V8h3m6 8h3v-2',route:'M4 8h8l4 4h5M4 14h6l4 4h7M4 4h12l4 4',gear:'M3 7h6m4 0h8M3 17h10m4 0h4M9 4h4v6H9zm4 10h4v6h-4z'}
+const signs={cube:'M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10',history:'M3 12a9 9 0 1 0 3-6L3 9M3 4v5h5M12 7v5l3 2',search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',left:'M14 5l-7 7 7 7',right:'M10 5l7 7-7 7',panel:'M3 4h18v16H3zM9 4v16',info:'M3 4h18v16H3zM15 4v16',pin:'M2 12h4l2-5 3 10 3-10 3 10 2-5h3',ic:'M6 6h12v12H6zM9 3v3m6-3v3m-6 12v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3',doc:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h6',expand:'M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5',restore:'M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5',target:'M19 12a7 7 0 1 0-14 0 7 7 0 0 0 14 0M12 2v6m0 8v6M2 12h6m8 0h6',graph:'M3 10h5v5H3zM16 3h5v5h-5zM16 16h5v5h-5zM8 12h4V5h4m-4 7v6h4',board:'M3 4h18v16H3zM3 9h7l3 3h8M8 20v-5h4',table:'M3 4h18v16H3zM3 9h18M3 14h18M10 9v11',fit:'M3 5h18v14H3zM6 9V8h3m6 8h3v-2',route:'M4 8h8l4 4h5M4 14h6l4 4h7M4 4h12l4 4',gear:'M3 7h6m4 0h8M3 17h10m4 0h4M9 4h4v6H9zm4 10h4v6h-4z'}
 function ic(name){return `<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${signs[name]}"/></svg></i>`}
 all('[data-i]').forEach(i=>i.outerHTML=ic(i.dataset.i))
 const btn=(name,fn,cl='',t='')=>`<button class="${cl}" onclick="${fn}" title="${t||name.replace(/<.*?>/g,'')}">${name}</button>`
@@ -39,6 +39,8 @@ async function loadDrawings(){
  for(const id of refs)if(!symById(id)?.board)throw Error('회로도와 기판 연결 실패 '+id)
  sheetHome()
  loaded=true
+ const entry=$('#tools [title="3D"]')
+ if(entry)entry.disabled=false
  all('.loading').forEach(l=>l.hidden=true)
  redraw()
 }
@@ -77,7 +79,7 @@ function toggleSide(k){
  else layout.classList.toggle(k+'Closed')
  redraw()
 }
-function searchTree(){if(page!='main')go('main');if(focus)maximize(focus);layout.classList.remove('leftClosed');hideFloat();if(innerWidth<=1100)layout.classList.add('leftOpen');$('#q').focus();$('#q').select()}
+function searchTree(){if(focus==='assembly')return searchAssembly();if(page!='main')go('main');if(focus)maximize(focus);layout.classList.remove('leftClosed');hideFloat();if(innerWidth<=1100)layout.classList.add('leftOpen');$('#q').focus();$('#q').select()}
 function filterTree(){
  const q=$('#q').value.trim().toUpperCase(),matches=refs.filter(k=>(k+' '+Object.values(parts[k]).join(' ')+' '+desc(k)).toUpperCase().includes(q))
  put('#treeList',`<div class="folder">⌄　GateMate A1 <small>· ${matches.length}</small></div>`+matches.map(id=>btn(`${ic(id.startsWith('R')?'pin':id=='UEXT1'?'board':'ic')}<span><b class=mono>${id}</b><b class=nm>${parts[id].kind}</b><small>${isOff(id)?'미실장 가정':parts[id].mpn+' · '+parts[id].pkg}</small></span>`,`pick('${id}')`,'treeItem '+(sel==id?'chosen ':'')+(isOff(id)?'dnp':''))).join('')+(matches.length?'':'<p class="tiny">검증 대상 6개 중 일치하는 부품이 없습니다.</p>'))
@@ -100,13 +102,17 @@ function tools(){
  put('.project',ext&&changeCase=='pcb'?'bonanzaDisplay <span> / </span> C26':'GateMateA1-EVB <span> / </span> Rev A')
  const v=focus||view
  let t=btn(ic('panel'),"toggleSide('left')",'panelToggle','부품 목록 열기 / 접기')+btn(ic('search'),'searchTree()','mobileonly','부품 검색')
- const ctrl=[['dual','분할 보기','panel'],['sch','회로도','pin'],['pcb','PCB','board'],['bom','BOM','table'],['source','원문 대조','doc'],['graph','관계 그래프','graph']]
+ const ctrl=[['dual','분할 보기','panel'],['sch','회로도','pin'],['pcb','PCB','board'],['assembly','3D','cube'],['bom','BOM','table'],['source','원문 대조','doc'],['graph','관계 그래프','graph']]
  if(page=='main'){
+ if(v==='assembly')t=''
  t+='<div class=toolGroup>'+ctrl.filter(([k])=>k!='dual'||!small).map(([k,name,i])=>btn(ic(i)+name,`setView('${k}')`,v==k?'on':'')).join('')+'</div>'
- t+=`<div class=context><strong>${sel}</strong>　/　${parts[sel].net}　</div>`
- t+=btn(ic('gear')+'조건 검토','conditions()','auto','조건 검토')+btn(ic('info')+'<span class=mobileonly>판정</span>',"toggleSide('right')",'panelToggle','판정 보기 / 접기')
+ if(v!=='assembly')t+=`<div class=context><strong>${sel}</strong>　/　${parts[sel].net}　</div>`
+ else t+='<span class=spacer></span>'
+ t+=btn(ic('gear')+'조건 검토','conditions()','auto','조건 검토')+(v==='assembly'?'':btn(ic('info')+'<span class=mobileonly>판정</span>',"toggleSide('right')",'panelToggle','판정 보기 / 접기'))
  }else t=btn(ic('left')+'설계 검토',"go('main')",'flat')+`<div class=sep></div><b>${page=='review'?'검토·인계':'변경 분석'}</b><span class=spacer></span><small class=hideSmall>${label()}</small>`+btn('조건 검토','conditions()')
  put('#tools',t)
+ const entry=$('#tools [title="3D"]')
+ if(entry)entry.disabled=!loaded
  if(ext){$('#tools small').textContent=changeCase=='pcb'?'C26 · 기판 개정':'R5 · 출하 이력';$('#tools button:last-child').hidden=true}
  all('nav button').forEach(b=>b.classList.toggle('current',b.dataset.nav==page))
  $('#overall').textContent=ext?'생산 확인 보류':channel().length?`충돌 ${channel().length} · 보류`:'검토 보류'
@@ -146,8 +152,10 @@ function refresh(resetCam=false){
  layout.classList.toggle('focus',!!focus);layout.classList.toggle('onlyBom',actual=='bom');layout.classList.toggle('bomClosed',bomClosed&&actual!='bom')
  tools()
  if(!base){otherPage();return}
- $('#views').hidden=['source','graph'].includes(actual)
- $('#extra').hidden=!$('#views').hidden
+ $('#views').hidden=['source','graph','assembly'].includes(actual)
+ $('#extra').hidden=!['source','graph'].includes(actual)
+ $('#assembly').hidden=actual!=='assembly'
+ if(actual==='assembly')refreshAssembly()
  const one=actual=='sch'||actual=='pcb'?actual:small?'pcb':''
  $('#views').classList.toggle('single',!!one)
  for(const k of ['sch','pcb']){
@@ -166,7 +174,7 @@ function pick(id){
  $('#q').value='';hideFloat();refresh(true)
 }
 function go(v){page=v;focus='';hideFloat();if(page=='main')view=small?'pcb':'dual';if(page=='change')changeCase=sel=='R5'?'lot':'variant';refresh();$('#other').scrollTop=0}
-function setView(k){if(!['pcb','dual','sch'].includes(k)){probe=null;sheetSelection=null}hideFloat();page='main';focus='';view=k=='dual'&&small?'pcb':k;refresh();if(k==='pcb')pcbHome(!probe);if(k==='sch')sheetHome()}
+function setView(k){if(k==='assembly')return openAssembly();if(!['pcb','dual','sch'].includes(k)){probe=null;sheetSelection=null}hideFloat();page='main';focus='';view=k=='dual'&&small?'pcb':k;refresh();if(k==='pcb')pcbHome(!probe);if(k==='sch')sheetHome()}
 function maximize(k){hideFloat();if(focus==k||(!focus&&k=='bom'&&view=='bom')){focus='';view=small?(k=='sch'?'sch':'pcb'):'dual'}else focus=k;refresh();if(focus==='pcb')pcbHome(!probe);if(focus==='sch')sheetHome()}
 function collapseBom(){if(view=='bom'){view=small?'pcb':'dual';bomClosed=true}else bomClosed=!bomClosed;refresh()}
 function showBox(title,html){$('#modalTitle').textContent=title;put('#modalBody',html);if(!modal.open)modal.showModal();modal.scrollTop=0}

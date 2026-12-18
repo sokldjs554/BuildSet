@@ -82,7 +82,7 @@ async function start(){
    part.pin=path.driver.pin;part.ext=path.connector.pin;part.net=path.net.replace(/^\//,'')
   }
  }
- refresh(true);await loadDrawings();openBoardLink();openSheetLink()
+ refresh(true);await loadDrawings();openBoardLink();openSheetLink();openAssemblyLink()
 }
 start().catch(error=>{console.error(error);showBox('프로젝트 로드 실패','서버 연결과 설치 상태를 확인한 후 다시 시도하세요.')})
 

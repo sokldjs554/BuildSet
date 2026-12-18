@@ -8,3 +8,85 @@ Source links and file digests: facts.json (sources). No affiliation with manufac
 pdf.min.mjs and pdf.worker.min.mjs © Mozilla Foundation and contributors, Apache-2.0 (PDFJS-LICENSE.txt).
 Unmodified build/ files from https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz
 npm integrity sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==
+
+Three.js r175, OrbitControls and RoomEnvironment bundled in three.mjs (MIT, THREE-LICENSE.txt).
+GateMateA1-EVB Rev A model placements from the OLIMEX board above. Component models
+from https://github.com/OLIMEX/KiCad/tree/1cc7f5763b512e7db429c178da666bc409bb873f/KiCAD_Footprints/OLIMEX_3Dmodels
+Repository license in OLIMEX-3D-LICENSE.txt. Original per-file notices and exceptions follow.
+BuildSet converted STEP and VRML meshes with KiCad, extracted solid geometry, quantized
+coordinates, adjusted presentation colors and bundled the results in assembly.json.
+Model names are preserved as placed[].src. Each converted model retains its source terms,
+including the StepUp exceptions below. R_Array_Convex_4x0603.wrl retains GPL v3 or later
+(STEPUP-GPL-3.txt) and its design exception. Its editable VRML source is available in the
+same release at R_Array_Convex_4x0603.wrl.gz. Reproduction scripts and digests:
+https://github.com/sokldjs554/BuildSet/tree/main/scripts/assembly and data/assembly.json.
+
+C_0402_1005Metric.wrl, C_0603_1608Metric.wrl, C_0805_2012Metric.wrl, L_0805_2012Metric.wrl, TSSOP-20_4.4x6.5mm_P0.65mm.wrl
+#VRML V2.0 utf8
+#kicad StepUp wrl exported
+# Copyright (C) 2017, kicad StepUp
+#
+# This work is licensed under the [Creative Commons CC-BY-SA 4.0 License](https://creativecommons.org/licenses/by-sa/4.0/legalcode),
+# with the following exception:
+# To the extent that the creation of electronic designs that use 'Licensed Material' can be considered to be 'Adapted Material',
+# then the copyright holder waives article 3 of the license with respect to these designs and any generated files which use data provided
+# as part of the 'Licensed Material'.
+# You are free to use the library data in your own projects without the obligation to share your project files under this or any other license agreement.
+# However, if you wish to redistribute these libraries, or parts thereof (including in modified form) as a collection then the exception above does not apply.
+# Please refer to https://github.com/KiCad/kicad-packages3D/blob/master/LICENSE.md for further clarification of the exception.
+# Disclaimer of Warranties and Limitation of Liability.
+# These libraries are provided in the hope that they will be useful, but are provided without warranty of any kind, express or implied.
+# *USE 3D CAD DATA AT YOUR OWN RISK*
+# *DO NOT RELY UPON ANY INFORMATION FOUND HERE WITHOUT INDEPENDENT VERIFICATION.*
+#
+
+R_0402_1005Metric.wrl
+#VRML V2.0 utf8
+#kicad StepUp wrl exported
+# Copyright (C) 2018, kicad StepUp
+#
+# This work is licensed under the [Creative Commons CC-BY-SA 4.0 License](https://creativecommons.org/licenses/by-sa/4.0/legalcode),
+# with the following exception:
+# To the extent that the creation of electronic designs that use 'Licensed Material' can be considered to be 'Adapted Material',
+# then the copyright holder waives article 3 of the license with respect to these designs and any generated files which use data provided
+# as part of the 'Licensed Material'.
+# You are free to use the library data in your own projects without the obligation to share your project files under this or any other license agreement.
+# However, if you wish to redistribute these libraries, or parts thereof (including in modified form) as a collection then the exception above does not apply.
+# Please refer to https://github.com/KiCad/kicad-packages3D/blob/master/LICENSE.md for further clarification of the exception.
+# Disclaimer of Warranties and Limitation of Liability.
+# These libraries are provided in the hope that they will be useful, but are provided without warranty of any kind, express or implied.
+# *USE 3D CAD DATA AT YOUR OWN RISK*
+# *DO NOT RELY UPON ANY INFORMATION FOUND HERE WITHOUT INDEPENDENT VERIFICATION.*
+#
+
+R_Array_Convex_4x0603.wrl
+#VRML V2.0 utf8
+#kicad StepUp wrl exported
+# Copyright (C) 2017, kicad StepUp
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see http://www.gnu.org/licenses/.
+#
+# As a special exception, if you create a design which uses this symbol,
+# and embed this symbol or unaltered portions of this symbol into the design,
+# this symbol does not by itself cause the resulting design to be covered by
+# the GNU General Public License.
+# This exception does not however invalidate any other reasons why the design
+# itself might be covered by the GNU General Public License.
+# If you modify this symbol, you may extend this exception to your version of the symbol,
+# but you are not obligated to do so.
+# If you do not wish to do so, delete this exception statement from your version
+# Risk disclaimer
+# *USE 3D CAD DATA AT YOUR OWN RISK*
+# *DO NOT RELY UPON ANY INFORMATION FOUND HERE WITHOUT INDEPENDENT VERIFICATION.*
+#

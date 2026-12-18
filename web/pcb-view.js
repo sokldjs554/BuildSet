@@ -112,7 +112,7 @@ function boardDetails(){
   <p class=tiny>표시는 CAD에 기록된 연결망 기준입니다. 미실장 가정은 기판 동박을 제거하지 않습니다. 원본 좌표 단위는 mm입니다.</p>`)
  for(const b of all('[data-pin]'))b.onclick=()=>{closeBox();inspectCopper(contacts[+b.dataset.pin],true)}
 }
-function findOnBoard(query=''){
+function findOnBoard(query='',onChosen){
  const b=pcbModel
  showBox('PCB 검색　/　GateMate Rev A',`<input id=pcbFind type=search aria-label="PCB 부품 또는 신호" placeholder="참조 · 부품값 · 패키지 · 신호" autocomplete=off>
  <p class=tiny>풋프린트 ${b.parts.length}개 · 패드 ${b.pads.length}개 · 배선 ${b.tracks.length}개 · 비아 ${b.vias.length}개<br>PCB 단독 검사와 설계 검증 6개 위치를 구분합니다.</p><div id=pcbMatches></div>`)
@@ -131,6 +131,7 @@ function findOnBoard(query=''){
    el.innerHTML='<b>'+safe(label)+'</b><small>'+safe(detail)+'</small>'
    el.onclick=()=>{
     closeBox()
+    if(onChosen)return onChosen(item)
     if(refs.includes(label)&&detail!=='연결망')pick(label)
     else inspectCopper(item,true)
    }

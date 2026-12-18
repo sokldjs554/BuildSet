@@ -7,6 +7,23 @@ Engineering Design Consistency & Change Intelligence
 
 PCB의 한 실장 조건을 바꾸면 어느 전기 경고가 사라지고 어떤 증빙이 더 필요한지 확인하는 개발판입니다. 회로, 배선, BOM, 원문 위치를 연결합니다. 실제 생산 승인이나 장착값을 보장하지 않습니다.
 
+## 3D 조립 검사
+
+[기판 전체](https://buildset-workstation.ykh13571.chatgpt.site/#3d) · [R26 확대](https://buildset-workstation.ykh13571.chatgpt.site/#3d/R26) · [U1 확대](https://buildset-workstation.ykh13571.chatgpt.site/#3d/U1)
+
+![KiCad 모델로 구성한 GateMate 3D 조립 검사](docs/assembly.png)
+
+- 상단 **3D**에서 드래그로 회전하고 휠로 확대합니다. 우클릭 드래그로 이동하고 **전체**로 복귀합니다. 검색한 부품으로 이동하거나 몸체를 클릭해 회로도와 패드별 2D 연결망을 엽니다. WebGL 2가 필요하며 3D 자산은 이 화면에서만 요청합니다.
+- **부품 띄우기**는 패드를 확인하기 위한 시각적 분리 거리입니다. R26·R27을 미실장으로 가정하면 해당 몸체를 숨깁니다. 모델이 보인다는 사실은 실제 출하 사양의 실장 근거가 되지 않습니다.
+- Rev A 원본의 직사각형 외곽과 두께(120 × 80 × 1.578 mm), 양면 배선·패드·실크를 사용합니다. KiCad 내보내기로 참조 모델 31종을 265곳에 배치합니다. 같은 이름의 OLIMEX 라이브러리 파일을 고정했으며 당시 설계자의 로컬 라이브러리 판본과 동일한지는 확인할 수 없습니다. 나머지 39곳은 원본에 3D 모델이 없습니다. 색상, 표면 마감, 홀 벽과 조명은 근사치입니다. 기구 간섭이나 제조 공차를 판정하지 않습니다.
+- 기본 실행에는 동봉된 데이터를 사용합니다. 다시 생성하려면 KiCad CLI 9.0.2, Node 22와 Python 개발 환경에서 아래 명령을 실행합니다. 모델 파일을 미리 받았다면 `MODEL_DIR`을 지정합니다. 원본과 해시는 `data/assembly.json`, 저작권과 변환 내역은 `web/NOTICE.txt`에서 확인할 수 있습니다.
+
+```sh
+npm ci --prefix scripts/assembly --ignore-scripts --no-audit --no-fund
+python -m scripts.assembly.build --fetch
+node --test tests/assembly.test.mjs
+```
+
 ## 회로도 검사
 
 [전체 시트](https://buildset-workstation.ykh13571.chatgpt.site/#sch) · [R26.2와 SCL 경로](https://buildset-workstation.ykh13571.chatgpt.site/#sch/R26.2/net) · [R27.2와 SDA 경로](https://buildset-workstation.ykh13571.chatgpt.site/#sch/R27.2/net)
