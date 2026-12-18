@@ -215,22 +215,32 @@ def lineage(request: production.Lineage):
 
 
 @app.post("/api/production")
-def compare_production(bom: UploadFile, placement: UploadFile, binding: str = Form()):
+def compare_production(
+    bom: UploadFile, placement: UploadFile, binding: str = Form(),
+    previous: UploadFile | None = None, pcb: UploadFile | None = None,
+):
     import csv
 
+    uploads = {"bom": bom, "placement": placement}
+    if previous is not None:
+        uploads["previous"] = previous
+    if pcb is not None:
+        uploads["pcb"] = pcb
     if (
-        sum(f.size if f.size is not None else MAX_BYTES for f in (bom, placement))
+        sum(f.size if f.size is not None else MAX_BYTES for f in uploads.values())
         > MAX_BYTES
     ):
         raise HTTPException(413, "50 MiB total")
     try:
         meta = production.Binding.model_validate_json(binding)
         return production.compare_files(
-            meta, dict(bom=bom.file.read(), placement=placement.file.read())
+            meta, {key: f.file.read() for key, f in uploads.items()}
         )
     except production.ScopeMismatch:
         raise HTTPException(409, "scope_mismatch")
-    except (ValueError, csv.Error):
+    except production.TraceUnavailable:
+        raise HTTPException(503, "quantity trace unavailable")
+    except (ValueError, csv.Error, KeyError, IndexError, TypeError, OverflowError):
         raise HTTPException(
             422, "check scope, CSV columns, reference uniqueness and DNP flags"
         )

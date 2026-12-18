@@ -1,3 +1,5 @@
+import {traceQuantity} from './quantity.mjs'
+import {parseBoard} from './board.mjs'
 // Static deployment. Documents stay in the tab. Only direct source identifiers count.
 export function comparePair(bom,placement,origins){
  const ids=Object.values(origins)
@@ -64,13 +66,14 @@ export function parseCsv(text,placement=false,problems=[]){
   if(!refs.length)invalid()
   if(!placement&&quantity){
    const declared=row[quantity].trim()
+   if(declared.length>100)invalid()
    if(!/^\d{1,12}(?:\.0+)?$/.test(declared)||Number(declared)!==refs.length){
     problems.push({ref:row[key],reason:'quantity',bom_line:line,placement_line:null,bom_value:declared,placement_value:String(refs.length)})
    }
   }
   for(const ref of refs){
    if(Object.hasOwn(out,ref)||++count>20000||ref.length>160)invalid()
-   out[ref]={line,dnp,value:row.Value??row.Val??'',package:row.Footprint??row.Package??''}
+   out[ref]={line,dnp,qty:quantity&&!placement?row[quantity].trim():null,mpn:row.MPN??'',value:row.Value??row.Val??'',package:row.Footprint??row.Package??''}
   }
  }
  if(!headers||!placement&&!count)invalid()
@@ -78,20 +81,35 @@ export function parseCsv(text,placement=false,problems=[]){
 }
 export async function compareFiles(binding,body){
  const {origin,...scope}=binding.bom
- if(Object.keys(scope).some(k=>!scope[k]||scope[k]!==binding.placement[k]))throw Error('기판·판본·조립 사양이 일치하지 않아 비교를 보류했습니다.')
- if(body.get('bom').size+body.get('placement').size>2*1024*1024)throw Error('파일 크기 합계가 2 MiB를 초과했습니다.')
+ const keys=['bom','placement','previous','pcb'].filter(k=>body.has(k))
+ let size=0
+ for(const key of ['bom','placement','previous','pcb']){
+  const src=binding[key]
+  if(!keys.includes(key)&&!src&&['previous','pcb'].includes(key))continue
+  if(!src||!keys.includes(key)||!src.revision||!src.project||!src.variant||
+     src.project!==scope.project||src.variant!==scope.variant||
+     (src.revision!==scope.revision)!==(key==='previous'))
+    throw Error('기판·판본·조립 사양이 일치하지 않아 비교를 보류했습니다. 이전 BOM만 다른 판본을 지정하세요.')
+  size+=body.get(key).size
+ }
+ if(size>12*1024*1024||body.get('bom').size+body.get('placement').size+(body.get('previous')?.size??0)>2*1024*1024)
+  throw Error('CSV 합계 2 MiB, 기판 포함 합계 12 MiB 이하만 가능합니다.')
  const files={},sha256={},problems=[]
- for(const key of ['bom','placement']){
+ for(const key of keys){
   const buffer=await body.get(key).arrayBuffer()
   const hash=await crypto.subtle.digest('SHA-256',buffer)
   sha256[key]=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
-  files[key]=parseCsv(new TextDecoder('utf-8',{fatal:true}).decode(buffer),key==='placement',problems)
+  const text=new TextDecoder('utf-8',{fatal:true}).decode(buffer)
+  if(key==='pcb')files.pcb=parseBoard(text).map(({ref,start})=>({ref,start}))
+  else files[key]=parseCsv(text,key==='placement',key==='bom'?problems:[])
  }
+ if(files.pcb&&!files.pcb.some(r=>r.ref&&Object.hasOwn(files.bom,r.ref)))throw Error('현재 BOM과 PCB에서 공통 참조를 찾지 못해 비교를 보류했습니다.')
  const result=comparePair(files.bom,files.placement,{bom:origin,placement:binding.placement.origin})
  if(problems.length){result.issues.push(...problems);result.status='review'}
- return {...result,scope,sha256}
+ const trace=traceQuantity({...files,pos:files.placement,issues:result.issues,sourceCount:result.source_count})
+ const sources=JSON.parse(JSON.stringify(binding,(_,v)=>v===null?undefined:v))
+ return {...result,...trace,sources,scope,sha256}
 }
-
 // Re-encode a pinned export, then swap one fitted reference with a DNP.
 // This synthetic training input is kept separate from the original drawings.
 export function trainingPair(data){

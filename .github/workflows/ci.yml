@@ -26,6 +26,11 @@ jobs:
         env:
           BUILD_SHA: ${{ github.sha }}
       - run: curl -fsS http://127.0.0.1:7316/api/health | grep -F "${{ github.sha }}"
+      - name: Trace a quantity discrepancy inside Compose
+        run: |
+          printf 'Qty,Ref,Value,Footprint,DNP\n2,R2,10k,0402,\n' > "$RUNNER_TEMP/qty.csv"
+          curl -fsS -F "bom=@$RUNNER_TEMP/qty.csv" -F 'placement=@data/production-demo/placement.csv' -F 'binding=<data/production-demo/binding.json' http://127.0.0.1:7316/api/production |
+            python -c 'import sys,json; r=json.load(sys.stdin); assert r["traces"][0]["delta"] == 1 and r["reviews"]'
       - if: always()
         run: docker compose down
   apple-silicon:

@@ -1,0 +1,13 @@
+{
+  "data": "MicroDuck base + full, controlled edits only",
+  "runs": 184,
+  "expected": {
+    "clean": 2,
+    "unknown": 78,
+    "qty_only": 78,
+    "retained_pos": 22,
+    "retained": 4
+  },
+  "failures": [],
+  "portable_mismatches": []
+}

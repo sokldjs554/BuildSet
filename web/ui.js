@@ -217,7 +217,7 @@ function graphScreen(){
 function handoff(){
  const r=activeReview?.request
  const context=r?'실장 가정 · '+r.variant+' · '+(r.expires_on||'기한 없음')+'\n근거　'+r.evidence+'\n생산 변경 또는 승인 없음\n':''
- return context+`현재 가정　${label()}\n남은 저항 경고　${channel().join(', ')||'없음'}\n담당　${owner}\n확인 요청　${pending().join(' / ')}\n메모　${note||'없음'}`}
+ return context+`현재 가정　${label()}\n남은 저항 경고　${channel().join(', ')||'없음'}\n담당　${owner}\n확인 요청　${pending().join(' / ')}\n메모　${note||'없음'}`+productionHandoff()}
 const safe=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function saveNote(){reviewed=handoff();log.unshift({title:'인계 초안 기록',txt:owner+' · '+label()});tools();otherPage();flash('이 탭에만 기록했습니다. 외부 발송 없음')}
 function reviewPage(){
@@ -229,7 +229,7 @@ function reviewPage(){
  <div class=box><div class=bar>미결 검토 · ${tasks.length}개 <span class=small>체크는 전달할 항목의 확인 표시입니다.</span></div><div class=compact>
  ${tasks.map((t,i)=>`<div class=task><input type=checkbox id="task${i}" ${audit[i]?'checked':''} onchange="audit[${i}]=this.checked;countTasks()"><div><label for="task${i}" style="font:600 14px inherit;letter-spacing:0;color:#172a40;font-size:14px;cursor:pointer">${t}</label><small>${i==0?'생산 담당 · 작업 기록 필요':'설계 담당 · 별도 증빙 필요'}</small></div></div>`).join('')}
  <div class="spread call neutral"><b id=counter></b>　실제 승인 상태는 바뀌지 않습니다.</div></div></div></div>
- <div class=stack><div class=box><div class=bar>인계 초안</div><div class="compact stack"><small>담당</small><select aria-label="인계 담당" onchange="owner=this.value">${['전기 설계','생산 기술','품질 검토'].map(o=>`<option ${owner==o?'selected':''}>${o}</option>`).join('')}</select><small>검토 메모</small>
+ <div class=stack>${productionReview(lastProduction)}<div class=box><div class=bar>인계 초안</div><div class="compact stack"><small>담당</small><select aria-label="인계 담당" onchange="owner=this.value">${['전기 설계','생산 기술','품질 검토'].map(o=>`<option ${owner==o?'selected':''}>${o}</option>`).join('')}</select><small>검토 메모</small>
  <textarea aria-label="검토 메모" maxlength=500 placeholder="확인할 원문이나 필요한 증빙 입력" oninput="note=this.value">${safe(note)}</textarea>
  ${btn('인계 초안 기록','saveNote()','primary full')}${btn('변경 영향 확인',"go('change')",'full')}<small>현재 탭에서만 유지됩니다. 승인이나 외부 발송은 진행되지 않습니다.</small></div></div>
  ${reviewed?`<div class=box><div class=bar>기록한 인계 내용</div><div class="compact small" style="white-space:pre-wrap">${safe(reviewed)}</div></div>`:''}</div></div></section>`

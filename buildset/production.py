@@ -4,12 +4,15 @@ from collections import defaultdict
 import csv
 import hashlib
 import io
+import json
+import subprocess
+from pathlib import Path
 import re
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from lab.graph import group_lineage, validate_edges
-from .adapters import bom as parse_bom
+from .adapters import bom as parse_bom, native
 
 
 Label = Annotated[str, StringConstraints(min_length=1, max_length=160)]
@@ -37,6 +40,8 @@ class Source(Strict):
 class Binding(Strict):
     bom: Source
     placement: Source
+    previous: Source | None = None
+    pcb: Source | None = None
 
 
 def summarize(origins, edges=()):
@@ -138,6 +143,7 @@ def _csv(content, *, placement):
     if not placement and len(quantity) > 1:
         raise ValueError("ambiguous quantity column")
     problems = []
+    quantities = {}
     for row in reader:
         if None in row or None in row.values() or not row[refs[0]].strip():
             raise ValueError("invalid CSV row")
@@ -147,6 +153,9 @@ def _csv(content, *, placement):
             raise ValueError("unsupported population flag")
         if quantity and not placement:
             declared = row[quantity[0]].strip()
+            if len(declared) > 100:
+                raise ValueError("invalid quantity length")
+            quantities[reader.line_num] = declared
             names = [r for r in re.split(r"[,;\s]+", row[refs[0]]) if r]
             if not names:
                 raise ValueError("empty reference list")
@@ -159,6 +168,9 @@ def _csv(content, *, placement):
     parsed = parse_bom(text)
     if not placement and not parsed:
         raise ValueError("empty BOM")
+    if quantities:
+        for item in parsed.values():
+            item["qty"] = quantities[item["line"]]
     return parsed, problems
 
 
@@ -166,13 +178,49 @@ def compare_files(binding, files):
     scope = binding.bom.model_dump(exclude={"origin"})
     if scope != binding.placement.model_dump(exclude={"origin"}):
         raise ScopeMismatch()
+    sources = binding.model_dump(exclude_none=True)
+    if set(sources) != set(files):
+        raise ValueError("file and source declarations differ")
+    for name in ("previous", "pcb"):
+        source = getattr(binding, name)
+        if source is None:
+            continue
+        if (source.project != binding.bom.project or source.variant != binding.bom.variant
+                or (source.revision == binding.bom.revision) != (name == "pcb")):
+            raise ScopeMismatch()
     origins = {key: getattr(binding, key).origin for key in ("bom", "placement")}
+    previous = _csv(files["previous"], placement=False)[0] if "previous" in files else None
+    pcb = None
+    if "pcb" in files:
+        rows = native(files["pcb"].decode("utf-8-sig"), "pcb")["objects"]
+        if not rows or not any(row["ref"] for row in rows):
+            raise ValueError("no PCB references")
+        pcb = [dict(ref=r["ref"], start=r["start"]) for r in rows]
     bom, problems = _csv(files["bom"], placement=False)
     pos, _ = _csv(files["placement"], placement=True)
     report = compare_pair(bom, pos, origins)
+    if pcb is not None and not any(r["ref"] in bom for r in pcb):
+        raise ScopeMismatch()
+    report["sources"] = sources
+    report["traces"] = []
+    report["reviews"] = []
+    report["basis"] = "design_references_including_dnp"
     if problems:
         report["issues"].extend(problems)
         report["status"] = "review"
+        # Share one evidence/review rule set with the static app. User data goes
+        # through stdin only. A failed trace must not become an empty verdict.
+        payload = dict(bom=bom, pos=pos, previous=previous, pcb=pcb,
+                       issues=report["issues"], sourceCount=report["source_count"])
+        try:
+            run = subprocess.run(
+                ["node", str(Path(__file__).resolve().parents[1] / "scripts/trace.mjs")],
+                input=json.dumps(payload), text=True, capture_output=True,
+                timeout=12, check=True,
+            )
+            report.update(json.loads(run.stdout))
+        except (OSError, subprocess.SubprocessError, json.JSONDecodeError) as exc:
+            raise TraceUnavailable() from exc
     return dict(
         **report,
         scope=scope,
@@ -181,4 +229,8 @@ def compare_files(binding, files):
 
 
 class ScopeMismatch(ValueError):
+    pass
+
+
+class TraceUnavailable(RuntimeError):
     pass

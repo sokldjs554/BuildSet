@@ -77,3 +77,15 @@ footer{background:#22374d;color:#f0f6ff;padding:0 15px;font-size:11px}footer but
 .prodResult{border-top:1px solid var(--line);overflow-wrap:anywhere;background:#f6f9fc;font-size:13px}
 .prodResult details{padding:12px 0}
 #productionError{font-size:13px;color:#9e3a10}
+#traceInputs summary,.qtyTrace summary{font-size:14px;font-weight:650;cursor:pointer;color:#15527b}
+#traceInputs{padding:10px 0;border-block:1px solid var(--line)}
+.qtyBlock,.quantityReview{min-width:0;overflow-wrap:anywhere;line-height:1.55;font-size:14px}
+.qtyBlock{margin:14px 0}
+.qtyTrace{border-top:1px solid var(--line)}
+.qtyTable{overflow:auto}
+.qtyTable table{border-collapse:collapse;min-width:385px;width:100%;font-size:13px;background:white}
+.qtyTable td,.qtyTable th{padding:7px;text-align:left;border:1px solid var(--line)}
+.qtyTable th{background:#eaf0f5}
+.qtyWhy{padding:10px;background:#fff7e4;border-left:3px solid #bd7e18;color:#694315}
+.quantityReview{margin-block:12px;background:#fff}
+.quantityReview p{padding-bottom:7px;border-bottom:1px solid var(--line)}

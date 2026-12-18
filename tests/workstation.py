@@ -249,6 +249,26 @@ def run(public=False):
             if tab == "생산 대조":
                 assert page.get_by_text("원천 1건", exact=True).count() == 2
                 button("#other", "BOM·배치 CSV 대조")
+                button("#productionForm", "수량 불일치 예제")
+                button("#productionForm", "파일 대조 실행")
+                page.wait_for_selector('#productionResult .qtyTrace:has-text("현재 PCB에 존재")')
+                assert "원인 미확정" in page.locator(".qtyTrace").inner_text()
+                assert "R28" in page.locator(".qtyTable").inner_text()
+                with page.expect_download() as q_download:
+                    button("#productionResult", "전체 결과 JSON 저장")
+                q_log = json.loads(q_download.value.path().read_text())
+                assert q_log["traces"][0]["removed"] == ["R28"]
+                assert q_log["traces"][0]["evidence"][-1]["pcb_lines"] == [4]
+                screen("trace")
+                button("#productionResult", "검토·인계에서 보기")
+                page.wait_for_selector('.quantityReview:has-text("발주서")')
+                button("#other", "인계 초안 기록")
+                assert q_log["sha256"]["bom"] in page.locator("#other").inner_text()
+                click("[data-nav=change]")
+                button("#other", "생산 대조")
+                button("#productionResult", "대조 기록 지우기")
+                assert page.evaluate("!reviewed && !productionHandoff()")
+                button("#other", "BOM·배치 CSV 대조")
                 button("#productionForm", "연습용 CSV 채우기")
                 button("#productionForm", "파일 대조 실행")
                 page.wait_for_selector('#productionResult:has-text("합성 실습")')

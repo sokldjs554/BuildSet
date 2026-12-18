@@ -442,6 +442,54 @@ function openResistance(){
 }
 
 let lastProduction=null
+const productionDocs={bom:'현재 BOM',placement:'배치',previous:'이전 BOM',pcb:'현재 PCB'}
+function setProduction(report){
+ lastProduction=report
+ reviewed=''
+ otherPage()
+}
+function productionReview(report){
+ if(!report?.reviews.length)return ''
+ return '<div class="box quantityReview"><div class=bar>수량 불일치 · 재검토 자료</div><div class=compact><b>'+
+  safe([report.scope.project,report.scope.revision,report.scope.variant].join(' / '))+'</b>'+
+  report.reviews.map(r=>'<p><b>'+safe(r.document)+'</b> · '+safe(r.owner)+'<br>'+safe(r.action)+
+    '<br><small>BOM '+r.bom_lines.slice(0,20).join(', ')+'행'+(r.bom_lines.length>20?' 외 '+(r.bom_lines.length-20)+'개':'')+'</small></p>').join('')+
+  '<small>실제 발주·생산 오류가 확인된 것은 아닙니다. 해당 자료의 적용 여부부터 확인하세요.</small></div></div>'
+}
+function productionHandoff(){
+ const r=lastProduction
+ if(!r?.reviews.length)return ''
+ return ['','별도 생산 검토 · '+[r.scope.project,r.scope.revision,r.scope.variant].join(' / '),
+  '수량 불일치 '+r.traces.length+'건 · 원인 미확정 · BOM SHA-256 '+r.sha256.bom,
+  ...r.traces.slice(0,20).map(t=>'BOM '+t.line+'행 · '+t.title),
+  ...r.reviews.map(x=>x.owner+' / '+x.document+' · '+x.action),
+  '개별 증거와 전체 행은 생산 대조 JSON 참조'].join('\n')
+}
+function quantityPanel(a){
+ if(!a.traces.length)return ''
+ const show=v=>v===null?'없음':v+'행'
+ const rev=k=>safe(a.sources[k].revision)
+ const rows=a.traces.slice(0,40).map((t,index)=>{
+  const diff=t.delta===null?'유효한 수량 없음':(t.delta>0?'+':'')+t.delta+'개'
+  const before=t.before
+  const old=before?'이전 '+rev('previous')+' · '+before.line+'행 · 수량 '+safe(before.declared??'미기재')+' / 참조 '+before.count:'이전 행 연결 보류'
+  const lines=t.evidence.slice(0,40).map(e=>{
+   const status=(line,dnp)=>show(line)+(dnp?' (DNP)':'')
+   const pcb=e.pcb_lines===null?'미입력':e.pcb_lines.length?e.pcb_lines.slice(0,8).join(', ')+'행'+(e.pcb_lines.length>1?' · 중복':''):'찾지 못함'
+   return '<tr><td>'+safe(e.ref)+'</td><td>'+(a.sources.previous?status(e.previous_line,e.previous_dnp):'미입력')+'</td><td>'+status(e.bom_line,e.current_dnp)+'</td><td>'+show(e.placement_line)+'</td><td>'+pcb+'</td></tr>'
+  }).join('')
+  return '<details class=qtyTrace '+(index===0?'open':'')+'><summary>BOM '+t.line+'행 · '+safe(t.title)+' · '+diff+'</summary>'+
+   '<p>'+old+'<br>현재 '+rev('bom')+' · '+t.line+'행 · 수량 '+safe(t.declared||'빈칸')+' / 참조 '+t.count+'</p>'+
+   '<div class=qtyTable><table><thead><tr><th>참조</th><th>이전 BOM</th><th>현재 BOM</th><th>배치</th><th>PCB</th></tr></thead><tbody>'+lines+'</tbody></table></div>'+
+   '<p><b>관찰한 사실</b>　'+safe(t.observations.join(' ')||'행에 기재된 수량과 참조 수가 다릅니다.')+'</p>'+
+   '<p class=qtyWhy><b>원인 미확정</b>　'+safe(t.hypotheses.join(' '))+'</p></details>'
+ }).join('')
+ const lineage=a.source_count===1?'BOM과 배치가 같은 원천이므로 두 파일을 별도 증거로 중복 집계하지 않습니다.':'원천 수는 BOM·배치에 입력한 ID 기준입니다.'
+ return '<section class=qtyBlock><b>수량 불일치 추적 · '+a.traces.length+'건</b><p>'+lineage+' 수량은 DNP를 포함한 설계 참조 수입니다.</p>'+rows+
+  '<small>화면에는 최대 40건, 건별 참조 40개를 표시합니다. 모든 위치는 JSON에서 확인할 수 있습니다.</small>'+
+  productionReview(a)+'<div class=actions>'+btn('검토·인계에서 보기',"go('review')")+'</div></section>'
+}
+
 function productionSummary(){
  const a=lastProduction
  if(!a)return ''
@@ -458,9 +506,10 @@ function productionSummary(){
   <b>누락 ${a.missing.length} · 초과 ${a.extra.length} · 전체 차이 ${a.issues.length}건</b>
   <p>값 대조 ${a.coverage.value}곳 · 패키지 대조 ${a.coverage.package}곳</p>
   <small>원천 ID는 입력한 선언을 사용합니다. 양쪽에 있는 값과 패키지의 문자열을 비교하며 좌표와 회전은 검사하지 않습니다.</small>
+  ${quantityPanel(a)}
   ${items}
-  <details><summary>파일별 원천과 SHA-256</summary>${['bom','placement'].map(k=>'<p>'+(k==='bom'?'BOM':'배치')+' · '+safe(a.origins[k]||'미확인')+'<br>'+a.sha256[k]+'</p>').join('')}</details>
-  <div class="row wrap">${a.issues.length>100?'<small>처음 100건 표시</small>':''}${btn('전체 결과 JSON 저장','saveProduction()')}${btn('대조 기록 지우기','lastProduction=null;otherPage()','flat')}</div>
+  <details><summary>파일별 원천과 SHA-256</summary>${Object.keys(a.sha256).map(k=>'<p>'+productionDocs[k]+' · '+safe(a.sources[k].revision)+' · '+safe(a.sources[k].origin||'미확인')+'<br>'+a.sha256[k]+'</p>').join('')}</details>
+  <div class="row wrap">${a.issues.length>100?'<small>처음 100건 표시</small>':''}${btn('전체 결과 JSON 저장','saveProduction()')}${btn('대조 기록 지우기','setProduction(null)','flat')}</div>
  </div>`
 }
 function saveProduction(){
@@ -471,29 +520,55 @@ function saveProduction(){
 }
 function openProduction(){
  const fields=[['project','기판 ID'],['revision','판본'],['variant','조립 사양'],['origin','원천 ID (선택)']]
- const kinds=[['bom','BOM'],['placement','배치 파일']]
- const columns=kinds.map(([key,name])=>`<fieldset class=stack><legend>${name}</legend>
-  <input type=file name="${key}" aria-label="${name} CSV" required accept=".csv,text/csv">
-  ${fields.map(([field,title])=>`<label>${title}<input name="${key}_${field}" maxlength=160 ${field==='origin'?'':'required'}></label>`).join('')}
-  </fieldset>`).join('')
+ const kinds=Object.entries(productionDocs)
+ const column=([key,name],idx)=>`<fieldset class=stack><legend>${name}</legend>
+  <input type=file name="${key}" aria-label="${name} 파일" ${idx<2?'required':''} accept="${key==='pcb'?'.kicad_pcb':'.csv,text/csv'}">
+  ${fields.map(([field,title])=>`<label>${title}<input name="${key}_${field}" maxlength=160 ${idx<2&&field!=='origin'?'required':''}></label>`).join('')}
+  </fieldset>`
+ const columns=kinds.map(column)
  showBox('생산 자료 · BOM과 배치 대조',`<form id=productionForm class=stack>
   <p>같은 기판·판본·사양의 CSV 두 개를 선택하세요. 같은 설계 내보내기에서 왔다면 양쪽에 같은 원천 ID를 입력하세요. 모르면 비워 두세요.</p>
-  <div class="row wrap"><button type=button id=examplePair>연습용 CSV 채우기</button><small>MicroDuck에서 배치 수를 유지한 채 한 부품을 미실장 부품으로 바꾼 예제입니다. 원본은 유지됩니다.</small></div>
-  <div class=prodColumns>${columns}</div>
-  <small>합계 ${server?'50 MiB 이하':'2 MiB 이하 · 파일당 20,000개 부품까지 · 브라우저에서만 처리'} · UTF-8 · Ref 또는 References 열 필수. 수량 열(Qty, Quantity, Qnty, Count)은 행별 참조 수로 해석합니다. DNP는 배치 대상에서 제외합니다. 새 결과는 이 탭의 이전 CSV 대조를 교체합니다.</small>
+  <div class="row wrap"><button type=button id=examplePair>연습용 CSV 채우기</button><button type=button id=traceExample>수량 불일치 예제</button></div><div><small>수량 예제는 두 판본의 BOM, 배치와 PCB를 만든 합성 실습입니다. 기존 연습용 CSV는 MicroDuck에서 배치 수를 유지한 채 한 부품을 미실장 부품으로 바꾼 예제입니다. 원본은 유지됩니다.</small></div>
+  <div class=prodColumns>${columns.slice(0,2).join('')}</div>
+  <details id=traceInputs><summary>수량 원인 추적 · 이전 BOM 및 현재 PCB 추가 (선택)</summary>
+   <p>동일 기판·사양의 자료만 입력하세요. 이전 BOM은 다른 판본, PCB는 현재 판본입니다. 파일마다 적용 범위를 확인하세요.</p>
+   <div class=prodColumns>${columns.slice(2).join('')}</div>
+  </details>
+  <small>${server?'합계 50 MiB 이하':'CSV 합계 2 MiB · PCB 포함 12 MiB 이하 · CSV당 20,000개 참조 · 브라우저에서만 처리'} · UTF-8 CSV는 Ref 또는 References 열 필수. 수량 열(Qty, Quantity, Qnty, Count)은 행별 참조 수로 해석합니다. DNP는 배치 대상에서 제외합니다. 새 결과는 이 탭의 이전 CSV 대조를 교체합니다.</small>
   <div role=alert id=productionError></div><button class=primary>파일 대조 실행</button>
  </form>`)
  const form=$('#productionForm'),error=$('#productionError')
+ const setFile=(key,text,ext='csv')=>{
+  const dt=new DataTransfer()
+  dt.items.add(new File([text],'training-'+key+'.'+ext,{type:ext==='csv'?'text/csv':'application/octet-stream'}))
+  form.elements[key].files=dt.files
+ }
+ function fillSource(key,values){
+  for(const [field] of fields)form.elements[key+'_'+field].value=values[field]
+ }
  $('#examplePair').onclick=async()=>{
   const {trainingPair}=await import('./production.mjs')
+  form.reset()
   const example=trainingPair(data)
-  for(const [key] of kinds){
-   const dt=new DataTransfer()
-   dt.items.add(new File([example[key]],'training-'+key+'.csv',{type:'text/csv'}))
-   form.elements[key].files=dt.files
-   const values={project:'MicroDuck · 합성 실습',revision:'예제',variant:example.origin,origin:example.origin}
-   for(const [field] of fields)form.elements[key+'_'+field].value=values[field]
+  for(const key of ['bom','placement']){
+   setFile(key,example[key])
+   fillSource(key,{project:'MicroDuck · 합성 실습',revision:'예제',variant:example.origin,origin:example.origin})
   }
+  $('#traceInputs').open=false
+  error.textContent=''
+ }
+ $('#traceExample').onclick=()=>{
+  form.reset()
+  const head='Qty,References,Value,Package,DNP\n'
+  setFile('previous',head+'3,R26 R27 R28,2.2k,0402,\n')
+  setFile('bom',head+'3,R26 R27,2.2k,0402,\n')
+  setFile('placement','Ref,Value,Package\nR26,2.2k,0402\nR27,2.2k,0402\nR28,2.2k,0402\n')
+  setFile('pcb','(kicad_pcb\n'+['R26','R27','R28'].map(r=>'(footprint "0402" (property "Reference" "'+r+'"))').join('\n')+'\n)','kicad_pcb')
+  for(const [key] of kinds){
+   const revision=key==='previous'?'A':'B'
+   fillSource(key,{project:'수량 추적 · 합성 실습',revision,variant:'Pilot',origin:'export-'+revision})
+  }
+  $('#traceInputs').open=true
   error.textContent=''
  }
  form.oninput=()=>{error.textContent=''}
@@ -501,8 +576,12 @@ function openProduction(){
   e.preventDefault()
   const binding={},body=new FormData()
   for(const [key] of kinds){
+   if(!form.elements[key].files.length)continue
    body.set(key,form.elements[key].files[0])
    binding[key]=Object.fromEntries(fields.map(([f])=>[f,form.elements[key+'_'+f].value.trim()||null]))
+  }
+  if(Object.values(binding).some(src=>!src.project||!src.revision||!src.variant)){
+   error.textContent='선택한 파일마다 기판 ID, 판본, 조립 사양을 입력하세요.';return
   }
   body.set('binding',JSON.stringify(binding))
   const controls=Array.from(form.elements)
@@ -512,12 +591,11 @@ function openProduction(){
    let result
    if(server){
     const resp=await fetch('/api/production',{method:'POST',body})
-    if(!resp.ok)throw Error(resp.status===409?'기판·판본·조립 사양이 일치하지 않아 비교를 보류했습니다.':resp.status===413?'파일 크기 합계가 50 MiB를 초과했습니다.':'입력 범위와 CSV 열, 중복 참조, DNP 표기를 확인하세요.')
+    if(!resp.ok)throw Error(resp.status===409?'기판·판본·조립 사양 또는 PCB 참조가 일치하지 않아 비교를 보류했습니다. 이전 BOM만 다른 판본을 지정하세요.':resp.status===503?'수량 추적기를 실행하지 못해 검증을 보류했습니다.':resp.status===413?'파일 크기 합계가 50 MiB를 초과했습니다.':'입력 범위와 CSV 열, 중복 참조, DNP 표기를 확인하세요.')
     result=await resp.json()
    }else result=await portable.compareFiles(binding,body)
    if(!form.isConnected||!modal.open)return
-   lastProduction=result
-   closeBox();otherPage()
+   closeBox();setProduction(result)
    $('#productionResult').scrollIntoView({block:'nearest'})
   }catch(exc){error.textContent=exc.message}
   finally{controls.forEach(c=>c.disabled=false)}
