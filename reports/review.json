@@ -1,0 +1,22 @@
+{
+  "fixture": "lab/cases/11.json",
+  "project": "GateMateA1-EVB_Rev_A",
+  "variant": "Pilot-A",
+  "before": [
+    "R26",
+    "R27"
+  ],
+  "after": [
+    "R27"
+  ],
+  "selective": [
+    "pull/R26"
+  ],
+  "full_replay_check_counts": [
+    13,
+    13
+  ],
+  "matching_replays": 2,
+  "baseline_preserved": true,
+  "other_variant_rejected": true
+}

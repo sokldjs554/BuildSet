@@ -16,12 +16,14 @@ from .documents import candidates, page_region
 from .evidence import Index
 from .fusion import BoardSearch
 from .revisions import compare
+from . import reviews
 from .evaluation import Evaluation, evaluate, voltage_summary
 from lab.limits import check_limits
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 facts = json.loads((WEB / "facts.json").read_text())
+review_basis = reviews.basis(ROOT, facts)
 index = Index(facts)
 board_search = BoardSearch(facts, index)
 app = FastAPI(title="BuildSet", version="0.1.0")
@@ -133,6 +135,63 @@ def execute(request: Run):
         if len(memos) > 32:
             memos.popitem(last=False)
     return output["result"]
+
+
+class ReviewRequest(reviews.Context):
+    before: Inputs
+
+
+class ReviewRecord(reviews.Strict):
+    version: Literal[1]
+    request: ReviewRequest
+    basis: reviews.Basis
+    snapshot: Inputs
+    conflicts: list[reviews.Label] = Field(max_length=50)
+    verdict: reviews.Digest
+    checksum: reviews.Digest
+
+
+class Replay(reviews.Strict):
+    variant: reviews.Label
+    record: ReviewRecord
+
+
+def run_review(request: ReviewRequest, *, replaying: bool):
+    state = Inputs.model_validate(
+        reviews.materialize(request, facts["project"], replaying=replaying)
+    )
+    report = execute(Run(state=state, before=None if replaying else request.before))
+    payload = dict(
+        version=1,
+        request=request.model_dump(mode="json"),
+        basis=review_basis.model_dump(),
+        snapshot=state.model_dump(mode="json"),
+        conflicts=report["conflicts"],
+        verdict=reviews.verdict(report),
+    )
+    return dict(record={**payload, "checksum": reviews.digest(payload)}, result=report)
+
+
+@app.post("/api/reviews/apply")
+def apply_assumption(request: ReviewRequest):
+    return run_review(request, replaying=False)
+
+
+@app.post("/api/reviews/replay")
+def replay_assumption(replay: Replay):
+    saved = replay.record
+    if saved.checksum != reviews.digest(
+        saved.model_dump(mode="json", exclude={"checksum"})
+    ):
+        raise HTTPException(409, "record_mismatch")
+    if replay.variant != saved.request.variant:
+        raise HTTPException(409, "variant_mismatch")
+    if saved.basis != review_basis:
+        raise HTTPException(409, "basis_mismatch")
+    replayed = run_review(saved.request, replaying=True)
+    if replayed["record"] != saved.model_dump(mode="json"):
+        raise HTTPException(409, "verdict_mismatch")
+    return replayed
 
 
 @app.post("/api/evaluate")

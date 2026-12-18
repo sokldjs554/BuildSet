@@ -214,7 +214,10 @@ function graphScreen(){
  <div class="spread branch"><div class=row>${res.map(r=>pickButton(r,r+' · '+parts[r].kind,sel!='R5'&&sel!='U6'&&r==id?'on':'')).join('')}</div><span class=small>노드를 눌러 부품이나 근거로 이동</span></div>
  <div class=graph>${g}</div><div class="spread compact"><small>${sel=='R5'?'생산 공지의 해결값은 개별 보드의 측정값과 구분합니다.':sel=='U6'?'품번 관계만 표시합니다. 두 소자 사이의 전기 연결을 뜻하지 않습니다.':absent?'풀업 분기만 제외합니다. U5와 UEXT1 사이의 배선은 유지됩니다.':'위쪽 실선은 신호 배선입니다. 규격은 점선으로 연결했습니다.'}</small>${btn('원문 대조',"setView('source')",'flat blue')}</div>`
 }
-function handoff(){return `현재 가정　${label()}\n남은 저항 경고　${channel().join(', ')||'없음'}\n담당　${owner}\n확인 요청　${pending().join(' / ')}\n메모　${note||'없음'}`}
+function handoff(){
+ const r=activeReview?.request
+ const context=r?'실장 가정 · '+r.variant+' · '+(r.expires_on||'기한 없음')+'\n근거　'+r.evidence+'\n생산 변경 또는 승인 없음\n':''
+ return context+`현재 가정　${label()}\n남은 저항 경고　${channel().join(', ')||'없음'}\n담당　${owner}\n확인 요청　${pending().join(' / ')}\n메모　${note||'없음'}`}
 const safe=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function saveNote(){reviewed=handoff();log.unshift({title:'인계 초안 기록',txt:owner+' · '+label()});tools();otherPage();flash('이 탭에만 기록했습니다. 외부 발송 없음')}
 function reviewPage(){

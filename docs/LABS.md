@@ -184,11 +184,11 @@
 
 ## 11 피드백 환류 · 범위 보존 / 이벤트 모델
 
-- **입력** [lab/cases/11.json](../lab/cases/11.json) · apply_review, replay_snapshot · 가정 수정 → 새 결과와 이전 판정
+- **입력** [lab/cases/11.json](../lab/cases/11.json) · apply_review, replay_snapshot · 실장 가정 → 적용 및 재생 스냅샷
 
 - **구현** [lab/review.py](../lab/review.py) · 1회 적용 스냅샷 → 전체 재생 결과
 
-- **테스트** 사용 조건만 갱신 / 기한 만료 예외 재검토. 만료된 예외는 보류하고 원본을 변경하지 않는지 검사하세요.
+- **테스트** 실장 가정만 적용하고 승인·교정 이벤트를 거부합니다. 만료 여부는 API에서 확인합니다.
 
 - **실행** `python -m pytest --lab -q tests/test_review.py`
 
@@ -196,7 +196,23 @@
 
 - **분석** 교정과 승인 예외가 섞이지 않았음을 어떻게 증명하는가
 
-- **통합** `python -m lab.run 11`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+- **통합** `python -m lab.run 11`로 두 스냅샷을 확인합니다. `python -m pytest -q tests/test_review.py tests/test_review_api.py`로 함수와 API를 시험합니다. `python -m scripts.verify_review`는 [검증 기록](../reports/review.json)을 갱신합니다.
+
+로컬 API에서 다음 본문을 `POST /api/reviews/apply`로 전송합니다. 이 예의 실장 상태와 생산 사양은 실습 조건입니다. 실제 출하 이력은 확인되지 않았습니다.
+
+```json
+{
+  "project": "GateMateA1-EVB_Rev_A",
+  "variant": "Pilot-A",
+  "evidence": "실습 11 · 이번 생산 사양에서 R26 미실장 가정",
+  "before": {"mount": {"R26": "on"}},
+  "events": [{"kind": "assumption", "field": "mount", "key": "R26", "value": "off"}]
+}
+```
+
+가정의 종류와 대상은 이벤트에, 사양과 근거는 요청에 둡니다. `before.mount`에 있는 지원 부품만 바꿀 수 있습니다. 선택 항목 `expires_on`은 YYYY-MM-DD로 입력하며 해당 UTC 날짜까지 유효합니다. 한 요청에 1~100개 이벤트를 입력 순서대로 적용하고, 같은 부품은 마지막 가정을 따릅니다. 화면에서는 같은 요청에서 바꾼 저항값과 구동 조건을 검토 기준에 포함합니다.
+
+응답의 `record` 객체와 `variant`를 `POST /api/reviews/replay`로 보냅니다. 서버는 검토 기록, 설계 데이터와 규칙의 SHA-256을 확인하고 입력부터 다시 계산합니다. 선택적 재계산과 전체 실행은 수행 목록(`ran`)이 달라 판정 비교에서 이 목록만 제외합니다. 스냅샷 또는 원문 근거를 포함한 결과가 달라지면 재현을 보류합니다. 만료나 원본 변경으로 보류된 파일은 그 상태로 보존하고 새 검토를 시작합니다. 새 생산 판본 등록과 예외 승인은 지원하지 않습니다.
 
 ## 통합 절차
 

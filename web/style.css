@@ -51,3 +51,16 @@ footer{background:#22374d;color:#f0f6ff;padding:0 15px;font-size:11px}footer but
 #lookup input[name=q]{flex:1 1 100%;min-width:0}
 #lookup select{flex:1 1 auto;min-width:0;max-width:100%;padding:7px}
 #hits details{overflow-wrap:anywhere}
+#assumption,#replayForm{min-width:0;border:1px solid var(--line);border-radius:6px;padding:12px;margin:12px 0;background:#f8fafc}
+#assumption label{display:grid;gap:5px;flex:1;min-width:130px;margin-bottom:10px}
+#assumption input,#replayForm input{min-width:0;max-width:100%;width:100%;border:1px solid var(--line);border-radius:4px;padding:7px;background:white}
+#replayForm input[name=variant]{flex:1 1 160px}
+#reviewError:not(:empty){color:#9a3412;margin-top:12px}
+.timeline{overflow-wrap:anywhere}
+.timeline .row{margin:8px 0}
+#edit .line{padding-block:5px}
+#edit #delta{padding:8px 12px}
+#edit #delta p{margin:5px 0}
+#edit .actions{position:sticky;bottom:0;background:white;padding:8px 0 4px}
+#assumption label{font:500 12px/1.4 system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+#assumption input{font:normal 13px system-ui,sans-serif}

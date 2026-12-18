@@ -42,7 +42,7 @@ function conditions(){
  showBox('조립 조건 검토',`<form id="edit"><p>저항값은 Ω 단위입니다. 실장 미상일 때는 설계 위험을 표시합니다.</p>
  ${res.map(id=>`<div class="line spread"><b>${id} · ${parts[id].kind}</b><div class=row><input aria-label="${id} Ω" type=number min=0 max=1000000000 step=any required value="${branch(id).value}" name="${id}"><select aria-label="${id} 실장" name=m${id}>${['unknown','on','off'].map(k=>opt(k,mountText(id,{mount:{[id]:k}}),state.mount[id]||'unknown')).join('')}</select></div></div>`).join('')}
  <div class="line spread">구동 방식<select name=drive>${['unknown','open-drain','push-pull'].map(k=>opt(k,mode({drive:k}),state.drive)).join('')}</select></div>
- <div class="paper" id=delta></div><div class="actions"><button type=button onclick="closeBox()">취소</button><button class=primary>적용 및 재검증</button></div></form>`)
+ <div class="paper" id=delta></div>${server?reviewFields():''}<div class="actions"><button type=button onclick="closeBox()">취소</button><button class=primary>적용 및 재검증</button></div></form>`)
  const form=$('#edit')
  form.oninput=()=>{
   const f=new FormData(form);draft.drive=f.get('drive')
@@ -52,12 +52,21 @@ function conditions(){
    if(v===engine.resistance(data.parts[id].board.value))delete draft.ohms[id]
    else draft.ohms[id]=v
   }
+  if(server){
+   const fields=$('#assumption')
+   fields.hidden=fields.disabled=!reviewEvents().length
+  }
   // Local preview reads only pull-up results. applyState retains the full draft.
   const check=engine.validate(data,{...draft,tolerance:0})
   put('#delta',info('저항 충돌',channel().length+'건 → '+check.conflicts.length+'건')+info('남은 경고',check.conflicts.join(' · ')||'없음')+info('구동',mode(draft))+'<p>'+check.todo.join(' / ')+'</p>')
  }
+ if(server&&activeReview){
+  form.elements.variant.value=activeReview.request.variant
+  form.elements.variant.readOnly=true
+  form.elements.expiry.value=activeReview.request.expires_on||''
+ }
  form.oninput()
- form.onsubmit=e=>{e.preventDefault();applyState(draft)}
+ form.onsubmit=e=>{e.preventDefault();submitConditions(form)}
 }
 let busy=false
 // Move the decimal point without introducing a second binary rounding at a limit.
@@ -70,22 +79,103 @@ function applyPower(form){
  const tolerance=server?shiftDecimal(form.elements.percent.valueAsNumber,-2):0
  return applyState({...state,supply,tolerance},'전압 변경 · '+supply+' V ±'+shiftDecimal(tolerance,2)+'%')
 }
-async function applyState(s,reason='검토 조건 변경'){
+async function applyState(s,reason='검토 조건 변경',action=null){
  if(busy)return
  busy=true
  try{
-  const computed=await compute(s,state)
+  const response=action?await reviewCall(action):null
+  const record=response?.record
+  if(record)s=record.snapshot
+  const computed=response?.result??await compute(s,state)
+  if(record)activeReview=record
+  else if(reason==='기준 복원'||reason==='조건 복원')activeReview=null
+  else if(activeReview&&!activeReview.request.events.some(e=>s.mount[e.key]===activeReview.snapshot.mount[e.key]))activeReview=null
   last=state;state=s;result=computed;revision++
-  log.unshift({title:reason,txt:label()+' · '+result.ran.join(', '),snapshot:structuredClone(state)})
+  log.unshift({title:reason,txt:label()+' · '+result.ran.join(', '),record,snapshot:activeReview?null:structuredClone(state)})
   audit=[];reviewed='';closeBox();refresh()
   if(innerWidth<=940&&page==='main')layout.classList.add('rightOpen')
   const powerChanged=state.supply!==last.supply||(state.tolerance??0)!==(last.tolerance??0)
   const summary=powerChanged?'전압 충돌 '+supplyRows().filter(x=>x.status==='conflict').length+'곳':'저항 충돌 '+channel().length+'건'
-  flash('재계산 '+result.ran.length+'건 · '+summary)
- }catch(e){flash(e.message)}finally{busy=false}
+  flash(action?.endpoint==='replay'?'판정 및 근거 일치 · 실장 가정 재현':'재계산 '+result.ran.length+'건 · '+summary)
+ }catch(e){
+  if(modal.open&&$('#reviewError'))$('#reviewError').textContent=e.message
+  else flash(e.message)
+ }finally{busy=false}
+}
+let activeReview=null
+function reviewFields(){
+ return `<fieldset id=assumption hidden disabled><legend>실장 가정 · 생산 변경 없음</legend>
+  <div class="row wrap"><label>적용 사양<input name=variant maxlength=120 placeholder="생산 사양 또는 로트" required></label>
+  <label>유효 기한 · UTC (선택)<input type=date name=expiry></label></div>
+  <label>검토 근거<input name=evidence maxlength=1000 required placeholder="요청 번호 또는 변경을 가정한 이유"></label>
+  <small>저항값과 구동 방식은 검토 기준에 포함됩니다. 원본 설계와 생산 지시는 유지됩니다.</small>
+ </fieldset><div id=reviewError role=alert></div>`
+}
+function reviewEvents(){
+ return res.filter(id=>draft.mount[id]!== (state.mount[id]??'unknown')).map(key=>({kind:'assumption',field:'mount',key,value:draft.mount[key]}))
+}
+function submitConditions(form){
+ const events=reviewEvents()
+ if(!server||!events.length)return applyState(draft)
+ const before=structuredClone(draft)
+ for(const id of res)before.mount[id]=state.mount[id]??'unknown'
+ const request={project:data.project,variant:form.elements.variant.value.trim(),evidence:form.elements.evidence.value.trim(),expires_on:form.elements.expiry.value||null,before,events}
+ return applyState(null,'실장 가정',{endpoint:'apply',request})
+}
+
+async function reviewCall(action){
+ const resp=await fetch('/api/reviews/'+action.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(action.request)})
+ const payload=await resp.json()
+ if(!resp.ok){
+  const msg={expired:'기한이 만료되어 재검토가 필요합니다.',project_mismatch:'현재 설계 판본과 다릅니다.',variant_mismatch:'기록에 지정한 사양과 일치하지 않습니다.',record_mismatch:'기록 내용이 변경되었습니다.',basis_mismatch:'원본 또는 규칙 버전이 달라 재검토가 필요합니다.',verdict_mismatch:'기존 판정 또는 근거와 일치하지 않습니다.'}
+  throw Error(msg[payload.detail]||'검토 기록 형식과 입력값을 확인하세요.')
+ }
+ return payload
+}
+function replayReview(record,variant){
+ return applyState(null,'실장 가정 재현',{endpoint:'replay',request:{variant,record}})
+}
+function saveReview(i){
+ const record=log[i].record
+ const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}))
+ const a=document.createElement('a')
+ a.href=url;a.download='BuildSet-review-'+record.checksum.slice(0,12)+'.json';a.click()
+ setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+function historyEntry(item,i){
+ const record=item.record
+ let controls=item.snapshot?btn('이 조건 복원',`applyState(structuredClone(log[${i}].snapshot),'조건 복원')`):''
+ if(record){
+  const r=record.request
+  const cursor=structuredClone(r.before)
+  const steps=r.events.map(e=>{
+   const previous=mountText(e.key,cursor)
+   cursor.mount[e.key]=e.value
+   return e.key+' '+previous+' → '+mountText(e.key,cursor)
+  }).join(' · ')
+  controls=`<p>실장 가정 · ${safe(r.variant)} · ${safe(r.expires_on||'기한 없음')}</p>
+   <p>${safe(steps)}<br>근거　${safe(r.evidence)}</p>
+   <small>원본 ${record.basis.facts.slice(0,10)} · 규칙 ${record.basis.rules.slice(0,10)} · 판정 ${record.verdict.slice(0,10)}</small>
+   <div class="row wrap">${btn('기록 재실행',`replayReview(log[${i}].record,log[${i}].record.request.variant)`,'primary')}${btn('JSON 저장',`saveReview(${i})`)}</div>`
+ }
+ return `<div class=timeline><b>${safe(item.title)}</b><p>${safe(item.txt)}</p>${controls}</div>`
 }
 function historyBox(){
- showBox('검토 이력',`<p>현재 탭의 입력과 재계산 항목입니다.</p>`+log.map((item,i)=>`<div class=timeline><b>${item.title}</b><p>${safe(item.txt)}</p>${item.snapshot?btn('이 조건 복원',`applyState(structuredClone(log[${i}].snapshot),'조건 복원')`):''}</div>`).join('')+btn('설계 기준 복원',"applyState(structuredClone(initial),'기준 복원')"))
+ const io=server?`<form id=replayForm class=stack>
+  <small>실장 가정 기록을 불러오면 저장한 조건으로 다시 계산합니다. 재현에 성공할 때만 작업 화면에 반영됩니다.</small>
+  <input name=file type=file required accept=".json" aria-label="검토 기록 파일">
+  <div class="row wrap"><input name=variant required maxlength=120 placeholder="기록의 적용 사양" aria-label="재현할 사양"><button class=primary>파일 재실행</button></div>
+  </form><div id=reviewError role=alert></div>`:''
+ showBox('검토 이력',io+'<p>이 탭의 기록입니다. 새로고침하면 초기화됩니다.</p>'+log.map(historyEntry).join('')+btn('설계 기준 복원',"applyState(structuredClone(initial),'기준 복원')"))
+ if(server)$('#replayForm').onsubmit=async e=>{
+  e.preventDefault()
+  const f=e.target.elements,file=f.file.files[0],variant=f.variant.value.trim()
+  try{
+   if(file.size>256*1024)throw Error()
+   const record=JSON.parse(await file.text())
+   if(e.target.isConnected)await replayReview(record,variant)
+  }catch{$('#reviewError').textContent='256 KiB 이하의 검토 기록 JSON을 선택하세요.'}
+ }
 }
 function resetAll(){location.reload()}
 function citation(k,name,line=''){

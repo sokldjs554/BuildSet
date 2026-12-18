@@ -12,9 +12,13 @@ PCB의 한 실장 조건을 바꾸면 어느 전기 경고가 사라지고 어�
 1. R26과 R27을 번갈아 선택하고 SCL/SDA, TI 원문, PCB 위치를 확인합니다. R26의 단순 회로도 표기는 R33입니다. 현재 프로젝트 인스턴스가 R26을 지정합니다.
 2. 조건 검토에서 R27만 미실장으로 바꾸세요. R26의 충돌이 유지됩니다. 이어서 BOM 불러오기로 [가상 수정 BOM](data/what-if.csv)을 넣으면 R26이 56 kΩ으로 바뀝니다. 실제 생산 기록은 미확인 상태로 남습니다.
 3. 변경 분석에서 Artix 전압을 3.3 V에서 1.8 V로 바꾸고 두 정격 여유와 재계산 항목을 확인합니다. R5의 출하일, C26 풋프린트, Libelle·ESP32·MicroDuck 대조 결과도 같은 화면에서 봅니다.
-4. 검토·인계에 미결 항목과 요청 메모를 기록합니다. 새로고침하면 세션 기록이 사라집니다.
+4. 검토·인계에 미결 항목과 요청 메모를 기록합니다. 새로고침하면 세션 기록이 사라집니다. 로컬판의 실장 가정은 별도로 저장할 수 있습니다.
 
 공개판은 브라우저에서 web/engine.mjs를 실행합니다. CSV는 지정된 두 위치의 수정 입력입니다. 공개판의 검색은 선택 가능한 6개 위치로 한정됩니다. 로컬 설치판은 같은 규칙을 FastAPI와 Node로 실행하고 원본 분석, 문서 인식, 구조화된 그래프와 근거 검색 API를 제공합니다. 업로드한 새 기판의 SVG 자동 생성은 아직 지원하지 않습니다.
+
+로컬판의 **조건 검토**에서 실장 여부를 바꾸고 적용 사양과 검토 근거를 입력합니다. 유효 기한은 선택 사항입니다. **판정 이력**에서 가정별로 **JSON 저장**을 누릅니다. 새로고침 후 같은 창에서 파일을 고르고 적용 사양을 입력해 **파일 재실행**을 누릅니다. 다른 사양을 검토하려면 설계 기준을 복원한 뒤 새 가정을 입력하세요.
+
+JSON에는 해당 요청의 입력과 결과 상태, 근거 문구가 평문으로 들어갑니다. 메모와 세션 전체 이력을 포함하지 않습니다. 검토 가정은 CAD·BOM·생산 지시를 변경하거나 승인하지 않습니다. 해시는 기록과 판정의 일치 여부를 확인하는 용도입니다. 작성자 인증과 전자 서명은 지원하지 않습니다.
 
 로컬 변경 분석의 **Artix 전압**에서 공차를 백분율로 입력합니다. 1.8 V에 ±5%를 적용하면 최악의 동작 여유는 +0.010 V이고 ±6%로 바꾸면 −0.008 V입니다. `POST /api/check`에서는 `{"state":{"supply":1.8,"tolerance":0.05}}`처럼 상대 비율을 사용합니다. 로컬 API의 Artix 입력 범위는 0~30 V와 0~100%이며 공차 생략 시 0%로 가정합니다. 공개판은 명목 전압만 검사합니다. 주파수 조건, 과도 전압과 개별 보드 실측은 별도 확인해야 합니다.
 
@@ -35,20 +39,22 @@ curl -fsS http://127.0.0.1:7316/api/health
 
 ## 개발 및 실습
 
-전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [04 CAD 연결, 06 BusReach, 07 AltLimit, 08 변경 전파, 09 근거 검색, 10 사건 평가](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API에, `check_limits`는 로컬 전압 검사 API에, `affected_checks`는 기판 개정 비교 API에 연결했습니다. `fuse_ranks`와 `rank_evidence`는 현재 기판의 RRF 검색에 연결했습니다. `score_bundle`과 `audit_split`은 사건 집계와 평가 분할 검사에 사용합니다. 아홉 함수 모두 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
+전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [04 CAD 연결, 06 BusReach, 07 AltLimit, 08 변경 전파, 09 근거 검색, 10 사건 평가, 11 검토 이력](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API에, `check_limits`는 로컬 전압 검사 API에, `affected_checks`는 기판 개정 비교 API에 연결했습니다. `fuse_ranks`와 `rank_evidence`는 현재 기판의 RRF 검색에 연결했습니다. `score_bundle`과 `audit_split`은 사건 집계와 평가 분할 검사에 사용합니다. 실장 가정 적용과 이력 재실행은 `apply_review`와 `replay_snapshot`을 호출합니다. 일곱 과제의 열한 함수 모두 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 export PYTHONPATH=.
-python -m pytest -q tests/test_identity.py tests/test_paths.py tests/test_limits.py tests/test_impact.py tests/test_retrieval.py tests/test_eval.py
+python -m pytest -q tests/test_identity.py tests/test_paths.py tests/test_limits.py tests/test_impact.py tests/test_retrieval.py tests/test_eval.py tests/test_review.py
 python -m lab.run 04
 python -m lab.run 06
 python -m lab.run 07
 python -m lab.run 08
 python -m lab.run 09
 python -m lab.run 10
+python -m lab.run 11
+python -m scripts.verify_review
 python -m scripts.verify_events
 python -m scripts.verify_fusion
 ```
@@ -88,6 +94,8 @@ curl -fsS http://127.0.0.1:7316/api/analyze \
 |---|---|
 |POST /api/documents/pcb, sch, bom, pdf|형식에 맞는 파일 바이트를 요청 본문에 전송합니다. PDF는 page, query, ocr=true로 텍스트·위치·OCR을 확인합니다.|
 |POST /api/analyze|위의 4개 문서와 검토 범위를 multipart로 전송합니다.|
+|POST /api/reviews/apply|프로젝트, 적용 사양, 근거와 실장 가정을 받아 검토 기록과 판정을 반환합니다. [형식과 실행 예](docs/LABS.md#11-피드백-환류--범위-보존--이벤트-모델)|
+|POST /api/reviews/replay|저장한 record와 대상 variant를 받아 전체 검사를 다시 실행합니다. 사양 불일치, 만료, 원본·규칙 또는 판정 차이는 409로 보류합니다.|
 |POST /api/check|state와 선택 항목 before를 JSON으로 보냅니다. voltage_event에 해당 전압 충돌 사건 수와 영향 위치, 미확인 위치가 반환됩니다.|
 |POST /api/evaluate|학습·평가 분할을 검사하고 사건별·위치별 정밀도, 재현율, F1을 반환합니다. 아래 예시를 참고하세요.|
 |GET /api/graph|범위별 식별자, 패드, 넷, 원천, 이력과 조건을 조회합니다.|
