@@ -140,6 +140,36 @@ def run():
         assert page.evaluate("state.tolerance") == 0.06
         button("#sources", "근거 검색")
         page.wait_for_selector("#hits .task")
+        page.fill("#lookup [name=q]", "R26의 풀업 저항값은 왜 문제가 되는가?")
+        button("#lookup", "검색")
+        page.wait_for_selector('#hits .paper:text("/UEXT_SCL")')
+        assert page.locator("#hits .task a").all_text_contents() == [
+            "R26 ↗",
+            "pull-spec ↗",
+        ]
+        assert (
+            page.locator("#hits .task a")
+            .last.get_attribute("href")
+            .endswith("#page=17")
+        )
+        click("#hits summary")
+        screen("rrf")
+        page.fill("#lookup [name=q]", "R27")
+        page.select_option("#lookup select", "flat")
+        page.wait_for_selector('#hits p:text("연결 확인 전 후보")')
+        page.select_option("#lookup select", "rrf")
+        page.wait_for_selector('#hits .paper:text("/UEXT_SDA")')
+        assert page.locator("#hits .task a").all_text_contents() == [
+            "R27 ↗",
+            "pull-spec ↗",
+        ]
+        page.fill("#lookup [name=q]", "R27 Rev B")
+        button("#lookup", "검색")
+        page.wait_for_selector('#hits p:text("판본과 다릅니다")')
+        assert page.locator("#hits .task").count() == 0
+        page.fill("#lookup [name=q]", "C26")
+        page.select_option("#lookup select", "hybrid")
+        page.wait_for_selector("#hits .task")
         page.keyboard.press("Escape")
         for w, h in [(1366, 768), (1024, 768), (768, 1024), (390, 844), (320, 640)]:
             page.set_viewport_size({"width": w, "height": h})

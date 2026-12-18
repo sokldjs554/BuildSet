@@ -14,6 +14,7 @@ from starlette.concurrency import run_in_threadpool
 from .adapters import native, bom, copper
 from .documents import candidates, page_region
 from .evidence import Index
+from .fusion import BoardSearch
 from .revisions import compare
 from lab.limits import check_limits
 
@@ -21,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 facts = json.loads((WEB / "facts.json").read_text())
 index = Index(facts)
+board_search = BoardSearch(facts, index)
 app = FastAPI(title="BuildSet", version="0.1.0")
 MAX_BYTES = 50 * 1024 * 1024
 
@@ -177,9 +179,14 @@ def analyze(
 @app.get("/api/search")
 def search(
     q: str = Query(min_length=1, max_length=180),
-    method: Literal["dense", "hybrid", "bm25"] = "hybrid",
+    method: Literal["dense", "hybrid", "bm25", "rrf"] = "hybrid",
     graph: bool = True,
+    scope: str | None = Query(default=None, max_length=120),
 ):
+    if method == "rrf":
+        return board_search.search(q, graph, scope)
+    if scope is not None:
+        raise HTTPException(422, "scope is supported by method=rrf only")
     return index.search(q, method, graph)
 
 

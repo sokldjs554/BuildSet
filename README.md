@@ -20,6 +20,8 @@ PCB의 한 실장 조건을 바꾸면 어느 전기 경고가 사라지고 어�
 
 로컬 **변경 분석 → C26 기판 개정 → 기판 파일 두 개 비교**에서 같은 설계의 KiCad PCB 판본 두 개를 선택합니다. 변경된 필드의 전후 값과 원문 행, 재계산·재사용·폐기한 검사를 표시합니다. 전체 실행과의 대조도 포함합니다. 이 기능은 BOM·실장·스텐실·전기 검사의 입력을 비교합니다. 실제 제조 파일 재발행이나 부품 적합성은 별도 확인해야 합니다.
 
+로컬 **근거 검색**의 기본 선택은 현재 기판의 RRF와 회로 연결입니다. `R26의 풀업 저항값은 왜 문제가 되는가?`를 검색해 보세요. **검색 순위 확인**을 열면 BM25·SVD의 순위와 RRF 1위, 정확한 ID를 우선한 두 후보를 볼 수 있습니다. 후보만 보는 모드와 전체 사례 Hybrid 검색으로 전환할 수 있습니다. 이 화면의 출처는 원본 설계입니다. 세션에서 변경한 실장 가정이나 수정 BOM의 검증 결과는 설계 검토에서 확인합니다.
+
 ## Docker로 실행
 
 Docker Compose v2와 Linux 컨테이너가 필요합니다. Apple Silicon은 네이티브 ARM64 기반 이미지를 선택하도록 구성했으며 실기기 확인은 남아 있습니다. Linux amd64에서 실행을 확인했습니다.
@@ -33,18 +35,20 @@ curl -fsS http://127.0.0.1:7316/api/health
 
 ## 개발 및 실습
 
-전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [04 CAD 연결, 06 BusReach, 07 AltLimit, 08 변경 전파](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API에, `check_limits`는 로컬 전압 검사 API에, `affected_checks`는 기판 개정 비교 API에 연결했습니다. 다섯 함수 모두 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
+전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [04 CAD 연결, 06 BusReach, 07 AltLimit, 08 변경 전파, 09 근거 검색](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API에, `check_limits`는 로컬 전압 검사 API에, `affected_checks`는 기판 개정 비교 API에 연결했습니다. `fuse_ranks`와 `rank_evidence`는 현재 기판의 RRF 검색에 연결했습니다. 일곱 함수 모두 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 export PYTHONPATH=.
-python -m pytest -q tests/test_identity.py tests/test_paths.py tests/test_limits.py tests/test_impact.py
+python -m pytest -q tests/test_identity.py tests/test_paths.py tests/test_limits.py tests/test_impact.py tests/test_retrieval.py
 python -m lab.run 04
 python -m lab.run 06
 python -m lab.run 07
 python -m lab.run 08
+python -m lab.run 09
+python -m scripts.verify_fusion
 ```
 
 기본 회귀와 애플리케이션 실행은 다음 명령을 사용합니다.
@@ -85,6 +89,7 @@ curl -fsS http://127.0.0.1:7316/api/analyze \
 |POST /api/check|state와 선택 항목 before를 JSON으로 보내 조건 영향, 근거와 실행 집합을 비교합니다.|
 |GET /api/graph|범위별 식별자, 패드, 넷, 원천, 이력과 조건을 조회합니다.|
 |GET /api/search?q=R26|BM25, 저차원 SVD 또는 hybrid 검색과 선택적 1단계 그래프 확장 및 추출형 답변입니다.|
+|GET /api/search?q=R26&method=rrf|현재 기판에서 RRF 검색을 수행합니다. graph=false로 연결 검토 전의 후보를 확인합니다. scope는 현재 프로젝트명 또는 Rev A를 받습니다. 다른 판본은 근거 부족으로 반환합니다.|
 
 ## 실험 재현
 

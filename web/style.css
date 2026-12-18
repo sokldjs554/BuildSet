@@ -48,3 +48,6 @@ footer{background:#22374d;color:#f0f6ff;padding:0 15px;font-size:11px}footer but
 }
 #edit input,#edit select,#other input[type=number],#other input[type=date],#lookup input,#importer textarea{border:1px solid var(--line);border-radius:5px;padding:8px;font:inherit;max-width:100%}#edit input,#other input[type=number]{width:110px}#importer textarea{width:100%;margin:12px 0}.changes{overflow-wrap:anywhere}.subtabs{flex-wrap:wrap}.casegrid .compact{overflow-wrap:anywhere}#other .wideTitle{flex-wrap:wrap;gap:10px}#tree{overflow-y:auto}#treeList{margin-bottom:6px}#sources .treeItem{padding-block:5px}
 @media(max-width:480px){#edit .line .row{flex-wrap:wrap}#other .compact{padding-inline:8px}}
+#lookup input[name=q]{flex:1 1 100%;min-width:0}
+#lookup select{flex:1 1 auto;min-width:0;max-width:100%;padding:7px}
+#hits details{overflow-wrap:anywhere}

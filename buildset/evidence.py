@@ -17,7 +17,30 @@ def tokenize(s):
     return [_PARTICLE.sub(r"\1", word) for word in words]
 
 
-class Index:
+class Corpus:
+    def __init__(self, documents):
+        self.docs = documents
+        self.ids = list(self.docs)
+        self.bag = [tokenize(d["text"]) for d in self.docs.values()]
+        self.bm = BM25Okapi(self.bag)
+        self.vocab = sorted(set(sum(self.bag, [])))
+        x = np.array([self.vector(row) for row in self.bag])
+        self.projection = np.linalg.svd(x, full_matrices=False)[2][:10].T
+        self.dense = x @ self.projection
+
+    def vector(self, words):
+        return np.array([words.count(v) for v in self.vocab], float)
+
+    def scores(self, words):
+        sparse = self.bm.get_scores(words)
+        query = self.vector(words) @ self.projection
+        dense = (self.dense @ query) / (
+            np.linalg.norm(self.dense, axis=1) * np.linalg.norm(query) + 1e-10
+        )
+        return sparse, dense
+
+
+class Index(Corpus):
     def __init__(self, f):
         self.docs = {}
         self.edges = defaultdict(set)
@@ -33,7 +56,7 @@ class Index:
         doc(
             "pull-spec",
             s["device"] + " pullup external 풀업 규격 " + spec["rows"][0]["quote"],
-            "g3",
+            spec["doc"],
             "page=" + str(spec["page"]),
         )
         for ref, o in f["parts"].items():
@@ -60,6 +83,9 @@ class Index:
             "gateAtxt",
             "L1-L3",
         )
+        # These records share the current design scope, including its bound PDF.
+        for item in self.docs.values():
+            item.update(tenant="local", project=f["project"])
         v = f["voltage"]
         for l in v["source"]["rows"]:
             doc(
@@ -86,26 +112,13 @@ class Index:
                 "L" + str(p["start"]),
                 ["gg2pcb"] if k == "gfixpcb" else [],
             )
-        self.ids = list(self.docs)
-        self.bag = [tokenize(d["text"]) for d in self.docs.values()]
-        self.bm = BM25Okapi(self.bag)
-        self.vocab = sorted(set(sum(self.bag, [])))
-        x = np.array([self.vector(row) for row in self.bag])
-        self.projection = np.linalg.svd(x, full_matrices=False)[2][:10].T
-        self.dense = x @ self.projection
-
-    def vector(self, words):
-        return np.array([words.count(v) for v in self.vocab], float)
+        super().__init__(self.docs)
 
     def search(self, q, method="hybrid", graph=True, k=5, rerank=True, preserve=True):
         words = tokenize(q)
         if not set(words).intersection(self.vocab):
             return dict(answer="근거 부족", hits=[])
-        sparse = self.bm.get_scores(words)
-        query = self.vector(words) @ self.projection
-        dense = (self.dense @ query) / (
-            np.linalg.norm(self.dense, axis=1) * np.linalg.norm(query) + 1e-10
-        )
+        sparse, dense = self.scores(words)
         score = {
             "bm25": sparse,
             "dense": dense,

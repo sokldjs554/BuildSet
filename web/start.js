@@ -1,14 +1,37 @@
 function searchEvidence(){
- showBox('근거 검색',`<form id=lookup class="row wrap"><input type=search name=q value="${sel}" maxlength=100 required><button class=primary>검색</button></form><div id=hits></div>`)
- $('#lookup').onsubmit=async e=>{
+ const modes=server?`<select name=method aria-label="검색 방식">
+ <option value=rrf>현재 기판 · RRF + 회로 연결</option>
+ <option value=flat>현재 기판 · RRF 후보만</option>
+ <option value=hybrid>전체 사례 · Hybrid</option></select>`:''
+ showBox('근거 검색',`<form id=lookup class="row wrap"><input type=search name=q aria-label="검색어" value="${sel}" maxlength=100 required>${modes}<button class=primary>검색</button></form><div id=hits aria-live=polite></div>`)
+ const form=$('#lookup'),hitsBox=$('#hits')
+ let generation=0
+ form.onchange=e=>{if(e.target.name==='method')form.requestSubmit()}
+ form.onsubmit=async e=>{
   e.preventDefault()
-  const q=e.target.elements.q.value.trim()
+  const run=++generation,q=form.elements.q.value.trim()
+  hitsBox.textContent=''
   if(!q)return
   if(server){
-   const response=await fetch('/api/search?q='+encodeURIComponent(q))
-   if(!response.ok){put('#hits','검색 실패');return}
-   const {answer,hits}=await response.json()
-   put('#hits',`<p>${safe(answer)}</p>`+hits.map(h=>`<div class=task>${citation(h.doc,h.id,h.anchor)}<span>${safe(h.text)}</span></div>`).join(''))
+   const mode=form.elements.method.value
+   const params=new URLSearchParams({q,method:mode==='hybrid'?'hybrid':'rrf',graph:mode!=='flat'})
+   hitsBox.textContent='검색 중…'
+   try{
+    const response=await fetch('/api/search?'+params)
+    if(!response.ok)throw Error()
+    const {answer,hits,reason,project,path,fusion}=await response.json()
+    if(run!==generation)return
+    const reasons={scope:'현재 기판의 판본과 다릅니다.',unknown_ref:'이 설계 범위에서 부품을 확인할 수 없습니다.',no_match:'일치하는 근거가 없습니다.',unverified_link:'회로 연결 또는 적용 규격 확인이 필요합니다.',budget:'근거 두 건으로 부족합니다. 부품별로 검색하세요.',missing_reference:'요청한 부품의 근거가 부족합니다.'}
+    const order=ids=>safe(ids.join(' → ')||'없음')
+    const trace=fusion?`<details class=compact><summary>검색 순위 확인</summary>
+      <p>BM25　${order(fusion.sparse)}</p><p>SVD　${order(fusion.dense)}</p>
+      <p>RRF 1위　${safe(fusion.top||'없음')}</p><p>정확한 ID 우선　${order(fusion.ranked)}</p></details>`:''
+    hitsBox.innerHTML=(project?`<p>${safe(project)} · ${mode==='flat'?'연결 확인 전 후보':'원본 설계 기준'}</p>`:'')+
+     (reason?`<p>${reasons[reason]||'근거 부족'}</p>`:'')+
+     (path?.length?`<p class=paper>${order(path)}</p>`:'')+
+     (!hits.length&&!reason?`<p>${safe(answer)}</p>`:'')+
+     hits.map(h=>`<div class=task>${citation(h.doc,safe(h.id),h.anchor)}<span>${safe(h.text)}</span></div>`).join('')+trace
+   }catch{if(run===generation)hitsBox.textContent='검색 요청을 처리할 수 없습니다.'}
   }else{
    const words=q.toUpperCase().split(/\s+/)
    const matches=Object.entries(data.parts).filter(([id,p])=>words.some(w=>(id+' '+p.board.value+' '+parts[id].net).toUpperCase().includes(w)))

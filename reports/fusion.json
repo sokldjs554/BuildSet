@@ -1,0 +1,206 @@
+{
+  "project": "GateMateA1-EVB_Rev_A",
+  "query_count": 8,
+  "complete_pairs": {
+    "bm25": 4,
+    "svd": 4,
+    "rrf_exact": 4,
+    "rrf_linked": 8
+  },
+  "queries": [
+    {
+      "query": "R26",
+      "expected": [
+        "R26",
+        "pull-spec"
+      ],
+      "top2": {
+        "bm25": [
+          "R26"
+        ],
+        "svd": [
+          "R26"
+        ],
+        "rrf_exact": [
+          "R26"
+        ],
+        "rrf_linked": [
+          "R26",
+          "pull-spec"
+        ]
+      }
+    },
+    {
+      "query": "R26의 풀업 저항값은 왜 문제가 되는가?",
+      "expected": [
+        "R26",
+        "pull-spec"
+      ],
+      "top2": {
+        "bm25": [
+          "R26",
+          "pull-spec"
+        ],
+        "svd": [
+          "R26",
+          "pull-spec"
+        ],
+        "rrf_exact": [
+          "R26",
+          "pull-spec"
+        ],
+        "rrf_linked": [
+          "R26",
+          "pull-spec"
+        ]
+      }
+    },
+    {
+      "query": "R26 TXB0108",
+      "expected": [
+        "R26",
+        "pull-spec"
+      ],
+      "top2": {
+        "bm25": [
+          "R26",
+          "pull-spec"
+        ],
+        "svd": [
+          "R26",
+          "pull-spec"
+        ],
+        "rrf_exact": [
+          "R26",
+          "pull-spec"
+        ],
+        "rrf_linked": [
+          "R26",
+          "pull-spec"
+        ]
+      }
+    },
+    {
+      "query": "R26 /UEXT_SCL",
+      "expected": [
+        "R26",
+        "pull-spec"
+      ],
+      "top2": {
+        "bm25": [
+          "R26",
+          "UEXT1"
+        ],
+        "svd": [
+          "R26",
+          "UEXT1"
+        ],
+        "rrf_exact": [
+          "R26",
+          "UEXT1"
+        ],
+        "rrf_linked": [
+          "R26",
+          "pull-spec"
+        ]
+      }
+    },
+    {
+      "query": "R27",
+      "expected": [
+        "R27",
+        "pull-spec"
+      ],
+      "top2": {
+        "bm25": [
+          "R27"
+        ],
+        "svd": [
+          "R27"
+        ],
+        "rrf_exact": [
+          "R27"
+        ],
+        "rrf_linked": [
+          "R27",
+          "pull-spec"
+        ]
+      }
+    },
+    {
+      "query": "R27의 풀업 저항값은 왜 문제가 되는가?",
+      "expected": [
+        "R27",
+        "pull-spec"
+      ],
+      "top2": {
+        "bm25": [
+          "R27",
+          "pull-spec"
+        ],
+        "svd": [
+          "R27",
+          "pull-spec"
+        ],
+        "rrf_exact": [
+          "R27",
+          "pull-spec"
+        ],
+        "rrf_linked": [
+          "R27",
+          "pull-spec"
+        ]
+      }
+    },
+    {
+      "query": "R27 TXB0108",
+      "expected": [
+        "R27",
+        "pull-spec"
+      ],
+      "top2": {
+        "bm25": [
+          "R27",
+          "pull-spec"
+        ],
+        "svd": [
+          "R27",
+          "pull-spec"
+        ],
+        "rrf_exact": [
+          "R27",
+          "pull-spec"
+        ],
+        "rrf_linked": [
+          "R27",
+          "pull-spec"
+        ]
+      }
+    },
+    {
+      "query": "R27 /UEXT_SDA",
+      "expected": [
+        "R27",
+        "pull-spec"
+      ],
+      "top2": {
+        "bm25": [
+          "R27",
+          "UEXT1"
+        ],
+        "svd": [
+          "R27",
+          "UEXT1"
+        ],
+        "rrf_exact": [
+          "R27",
+          "UEXT1"
+        ],
+        "rrf_linked": [
+          "R27",
+          "pull-spec"
+        ]
+      }
+    }
+  ]
+}
