@@ -43,14 +43,17 @@ function* records(text){
  }
  if(quoted)invalid()
 }
-export function parseCsv(text,placement=false){
+export function parseCsv(text,placement=false,problems=[]){
  const out=Object.create(null)
- let headers,key,count=0
+ let headers,key,quantity,count=0
  for(const [cells,line] of records(text)){
   if(!headers){
    headers=cells
    const keys=headers.filter(k=>/^(ref|references?|parts|refdes|designator)$/i.test(k))
    if(keys.length!==1||new Set(headers).size!==headers.length||headers.some(k=>k.trim().toLowerCase()==='dnp'&&k!=='DNP'))invalid()
+   const qty=headers.filter(k=>/^(qty|quantity|qnty|count)$/i.test(k.trim()))
+   if(!placement&&qty.length>1)invalid()
+   quantity=qty[0]
    key=keys[0];continue
   }
   if(cells.length!==headers.length)invalid()
@@ -59,6 +62,12 @@ export function parseCsv(text,placement=false){
   if(!['','NO','DNP'].includes(dnp)||placement&&dnp==='DNP')invalid()
   const refs=row[key].split(/[,;\s]+/).filter(Boolean)
   if(!refs.length)invalid()
+  if(!placement&&quantity){
+   const declared=row[quantity].trim()
+   if(!/^\d{1,12}(?:\.0+)?$/.test(declared)||Number(declared)!==refs.length){
+    problems.push({ref:row[key],reason:'quantity',bom_line:line,placement_line:null,bom_value:declared,placement_value:String(refs.length)})
+   }
+  }
   for(const ref of refs){
    if(Object.hasOwn(out,ref)||++count>20000||ref.length>160)invalid()
    out[ref]={line,dnp,value:row.Value??row.Val??'',package:row.Footprint??row.Package??''}
@@ -71,14 +80,16 @@ export async function compareFiles(binding,body){
  const {origin,...scope}=binding.bom
  if(Object.keys(scope).some(k=>!scope[k]||scope[k]!==binding.placement[k]))throw Error('기판·판본·조립 사양이 일치하지 않아 비교를 보류했습니다.')
  if(body.get('bom').size+body.get('placement').size>2*1024*1024)throw Error('파일 크기 합계가 2 MiB를 초과했습니다.')
- const files={},sha256={}
+ const files={},sha256={},problems=[]
  for(const key of ['bom','placement']){
   const buffer=await body.get(key).arrayBuffer()
   const hash=await crypto.subtle.digest('SHA-256',buffer)
   sha256[key]=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')
-  files[key]=parseCsv(new TextDecoder('utf-8',{fatal:true}).decode(buffer),key==='placement')
+  files[key]=parseCsv(new TextDecoder('utf-8',{fatal:true}).decode(buffer),key==='placement',problems)
  }
- return {...comparePair(files.bom,files.placement,{bom:origin,placement:binding.placement.origin}),scope,sha256}
+ const result=comparePair(files.bom,files.placement,{bom:origin,placement:binding.placement.origin})
+ if(problems.length){result.issues.push(...problems);result.status='review'}
+ return {...result,scope,sha256}
 }
 
 // Re-encode a pinned export, then swap one fitted reference with a DNP.

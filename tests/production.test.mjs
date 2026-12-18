@@ -47,3 +47,11 @@ test('unknown or cyclic provenance still flags mismatches',()=>{
   assert.deepEqual(a.missing,['R9'])
  }
 })
+test('quantity is the per-row design count, independent of placement',()=>{
+ for(const qty of ['2','2.0','2.5','','3','-1','2e0']){
+  const issues=[]
+  parseCsv('Quantity,Ref,DNP\n'+qty+',R1 R2,\n1,R3,DNP',false,issues)
+  assert.deepEqual(issues.map(x=>[x.reason,x.bom_line]),['2','2.0'].includes(qty)?[]:[['quantity',2]])
+ }
+ assert.throws(()=>parseCsv('Qty,Count,Ref\n1,1,R1'))
+})

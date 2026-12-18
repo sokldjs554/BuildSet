@@ -15,7 +15,7 @@ from .adapters import native, bom, copper
 from .documents import candidates, page_region
 from .evidence import Index
 from .fusion import BoardSearch
-from .revisions import compare
+from .revisions import compare, compare_uploads
 from . import reviews, readings, production
 from .resistors import pull_checks, assess
 from .evaluation import Evaluation, evaluate, voltage_summary
@@ -251,7 +251,7 @@ def pcb_impact(before: UploadFile, after: UploadFile):
         boards = [
             native(blob.decode("utf-8-sig"), "pcb")["objects"] for blob in sources
         ]
-        report = compare(*boards)
+        report = compare_uploads(*boards)
         report["sha256"] = [hashlib.sha256(blob).hexdigest() for blob in sources]
         return report
     except (ValueError, KeyError, TypeError, IndexError, OverflowError):

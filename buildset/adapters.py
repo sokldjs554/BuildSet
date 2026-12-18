@@ -71,7 +71,7 @@ def at(f):
 
 def native(text, kind, selected=None):
     root, fields = {
-        "pcb": ("kicad_pcb", {"footprint", "net"}),
+        "pcb": ("kicad_pcb", {"footprint", "module", "net"}),
         "sch": ("kicad_sch", {"symbol", "uuid", "wire", "label"}),
     }[kind]
     if not re.match(r"\s*\(" + root + r"\s", text):

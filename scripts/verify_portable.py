@@ -52,8 +52,8 @@ def verify():
     with TestClient(app) as client:
         for state, actual in zip(states, output["rows"], strict=True):
             expected = client.post("/api/check", json={"state": state}).raise_for_status().json()
-            # Local-only revision upload report. Execution plans differ for cold/warm caches.
-            expected["results"]["fab"].pop("impact")
+            # Align the two extra coverage fields in the browser. Execution plans differ for cold/warm caches.
+            expected["results"]["fab"]["impact"].update(coverage="complete", unlinked=[])
             for key in ("results", "todo", "voltage_event", "conflicts"):
                 assert actual[key] == expected[key], (state, key)
         for row, actual in zip(resistors, output["guards"], strict=True):

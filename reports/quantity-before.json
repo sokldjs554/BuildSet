@@ -1,0 +1,1046 @@
+{
+  "preflight": "36df0c13f5ac6b8761fa1773bba6169271397e38",
+  "baseline": "3befbfcd5923c77beac4825b8f8a7115dcd6d1a7",
+  "runs": [
+    {
+      "variant": "base",
+      "changed_line": null,
+      "sha256": "f3890e3240b384ef4c8154473c35164c59596e5d89b585cbc89b626f128e0cd5",
+      "preflight_quantity": 0,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 2,
+      "sha256": "625d451eacbc32307eaec19546d6b980e1ffff0c90b329b39dda7f2c8fd380f4",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 3,
+      "sha256": "0e769fca4463a1488dc7c0b2ec4147961766d04bf96ad95747a0669658fdf3b0",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 4,
+      "sha256": "e2c299f5400c965aa1569d1073da5ac32df7417d04c2a010081c343bfaf8e5b5",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 5,
+      "sha256": "969c28a10ef9b32830ee726ee60ac01992691b9659dc1c93ec902fd3125a3055",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 6,
+      "sha256": "c3055bf3abada92377ae0356b9dde0bfc2e7df22c1009fe07217f25a4367053b",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 7,
+      "sha256": "0a62cf39bf68d0babbd56e48108d3261f7477909431eb8e7236ac3ac5a1c767c",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 8,
+      "sha256": "2e46675e139819d9f67a8aba94ff410481b22d08659cce92c99443f89e86f270",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 9,
+      "sha256": "f6bccdaaf8545a098f8c7c4df05cad7d9c9515c996ac6590f799bac6bc5acd96",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 10,
+      "sha256": "0ccb2874fbdab0c8629cede07e40057f370430df2abc3e6a69c3567c0dd280dd",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 11,
+      "sha256": "13fe6cef4fd49595255d37aafb5ce6ff5e9750742f4690acc49307931bffc40c",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 12,
+      "sha256": "71ae55d9bd8437f3565179412dd79820a0cc43f12a6cc064bf467fa6f97ba62a",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 13,
+      "sha256": "b38911b37cc4efb4c71de58625c5bdfa4d9364919bc26c28a196da4aeef747ca",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 14,
+      "sha256": "73f55afc986116c9aba5f95b96df09dfd17c3bb057c8fdd148269ea353e4cb0b",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 15,
+      "sha256": "ca527a6cade87559c3bf6201989b28c6122d7bb694431a2b227a2d3a848c5e1e",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 16,
+      "sha256": "5cbf2510cd24b804f247a1416302560a370d80984e5f46093aeb00ab53956572",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 17,
+      "sha256": "ca2a1f975437f341643685ace94b794684d22bc2bea31c27c7be75b29571b5eb",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 18,
+      "sha256": "0d6954744bcbd078276d3689f53179b94b2fd5f8fc8db756e4d5b04fc3cfb465",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 19,
+      "sha256": "a9b79a377fff23f0f84b45d867b41a09223ad468f9ad947443ef9c42a7397df0",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 20,
+      "sha256": "10b4def873572305f411808644dbde6d1e1b248ecabeca9ff21ea946abd89ceb",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 21,
+      "sha256": "7322a286c9cb523f1bfd1428072ff99d4480fd48cb71fab29e26219c20908372",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 22,
+      "sha256": "c3ec3ef1b798c516e026fbe9a0b1aa5aa95d9e04b866eb9e4a7b1d4e7682aee7",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 23,
+      "sha256": "9942e251b7a8fab67365c41c8e3396d2d55067e6e7bed66e53bcd0abf19a73b0",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 24,
+      "sha256": "b2d76931220e36e871025040e232188eb6b378d8f37a081712b002bf1fcd2d42",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 25,
+      "sha256": "7c7bb979bc84470a7e4ec79ebbc0f36c82b76a8e3de36e510cd8b7f2a810b83e",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 26,
+      "sha256": "eaef7c3030cab678d7f4549db2cc706c130ab385b4384fb291bc538c9a6eb118",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 27,
+      "sha256": "9ee81ad00191c2bc10abd37c473862244c9f498719ee8d56e96c66ca08a7051c",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 28,
+      "sha256": "1012c3b3883fac37edfdea79ef1adfc03e04bb5cfd8b64d7a69dd07a4cae5d8f",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 29,
+      "sha256": "1ea653db788e49510bb9eae741254cd72aba9ba95bf5371e388252f8cb8e760c",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 30,
+      "sha256": "bb808e1d3674a25a735e41ef05db0c5409141035bdf95a107b6a20465d3af474",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 31,
+      "sha256": "3f86c388e09f3d62bd20d2a1fe7074f088170b2b8992757c2418639859d67780",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 32,
+      "sha256": "1ce090ad68e03c568a4fdbdd7b7f5f6ad9656051564e0fd8692b35fb69155cbb",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 33,
+      "sha256": "845750d8faf0d13dbc1e1ccc0debd3bba8180956ee20a21a84b92a411cd19c2a",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 34,
+      "sha256": "52cb8e36e8032bd2cd1cc82840e3c1c88fee6dd331e588bc8186af9a2a7bc6d8",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 35,
+      "sha256": "444a392a830ad169bbf204dfdfc12fa9714e8d7dd57b7a32aa154e6356dd875e",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 36,
+      "sha256": "6c3878aed84061053a3f5d1ceedccd0efa4cd9c632f7babf8b87b974c8189c4e",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 37,
+      "sha256": "cc6b0a753b3eabccc6576fa3f9c8e4ad351ea3930ac2bd85fa33f3e020cb5961",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 38,
+      "sha256": "b5a545c5584ea8638cd3173546ad49b3432de2612aa2d6733718f155f0275064",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 39,
+      "sha256": "05aff764bd659b2111215bf6d012a707f1cd9b5c6106e5e995cd1445c6b4e89e",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "base",
+      "changed_line": 40,
+      "sha256": "e917afb1c9e3edaa54ee72f97423a67701d646a117f39e69b371267cb0f5312f",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": null,
+      "sha256": "184ae039d6276dbabc6a82e5dcf3b1bbf8a66bac676e92678dd5e8243d3d49ab",
+      "preflight_quantity": 0,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 2,
+      "sha256": "45e4fe6a546c4b1464f15dd1460f519510ebff62e7b2de76627477347ea99130",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 3,
+      "sha256": "090bc6edfec1baf4921273ac01e60f8fa33def14af3107ed42df19b39342f7e2",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 4,
+      "sha256": "b3ccb8d6b29f03ac0536ee7187891e958616522878a256931afc41d25be04225",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 5,
+      "sha256": "c13691b1d13109e0b1d8fe8d366abeb87339b077f6d43a000cb16f3eac2e4f8c",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 6,
+      "sha256": "707d1d2e0d421b0dc07a49d46010f9fb6bf16239d5ae64a559f573172175c60d",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 7,
+      "sha256": "f8df71482f91fcea01e51e46f62bf9bc6688ce58fc615581fa56cc411754dba4",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 8,
+      "sha256": "7c95881e7f1788d45220cea2210d3f0a262cfb3b7a24e4d7a89d0fd828773477",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 9,
+      "sha256": "fde7e6d9a79f1f0a6e89c21e882fdd534663216d4818b9ec77beb30abce3e672",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 10,
+      "sha256": "5ba18645991297014eb9b9b845cfa084554862d14c1a57979e4743b7f0ee2959",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 11,
+      "sha256": "a398dba7e9fedf9a5883c06e359e46ca9f9f742a59f9155710d78aa4ad07a679",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 12,
+      "sha256": "d785302421a88606afe37146c479a64e95d3e7cc6ff53c273729e2f6a0e667cb",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 13,
+      "sha256": "a4b09b5c56588a9c950831f9c2f5d313edf532b76eeac67a5d851ee6cfe249f8",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 14,
+      "sha256": "e4c0c4516b5d81b61c324509e02c49517089612999fdae477f9baa76bdbebb68",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 15,
+      "sha256": "0d57e10ca215c8b5835554a4300d7f9d658bd52660b7beef2380f78eb1afbeeb",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 16,
+      "sha256": "890f38707b9d5386d7d1803f5d941724dd2a614b1e8563db914fa139d561c27b",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 17,
+      "sha256": "a59e0181de4cbcfde85564824bf2be72728bc2ddc1ec64b17fa319a7c4f35937",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 18,
+      "sha256": "8554822fc88af27d5ed9e2227a5618b370e6d48246c39536b960db4c75f653d0",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 19,
+      "sha256": "41582684d40c3d31b62d4636935d97417e02cbbac30c7b91f8c0d52e486629b4",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 20,
+      "sha256": "c67b3ec56577c56ffbed9ab9c69b5b48d67cf70e0ccef961e6c9b793eb71b224",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 21,
+      "sha256": "b65fd4d891e00fd8be2f149457d31f838cef4882af2666f446d8d0621169a796",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 22,
+      "sha256": "47997306d19a271d2fc7f3be2706a51ccf6dc325a7fa9fbfa6123a2eb0c0a37c",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 23,
+      "sha256": "58ccd029207c6f1e5aba2cf01ae2a0346381bd25415de7849729df8c1326aa33",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 24,
+      "sha256": "a89761b2e0ffe100679186dcebf8d4ae2a399a4d18c3d244d4c2e33c869b707c",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 25,
+      "sha256": "265f919cbfa312ee9ef14bc22d61a356436b249db20fd7afb59e5e54310a8cf1",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 26,
+      "sha256": "aa307e43d97d34f5cb1d5b8bfd94041cde856667608fb24f543593c8c2ea90b4",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 27,
+      "sha256": "ae1231cdc6f4a4a35e0744046039a1d9e380f0429d7ddae9369865e24f35de2b",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 28,
+      "sha256": "31fc460c17abaae6012ea7d70f9ddc74b5da90164d110d4a4f9bc4189bc2add3",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 29,
+      "sha256": "6ed5d4f37c29b33245ab0f50de19c370d0be37b47f8422dc3d82ef076bb57dee",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 30,
+      "sha256": "e973714cef0f4db116b61c592164d409428ab9a97e1290c42794cf499661e12c",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 31,
+      "sha256": "01a14042a644a31efea5cf838c77a8da41c22e5de253dbd672a964ba3aeef7fc",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 32,
+      "sha256": "3eff99831359bede2406123ca520f065a1cf397f055fdad3b77c9ee175b2bfc8",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 33,
+      "sha256": "000ee635e8d797e17c9f8bc07d08b2c0878057932cd368be22ee3f9b4b27cd7a",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 34,
+      "sha256": "6d793f62b5eb30791734b60f420c698c1b0d4290f38716a6b7cfee285e9c8696",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 35,
+      "sha256": "37e14e7facbe10dbd012f24fd393570b48fe3fd7c1bfa29e14ed0d3bd80e7ded",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 36,
+      "sha256": "a4eb8ae9f25a0155f60704b053c8842c597a041ec5172696b95ec56df3172ed5",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 37,
+      "sha256": "3dcb747dbc5ee55d238769bcc0066160c71bbd18615a390690a8dfe9eac5b6d1",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 38,
+      "sha256": "02b1b2e751c684b6e0b80fbce169ac4fb9f540db3232f9ba7bae7a8440965855",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 39,
+      "sha256": "32e79eeea1309162d84a34ad7ddf6f480fddf40a72c6f21116daae744b80729b",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    },
+    {
+      "variant": "full",
+      "changed_line": 40,
+      "sha256": "fc7baa537d02ab460138e8ff6dda54cc9761b39af1b1e2c223932b8da5396157",
+      "preflight_quantity": 1,
+      "preflight_other": [
+        "BOM_ONLY_MODE",
+        "BOM_PART_NUMBER_CONFLICT",
+        "PART_LOW_STOCK",
+        "PART_NOT_IN_SAMPLE_DATA"
+      ],
+      "buildset_quantity": 0
+    }
+  ]
+}

@@ -177,3 +177,18 @@ def test_missing_placement_and_unavailable_provenance():
         and unknown["source_count"] is None
         and not unknown["issues"]
     )
+
+
+@pytest.mark.parametrize("qty", ["1", "3", "2.5", "", "2e0", "-2"])
+def test_quantity_mismatch_survives_matching_placement(qty):
+    bom = f"Qty,References,Value,DNP\n{qty},R1 R2,1k,\n1,R3,1k,DNP\n"
+    result = upload(bom=bom).json()
+    assert result["status"] == "review"
+    assert result["source_count"] == 1
+    assert [(i["reason"], i["bom_line"]) for i in result["issues"]] == [("quantity", 2)]
+    assert result["missing"] == result["extra"] == []
+
+
+def test_quantity_includes_dnp_references():
+    assert upload(bom="Quantity,Ref,DNP\n2.0,R1 R2,\n1,R3,DNP\n").json()["status"] == "match"
+    assert upload(bom="Qty,Count,Ref\n1,1,R1").status_code == 422

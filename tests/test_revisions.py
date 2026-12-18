@@ -107,3 +107,19 @@ def test_bonanza_whole_board():
     row = next(r for r in report["rows"] if r["ref"] == "C26")
     assert row == revisions.compare(*[[r] for r in facts["revision"]])["rows"][0]
     assert (row["before_line"], row["after_line"]) == (11093, 10442)
+
+
+def test_legacy_modules_and_unlinked_artwork():
+    board = """(kicad_pcb (version 20171130)
+      (module "part" (tstamp A) (path /ABC) (fp_text reference J1))
+      (module "logo" (tstamp B) (fp_text reference G***)))"""
+    after = board.replace("(tstamp B)", "(tstamp B) (path /unsafe)")
+    report = client.post("/api/impact", files={"before": board, "after": after}).json()
+    assert report["coverage"] == "partial"
+    assert [r["ref"] for r in report["rows"]] == ["J1"]
+    assert [r["side"] for r in report["unlinked"]] == ["before", "after"]
+    assert report["counts"]["added"] == 0
+    assert report["counts"]["removed"] == 0
+    assert report["matches_full"]
+    with pytest.raises(ValueError):
+        revisions.compare_uploads([dict(facts["revision"][0], path="")], [facts["revision"][1]])

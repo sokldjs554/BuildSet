@@ -1,0 +1,103 @@
+{
+  "kicad": "9.0.2",
+  "files": {
+    "C10": {
+      "exported": 27,
+      "footprints": 38,
+      "matched": 27,
+      "unmatched": []
+    },
+    "C11": {
+      "exported": 27,
+      "footprints": 37,
+      "matched": 27,
+      "unmatched": []
+    },
+    "Microcontroller0": {
+      "exported": 25,
+      "footprints": 34,
+      "matched": 25,
+      "unmatched": []
+    },
+    "Microcontroller1": {
+      "exported": 25,
+      "footprints": 34,
+      "matched": 25,
+      "unmatched": []
+    },
+    "Rev.D0": {
+      "exported": 56,
+      "footprints": 56,
+      "matched": 56,
+      "unmatched": []
+    },
+    "Hierarchy0": {
+      "exported": 68,
+      "footprints": 68,
+      "matched": 68,
+      "unmatched": []
+    },
+    "Hierarchy1": {
+      "exported": 68,
+      "error": "unexpected closing parenthesis"
+    }
+  },
+  "pairs": {
+    "Microcontroller": {
+      "status": "partial",
+      "counts": {
+        "matched": 29,
+        "added": 3,
+        "removed": 3,
+        "ran": 12,
+        "retired": 12,
+        "reused": 116,
+        "full": 128
+      },
+      "excluded_positions": 4,
+      "changes": [
+        [
+          "R6",
+          "removed"
+        ],
+        [
+          "C6",
+          "removed"
+        ],
+        [
+          "TP1",
+          "removed"
+        ],
+        [
+          "TP1",
+          "added"
+        ],
+        [
+          "R6",
+          "added"
+        ],
+        [
+          "C6",
+          "added"
+        ]
+      ]
+    },
+    "C1": {
+      "status": "partial",
+      "counts": {
+        "matched": 29,
+        "added": 0,
+        "removed": 0,
+        "ran": 0,
+        "retired": 0,
+        "reused": 116,
+        "full": 116
+      },
+      "excluded_positions": 17,
+      "changes": []
+    },
+    "Hierarchy": {
+      "status": "rejected"
+    }
+  }
+}

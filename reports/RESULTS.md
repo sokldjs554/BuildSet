@@ -136,3 +136,46 @@
 `PYTHONPATH=. python scripts/verify_portable.py`의 [결과](portable.json)는 전압·공차 10조건과 실장·저항 3조합의 곱에서 공통 결과, 미결 항목, 전압 사건, 저항 충돌 목록이 30/30 일치했습니다. 공개판의 누적 캐시와 빈 캐시도 같은 30건에서 일치했습니다. 저항 표기 12개와 비교 연산 4개의 조합은 48/48 일치했습니다. 두 구현은 같은 facts와 규칙 엔진을 공유합니다. 두 결과의 일치는 독립적인 설계 정답을 보장하지 않습니다. 로컬 전용 기판 파일 영향 보고서와 실행 계획은 비교에서 제외했습니다.
 
 `node --test tests/production.test.mjs`는 공개판에서 원본 두 쌍을 확인한 뒤 실장 116개 각각에 대해 누락, 값 변경, 패키지 변경을 주입합니다. 각 116건에서 기대한 차이를 확인하고 원천 수 1을 유지했습니다. 공개 연습용 CSV는 원본 레코드를 다시 직렬화하고 한 위치를 교환합니다. 표시한 행 번호는 생성한 CSV 기준입니다.
+
+## 신규 KiCad 입력과 비교 도구 재검증
+
+[추가 원본 7개](../data/extension.json) · [CLI 대조 결과](extension.json) · [수량 검사 전](quantity-before.json) · [수량 검사 후](quantity-after.json)
+
+### 기판 호환성과 보류 정책
+
+Framework Microcontroller와 Open Book C1은 수정 과정에 사용했다. 최초 실행에서 Framework의 KiCad 5 module은 0개로 인식됐고 Open Book은 심볼 경로가 비어 있는 로고와 장착 구멍 때문에 비교가 중단됐다. 기존 tstamp를 읽고 경로가 없는 항목은 두 판본에서 따로 보류했다. 같은 ID의 경로가 서로 충돌하거나 공통으로 연결되는 부품이 없으면 비교를 거절한다.
+
+|자료|KiCad CLI 배치 행|참조·값·X·Y·면 일치|개정 비교|
+|---|---:|---:|---|
+|Framework Microcontroller 2판|50|50|공통 29개, 경로 미확인 원문 위치 4곳. R6·C6·TP1의 ID 재발급으로 추가 3개와 삭제 3개가 표시된다.|
+|The Open Book C1 2판|54|54|공통 29개에 한해 116건 재사용. 경로 미확인 위치 17곳은 비교 대상 밖이다.|
+|OLIMEX ESP32-DevKit-LiPo D|56|56|단일 판본 대조|
+|KiCad complex_hierarchy 7f84e24|68|68|새 판본만 읽음|
+|KiCad complex_hierarchy 82516c6|68|0|괄호 불균형으로 거부. CLI 9.0.2는 배치 파일을 생성했다.|
+
+읽은 파일은 6/7개다. KiCad CLI가 내보낸 전체 296행 중 228행을 확인했다. 실패한 파일의 68행은 미검증이다. 좌표는 mm, Y 부호를 변환하고 오차 0.00001 mm 미만을 허용했다. 회전, 패드 치수, 회로 의미, 배치 파일에서 제외된 부품은 이 수치로 평가할 수 없다. 같은 CAD에서 나온 CLI 출력은 파서 대조용이다. 독립 제조 근거나 서로 독립된 오류 사례로 세지 않는다.
+
+두 개정 쌍에서 연결된 범위의 Python과 공개판 JS 비교 결과가 일치했다. 선택 검사와 전체 검사도 일치했다. 추가 확인한 KiCad 예제의 이전 파일에는 `(curved_edges no)filter_ratio 0.9)` 형태의 토큰이 있다. 원본을 자동 보정하지 않았다. 누락된 경로와 ID 재발급은 검토자가 확인해야 한다.
+
+### 동일한 BOM에 대한 KiCad Preflight와의 비교
+
+[KiCad Preflight 0.7.2](https://github.com/RakTikoo/kicad-preflight/tree/36df0c13f5ac6b8761fa1773bba6169271397e38) 오프라인 BOM 모드와 BuildSet에 MicroDuck base·full의 동일 CSV를 입력했다. 각 행의 Qty만 1 증가시켰고 BuildSet에서는 두 판본의 해당 배치 파일을 고정했다. 비교 대상은 수량 불일치 경고 한 종류다.
+
+|항목|Preflight|BuildSet 3befbfc|BuildSet 수정 후|
+|---|---:|---:|---:|
+|Qty 변이 검출|78/78|0/78|78/78|
+|무변이 입력 수량 경고|0/2|0/2|0/2|
+
+기존 비교기는 CSV 참조 목록과 배치 파일을 비교할 때 Qty를 버렸다. 수정판은 그룹의 참조 수를 별도로 검증한다. 실장 여부와 관계없이 설계상 참조 개수를 선언한 수량 열에 적용한다. Preflight의 품번·재고 등 다른 경고를 원시 결과에 남겼다. 개선 뒤 같은 표본으로 재시험했으며 일반화 우위나 타 제품 전체 성능을 뜻하지 않는다.
+
+### 재현
+
+저장소 루트에서 PYTHONPATH=. 및 기존 원본 디렉터리 RAW를 설정한다. KiCad CLI 9.0.2와 Node 22 이상이 필요하다. 신규 기판은 임시 디렉터리에 받아 SHA-256을 검사한다. 비교 도구는 위 커밋의 깨끗한 별도 체크아웃을 사용한다.
+
+```sh
+python -m scripts.verify_extension
+python -m scripts.compare_quantity /path/to/kicad-preflight
+node --test tests/documents.test.mjs tests/production.test.mjs
+```
+
+수정 전 결과는 3befbfc의 별도 체크아웃에 동일한 compare_quantity.py를 복사해 재현할 수 있다.

@@ -5,3 +5,6 @@ Hardware CERN-OHL-S v2, documentation CC BY-SA 3.0. SVG plots recolored, compres
 Hardware outputs © maakleerplek 2026, CERN-OHL-P v2. Antmicro Artix DC-SCM (Apache-2.0), NorthernWidget Libelle and bitaxeorg bonanzaDisplay referenced by extracted engineering facts.
 Product names belong to their owners. Manufacturer data sheets are linked, not included.
 Source links and file digests: facts.json (sources). No affiliation with manufacturers.
+pdf.min.mjs and pdf.worker.min.mjs © Mozilla Foundation and contributors, Apache-2.0 (PDFJS-LICENSE.txt).
+Unmodified build/ files from https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz
+npm integrity sha512-vg8Pw1x+AFKy4AMDvhuWl5cOYV8d698UoEANoFFhc79hqXDnZQqnOXoxw3HG907WHOg1JYOvLhP756boddFxpA==

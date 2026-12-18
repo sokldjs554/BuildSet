@@ -4,6 +4,7 @@ from collections import defaultdict
 import csv
 import hashlib
 import io
+import re
 from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
@@ -133,6 +134,10 @@ def _csv(content, *, placement):
         raise ValueError("expected one reference column")
     if any(h.strip().lower() == "dnp" and h != "DNP" for h in headers):
         raise ValueError("use the DNP column")
+    quantity = [h for h in headers if h.strip().lower() in {"qty", "quantity", "qnty", "count"}]
+    if not placement and len(quantity) > 1:
+        raise ValueError("ambiguous quantity column")
+    problems = []
     for row in reader:
         if None in row or None in row.values() or not row[refs[0]].strip():
             raise ValueError("invalid CSV row")
@@ -140,10 +145,21 @@ def _csv(content, *, placement):
             placement and row.get("DNP") == "DNP"
         ):
             raise ValueError("unsupported population flag")
+        if quantity and not placement:
+            declared = row[quantity[0]].strip()
+            names = [r for r in re.split(r"[,;\s]+", row[refs[0]]) if r]
+            if not names:
+                raise ValueError("empty reference list")
+            # This is design quantity per group, including DNP references.
+            if not re.fullmatch(r"[0-9]{1,12}(?:\.0+)?", declared) or int(declared.split(".")[0]) != len(names):
+                problems.append(dict(
+                    ref=row[refs[0]], reason="quantity", bom_line=reader.line_num,
+                    placement_line=None, bom_value=declared, placement_value=str(len(names)),
+                ))
     parsed = parse_bom(text)
     if not placement and not parsed:
         raise ValueError("empty BOM")
-    return parsed
+    return parsed, problems
 
 
 def compare_files(binding, files):
@@ -151,11 +167,12 @@ def compare_files(binding, files):
     if scope != binding.placement.model_dump(exclude={"origin"}):
         raise ScopeMismatch()
     origins = {key: getattr(binding, key).origin for key in ("bom", "placement")}
-    report = compare_pair(
-        _csv(files["bom"], placement=False),
-        _csv(files["placement"], placement=True),
-        origins,
-    )
+    bom, problems = _csv(files["bom"], placement=False)
+    pos, _ = _csv(files["placement"], placement=True)
+    report = compare_pair(bom, pos, origins)
+    if problems:
+        report["issues"].extend(problems)
+        report["status"] = "review"
     return dict(
         **report,
         scope=scope,

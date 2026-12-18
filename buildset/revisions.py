@@ -110,3 +110,25 @@ def compare(before, after):
         mismatches=mismatches,
         rows=rows,
     )
+
+
+def compare_uploads(before, after):
+    """Compare path-bound rows. Quarantine both sides of any missing path."""
+    old, new = index(before), index(after)
+    blocked = {
+        uid
+        for board in (old, new)
+        for uid, part in board.items()
+        if not part["path"].strip()
+    }
+    report = compare(
+        [row for uid, row in old.items() if uid not in blocked],
+        [row for uid, row in new.items() if uid not in blocked],
+    )
+    report["unlinked"] = [
+        dict(side=side, uuid=uid, ref=board[uid]["ref"], line=board[uid]["start"])
+        for side, board in (("before", old), ("after", new))
+        for uid in sorted(blocked & board.keys())
+    ]
+    report["coverage"] = "partial" if blocked else "complete"
+    return report

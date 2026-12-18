@@ -1,5 +1,6 @@
 // Offline equivalents of the Python adapters for the public Workstation.
 // Decimal values use a signed integer coefficient and a power of ten.
+import {compareBoards} from './board.mjs'
 import {validate} from './engine.mjs'
 import {comparePair} from './production.mjs'
 export {compareFiles} from './production.mjs'
@@ -82,6 +83,7 @@ export function evaluate(data,state,cache){
   production[bom]=comparePair(data.outputs[bom],data.outputs[placement],{bom:data.origins[bom],placement:data.origins[placement]})
  }
  const output=validate(data,state,cache,limits,pulls,production)
+ output.results.fab={...output.results.fab,impact:compareBoards([data.revision[0]],[data.revision[1]])}
  const refs=Object.keys(v.pins).sort()
  const sitesWith=status=>refs.filter(id=>output.results['supply/'+id].status===status)
  const conflicts=sitesWith('conflict')

@@ -210,7 +210,7 @@ function otherPage(){
   actions=`<form class="row wrap" onsubmit="event.preventDefault();applyPower(this)"><label>VCC <input aria-label="VCC" required name=volts step=any type=number min=0 max=30 value="${state.supply}"> V</label>
    <label>공차 ± <input aria-label="공차 %" required name=percent step=any type=number min=0 max=100 value="${shiftDecimal(state.tolerance??0,2)}"> %</label>
    <button class=primary>전압 재검증</button></form>`
-  if(server)actions+=btn('PDF 정격 대조','openRatings()')
+  actions+=btn('PDF 정격 대조','openRatings()')
   links=[citation('z1','Winbond p.58','page=58'),citation('z7','전원 주석','L'+v.annotation),citation('z7','출력 라벨','L'+v.label),citation('z8','변경 패치')].join('　')
  }else if(changeCase==='lot'){
   const sh=data.shipping
@@ -224,7 +224,7 @@ function otherPage(){
   tasks=r.fab.outputs.map(t=>t+' 검토')
   links=citation('gg2pcb','이전 PCB','L'+a.start)+'　'+citation('gfixpcb','수정 PCB','L'+b.start)
   actions='좌표 단위 mm · 회전 ° · 제조 파일 재발행 증빙 필요'
-  if(server){
+  {
    const report=r.fab.impact,change=report.rows[0]
    body+=`<div class=compact><b>재계산 ${change.ran.length} / ${report.counts.full}건 · ${impactList(change.ran)}</b>
     <p>재사용　${impactList(change.reused)}　 /　${report.matches_full?'전체 검사와 근거 일치':'불일치 · 검토 필요'}</p>
@@ -263,27 +263,71 @@ async function compareFull(){
 const impactLabels={bom:'BOM',placement:'실장 좌표',stencil:'스텐실',electrical:'값·핀 연결'}
 const impactList=keys=>keys.map(k=>impactLabels[k]).join(' · ')||'없음'
 const impactFields={ref:'참조',at:'위치·각도',mpn:'제조사 부품번호',value:'부품값',package:'패키지',layer:'레이어',connections:'핀 연결',pad_positions:'패드 위치'}
+function readBoardPair(files){
+ return new Promise((resolve,reject)=>{
+  const worker=new Worker('./board-worker.mjs',{type:'module'})
+  const finish=(error,data)=>{
+   clearTimeout(timer);worker.terminate()
+   if(error)reject(Error(error))
+   else resolve(data)
+  }
+  const timer=setTimeout(()=>finish('기판 분석 시간이 초과됐습니다.'),20000)
+  worker.onerror=()=>finish('기판 분석기를 실행할 수 없습니다.')
+  worker.onmessage=({data})=>finish(data.error,data)
+  worker.postMessage([files.get('before'),files.get('after')])
+ })
+}
 function openImpact(){
  showBox('KiCad 기판 개정 비교',`<form id="pcbPair" class=stack>
- <p>같은 설계의 .kicad_pcb 파일 두 개를 선택하세요. UUID와 심볼 경로로 부품을 연결합니다. 두 파일 합계 50 MiB까지 지원합니다.</p>
+ <p>같은 설계의 .kicad_pcb 파일 두 개를 선택하세요. UUID 또는 기존 tstamp와 심볼 경로로 연결합니다. 두 파일 합계 ${server?'50 MiB':'12 MiB'}까지 지원합니다. ${server?'':'브라우저 안에서만 처리합니다.'} 심볼 경로 없는 항목은 보류합니다.</p>
  <label>이전 기판　<input type=file name=before accept=".kicad_pcb" required></label>
  <label>수정 기판　<input type=file name=after accept=".kicad_pcb" required></label>
  <button class=primary>영향 분석 실행</button></form><div id=impactResult aria-live=polite></div>`)
  const form=$('#pcbPair'),target=$('#impactResult')
+ form.onchange=()=>{target.textContent='입력 변경 · 영향 분석을 다시 실행하세요.'}
  form.onsubmit=async e=>{
   e.preventDefault()
   const files=new FormData(form)
-  form.querySelector('button').disabled=true
+  for(const el of form.elements)el.disabled=true
   target.textContent='기판 비교 중…'
   try{
-   const response=await fetch('/api/impact',{method:'POST',body:files})
-   if(!response.ok)throw Error(response.status===413?'두 파일 합계가 50 MiB를 초과합니다.':'파일 형식, 중복 UUID와 두 판본의 공통 심볼 경로를 확인하세요.')
-   const {counts:c,rows,matches_full}=await response.json()
+   let report
+   if(server){
+    const response=await fetch('/api/impact',{method:'POST',body:files})
+    if(!response.ok)throw Error(response.status===413?'두 파일 합계가 50 MiB를 초과합니다.':'파일 형식, 중복 UUID와 두 판본의 공통 심볼 경로를 확인하세요.')
+    report=await response.json()
+   }else{
+    if(files.get('before').size+files.get('after').size>12*1024*1024)throw Error('두 파일 합계가 12 MiB를 초과합니다.')
+    report=await readBoardPair(files)
+   }
+   const {counts:c,rows,matches_full,unlinked,sha256}=report
    const labels={modified:'변경',removed:'삭제',added:'추가'}
    target.innerHTML=`<p><b>${matches_full?'전체 검사와 근거 일치':'불일치 · 검토 필요'}</b></p>
     <p>공통 ${c.matched}개 · 추가 ${c.added}개 · 삭제 ${c.removed}개<br>재계산 ${c.ran} / ${c.full}건 · 재사용 ${c.reused}건 · 폐기 ${c.retired}건</p>
     <p>등록된 입력 항목만 비교합니다. 실제 제조 파일과 전기적 적합성은 별도 확인하세요.</p>`
-   for(const row of rows.filter(r=>r.change!=='unchanged')){
+   const evidence=document.createElement('details')
+   const label=document.createElement('summary')
+   label.textContent='판본별 SHA-256'
+   evidence.append(label)
+   for(const hash of sha256){
+    const digest=document.createElement('p')
+    digest.textContent=hash;digest.style.overflowWrap='anywhere';evidence.append(digest)
+   }
+   if(unlinked.length){
+    const warning=document.createElement('p')
+    warning.textContent='부분 비교 · 경로 미확인 '+unlinked.length+'개 원문 위치 제외. 연결된 부품에만 검사 결과가 적용됩니다.'
+    target.prepend(warning)
+    const lines=document.createElement('p')
+    lines.textContent=unlinked.map(u=>(u.side==='before'?'이전':'수정')+' '+u.ref+' L'+u.line).join(' / ')
+    target.append(lines)
+   }
+   const changed=rows.filter(r=>r.change!=='unchanged')
+   if(changed.some(r=>r.change==='added'||r.change==='removed')){
+    const warning=document.createElement('p')
+    warning.textContent='추가·삭제는 ID 기준입니다. 같은 참조의 ID가 재발급된 경우도 있으니 재연결 여부를 확인하세요.'
+    target.append(warning)
+   }
+   for(const row of changed.slice(0,500)){
     const detail=document.createElement('details'),title=document.createElement('summary')
     title.textContent=row.ref+' · '+labels[row.change]+' · '+impactList([...row.ran,...row.retired])
     detail.append(title)
@@ -299,8 +343,10 @@ function openImpact(){
     }
     target.append(detail)
    }
+   if(changed.length>500)target.append('변경 내역 중 500개만 표시합니다.')
+   target.append(evidence)
   }catch(error){target.textContent=error.message}
-  finally{form.querySelector('button').disabled=false}
+  finally{for(const el of form.elements)el.disabled=false}
  }
 }
 
@@ -325,30 +371,34 @@ function openRatings(){
  const supply=state.supply,tolerance=state.tolerance??0
  showBox('데이터시트 · VCC 정격 대조',`<form class=stack id=ratingsForm>
   <p>현재 전압 ${supply} V ±${shiftDecimal(tolerance,2)}%와 대조합니다. 원본 설계와 기존 판정은 유지됩니다.</p>
-  <label>텍스트 PDF · 최대 50 MiB　<input type=file name=pdf required accept=".pdf,application/pdf"></label>
+  <label>텍스트 PDF · 최대 ${server?50:10} MiB　<input type=file name=pdf required accept=".pdf,application/pdf"></label>
   <label>PDF 페이지　<input name=page type=number min=1 required value="${data.voltage.source.page}"></label>
-  <label class=row><input type=checkbox name=vlm>로컬 VLM 추가 대조 · 모델 설정 필요</label>
+  ${server?'<label class=row><input type=checkbox name=vlm>로컬 VLM 추가 대조 · 모델 설정 필요</label>':'<small>브라우저의 PDF 텍스트와 열 위치로 계산한 후보입니다. OCR·VLM 교차 확인은 로컬판에서 지원합니다. 파일은 전송되지 않습니다.</small>'}
   <button class=primary>표와 동작 여유 확인</button></form><div id=ratingEvidence class=stack aria-live=polite></div>`)
  const form=$('#ratingsForm'),dest=$('#ratingEvidence')
  form.oninput=()=>{dest.textContent=''}
  form.onsubmit=async e=>{
   e.preventDefault()
   const file=form.elements.pdf.files[0],page=form.elements.page.value
-  if(file.size>50*1024*1024){dest.textContent='50 MiB 이하 PDF만 지원합니다.';return}
+  if(file.size>(server?50:10)*1024*1024){dest.textContent='PDF 크기 한도를 초과했습니다.';return}
   dest.textContent='표 제목과 열 위치를 확인하고 MAX 셀을 판독하고 있습니다.'
   const fields=[...form.elements]
   fields.forEach(el=>el.disabled=true)
   try{
-   const qs=new URLSearchParams({page,supply,tolerance,vlm:form.elements.vlm.checked})
-   const resp=await fetch('/api/documents/pdf?'+qs,{method:'POST',body:file})
-   if(!resp.ok)throw Error()
-   const {digest,observations:o}=await resp.json()
+   let report
+   if(server){
+    const qs=new URLSearchParams({page,supply,tolerance,vlm:form.elements.vlm.checked})
+    const resp=await fetch('/api/documents/pdf?'+qs,{method:'POST',body:file})
+    if(!resp.ok)throw Error()
+    report=await resp.json()
+   }else report=await (await import('./ratings.mjs')).readPDF(file,page,supply,tolerance)
+   const {digest,observations:o}=report
    const v=o.vcc_table
    const message={reading_review:'MAX 셀 판독 불일치 또는 누락',missing_guard:'동작 조건 미확인',unbound_row:'행과 표 머리글 연결 불확실',no_anchors:'지원하는 VCC 표를 찾지 못함',no_unique_operating_row:'정상 동작 행을 한 개로 특정할 수 없음'}
    const summary=v.comparison?`동작 상한 후보 ${v.operating_max_v} V · 동작 여유 ${v.comparison.margins.operating} V`:'판정 보류 · '+message[v.status]
    dest.innerHTML=`<div class=compact><b>${summary}</b><p>PDF p.${o.page} · SHA-256 ${digest.slice(0,12)} · 주파수 및 주석은 별도 확인</p></div>`+readingPanel(v.readings)+
     v.rows.map(row=>`<div class="box compact"><b>${safe(row.header)}</b>
-    <p>${safe(row.quote)}</p><small>제목 y ${row.header_box[1].toFixed(1)} → 행 y ${row.box[1].toFixed(1)} pt · 좌상단 기준</small></div>`).join('')
+    <p>${safe(row.quote)}</p><small>제목 y ${row.header_box[1].toFixed(1)} → 행 y ${row.box[1].toFixed(1)} pt · 좌상단 기준${row.max_box?' · MAX ['+row.max_box.map(x=>x.toFixed(1)).join(', ')+'] pt':''}</small></div>`).join('')
   }catch{dest.textContent='PDF 형식과 페이지 번호를 확인하세요.'}
   finally{fields.forEach(el=>el.disabled=false)}
  }
@@ -395,11 +445,11 @@ let lastProduction=null
 function productionSummary(){
  const a=lastProduction
  if(!a)return ''
- const reasons={missing:'배치 누락',extra:'BOM 외 배치',dnp_placed:'미실장 부품 배치',value:'값 표기 차이',package:'패키지 표기 차이'}
+ const reasons={quantity:'BOM 수량과 참조 개수 불일치',missing:'배치 누락',extra:'BOM 외 배치',dnp_placed:'미실장 부품 배치',value:'값 표기 차이',package:'패키지 표기 차이'}
  const line=x=>x==null?'없음':x+'행'
  const items=a.issues.slice(0,100).map(i=>`<div class=task><b>${safe(i.ref)}</b><div>${reasons[i.reason]}
   <br><small>BOM ${line(i.bom_line)} · 배치 ${line(i.placement_line)}</small>
-  ${i.bom_value==null?'':'<p>'+safe(i.bom_value)+' → '+safe(i.placement_value)+'</p>'}</div></div>`).join('')
+  ${i.reason==='quantity'?'<p>기재 수량 '+safe(i.bom_value||'빈칸')+' · 참조 '+safe(i.placement_value)+'개</p>':i.bom_value==null?'':'<p>'+safe(i.bom_value)+' → '+safe(i.placement_value)+'</p>'}</div></div>`).join('')
  const group=a.source_count==null?'원천 미확인':'선언된 원천 '+a.source_count+'건'
  return `<div class="compact prodResult" id=productionResult>
   <div class="spread wrap"><b>별도 CSV 대조 · ${safe([a.scope.project,a.scope.revision,a.scope.variant].join(' / '))}</b>
@@ -430,7 +480,7 @@ function openProduction(){
   <p>같은 기판·판본·사양의 CSV 두 개를 선택하세요. 같은 설계 내보내기에서 왔다면 양쪽에 같은 원천 ID를 입력하세요. 모르면 비워 두세요.</p>
   <div class="row wrap"><button type=button id=examplePair>연습용 CSV 채우기</button><small>MicroDuck에서 배치 수를 유지한 채 한 부품을 미실장 부품으로 바꾼 예제입니다. 원본은 유지됩니다.</small></div>
   <div class=prodColumns>${columns}</div>
-  <small>합계 ${server?'50 MiB 이하':'2 MiB 이하 · 파일당 20,000개 부품까지 · 브라우저에서만 처리'} · UTF-8 · Ref 또는 References 열 필수. BOM에서 DNP로 표시한 부품을 제외합니다. 새 결과는 이 탭의 이전 CSV 대조를 교체합니다.</small>
+  <small>합계 ${server?'50 MiB 이하':'2 MiB 이하 · 파일당 20,000개 부품까지 · 브라우저에서만 처리'} · UTF-8 · Ref 또는 References 열 필수. 수량 열(Qty, Quantity, Qnty, Count)은 행별 참조 수로 해석합니다. DNP는 배치 대상에서 제외합니다. 새 결과는 이 탭의 이전 CSV 대조를 교체합니다.</small>
   <div role=alert id=productionError></div><button class=primary>파일 대조 실행</button>
  </form>`)
  const form=$('#productionForm'),error=$('#productionError')

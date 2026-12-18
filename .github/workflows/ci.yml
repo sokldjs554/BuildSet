@@ -51,3 +51,25 @@ jobs:
       - run: python -m pytest -q -rs
       - run: node --test tests/*.test.mjs
       - run: python scripts/verify_portable.py
+  linux-arm64-container:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          test "$(uname -m)" = aarch64
+          docker compose up --build -d --wait
+          test "$(docker compose exec -T workstation uname -m)" = aarch64
+          curl -fsS http://127.0.0.1:7316/api/health | grep -F "$GITHUB_SHA"
+          curl -fsS -H 'Content-Type: application/json' -d '{"state":{"supply":2.2}}' http://127.0.0.1:7316/api/check |
+            python -c 'import sys,json; r=json.load(sys.stdin)["voltage_event"]; assert r["events"]==1 and len(r["conflicts"])==4'
+        env:
+          BUILD_SHA: ${{ github.sha }}
+      - if: always()
+        run: docker compose down
+  kubernetes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/cluster-smoke.sh

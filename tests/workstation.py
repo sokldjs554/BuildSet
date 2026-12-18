@@ -127,6 +127,19 @@ def run(public=False):
                 assert "정상 동작 범위 이탈" in page.locator("#other").inner_text()
                 assert page.get_by_text("-0.25 V", exact=True).count() == 4
                 assert page.get_by_text("0.3 V", exact=True).count() == 4
+                if public:
+                    button("#other", "PDF 정격 대조")
+                    pdf = Path(os.environ.get("RAW", "raw")) / "z1"
+                    if pdf.exists():
+                        page.set_input_files("#ratingsForm [name=pdf]",
+                            dict(name="voltage.pdf", mimeType="application/pdf", buffer=pdf.read_bytes()))
+                        button("#ratingsForm", "표와 동작 여유 확인")
+                        page.wait_for_selector('#ratingEvidence:has-text("동작 상한 후보 1.95 V · 동작 여유 -0.25 V")')
+                        assert "MAX [" in page.locator("#ratingEvidence").inner_text()
+                        page.fill("#ratingsForm [name=page]", "1")
+                        button("#ratingsForm", "표와 동작 여유 확인")
+                        page.wait_for_selector('#ratingEvidence:has-text("판정 보류")')
+                    page.keyboard.press("Escape")
                 if not public:
                     button("#other", "PDF 정격 대조")
                     pdf = Path(os.environ.get("RAW", "raw")) / "z1"
@@ -199,7 +212,7 @@ def run(public=False):
                     in page.locator("#other").inner_text()
                 )
                 screen("tolerance")
-            if tab == "C26" and not public:
+            if tab == "C26":
                 assert "재계산 3 / 4건" in page.locator("#other").inner_text()
                 assert "제조사 부품번호 미기재" in page.locator("#other").inner_text()
                 screen("c26")
@@ -224,6 +237,14 @@ def run(public=False):
                 assert "원문 행 1 → 1" in page.locator("#impactResult").inner_text()
                 assert "1uF → 10uF" in page.locator("#impactResult").inner_text()
                 screen("upload08")
+                actual = Path(os.environ.get("RAW", "raw"))
+                if (actual/"gg2pcb").exists() and (actual/"gfixpcb").exists():
+                    for field,key in [("before","gg2pcb"),("after","gfixpcb")]:
+                        page.set_input_files(f"#pcbPair [name={field}]",
+                            dict(name=key+".kicad_pcb", mimeType="application/octet-stream",
+                                 buffer=(actual/key).read_bytes()))
+                    button("#pcbPair", "영향 분석 실행")
+                    page.wait_for_selector('#impactResult:has-text("재계산 34 / 276건")')
                 page.keyboard.press("Escape")
             if tab == "생산 대조":
                 assert page.get_by_text("원천 1건", exact=True).count() == 2

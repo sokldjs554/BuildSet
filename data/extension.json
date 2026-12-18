@@ -1,0 +1,30 @@
+{
+  "C10": {
+    "url": "https://raw.githubusercontent.com/joeycastillo/The-Open-Book/68649f8bbb3dd3e766912d66e27cf7ec060e12fd/OSO-BOOK-C1/OSO-BOOK-C1.kicad_pcb",
+    "sha256": "80dec7a7583cfb74f51a9ef902d9807af1e911fa421184966129d64479538ffd"
+  },
+  "C11": {
+    "url": "https://raw.githubusercontent.com/joeycastillo/The-Open-Book/d9dcadff741c60def3a6460321e79efaf7f18962/OSO-BOOK-C1/OSO-BOOK-C1.kicad_pcb",
+    "sha256": "3d600ca21768c193c7991034bfc620aca080bc37c38f008b18e5625052dba2ec"
+  },
+  "Microcontroller0": {
+    "url": "https://raw.githubusercontent.com/FrameworkComputer/ExpansionCards/698547b937fe3db4ba7c36f8015b900d251fbec3/Electrical/Microcontroller/Microcontroller.kicad_pcb",
+    "sha256": "eb869e858691f049a7fe1490a3d60e506201cd507d0c56a948b1d4cd21661fe6"
+  },
+  "Microcontroller1": {
+    "url": "https://raw.githubusercontent.com/FrameworkComputer/ExpansionCards/218454fb37e4844e543d452fe6786e1cc660f547/Electrical/Microcontroller/Microcontroller.kicad_pcb",
+    "sha256": "59b9c7c80ac57096891aa2b278fb81413fa371bcf15c6d85ee93256288073470"
+  },
+  "Rev.D0": {
+    "url": "https://raw.githubusercontent.com/OLIMEX/ESP32-DevKit-LiPo/c10e12a15009e6ec51dd4cf2525ad09696dcba4e/HARDWARE/ESP32-DevKit-LiPo-Rev.D/ESP32-DevKit-Lipo_Rev_D.kicad_pcb",
+    "sha256": "eb6916c0d523665b694a1fbd38be6568acc2bc03eb46891d0e295c85b6449d73"
+  },
+  "Hierarchy0": {
+    "url": "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/7f84e24ac5d37c47930ec6b2182e44898025bceb/demos/complex_hierarchy/complex_hierarchy.kicad_pcb",
+    "sha256": "d5f4162d4c766448832723d139f9e0fcb88a17c82340f10f6f6dc6c2042f0d69"
+  },
+  "Hierarchy1": {
+    "url": "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/82516c6f16726090968604b9cc6e9262a877fef6/demos/complex_hierarchy/complex_hierarchy.kicad_pcb",
+    "sha256": "fc50bc8b1912ba3e18d9ea473a6fb8a09541936c2210f6056ea74e13048f2efb"
+  }
+}
