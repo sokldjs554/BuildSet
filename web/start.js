@@ -42,6 +42,7 @@ function searchEvidence(){
 }
 function importBom(){
  showBox('BOM 수정값 불러오기',`<p>현재 GateMate Rev A에서 R26과 R27의 저항값 및 실장 가정을 바꿉니다. 열 순서는 Ref,Value,DNP 입니다. 입력은 새로고침하면 사라집니다.</p>
+ ${server?'<p>단위를 포함하거나 2k2, 56k처럼 입력하세요. 단위 없는 숫자와 공차가 포함된 값은 보류합니다.</p>':''}
  <form id=importer><input type=file id=csv accept=".csv,text/csv"><textarea rows=5 id=inline placeholder="Ref,Value,DNP&#10;R26,56k,NO&#10;R27,2.2k,DNP"></textarea><p id=problem role=alert></p><button class=primary>불러와 재검증</button></form>`)
  $('#csv').onchange=async e=>{
   const f=e.target.files[0]
@@ -56,8 +57,14 @@ function importBom(){
    let next=structuredClone(state),seen=new Set()
    for(const row of csv.split(/\r?\n/).slice(1)){
     const [ref,value,dnp,...other]=row.split(',').map(x=>x.trim())
-    const n=engine.resistance(value)
-    if(!res.includes(ref)||seen.has(ref)||n==null||n>1e9||!['DNP','NO',''].includes(dnp)||other.length)throw Error('참조, 중복, 저항값 또는 DNP 열을 확인하세요.')
+    if(!res.includes(ref)||seen.has(ref)||!['DNP','NO',''].includes(dnp)||other.length)throw Error('참조, 중복 또는 DNP 열을 확인하세요.')
+    let n
+    if(server){
+     const parsed=await compareResistance(data.scope.source.rows[0].quote,value)
+     if(!parsed.reusable||parsed.meets==null)throw Error('저항 표기와 단위, 비교 조건을 확인하세요. 정밀도가 손실되는 값은 가져올 수 없습니다.')
+     n=parsed.ohms
+    }else n=engine.resistance(value)
+    if(n==null||n>1e9)throw Error('참조, 중복, 저항값 또는 DNP 열을 확인하세요.')
     seen.add(ref);next.ohms[ref]=n;next.mount[ref]=dnp==='DNP'?'off':dnp==='NO'?'on':'unknown'
    }
    await applyState(next,'CSV · '+[...seen].join(', '))

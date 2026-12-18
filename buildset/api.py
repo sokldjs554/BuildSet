@@ -17,6 +17,7 @@ from .evidence import Index
 from .fusion import BoardSearch
 from .revisions import compare
 from . import reviews
+from .resistors import pull_checks, assess
 from .evaluation import Evaluation, evaluate, voltage_summary
 from lab.limits import check_limits
 
@@ -97,6 +98,17 @@ def supply_margins(state: Inputs):
     }
 
 
+class ResistanceRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    quote: str = Field(max_length=256)
+    notation: str = Field(max_length=128)
+
+
+@app.post("/api/resistance")
+def compare_resistance(request: ResistanceRequest):
+    return assess(request.quote, request.notation)
+
+
 @app.post("/api/check")
 def execute(request: Run):
     for state in [request.state, request.before]:
@@ -121,6 +133,8 @@ def execute(request: Run):
             state=state.model_dump(mode="json"),
             prior=cached[0] if cached else None,
             altLimit=margins,
+            pulls=pull_checks(facts["scope"], facts["parts"], state.ohms),
+            pullSource=facts["scope"]["source"],
         )
     )
     # The scoped pair is constant for the lifetime of this facts snapshot.
@@ -234,7 +248,10 @@ def analyze(
             Binding.model_validate_json(binding),
             {k: v.file.read() for k, v in files.items()},
         )
-        report = node(dict(state=Inputs(mount=mount).model_dump(), custom=custom))
+        checks = pull_checks(custom["scope"], custom["parts"], {}, custom["bom"])
+        report = node(
+            dict(state=Inputs(mount=mount).model_dump(), custom=custom, pulls=checks)
+        )
         attach_busreach(custom, mount, report["records"])
         return {**info, **report}
     except (ValueError, KeyError, RuntimeError, IndexError, TypeError):

@@ -8,7 +8,7 @@ export function resistance(value) {
 }
 const names=Object.keys
 const diff=(a,b)=>[...new Set([...names(a),...names(b)])].filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k]))
-export function validate(data,state,cache=new Map(),altLimit){
+export function validate(data,state,cache=new Map(),altLimit,pullChecks){
  if(state.tolerance && !altLimit)throw Error('공차 검증에는 로컬 API가 필요합니다.')
  const {parts,scope:s,voltage:v,shipping,revision,identity,variants,outputs}=data
  const ran=[],results={},live=new Set()
@@ -21,17 +21,20 @@ export function validate(data,state,cache=new Map(),altLimit){
   live.add(id);results[id]=cache.get(id).result
  }
  const device=parts[s.driver].board,connector=parts[s.connector].board
- const rule=s.source.rows.find(r=>r.kind==='minimum'&&r.unit==='Ω'&&r.op==='>')
+ const rules=s.source.rows.filter(r=>r.unit==='Ω')
+ const rule=rules.length===1&&rules[0].kind==='minimum'&&['>','>='].includes(rules[0].op)?rules[0]:null
  for(const ref of s.pulls){
   const r=parts[ref].board
-  const fitted=state.mount[ref]??'unknown',value=state.ohms[ref]??resistance(r.value)
-  check('pull/'+ref,[r,device,connector,s,fitted,value],()=>{
+  const parsed=pullChecks?.[ref]
+  const fitted=state.mount[ref]??'unknown',value=pullChecks?parsed?.ohms??null:state.ohms[ref]??resistance(r.value)
+  check('pull/'+ref,[r,device,connector,s,fitted,value,parsed],()=>{
    const paths=r.pads.filter(p=>p.net!==s.rail).flatMap(pin=>
      device.pads.filter(a=>a.net===pin.net).flatMap(a=>
        connector.pads.filter(b=>b.net===a.net).map(b=>({net:a.net,driver:a,connector:b,resistor:pin}))))
    const valid=paths.length===1&&r.pads.some(p=>p.net===s.rail)&&device.value.startsWith(s.device)&&!!rule
-   const status=fitted==='off'?'excluded':!valid||value===null?'unknown':value<=rule.limit?'conflict':'within'
-   return {ref,status,value,fitted,paths,threshold:rule?.limit,source:s.source.doc}
+   const meets=pullChecks?parsed?.meets:rule?.op==='>='?value>=rule.limit:value>rule?.limit
+   const status=fitted==='off'?'excluded':!valid||value===null||typeof meets!=='boolean'?'unknown':meets?'within':'conflict'
+   return {ref,status,value,fitted,paths,threshold:rule?.limit,operator:rule?.op,quote:rule?.quote,source:s.source.doc}
   })
  }
  check('mode',[state.drive,s,device.value],()=>({status:!device.value.startsWith(s.device)||state.drive==='unknown'?'unknown':state.drive==='open-drain'?'discouraged':'excluded'}))

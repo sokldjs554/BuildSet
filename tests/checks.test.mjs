@@ -66,3 +66,13 @@ test('standalone nominal limits preserve tiny violations and reject unsupported 
  assert.equal(row.margins.find(m=>m.kind==='operating').margin,-0.000001)
  assert.throws(()=>validate(data,{...base,tolerance:0.01}),/공차/)
 })
+test('strict and inclusive boundaries invalidate the pull check; ambiguous evidence abstains',()=>{
+ const d=structuredClone(data),cache=new Map(),state={...base,ohms:{R26:50000}}
+ const run=()=>validate(d,state,cache).results['pull/R26']
+ assert.equal(run().status,'conflict')
+ const rules=d.scope.source.rows
+ rules[0]={...rules[0],op:'>=',quote:'at least 50 kΩ'}
+ assert.equal(run().status,'within')
+ rules.push({...rules[0]})
+ assert.equal(run().status,'unknown')
+})

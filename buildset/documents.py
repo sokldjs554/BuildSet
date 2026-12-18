@@ -3,6 +3,7 @@ from contextlib import closing
 """PDF text geometry, raster OCR and conservative extraction of candidate limits."""
 import re, subprocess, threading
 import pypdfium2 as pdf
+from .resistors import resistance_candidates
 
 LOCK = threading.Lock()
 
@@ -60,19 +61,7 @@ def page_region(payload, number, query="", ocr=False, crop=None, *, tables=False
 
 def candidates(text):
     normalized = text.replace("–", "-").replace("−", "-")
-    rows = []
-    for m in re.finditer(
-        r"higher\s+than\s+(\d+(?:\.\d+)?)\s*([kM]?)(Ω|ohms?)", normalized
-    ):
-        rows.append(
-            dict(
-                kind="minimum",
-                op=">",
-                limit=float(m[1]) * {"k": 1000, "M": 1e6, "": 1}[m[2]],
-                unit="Ω",
-                quote=m[0],
-            )
-        )
+    rows = list(resistance_candidates(normalized))
     section = None
     for line in normalized.splitlines():
         if re.search(r"Absolute Maximum", line, re.I):

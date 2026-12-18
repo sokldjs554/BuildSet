@@ -57,6 +57,23 @@ def run():
         assert "3849" in page.locator("#inspector").inner_text()
         button("#tools", "원문 대조")
         assert "U5.16" in page.locator("#extra").inner_text()
+        button("#extra", "저항 조건 대조")
+        page.fill("#guardForm [name=notation]", "0.05 MΩ")
+        button("#guardForm", "조건 판정")
+        page.wait_for_selector(
+            '#guardResult:has-text("조건 미충족 · 입력 50000 Ω · 기준 > 50000 Ω")'
+        )
+        page.fill("#guardForm [name=quote]", "at least 50 kΩ")
+        button("#guardForm", "조건 판정")
+        page.wait_for_selector(
+            '#guardResult:has-text("조건 충족 · 입력 50000 Ω · 기준 ≥ 50000 Ω")'
+        )
+        screen("units02")
+        page.fill("#guardForm [name=notation]", "50 V")
+        button("#guardForm", "조건 판정")
+        page.wait_for_selector('#guardResult:has-text("판정 보류")')
+        page.keyboard.press("Escape")
+        assert page.evaluate("revision===0 && channel().length===2")
         button("#tools", "관계 그래프")
         assert "SDA" in page.locator("#extra").inner_text()
         button("#tools", "분할 보기")
@@ -74,7 +91,11 @@ def run():
         assert page.evaluate("channel()") == ["R26"]
         assert "미실장" in page.locator("#inspector h2").inner_text()
         button("#sources", "BOM 불러오기")
-        page.fill("#inline", "Ref,Value,DNP\nR26,56k,NO")
+        page.fill("#inline", "Ref,Value,DNP\nR26,56k/2%,NO")
+        button("#importer", "재검증")
+        page.wait_for_selector('#problem:has-text("저항 표기")')
+        assert page.evaluate("revision===1")
+        page.fill("#inline", "Ref,Value,DNP\nR26,56k0,NO")
         button("#importer", "재검증")
         page.wait_for_function("revision===2")
         assert page.evaluate("channel().length") == 0

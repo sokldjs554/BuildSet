@@ -24,10 +24,17 @@ def prepare(binding: Binding, documents):
     sch = native(documents["schematic"].decode(), "sch")
     pcb = native(documents["pcb"].decode(), "pcb")
     rows = bom(documents["bom"].decode("utf-8-sig"))
-    spec = page_region(documents["datasheet"], binding.page, "higher than")
-    rules = [x for x in candidates(spec["text"]) if x.get("op") == ">"]
-    if len(rules) != 1 or binding.device not in spec["text"]:
+    spec = page_region(documents["datasheet"], binding.page)
+    rules = [x for x in candidates(spec["text"]) if x.get("unit") == "Ω"]
+    if (
+        len(rules) != 1
+        or rules[0]["kind"] != "minimum"
+        or binding.device not in spec["text"]
+    ):
         raise ValueError("no unique device limit")
+    spec = page_region(documents["datasheet"], binding.page, rules[0]["quote"])
+    if len(spec["boxes"]) != 1:
+        raise ValueError("ambiguous rule anchor")
     if not sch["root"]:
         raise ValueError("missing schematic root")
     parts = {}

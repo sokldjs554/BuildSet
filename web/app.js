@@ -17,18 +17,18 @@ function reading(id=sel){
  const items=(res.includes(id)?[id]:res).map(branch)
  const bad=items.filter(r=>r.status==='conflict'),active=items.filter(r=>r.status!=='excluded')
  const r=bad[0]||active[0]||items[0],status=bad.length?'conflict':!active.length?'excluded':active.some(a=>a.status==='unknown')?'unknown':'within'
- const title={conflict:bad.map(x=>parts[x.ref].kind).join(' · ')+' 풀업이 허용 조건을 벗어납니다',excluded:(items.length>1?'두 저항':id)+' 미실장으로 검사를 제외했습니다',within:'저항값이 하한을 초과합니다',unknown:'연결 또는 값 확인 필요'}[status]
- const message=status==='excluded'?(channel().length?channel().join(' · ')+' 충돌은 남아 있습니다.':'외부 모듈의 풀업은 별도 확인합니다.'):'데이터시트 기준 '+fmt(r.threshold)+' 초과 · '+(r.fitted==='unknown'?'실장 미확인':'입력 가정')
+ const title={conflict:bad.map(x=>parts[x.ref].kind).join(' · ')+' 풀업이 허용 조건을 벗어납니다',excluded:(items.length>1?'두 저항':id)+' 미실장으로 검사를 제외했습니다',within:r.operator==='>='?'저항값이 하한 이상입니다':'저항값이 하한을 초과합니다',unknown:'연결 또는 값 확인 필요'}[status]
+ const message=status==='excluded'?(channel().length?channel().join(' · ')+' 충돌은 남아 있습니다.':'외부 모듈의 풀업은 별도 확인합니다.'):'데이터시트 기준 '+fmt(r.threshold)+(r.operator==='>='?' 이상 · ':' 초과 · ')+(r.fitted==='unknown'?'실장 미확인':'입력 가정')
  return [statusText[status],title,status==='excluded'?'미실장':valueText(r.ref),r.ref+' · '+parts[r.ref].net+(state.ohms[r.ref]!==undefined?' 수정값':' 설계값'),message,driveText()]
 }
 function sourceScreen(){
  const {symbol:s,board:b}=data.parts[sel]
- const r=branch(sel),detail=r?.paths[0],quote=data.scope.source.rows[0].quote
+ const r=branch(sel),detail=r?.paths[0],quote=r?.quote??data.scope.source.rows[0].quote
  return `<div class="spread title"><b>원문 대조 · ${sel}</b>${btn('도면 복귀',"setView('dual')")}</div>
  <div class="split compact"><div class=paper><label>OLIMEX　 /　 REV A</label><h3>${sel} · ${b.value}</h3>
  ${info('표기 → 인스턴스',s.ref+' → '+sel)}${info('심볼 UUID',s.uuid.slice(0,12)+'…')}
  ${info('신호',detail?.net||parts[sel].net)}${detail?info('핀','U5.'+detail.driver.pin+' ↔ UEXT1.'+detail.connector.pin):''}
- <p>${sourceRef(sel,true)}　${sourceRef()}</p></div><div class=paper>${sel===data.scope.filter?`<label>OLIMEX / 생산 공지</label><h3>${data.shipping.before} 이전 출하분</h3><p>수정값 ${fmt(data.shipping.fix)}</p>${src('gateAtxt','공지 원문')}`:`<label>TI　/　SCES643L　·　P.17</label><h3>TXB0108 · §7.3.5</h3><p class=quote><mark>${quote}</mark></p><p>${reading()[1]} · ${reading()[2]}</p><p>${reading()[5]}</p>${src('g3','제조사 PDF · 17쪽','page=17')}`}</div></div>`
+ <p>${sourceRef(sel,true)}　${sourceRef()}</p></div><div class=paper>${sel===data.scope.filter?`<label>OLIMEX / 생산 공지</label><h3>${data.shipping.before} 이전 출하분</h3><p>수정값 ${fmt(data.shipping.fix)}</p>${src('gateAtxt','공지 원문')}`:`<label>TI　/　SCES643L　·　P.17</label><h3>TXB0108 · §7.3.5</h3><p class=quote><mark>${quote}</mark></p><p>${reading()[1]} · ${reading()[2]}</p><p>${reading()[5]}</p>${src('g3','제조사 PDF · 17쪽','page=17')} ${server&&r?btn('저항 조건 대조','openResistance()'):''}`}</div></div>`
 }
 async function compute(s,before){
  if(!server)return engine.validate(data,s,before===null?new Map():cache)
@@ -324,4 +324,40 @@ function openRatings(){
   }catch{dest.textContent='PDF 형식과 페이지 번호를 확인하세요.'}
   finally{fields.forEach(el=>el.disabled=false)}
  }
+}
+
+async function compareResistance(quote,notation){
+ const response=await fetch('/api/resistance',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({quote,notation})})
+ if(!response.ok)throw Error('저항 입력 길이와 연결 상태를 확인하세요.')
+ return response.json()
+}
+
+function openResistance(){
+ const row=branch(sel)
+ showBox('저항 조건 대조 · '+sel,`<form id=guardForm class=stack>
+  <p>원문　<mark>${safe(row.quote)}</mark> · 현재 ${valueText(sel)}</p>
+  <label>비교 문구　<input name=quote maxlength=256 required></label>
+  <label>시험 저항　<input name=notation maxlength=128 required></label>
+  <small>예시　higher than 50 kΩ · at least 50 kΩ · 2k2 · 0.05 MΩ</small>
+  <button class=primary>조건 판정</button></form>
+  <div id=guardResult class=paper aria-live=polite></div>
+  <p>단일 저항 조건만 대조합니다. 회로의 구동 방식, 실장 여부와 생산 사양은 그대로 유지됩니다.</p>`)
+ const form=$('#guardForm'),out=$('#guardResult')
+ form.elements.quote.value=row.quote
+ form.elements.notation.value=row.value+' Ω'
+ let version=0
+ form.oninput=()=>{version++;out.textContent='입력 변경 · 재판정 필요'}
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const seq=++version
+  out.textContent='대조 중…'
+  try{
+   const {rule,ohms,meets,reusable}=await compareResistance(form.elements.quote.value,form.elements.notation.value)
+   if(seq!==version)return
+   if(meets==null){out.textContent='판정 보류 · 단위와 단일 비교 조건을 확인하세요.';return}
+   const sign={'>=':'≥','<=':'≤'}[rule.op]||rule.op
+   out.textContent=(meets?'조건 충족':'조건 미충족')+' · 입력 '+(reusable?ohms+' Ω':form.elements.notation.value)+' · 기준 '+sign+' '+rule.limit+' Ω'
+  }catch(error){if(seq===version)out.textContent=error.message}
+ }
+ form.requestSubmit()
 }

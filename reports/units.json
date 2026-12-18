@@ -1,0 +1,98 @@
+{
+  "document": "g3",
+  "sha256": "8f8720b78129d8b4f2ba45ec53cfa16cb511185019ae24eb25253422cf650556",
+  "page": 17,
+  "box": [
+    79.46199798583984,
+    346.490966796875,
+    155.614990234375,
+    355.9709777832031
+  ],
+  "independent_clauses": 1,
+  "trials": [
+    {
+      "case": "source",
+      "quote": "higher than 50kΩ",
+      "notation": "49k999",
+      "ohms": 49999,
+      "meets": false
+    },
+    {
+      "case": "source",
+      "quote": "higher than 50kΩ",
+      "notation": "50 kΩ",
+      "ohms": 50000,
+      "meets": false
+    },
+    {
+      "case": "source",
+      "quote": "higher than 50kΩ",
+      "notation": "0.05 MΩ",
+      "ohms": 50000,
+      "meets": false
+    },
+    {
+      "case": "source",
+      "quote": "higher than 50kΩ",
+      "notation": "50k001",
+      "ohms": 50001,
+      "meets": true
+    },
+    {
+      "case": "source",
+      "quote": "higher than 50kΩ",
+      "notation": "2k2",
+      "ohms": 2200,
+      "meets": false
+    },
+    {
+      "case": "source",
+      "quote": "higher than 50kΩ",
+      "notation": "50 V",
+      "ohms": null,
+      "meets": null
+    },
+    {
+      "case": "synthetic_inclusive",
+      "quote": "at least 50000 Ω",
+      "notation": "49k999",
+      "ohms": 49999,
+      "meets": false
+    },
+    {
+      "case": "synthetic_inclusive",
+      "quote": "at least 50000 Ω",
+      "notation": "50 kΩ",
+      "ohms": 50000,
+      "meets": true
+    },
+    {
+      "case": "synthetic_inclusive",
+      "quote": "at least 50000 Ω",
+      "notation": "0.05 MΩ",
+      "ohms": 50000,
+      "meets": true
+    },
+    {
+      "case": "synthetic_inclusive",
+      "quote": "at least 50000 Ω",
+      "notation": "50k001",
+      "ohms": 50001,
+      "meets": true
+    },
+    {
+      "case": "synthetic_inclusive",
+      "quote": "at least 50000 Ω",
+      "notation": "2k2",
+      "ohms": 2200,
+      "meets": false
+    },
+    {
+      "case": "synthetic_inclusive",
+      "quote": "at least 50000 Ω",
+      "notation": "50 V",
+      "ohms": null,
+      "meets": null
+    }
+  ]
+}

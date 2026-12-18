@@ -16,6 +16,10 @@ PCB의 한 실장 조건을 바꾸면 어느 전기 경고가 사라지고 어�
 
 공개판은 브라우저에서 web/engine.mjs를 실행합니다. CSV는 지정된 두 위치의 수정 입력입니다. 공개판의 검색은 선택 가능한 6개 위치로 한정됩니다. 로컬 설치판은 같은 규칙을 FastAPI와 Node로 실행하고 원본 분석, 문서 인식, 구조화된 그래프와 근거 검색 API를 제공합니다. 업로드한 새 기판의 SVG 자동 생성은 아직 지원하지 않습니다.
 
+로컬판에서 R26 또는 R27을 선택하고 **원문 대조 → 저항 조건 대조**를 엽니다. 시험 저항을 `0.05 MΩ`으로 입력하면 TI의 `higher than 50kΩ`에서 미충족입니다. 문구를 `at least 50 kΩ`으로 바꾸면 충족입니다. 이 대조는 원본 규칙과 작업 상태에 영향을 주지 않습니다. 저항 조건을 충족해도 구동 방식과 회로 적합성은 따로 확인하세요.
+
+로컬 BOM은 `2k2`, `2.2k`, `2.2 kΩ`, `2.2k/R0402` 등을 읽습니다. `mΩ`과 `MΩ`은 다른 단위입니다. 단위가 없는 숫자나 공차를 포함한 저항값은 CSV 수정에 적용하지 않습니다. 부품 전체를 분석하는 /api/analyze에서는 해석할 수 없는 실장 저항값을 unknown으로 반환합니다. 공개 정적 데모에는 로컬 API 기능이 없습니다.
+
 로컬판의 **조건 검토**에서 실장 여부를 바꾸고 적용 사양과 검토 근거를 입력합니다. 유효 기한은 선택 사항입니다. **판정 이력**에서 가정별로 **JSON 저장**을 누릅니다. 새로고침 후 같은 창에서 파일을 고르고 적용 사양을 입력해 **파일 재실행**을 누릅니다. 다른 사양을 검토하려면 설계 기준을 복원한 뒤 새 가정을 입력하세요.
 
 JSON에는 해당 요청의 입력과 결과 상태, 근거 문구가 평문으로 들어갑니다. 메모와 세션 전체 이력을 포함하지 않습니다. 검토 가정은 CAD·BOM·생산 지시를 변경하거나 승인하지 않습니다. 해시는 기록과 판정의 일치 여부를 확인하는 용도입니다. 작성자 인증과 전자 서명은 지원하지 않습니다.
@@ -43,15 +47,16 @@ curl -fsS http://127.0.0.1:7316/api/health
 
 ## 개발 및 실습
 
-전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [01 표 구조 복원, 04 CAD 연결, 06 BusReach, 07 AltLimit, 08 변경 전파, 09 근거 검색, 10 사건 평가, 11 검토 이력](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API에, `check_limits`는 로컬 전압 검사 API에, `affected_checks`는 기판 개정 비교 API에 연결했습니다. `fuse_ranks`와 `rank_evidence`는 현재 기판의 RRF 검색에 연결했습니다. `score_bundle`과 `audit_split`은 사건 집계와 평가 분할 검사에 사용합니다. 실장 가정 적용과 이력 재실행은 `apply_review`와 `replay_snapshot`을 호출합니다. PDF 정격 대조는 `align_cells`와 `inherit_headers`를 호출합니다. 여덟 과제의 열세 함수 모두 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
+전체 개발 환경에는 Python 3.12, Node.js 22 이상, Tesseract 영어 데이터가 필요합니다. [01 표 구조 복원, 02 저항 조건, 04 CAD 연결, 06 BusReach, 07 AltLimit, 08 변경 전파, 09 근거 검색, 10 사건 평가, 11 검토 이력](docs/LABS.md)의 단위 테스트는 Python과 pytest로 실행할 수 있습니다. `resolve_instance`, `match_footprint`, `trace_path`는 원본 분석 API에, `check_limits`는 로컬 전압 검사 API에, `affected_checks`는 기판 개정 비교 API에 연결했습니다. `fuse_ranks`와 `rank_evidence`는 현재 기판의 RRF 검색에 연결했습니다. `score_bundle`과 `audit_split`은 사건 집계와 평가 분할 검사에 사용합니다. 실장 가정 적용과 이력 재실행은 `apply_review`와 `replay_snapshot`을 호출합니다. PDF 정격 대조는 `align_cells`와 `inherit_headers`를 호출합니다. 저항 조건 대조와 풀업 검사는 `parse_quantity`와 `parse_guard`를 사용합니다. 아홉 과제의 열다섯 함수 모두 기본 회귀 검사에 포함됩니다. `--lab`은 미구현 함수의 테스트까지 실행합니다.
 
 ```sh
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.txt
 export PYTHONPATH=.
-python -m pytest -q tests/test_table.py tests/test_identity.py tests/test_paths.py tests/test_limits.py tests/test_impact.py tests/test_retrieval.py tests/test_eval.py tests/test_review.py
+python -m pytest -q tests/test_table.py tests/test_units.py tests/test_identity.py tests/test_paths.py tests/test_limits.py tests/test_impact.py tests/test_retrieval.py tests/test_eval.py tests/test_review.py
 python -m lab.run 01
+python -m lab.run 02
 python -m lab.run 04
 python -m lab.run 06
 python -m lab.run 07
@@ -101,6 +106,7 @@ curl -fsS http://127.0.0.1:7316/api/analyze \
 |POST /api/analyze|위의 4개 문서와 검토 범위를 multipart로 전송합니다.|
 |POST /api/reviews/apply|프로젝트, 적용 사양, 근거와 실장 가정을 받아 검토 기록과 판정을 반환합니다. [형식과 실행 예](docs/LABS.md#11-피드백-환류--범위-보존--이벤트-모델)|
 |POST /api/reviews/replay|저장한 record와 대상 variant를 받아 전체 검사를 다시 실행합니다. 사양 불일치, 만료, 원본·규칙 또는 판정 차이는 409로 보류합니다.|
+|POST /api/resistance|`{"quote":"higher than 50kΩ","notation":"0.05 MΩ"}`의 meets는 false입니다. true는 충족, null은 판정 보류입니다. reusable은 Ω 수치로 저장할 때 정밀도를 보존할 수 있는지 표시합니다.|
 |POST /api/check|state와 선택 항목 before를 JSON으로 보냅니다. voltage_event에 해당 전압 충돌 사건 수와 영향 위치, 미확인 위치가 반환됩니다.|
 |POST /api/evaluate|학습·평가 분할을 검사하고 사건별·위치별 정밀도, 재현율, F1을 반환합니다. 아래 예시를 참고하세요.|
 |GET /api/graph|범위별 식별자, 패드, 넷, 원천, 이력과 조건을 조회합니다.|

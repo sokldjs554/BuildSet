@@ -209,7 +209,7 @@ function graphScreen(){
  else if(sel=='U6')g=`${node('U6','별도 검토 대상',"setView('source')",'live')}${line}${node('TXB0108PWR','같은 품번',"setView('source')")}${line}${node('U5','UEXT1 검토로 전환',"pick('U5')")}`
  else g=`${node('U5.'+d.pin,'TXB0108 · '+d.port,"pick('U5')",sel=='U5'?'live':'')}${line}${node(d.net,'Net '+d.n,"setView('pcb')",'live')}${line}${node('UEXT1.'+d.ext,'커넥터',"pick('UEXT1')",sel=='UEXT1'?'live':'')}
  <div class=down>↓ 제조사 규격</div>${empty}<div class=down>${absent?'× 미실장':'↑ 풀업'}</div>${empty}${empty}
- ${node('TI §7.3.5','> '+fmt(branch(id).threshold),"setView('source')")}<div class="edge off"></div>${node(id,reading(id)[2]+' · '+reading(id)[0],`pick('${id}')`,off)}<div class="edge ${absent?'off':''}"></div>${node('+3V3','저항의 1번 패드',"setView('source')",absent?'disabled':'')}`
+ ${node('TI §7.3.5',(branch(id).operator==='>='?'≥ ':'> ')+fmt(branch(id).threshold),"setView('source')")}<div class="edge off"></div>${node(id,reading(id)[2]+' · '+reading(id)[0],`pick('${id}')`,off)}<div class="edge ${absent?'off':''}"></div>${node('+3V3','저항의 1번 패드',"setView('source')",absent?'disabled':'')}`
  return `<div class="spread title"><div class=row><label>04</label><b>관계 그래프</b></div>${btn('도면으로 돌아가기',"setView('dual')",'flat blue')}</div>
  <div class="spread branch"><div class=row>${res.map(r=>pickButton(r,r+' · '+parts[r].kind,sel!='R5'&&sel!='U6'&&r==id?'on':'')).join('')}</div><span class=small>노드를 눌러 부품이나 근거로 이동</span></div>
  <div class=graph>${g}</div><div class="spread compact"><small>${sel=='R5'?'생산 공지의 해결값은 개별 보드의 측정값과 구분합니다.':sel=='U6'?'품번 관계만 표시합니다. 두 소자 사이의 전기 연결을 뜻하지 않습니다.':absent?'풀업 분기만 제외합니다. U5와 UEXT1 사이의 배선은 유지됩니다.':'위쪽 실선은 신호 배선입니다. 규격은 점선으로 연결했습니다.'}</small>${btn('원문 대조',"setView('source')",'flat blue')}</div>`

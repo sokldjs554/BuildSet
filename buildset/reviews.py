@@ -56,6 +56,8 @@ def basis(root: Path, facts):
         "buildset/reviews.py",
         "buildset/evaluation.py",
         "buildset/revisions.py",
+        "lab/units.py",
+        "buildset/resistors.py",
         "lab/limits.py",
         "lab/eval.py",
         "lab/impact.py",
