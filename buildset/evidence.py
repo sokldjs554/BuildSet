@@ -6,8 +6,15 @@ from rank_bm25 import BM25Okapi
 import re
 
 
+# Strip a trailing Korean particle only from complete alphanumeric part IDs.
+_PARTICLE = re.compile(
+    r"^([a-z]+[0-9][a-z0-9]*)(?:의|은|는|이|가|을|를|과|와|도|에|에서|으로|로|만)$"
+)
+
+
 def tokenize(s):
-    return re.findall(r"[\w.]+|[Ωμ]", s.lower().replace("_", " "))
+    words = re.findall(r"[\w.]+|[Ωμ]", s.lower().replace("_", " "))
+    return [_PARTICLE.sub(r"\1", word) for word in words]
 
 
 class Index:
