@@ -76,14 +76,14 @@ async function start(){
  result=await compute(state)
  for(const id of refs){
   const {board,symbol}=data.parts[id],part=parts[id]
-  part.p.splice(0,2,...board.at.slice(0,2));part.s.splice(0,2,...symbol.at.slice(0,2))
+  part.s.splice(0,2,...symbol.at.slice(0,2))
   part.pcb=board.atLine+'-L'+board.end;part.sch=symbol.start+'-L'+symbol.end
   if(res.includes(id)){
    const path=branch(id).paths[0]
    part.pin=path.driver.pin;part.ext=path.connector.pin;part.net=path.net.replace(/^\//,'')
   }
  }
- refresh(true);await loadDrawings()
+ refresh(true);await loadDrawings();openBoardLink()
 }
 start().catch(error=>{console.error(error);showBox('프로젝트 로드 실패','서버 연결과 설치 상태를 확인한 후 다시 시도하세요.')})
 

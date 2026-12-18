@@ -7,9 +7,9 @@ const at=row=>(children(row,'at')[0]??[]).slice(1,4).filter(x=>x!=='locked').map
  if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(x)||!Number.isFinite(+x))fail()
  return +x
 })
-export function parseBoard(text){
+export function visitBoard(text,types,visit){
  if(!/^\s*\(kicad_pcb\s/.test(text))fail()
- const nets=new Map(),rows=[],stack=[]
+ const stack=[]
  let depth=0,line=1,root=false,skipping=false,tokens=0
  const regex=/\s+|\(|\)|"(?:[^"\\]|\\.)*"|[^\s()"]+/gy
  let pos=0
@@ -30,7 +30,22 @@ export function parseBoard(text){
     const row=stack.pop()
     if(!row.length)fail()
     if(stack.length)stack.at(-1).push(row)
-    else if(row[0]==='net')nets.set(row[1],row[2])
+    else visit(row)
+   }
+   if(--depth===1)skipping=false
+  }else if(!depth)fail()
+  else if(depth>1&&!skipping){
+   if(depth===2&&!stack[0].length&&!types.has(token)){
+    skipping=true;stack.pop()
+   }else stack.at(-1).push(token.startsWith('"')?token.slice(1,-1).replaceAll('\\"','"'):token)
+  }
+ }
+ if(depth||!root)fail()
+}
+export function parseBoard(text){
+ const rows=[],nets=new Map()
+ visitBoard(text,new Set(['net','footprint','module']),row=>{
+    if(row[0]==='net')nets.set(row[1],row[2])
     else{
      if(rows.length>=10000)fail()
      const props=new Map(children(row,'property').map(p=>[p[1],p[2]]))
@@ -46,16 +61,8 @@ export function parseBoard(text){
      rows.push({uuid:field(row,'uuid')||field(row,'tstamp'),path:field(row,'path'),ref:props.get('Reference')??'',
       value:props.get('Value')??'',mpn:props.get('MPN')??'',at:at(row),package:row[1],layer:field(row,'layer'),pads,start:row.line})
     }
-   }
-   if(--depth===1)skipping=false
-  }else if(!depth)fail()
-  else if(depth>1&&!skipping){
-   if(depth===2&&!stack[0].length&&!['net','footprint','module'].includes(token)){
-    skipping=true;stack.pop()
-   }else stack.at(-1).push(token.startsWith('"')?token.slice(1,-1).replaceAll('\\"','"'):token)
-  }
- }
- if(depth||!rows.length)fail()
+ })
+ if(!rows.length)fail()
  return rows
 }
 const reads={bom:['ref','package','value','mpn'],placement:['ref','package','at','layer'],

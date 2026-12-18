@@ -89,6 +89,38 @@ def run(public=False):
         assert "SDA" in page.locator("#extra").inner_text()
         button("#tools", "분할 보기")
         click("[data-max=pcb]")
+        page.wait_for_function("pos.pcb.whole && pcbModel.pads.length === 1237")
+        assert "U5.16" in page.locator("#boardDock").inner_text()
+        screen("native-board")
+        click("#pcb [title='선택 부품으로 이동']")
+        page.wait_for_function("!pos.pcb.whole")
+        # Hit by physical coordinates, without calling any selection functions.
+        for y, net, line in [(116.492, "+3V3", 3091), (117.508, "/UEXT_SCL", 3093)]:
+            page.evaluate("()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true))))")
+            x_px, y_px = page.evaluate("""y=>{
+                const b=document.querySelector('#copper').getBoundingClientRect(),p=pos.pcb
+                return [b.x+b.width/2+(186.8-p.x)*p.scale,b.y+b.height/2+(y-p.y)*p.scale]
+            }""", y)
+            page.mouse.click(x_px, y_px)
+            assert page.evaluate("[sel,boardNet(),probe?.line]") == ["R26", net, line]
+        assert "U5.17" in page.locator("#boardDock").inner_text()
+        screen("native-detail")
+        click("#netBadge")
+        assert "UEXT1.5" in page.locator("#modalBody").inner_text()
+        button("#modalBody", "U5.17")
+        assert page.evaluate("sel==='U5' && probe.pin==='17' && sub==='R26'")
+        click("#pcb [title='PCB 부품·신호 검색']")
+        assert page.input_value("#pcbFind") == ""
+        page.fill("#pcbFind", "C124")
+        page.press("#pcbFind", "Enter")
+        assert page.evaluate("probe.ref === 'C124' && sel==='U5'")
+        click("#pcb [title='PCB 부품·신호 검색']")
+        page.fill("#pcbFind", "R27")
+        page.press("#pcbFind", "Enter")
+        assert page.evaluate("sel==='R27' && boardNet()==='/UEXT_SDA'")
+        for option in ["grid", "pins", "fill", "silk"]:
+            click(f"#pcb [data-option={option}]")
+            click(f"#pcb [data-option={option}]")
         for layer in ["B.Cu", "In1.Cu", "In2.Cu", "F.Cu"]:
             page.select_option("#layer", layer)
         page.keyboard.press("Escape")

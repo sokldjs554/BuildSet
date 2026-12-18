@@ -1,7 +1,7 @@
 BuildSet – limited public engineering demo, for design review only.
 KiCad drawings, board facts © OLIMEX Ltd., GateMateA1-EVB Rev A.
 Source and license notices: https://github.com/OLIMEX/GateMateA1-EVB/tree/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7
-Hardware CERN-OHL-S v2, documentation CC BY-SA 3.0. SVG plots recolored, compressed and overlaid for inspection.
+Hardware CERN-OHL-S v2, documentation CC BY-SA 3.0. Unmodified .kicad_pcb source is gzip/base64 encoded in draw.json (pcb.gzip). Schematic and silkscreen SVG plots are recolored for inspection.
 Hardware outputs © maakleerplek 2026, CERN-OHL-P v2. Antmicro Artix DC-SCM (Apache-2.0), NorthernWidget Libelle and bitaxeorg bonanzaDisplay referenced by extracted engineering facts.
 Product names belong to their owners. Manufacturer data sheets are linked, not included.
 Source links and file digests: facts.json (sources). No affiliation with manufacturers.

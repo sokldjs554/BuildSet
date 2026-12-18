@@ -89,3 +89,43 @@ footer{background:#22374d;color:#f0f6ff;padding:0 15px;font-size:11px}footer but
 .qtyWhy{padding:10px;background:#fff7e4;border-left:3px solid #bd7e18;color:#694315}
 .quantityReview{margin-block:12px;background:#fff}
 .quantityReview p{padding-bottom:7px;border-bottom:1px solid var(--line)}
+
+#pcbstage{background:#0c111b}
+#copper{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#pcb .hud{max-width:calc(100% - 20px);gap:4px}
+#pcb .hud button{border-color:#475768;background:#101828ed;color:#f2f6fc;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#pcb .hud #netBadge{color:#ffda50;border-color:#b2943b}
+#pcb .hud button:hover{background:#2c3a51}
+#pcb .level{min-width:69px}
+#pcb .paneFoot{padding:0 6px;gap:2px}
+#pcb .paneFoot code{min-width:0;overflow:hidden;text-overflow:ellipsis}
+#pcb .pcbOptions{gap:1px}
+#pcb .pcbOptions button{font-size:11px;border:none;background:transparent;white-space:nowrap;color:#586b82}
+#pcb .pcbOptions [aria-pressed=true]{background:#e4eefa;color:#164e9a}
+#pcbTip{position:absolute;z-index:3;pointer-events:none;max-width:98%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font:11px/1.6 monospace;color:white;background:#0c1425ef;border:1px solid #697684;padding:3px 7px;border-radius:3px}
+#pcbFind{width:100%}
+#pcbMatches,.pcbContacts{max-height:46vh;overflow:auto}
+#pcbMatches button,.pcbContacts>div{display:flex;align-items:center;width:100%;gap:12px;padding:8px;border:none;border-bottom:1px solid var(--line);text-align:left;border-radius:0;overflow-wrap:anywhere}
+#pcbMatches b,.pcbContacts button{font:600 12px monospace;color:#0756aa}
+.pcbContacts>div{flex-wrap:wrap;gap:6px}
+.pcbContacts code{margin-left:auto}
+#boardDock{display:none}
+@media(min-width:970px){
+ #layout.focus #pcb{grid-template-columns:minmax(0,1fr) 238px}
+ #layout.focus #pcb .paneTop,#layout.focus #pcb .paneFoot{grid-column:1/-1}
+ #layout.focus #boardDock{display:block;grid-row:2;grid-column:2;overflow:auto;background:#f8fafc;border-left:1px solid var(--line)}
+}
+.probeSide{padding:14px;overflow:auto;min-width:0;overflow-wrap:anywhere;font-size:12px;line-height:1.6}
+.probeSide h3{margin:9px 0 0;font:700 17px monospace;color:#154e9d}
+.probeSide p{font-size:12px;color:#465974;margin:8px 0 15px}
+.probeSide .probeScope{border-left:2px solid #da8f1b;padding-left:8px}
+.probeSide .spread{gap:2px;border-top:1px solid var(--line);padding-top:10px}
+.probeSide .spread:first-child{border:none;padding:0}
+.probeSide .flat{font-size:11px;color:#1059b7;padding:3px}
+.stackLayers,.pinRows{margin:8px 0 14px}
+.stackLayers button,.pinRows button{display:flex;width:100%;gap:9px;align-items:center;padding:7px 9px;border-radius:2px;border:1px solid transparent;background:transparent;font:600 12px monospace}
+.stackLayers button:hover,.pinRows button:hover{background:#e7eef8}
+.stackLayers button[aria-pressed=true]{background:#e6efff;border-color:#aac8fc;color:#134da6}
+.probeSide small{margin-left:auto;font:11px system-ui;color:#52647b;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.stackLayers i{height:10px;width:10px;border-radius:2px}
+.pinRows button{border-bottom:1px solid var(--line)}
