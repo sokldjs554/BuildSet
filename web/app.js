@@ -210,6 +210,7 @@ function otherPage(){
   actions=`<form class="row wrap" onsubmit="event.preventDefault();applyPower(this)"><label>VCC <input aria-label="VCC" required name=volts step=any type=number min=0 max=30 value="${state.supply}"> V</label>
    ${server?`<label>공차 ± <input aria-label="공차 %" required name=percent step=any type=number min=0 max=100 value="${shiftDecimal(state.tolerance??0,2)}"> %</label>`:''}
    <button class=primary>전압 재검증</button></form>`
+  if(server)actions+=btn('PDF 정격 대조','openRatings()')
   links=[citation('z1','Winbond p.58','page=58'),citation('z7','전원 주석','L'+v.annotation),citation('z7','출력 라벨','L'+v.label),citation('z8','변경 패치')].join('　')
  }else if(changeCase==='lot'){
   const sh=data.shipping
@@ -290,5 +291,37 @@ function openImpact(){
    }
   }catch(error){target.textContent=error.message}
   finally{form.querySelector('button').disabled=false}
+ }
+}
+
+function openRatings(){
+ const supply=state.supply,tolerance=state.tolerance??0
+ showBox('데이터시트 · VCC 정격 대조',`<form class=stack id=ratingsForm>
+  <p>현재 전압 ${supply} V ±${shiftDecimal(tolerance,2)}%와 대조합니다. 원본 설계와 기존 판정은 유지됩니다.</p>
+  <label>텍스트 PDF · 최대 50 MiB　<input type=file name=pdf required accept=".pdf,application/pdf"></label>
+  <label>PDF 페이지　<input name=page type=number min=1 required value="${data.voltage.source.page}"></label>
+  <button class=primary>표와 동작 여유 확인</button></form><div id=ratingEvidence class=stack aria-live=polite></div>`)
+ const form=$('#ratingsForm'),dest=$('#ratingEvidence')
+ form.oninput=()=>{dest.textContent=''}
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const file=form.elements.pdf.files[0],page=form.elements.page.value
+  if(file.size>50*1024*1024){dest.textContent='50 MiB 이하 PDF만 지원합니다.';return}
+  dest.textContent='표 제목과 열 위치를 대조하고 있습니다.'
+  const fields=[...form.elements]
+  fields.forEach(el=>el.disabled=true)
+  try{
+   const qs=new URLSearchParams({page,supply,tolerance})
+   const resp=await fetch('/api/documents/pdf?'+qs,{method:'POST',body:file})
+   if(!resp.ok)throw Error()
+   const {digest,observations:o}=await resp.json()
+   const v=o.vcc_table
+   const message={missing_guard:'동작 조건 미확인',unbound_row:'행과 표 머리글 연결 불확실',no_anchors:'지원하는 VCC 표를 찾지 못함',no_unique_operating_row:'정상 동작 행을 한 개로 특정할 수 없음'}
+   const summary=v.comparison?`동작 상한 후보 ${v.operating_max_v} V · 동작 여유 ${v.comparison.margins.operating} V`:'판정 보류 · '+message[v.status]
+   dest.innerHTML=`<div class=compact><b>${summary}</b><p>PDF p.${o.page} · SHA-256 ${digest.slice(0,12)} · 주파수 및 주석은 별도 확인</p></div>`+
+    v.rows.map(row=>`<div class="box compact"><b>${safe(row.header)}</b>
+    <p>${safe(row.quote)}</p><small>제목 y ${row.header_box[1].toFixed(1)} → 행 y ${row.box[1].toFixed(1)} pt · 좌상단 기준</small></div>`).join('')
+  }catch{dest.textContent='PDF 형식과 페이지 번호를 확인하세요.'}
+  finally{fields.forEach(el=>el.disabled=false)}
  }
 }

@@ -5,6 +5,7 @@ from playwright.sync_api import sync_playwright
 from urllib.parse import urlsplit
 from buildset.api import app
 import shutil, os
+from pathlib import Path
 
 
 def run():
@@ -93,6 +94,35 @@ def run():
                 assert "정상 동작 범위 이탈" in page.locator("#other").inner_text()
                 assert page.get_by_text("-0.25 V", exact=True).count() == 4
                 assert page.get_by_text("0.3 V", exact=True).count() == 4
+                button("#other", "PDF 정격 대조")
+                pdf = Path(os.environ.get("RAW", "raw")) / "z1"
+                if pdf.exists():
+                    page.set_input_files(
+                        "#ratingsForm [name=pdf]",
+                        dict(
+                            name="voltage.pdf",
+                            mimeType="application/pdf",
+                            buffer=pdf.read_bytes(),
+                        ),
+                    )
+                    button("#ratingsForm", "표와 동작 여유 확인")
+                    page.wait_for_selector(
+                        '#ratingEvidence:has-text("동작 상한 후보 1.95 V · 동작 여유 -0.25 V")'
+                    )
+                    assert (
+                        "9.1 Absolute Maximum"
+                        in page.locator("#ratingEvidence").inner_text()
+                    )
+                    assert (
+                        "9.2 Operating Ranges"
+                        in page.locator("#ratingEvidence").inner_text()
+                    )
+                    screen("table01")
+                    page.fill("#ratingsForm [name=page]", "1")
+                    button("#ratingsForm", "표와 동작 여유 확인")
+                    page.wait_for_selector('#ratingEvidence:has-text("판정 보류")')
+                page.keyboard.press("Escape")
+                assert page.evaluate("revision===3")
                 page.fill("[name=volts]", "1.8")
                 page.fill("[name=percent]", "5")
                 button("#other", "전압 재검증")

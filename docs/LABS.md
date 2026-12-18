@@ -10,7 +10,7 @@
 
 - **구현** [lab/table.py](../lab/table.py) · 표 좌표 정렬 → 동작 상한 선택
 
-- **테스트** 병합 헤더 복원 / 다른 표의 2.5 유입 거부. 같은 머리글을 다른 섹션으로 옮기면 어떻게 되는지 확인하세요.
+- **테스트** 행과 좌표 쌍을 섞어 재정렬하고 잘못된 좌표, 모호한 동작 행, 다른 표의 2.5 V 유입을 검사합니다.
 
 - **실행** `python -m pytest --lab -q tests/test_table.py`
 
@@ -18,7 +18,11 @@
 
 - **분석** GriTS가 높아도 조건을 잃는 이유는 무엇인가
 
-- **통합** `python -m lab.run 01`으로 본인 출력을 생성합니다. 아래 비교 절차를 거친 후 어댑터에 반영하세요.
+- **통합** `python -m lab.run 01`로 정렬과 상한을 확인합니다. `python -m pytest -q tests/test_table.py tests/test_datasheet.py`로 실습과 PDF 연결을 검사합니다. 원본 z1을 내려받은 뒤 `python -m scripts.verify_table`로 [근거 좌표와 여유](../reports/table.json)를 재현합니다.
+
+실습 입력은 행 종류와 좌표를 이미 제공합니다. `align_cells`는 행과 박스를 한 쌍으로 유지하고 y, x 순으로 정렬합니다. `inherit_headers`는 단위가 V인 유일한 정상 동작 VCC 행을 검사합니다. guard가 누락되면 보류하며 빈 문자열은 값 후보를 허용합니다. 행 종류 자체가 틀린 경우 실습 입력만으로 정정할 수 없습니다.
+
+`buildset/datasheet.py`는 PDF 텍스트 레이어에서 제목, 머리글과 공급 전압 행을 찾아 좌상단 기준 pt 좌표를 대조합니다. VCC와 정격 열의 배치, 표가 바뀌거나 주석이 개입하는 경우를 검사하고 조건이 빈 경우에는 전압 비교를 보류합니다. `observations.limits`는 텍스트에서 추출한 초기 후보입니다. 화면은 `observations.vcc_table`로 확인된 행만 AltLimit과 대조합니다. 범용 병합 셀 복원은 지원하지 않습니다.
 
 ## 02 단위·조건 정규화 · 부호 보존 / 차원·구간
 

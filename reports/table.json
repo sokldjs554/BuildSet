@@ -1,0 +1,49 @@
+{
+  "document": "z1",
+  "sha256": "9a415ac03a22d18364a8af3fe27bc7e474d6bf11ddadec4f7c9f8303112025d8",
+  "pdf_page": 58,
+  "independent_pages": 1,
+  "native_text_unscoped_max_v": 2.5,
+  "operating_max_v": 1.95,
+  "guard": "FR = 133MHz, fR = 50MHz",
+  "supply_v": 2.2,
+  "tolerance": 0,
+  "margins_v": {
+    "absolute": 0.3,
+    "operating": -0.25
+  },
+  "anchors": [
+    {
+      "header": "9.1 Absolute Maximum Ratings (1)",
+      "header_box": [
+        79.44959259033203,
+        127.98797607421875,
+        258.1277770996094,
+        138.82830810546875
+      ],
+      "quote": "Supply Voltage VCC -0.6 to 2.5 V",
+      "box": [
+        84.63203430175781,
+        164.03948974609375,
+        517.8640747070312,
+        173.56121826171875
+      ]
+    },
+    {
+      "header": "9.2 Operating Ranges",
+      "header_box": [
+        79.44959259033203,
+        395.01800537109375,
+        197.6927947998047,
+        405.8583068847656
+      ],
+      "quote": "Supply Voltage(1) VCC FR = 133MHz, fR = 50MHz 1.7 1.95 V",
+      "box": [
+        84.63203430175781,
+        455.2801513671875,
+        517.7440795898438,
+        465.21124267578125
+      ]
+    }
+  ]
+}

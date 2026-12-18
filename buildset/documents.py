@@ -7,7 +7,7 @@ import pypdfium2 as pdf
 LOCK = threading.Lock()
 
 
-def page_region(payload, number, query="", ocr=False, crop=None):
+def page_region(payload, number, query="", ocr=False, crop=None, *, tables=False):
     # PDFium coordinates are in points from bottom left. UI bboxes use top left.
     with LOCK, closing(pdf.PdfDocument(payload)) as d:
         if not 1 <= number <= len(d):
@@ -19,6 +19,10 @@ def page_region(payload, number, query="", ocr=False, crop=None):
         t = p.get_textpage()
         text = t.get_text_bounded().replace("\r", "")
         out = dict(page=number, size=[w, h], text=text, boxes=[])
+        if tables:
+            from .datasheet import vcc_table
+
+            out["vcc_table"] = vcc_table(t, h)
         if query:
             search = t.search(query)
             while (hit := search.get_next()) is not None:

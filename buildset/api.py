@@ -263,7 +263,7 @@ def ingest(payload, kind, page, ocr, query):
     if kind == "pdf":
         if not payload.startswith(b"%PDF-"):
             raise ValueError("wrong MIME")
-        obj = page_region(payload, page, query, ocr)
+        obj = page_region(payload, page, query, ocr, tables=True)
         obj["limits"] = candidates(obj["text"] or obj.get("ocr", ""))
     else:
         text = payload.decode("utf-8-sig")
@@ -285,14 +285,30 @@ async def parse(
     page: int = Query(default=1, ge=1),
     ocr: bool = False,
     query: str = Query(default="", max_length=64),
+    supply: float | None = Query(default=None, ge=0, le=30),
+    tolerance: float = Query(default=0, ge=0, le=1),
 ):
+    if (supply is not None and kind != "pdf") or (tolerance and supply is None):
+        raise HTTPException(422, "voltage comparison requires PDF and supply")
     payload = bytearray()
     async for chunk in request.stream():
         if len(payload) + len(chunk) > MAX_BYTES:
             raise HTTPException(413, "50 MiB limit")
         payload.extend(chunk)
     try:
-        return await run_in_threadpool(ingest, bytes(payload), kind, page, ocr, query)
+        response = await run_in_threadpool(
+            ingest, bytes(payload), kind, page, ocr, query
+        )
+        if supply is not None:
+            evidence = response["observations"]["vcc_table"]
+            if evidence["status"] == "candidate":
+                margins = check_limits(
+                    dict(volts=supply, tolerance=tolerance, ratings=evidence["rows"])
+                )
+                evidence["comparison"] = dict(
+                    supply=supply, tolerance=tolerance, margins=margins
+                )
+        return response
     except subprocess.TimeoutExpired:
         raise HTTPException(504, "OCR timeout")
     except (
