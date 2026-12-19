@@ -254,15 +254,18 @@ def evaluation(batch: Evaluation):
 @app.post("/api/impact")
 def pcb_impact(before: UploadFile, after: UploadFile):
     files = (before, after)
-    if sum(f.size if f.size is not None else MAX_BYTES for f in files) > MAX_BYTES:
-        raise HTTPException(413, "50 MiB total")
+    # Parse sequentially so a pair of production boards can use the per-file budget.
+    if any(f.size is None or f.size > MAX_BYTES for f in files):
+        raise HTTPException(413, "50 MiB per PCB")
     try:
-        sources = [f.file.read() for f in files]
-        boards = [
-            native(blob.decode("utf-8-sig"), "pcb")["objects"] for blob in sources
-        ]
+        boards, digests = [], []
+        for upload in files:
+            blob = upload.file.read()
+            digests.append(hashlib.sha256(blob).hexdigest())
+            boards.append(native(blob.decode("utf-8-sig"), "pcb")["objects"])
+            del blob
         report = compare_uploads(*boards)
-        report["sha256"] = [hashlib.sha256(blob).hexdigest() for blob in sources]
+        report["sha256"] = digests
         return report
     except (ValueError, KeyError, TypeError, IndexError, OverflowError):
         raise HTTPException(

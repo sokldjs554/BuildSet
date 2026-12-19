@@ -124,7 +124,11 @@ def native(text, kind, selected=None):
                         at=at(pad),
                     )
                 )
+            flags = f.one("attr")[1:]
             row.update(
+                dnp_flag="dnp" in flags,
+                exclude_from_bom="exclude_from_bom" in flags,
+                exclude_from_pos_files="exclude_from_pos_files" in flags,
                 atLine=f.one("at").line,
                 package=f[1],
                 layer=f.value("layer"),

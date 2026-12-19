@@ -38,3 +38,18 @@ test('partial reports never link unbound rows',()=>{
 test('malformed or excessive source nesting is rejected',()=>{
  for(const source of [board+')',board.slice(0,-1),board+board,board.replace('"A"','"A'),'(kicad_pcb '+'('.repeat(101)+')'.repeat(102)])assert.throws(()=>parseBoard(source))
 })
+
+test('assembly flags invalidate only dependent outputs on addition and removal',()=>{
+ const flags={dnp:['bom','electrical','placement','stencil'],exclude_from_bom:['bom'],exclude_from_pos_files:['placement'],smd:[]}
+ const a=parseBoard(board)
+ for(const [flag,expected] of Object.entries(flags)){
+  const b=parseBoard(board.replace('(path /abc)',`(path /abc) (attr ${flag})`))
+  for(const pair of [[a,b],[b,a]]){
+   const report=compareBoards(...pair)
+   assert.equal(report.matches_full,true)
+   assert.deepEqual(report.rows[0].ran,expected)
+   for(const c of Object.values(report.rows[0].checks))
+    assert.ok(!c.missing.some(f=>f==='dnp_flag'||f.startsWith('exclude_from_')))
+  }
+ }
+})

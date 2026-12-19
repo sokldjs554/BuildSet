@@ -88,6 +88,12 @@ function changeText(){
 // Retain only File handles while the corresponding comparison is active.
 // File contents, names and per-row extracts stay out of the exported report.
 let productionFiles=null,issuePage=0
+const checkedIssues=new Set()
+function markIssue(index,checked){
+ if(checked)checkedIssues.add(index)
+ else checkedIssues.delete(index)
+ put('#issues',issueList(lastProduction))
+}
 const issueTypes={
  missing:['배치 누락','BOM의 실장 지시가 맞다면 배치 파일의 내보내기 필터와 장비 프로그램을 확인하세요.'],
  extra:['BOM 외 배치','BOM의 제외 설정과 배치 파일의 생성 판본을 확인하세요.'],
@@ -106,8 +112,8 @@ function issueList(a){
  const rows=items.map((i,j)=>`<button class=issueRow data-issue="${start+j}" onclick="openIssue(${start+j})">
   <strong>${safe(i.ref)}</strong><span>${issueTypes[i.reason][0]}
   <small>BOM ${issueLine(i.bom_line)} · ${i.reason==='quantity'?'참조별 배치 확인':'배치 '+issueLine(i.placement_line)}</small>
-  ${i.bom_value==null?'':i.reason==='quantity'?'기재 수량 '+safe(i.bom_value||'빈칸')+' · 참조 '+safe(i.placement_value)+'개':safe(i.bom_value)+' → '+safe(i.placement_value)}</span><b>원문 대조 ↗</b></button>`).join('')
- return `<div class="spread wrap issueHead"><b>확인할 차이　${start+1}–${start+items.length} / ${a.issues.length}</b>
+  ${i.bom_value==null?'':i.reason==='quantity'?'기재 수량 '+safe(i.bom_value||'빈칸')+' · 참조 '+safe(i.placement_value)+'개':safe(i.bom_value)+' → '+safe(i.placement_value)}</span><b>${checkedIssues.has(start+j)?'열람 확인 ✓':'원문 대조 ↗'}</b></button>`).join('')
+ return `<div class="spread wrap issueHead"><b>확인할 차이　${start+1}–${start+items.length} / ${a.issues.length} · 열람 확인 ${checkedIssues.size}건</b>
   <div class=row>${start?btn('이전','turnIssues(-1)'):''}${start+size<a.issues.length?btn('다음','turnIssues(1)'):''}</div></div>`+rows
 }
 function turnIssues(by){
@@ -120,7 +126,8 @@ function issueReferences(report,issue){
  return trace?.evidence.filter(e=>e.bom_line===trace.line)||[]
 }
 async function showIssueRows(entry){
- const dest=$('#sourcePair'),files=productionFiles
+ const dest=$('#sourcePair'),files=productionFiles,mark=$('#markIssue')
+ mark.disabled=true
  dest.textContent='원문을 불러오는 중…'
  const {sourceRows}=await import('./production.mjs')
  try{
@@ -137,7 +144,10 @@ async function showIssueRows(entry){
    }
    return `<section data-csv="${k}"><h3>${title}</h3>${body}</section>`
   }))
-  if(dest.isConnected&&files===productionFiles)dest.innerHTML=panels.join('')
+  if(dest.isConnected&&files===productionFiles){
+   dest.innerHTML=panels.join('')
+   mark.disabled=false
+  }
  }catch{dest.textContent='원문을 확인하지 못했습니다. 같은 파일로 다시 대조하세요.'}
 }
 function openIssue(index){
@@ -148,7 +158,7 @@ function openIssue(index){
   <p class="call neutral">${action}</p>
   ${refs.length>1?'<label>비교할 부품　<select id=csvPart>'+refs.map((r,n)=>'<option value="'+n+'">'+safe(r.ref)+'</option>').join('')+'</select></label>':''}
   <div class=sourcePair id=sourcePair></div>
-  <div class="spread wrap"><small>검토용 표시 · 파일 변경 없음</small><div class=row>
+  <div class="spread wrap"><label><input type=checkbox id=markIssue disabled ${checkedIssues.has(index)?'checked':''} onchange="markIssue(${index},this.checked)"> 원문 열람 확인 · 승인과 별도</label><div class=row>
   ${index?btn('이전 차이','openIssue('+(index-1)+')'):''}
   ${index+1<a.issues.length?btn('다음 차이','openIssue('+(index+1)+')','primary'):''}</div></div></div>`)
  const select=$('#csvPart')

@@ -1,0 +1,30 @@
+{
+  "vnaBom": {
+    "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/bom/LibreVNA%20Kicad%20PCB.csv",
+    "sha256": "df7f380c3d3dced913c8bedb9c6da0d0d63be8cba3208d3f06f2ab0cb801a49c"
+  },
+  "vnaPos": {
+    "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/Production/Mar2024Production/VNA-top-pos.csv",
+    "sha256": "a5cdf611225a01ef21ddfa5cd1bb12a6a169716e5cb62fdadc38238ff2ba65aa"
+  },
+  "vnaBottom": {
+    "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/Production/Mar2024Production/VNA-bottom-pos.csv",
+    "sha256": "7565b037b9375e5a5070ba77a93488768c56409db7c519ace55cc83bb2f74819"
+  },
+  "railBom": {
+    "url": "https://raw.githubusercontent.com/rusefi/rusefi/84d0a71d11ab56841e2a84ff87d8586084569c50/hardware/Common_Rail_MC33816/gerbers/Common_Rail_MC33816_R0.3.2/Common_Rail_MC33816_R0.3.2_JLC_BOM.csv",
+    "sha256": "d3a38bc59207a04c4352605e836ece98b36d635a34a708f3dcad363a41e8a22c"
+  },
+  "railPos": {
+    "url": "https://raw.githubusercontent.com/rusefi/rusefi/84d0a71d11ab56841e2a84ff87d8586084569c50/hardware/Common_Rail_MC33816/gerbers/Common_Rail_MC33816_R0.3.2/Common_Rail_MC33816_R0.3.2_JLC_CPL.csv",
+    "sha256": "1c1dc85a561bb6bb4aa1c3e575608da81835dbe2d1b43c1451ee580f3cfe0724"
+  },
+  "artixBefore": {
+    "url": "https://raw.githubusercontent.com/antmicro/artix-dc-scm/e566741a77a30ed44a24c5334af908363f9cb37c/artix-dc-scm.kicad_pcb",
+    "sha256": "6ae1c5d9c38caf2b06681a2d0d7746e314a7adf3d56e5d5d7523f2ab0c0fbaa5"
+  },
+  "artixAfter": {
+    "url": "https://raw.githubusercontent.com/antmicro/artix-dc-scm/c98006331019d45ab2c4b0f54b1d45b22cc60c6d/artix-dc-scm.kicad_pcb",
+    "sha256": "bbe0682c25a02d64efe95556080bb9ac1ed0410387e71398ddf83f49d65b932b"
+  }
+}

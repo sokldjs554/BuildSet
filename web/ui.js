@@ -110,6 +110,7 @@ function tools(){
  else t+='<span class=spacer></span>'
  t+=btn(ic('gear')+'조건 검토','conditions()','auto','조건 검토')+(v==='assembly'?'':btn(ic('info')+'<span class=mobileonly>판정</span>',"toggleSide('right')",'panelToggle','판정 보기 / 접기'))
  }else t=btn(ic('left')+'설계 검토',"go('main')",'flat')+`<div class=sep></div><b>${page=='review'?'검토·인계':'변경 분석'}</b><span class=spacer></span><small class=hideSmall>${label()}</small>`+btn('조건 검토','conditions()')
+ if(innerWidth<=940&&v!=='assembly')t+=firstStep()
  put('#tools',t)
  const entry=$('#tools [title="3D"]')
  if(entry)entry.disabled=!loaded
@@ -136,7 +137,7 @@ function inspector(){
  const ref=d.pin?sel:sub,branch=parts[ref]
  const todo=isBus?pending():[extra]
  const anchors=off?'미실장 가정 #'+revision+' · '+sourceRef(sel,true):sel=='R5'?src('gateAtxt','OLIMEX 생산 공지'):isBus?(off&&state.drive==='push-pull'?src('gateAkicad_sch','Rev A 실장 원본','L'+d.sch):src('g3','TI §7.3.5 · 17쪽','page=17')):sourceRef(sel,true)
- put('#inspector',`<div class=inspectBody><div class=spread><label>INSPECTOR　/　${sel}</label>${btn(ic('right'),"toggleSide('right')",'flat','판정 접기')}</div>
+ put('#inspector',`<div class=inspectBody>${innerWidth>940?firstStep():''}<div class=spread><label>INSPECTOR　/　${sel}</label>${btn(ic('right'),"toggleSide('right')",'flat','판정 접기')}</div>
  <div class=group><div class=spread>${pill(verdict,verdict=='조건 충돌'?'':off?'quiet':'info')}<small>${d.pin?'NET '+d.n:sel=='R5'?'NET 192':d.net}</small></div><h2>${title}</h2><p class=muted>${detail}</p><div class=num>${value}</div>
  <p>${explain}</p><p>${anchors}</p></div>
  <div class=group><div class=spread><b>근거 경로</b>${btn('원문 대조 ↗',"setView('source')",'flat blue')}</div>

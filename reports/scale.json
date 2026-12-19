@@ -1,0 +1,1125 @@
+{
+  "platform": "Linux",
+  "machine": "x86_64",
+  "python": "3.12.14",
+  "manifest": "90978dd6aeb0368ee2005146ddc8d574c284b73d12af288c4bdb3ef9432d1981",
+  "production": {
+    "vna": {
+      "raw_rejection": "none",
+      "compared_sha256": {
+        "bom": "df7f380c3d3dced913c8bedb9c6da0d0d63be8cba3208d3f06f2ab0cb801a49c",
+        "placement": "a5cdf611225a01ef21ddfa5cd1bb12a6a169716e5cb62fdadc38238ff2ba65aa"
+      },
+      "expected_by_csv_rule": 572,
+      "placements": 568,
+      "coverage": {
+        "value": 568,
+        "package": 568
+      },
+      "observed": [
+        {
+          "ref": "J1",
+          "reason": "missing",
+          "bom_line": 80,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "JP1",
+          "reason": "missing",
+          "bom_line": 73,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "JP2",
+          "reason": "missing",
+          "bom_line": 74,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "N1",
+          "reason": "missing",
+          "bom_line": 78,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        }
+      ],
+      "timing": {
+        "samples_ms": [
+          6.486,
+          4.529,
+          4.113,
+          3.943,
+          4.118,
+          4.399,
+          4.769,
+          4.17,
+          4.059,
+          4.025,
+          4.076,
+          4.054,
+          4.063,
+          3.952,
+          4.196,
+          4.562,
+          4.409,
+          3.976,
+          3.934,
+          4.371,
+          4.404
+        ],
+        "median_ms": 4.118
+      }
+    },
+    "rail": {
+      "raw_rejection": "invalid CSV row",
+      "compared_sha256": {
+        "bom": "7d1dee564ca9988eadaa21059eb04942f0099690ff8602f0994fdb64d4f81537",
+        "placement": "1c1dc85a561bb6bb4aa1c3e575608da81835dbe2d1b43c1451ee580f3cfe0724"
+      },
+      "expected_by_csv_rule": 182,
+      "placements": 149,
+      "coverage": {
+        "value": 149,
+        "package": 0
+      },
+      "observed": [
+        {
+          "ref": "C14",
+          "reason": "missing",
+          "bom_line": 5,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "C15",
+          "reason": "missing",
+          "bom_line": 5,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "C21",
+          "reason": "missing",
+          "bom_line": 8,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "C22",
+          "reason": "missing",
+          "bom_line": 8,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "J10",
+          "reason": "missing",
+          "bom_line": 22,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "J11",
+          "reason": "missing",
+          "bom_line": 22,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "J12",
+          "reason": "missing",
+          "bom_line": 27,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "J14",
+          "reason": "missing",
+          "bom_line": 26,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "J15",
+          "reason": "missing",
+          "bom_line": 23,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "J20",
+          "reason": "missing",
+          "bom_line": 24,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "J3",
+          "reason": "missing",
+          "bom_line": 25,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "J4",
+          "reason": "missing",
+          "bom_line": 25,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "J5",
+          "reason": "missing",
+          "bom_line": 26,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "J6",
+          "reason": "missing",
+          "bom_line": 26,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "J7",
+          "reason": "missing",
+          "bom_line": 26,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "J8",
+          "reason": "missing",
+          "bom_line": 27,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "J9",
+          "reason": "missing",
+          "bom_line": 22,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "L1",
+          "reason": "missing",
+          "bom_line": 28,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "TP101",
+          "reason": "missing",
+          "bom_line": 35,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "TP102",
+          "reason": "missing",
+          "bom_line": 35,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "TP103",
+          "reason": "missing",
+          "bom_line": 35,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "TP104",
+          "reason": "missing",
+          "bom_line": 35,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "TP105",
+          "reason": "missing",
+          "bom_line": 35,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "TP106",
+          "reason": "missing",
+          "bom_line": 35,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "TP2",
+          "reason": "missing",
+          "bom_line": 35,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "TP23",
+          "reason": "missing",
+          "bom_line": 35,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "TP24",
+          "reason": "missing",
+          "bom_line": 35,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "TP3",
+          "reason": "missing",
+          "bom_line": 35,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "TP4",
+          "reason": "missing",
+          "bom_line": 35,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "TP5",
+          "reason": "missing",
+          "bom_line": 35,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "TP6",
+          "reason": "missing",
+          "bom_line": 35,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "TP7",
+          "reason": "missing",
+          "bom_line": 35,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        },
+        {
+          "ref": "TP8",
+          "reason": "missing",
+          "bom_line": 35,
+          "placement_line": null,
+          "bom_value": null,
+          "placement_value": null
+        }
+      ],
+      "timing": {
+        "samples_ms": [
+          0.987,
+          0.942,
+          0.974,
+          1.383,
+          1.017,
+          0.932,
+          0.983,
+          0.863,
+          1.162,
+          1.06,
+          0.97,
+          0.912,
+          0.956,
+          0.883,
+          0.932,
+          0.898,
+          0.9,
+          0.934,
+          1.028,
+          0.967,
+          0.896
+        ],
+        "median_ms": 0.956
+      }
+    }
+  },
+  "injections": {
+    "lost_original_observations": 0,
+    "misses": 0,
+    "unexpected": 0,
+    "detected": 648,
+    "cases": 668,
+    "missing": 190,
+    "value": 189,
+    "package": 189,
+    "quantity": 80,
+    "reordered_controls": 20,
+    "scope_rejections": 3
+  },
+  "impact": {
+    "input_bytes": [
+      41524283,
+      45297696
+    ],
+    "footprints": [
+      546,
+      546
+    ],
+    "changed_attributes": 29,
+    "observations": [
+      {
+        "ref": "R82",
+        "uuid": "00000000-0000-0000-0000-00005fdbc414",
+        "before_attr_line": 34488,
+        "after_attr_line": 166271,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R83",
+        "uuid": "00000000-0000-0000-0000-00005fdbc423",
+        "before_attr_line": 34566,
+        "after_attr_line": 166577,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R100",
+        "uuid": "00000000-0000-0000-0000-00005fe115cb",
+        "before_attr_line": 237989,
+        "after_attr_line": 1126729,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R99",
+        "uuid": "00000000-0000-0000-0000-00005fedcb03",
+        "before_attr_line": 305007,
+        "after_attr_line": 1457685,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R55",
+        "uuid": "00000000-0000-0000-0000-000060033f64",
+        "before_attr_line": 397253,
+        "after_attr_line": 1912375,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R56",
+        "uuid": "00000000-0000-0000-0000-000060033f73",
+        "before_attr_line": 397330,
+        "after_attr_line": 1912675,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R162",
+        "uuid": "00000000-0000-0000-0000-000060034b3a",
+        "before_attr_line": 397407,
+        "after_attr_line": 1912975,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R163",
+        "uuid": "00000000-0000-0000-0000-000060034b49",
+        "before_attr_line": 397484,
+        "after_attr_line": 1913275,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R164",
+        "uuid": "00000000-0000-0000-0000-000060034b58",
+        "before_attr_line": 397561,
+        "after_attr_line": 1913575,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R167",
+        "uuid": "00000000-0000-0000-0000-000060034b9f",
+        "before_attr_line": 397638,
+        "after_attr_line": 1913875,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R168",
+        "uuid": "00000000-0000-0000-0000-000060034bae",
+        "before_attr_line": 397715,
+        "after_attr_line": 1914175,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R169",
+        "uuid": "00000000-0000-0000-0000-000060034bbd",
+        "before_attr_line": 397792,
+        "after_attr_line": 1914475,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R170",
+        "uuid": "00000000-0000-0000-0000-000060034bcc",
+        "before_attr_line": 397869,
+        "after_attr_line": 1914775,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R171",
+        "uuid": "00000000-0000-0000-0000-000060034bdb",
+        "before_attr_line": 397946,
+        "after_attr_line": 1915075,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R172",
+        "uuid": "00000000-0000-0000-0000-000060034bea",
+        "before_attr_line": 398023,
+        "after_attr_line": 1915375,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R173",
+        "uuid": "00000000-0000-0000-0000-000060034bf9",
+        "before_attr_line": 398100,
+        "after_attr_line": 1915675,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R174",
+        "uuid": "00000000-0000-0000-0000-000060034c08",
+        "before_attr_line": 398177,
+        "after_attr_line": 1915975,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R175",
+        "uuid": "00000000-0000-0000-0000-000060034c17",
+        "before_attr_line": 398254,
+        "after_attr_line": 1916275,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R176",
+        "uuid": "00000000-0000-0000-0000-000060034c26",
+        "before_attr_line": 398331,
+        "after_attr_line": 1916575,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R177",
+        "uuid": "00000000-0000-0000-0000-000060034c35",
+        "before_attr_line": 398408,
+        "after_attr_line": 1916875,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R178",
+        "uuid": "00000000-0000-0000-0000-000060034c44",
+        "before_attr_line": 398485,
+        "after_attr_line": 1917175,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R179",
+        "uuid": "00000000-0000-0000-0000-000060034c53",
+        "before_attr_line": 398562,
+        "after_attr_line": 1917475,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R181",
+        "uuid": "00000000-0000-0000-0000-000060034c71",
+        "before_attr_line": 398639,
+        "after_attr_line": 1917775,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R182",
+        "uuid": "00000000-0000-0000-0000-000060034c80",
+        "before_attr_line": 398716,
+        "after_attr_line": 1918075,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R183",
+        "uuid": "00000000-0000-0000-0000-000060034c8f",
+        "before_attr_line": 398793,
+        "after_attr_line": 1918375,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R184",
+        "uuid": "00000000-0000-0000-0000-000060034c9e",
+        "before_attr_line": 398870,
+        "after_attr_line": 1918675,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R54",
+        "uuid": "00000000-0000-0000-0000-000060035a52",
+        "before_attr_line": 398947,
+        "after_attr_line": 1918975,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "R180",
+        "uuid": "00000000-0000-0000-0000-000060054740",
+        "before_attr_line": 400446,
+        "after_attr_line": 1926330,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      },
+      {
+        "ref": "U21",
+        "uuid": "00000000-0000-0000-0000-000060138586",
+        "before_attr_line": 153559,
+        "after_attr_line": 745313,
+        "changes": {
+          "dnp_flag": [
+            false,
+            true
+          ],
+          "exclude_from_pos_files": [
+            false,
+            true
+          ]
+        },
+        "ran": [
+          "bom",
+          "electrical",
+          "placement",
+          "stencil"
+        ]
+      }
+    ],
+    "unmatched": [
+      {
+        "side": "before",
+        "uuid": "19aed241-8820-40f8-95be-a88e98d65de5",
+        "ref": "REF**",
+        "line": 191898
+      },
+      {
+        "side": "before",
+        "uuid": "e55388c0-b838-4216-a385-0955115096ba",
+        "ref": "REF**",
+        "line": 196782
+      },
+      {
+        "side": "after",
+        "uuid": "19aed241-8820-40f8-95be-a88e98d65de5",
+        "ref": "REF**",
+        "line": 930697
+      },
+      {
+        "side": "after",
+        "uuid": "e55388c0-b838-4216-a385-0955115096ba",
+        "ref": "REF**",
+        "line": 934216
+      }
+    ],
+    "checks": {
+      "matched": 543,
+      "added": 1,
+      "removed": 1,
+      "ran": 123,
+      "retired": 4,
+      "reused": 2053,
+      "full": 2176
+    },
+    "mismatches": [],
+    "missed": 0,
+    "without_flags": {
+      "checks": {
+        "matched": 543,
+        "added": 1,
+        "removed": 1,
+        "ran": 7,
+        "retired": 4,
+        "reused": 2169,
+        "full": 2176
+      },
+      "missed": 29,
+      "matches_full": true
+    },
+    "parse_both": {
+      "samples_ms": [
+        17639.768,
+        12846.484,
+        12015.509
+      ],
+      "median_ms": 12846.484
+    },
+    "compare_with_full_audit": {
+      "samples_ms": [
+        18.127,
+        27.733,
+        24.758,
+        22.752,
+        17.669,
+        23.057,
+        34.331,
+        18.415,
+        16.835,
+        18.36,
+        17.174
+      ],
+      "median_ms": 18.415
+    }
+  },
+  "python_peak_rss_mib": 182.91
+}

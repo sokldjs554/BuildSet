@@ -5,10 +5,10 @@ from lab.impact import affected_checks
 
 # Keep process inputs separate from source positions, which move on every export.
 READS = {
-    "bom": ("ref", "package", "value", "mpn"),
-    "placement": ("ref", "package", "at", "layer"),
-    "stencil": ("package", "layer", "at", "pad_positions"),
-    "electrical": ("value", "connections"),
+    "bom": ("ref", "package", "value", "mpn", "dnp_flag", "exclude_from_bom"),
+    "placement": ("ref", "package", "at", "layer", "dnp_flag", "exclude_from_pos_files"),
+    "stencil": ("package", "layer", "at", "pad_positions", "dnp_flag"),
+    "electrical": ("value", "connections", "dnp_flag"),
 }
 
 
@@ -30,6 +30,7 @@ def inputs(row):
         raise ValueError("non-finite coordinates")
     return {
         **{k: row[k] for k in ("ref", "package", "layer", "at", "mpn", "value")},
+        **{k: row.get(k, False) for k in ("dnp_flag", "exclude_from_bom", "exclude_from_pos_files")},
         "connections": sorted([p["pin"], p["role"], p["net"]] for p in row["pads"]),
         "pad_positions": sorted(p["at"] for p in row["pads"]),
     }
@@ -37,7 +38,7 @@ def inputs(row):
 
 def evaluate(fields, part):
     evidence = {key: part[key] for key in fields}
-    missing = [key for key, value in evidence.items() if not value]
+    missing = [key for key, value in evidence.items() if not value and value is not False]
     if "at" in evidence and len(evidence["at"]) not in (0, 2, 3):
         missing.append("at")
     return dict(

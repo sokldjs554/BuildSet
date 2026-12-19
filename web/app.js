@@ -42,7 +42,7 @@ function conditions(){
  showBox('조립 조건 검토',`<form id="edit"><p>저항값은 Ω 단위입니다. 실장 미상일 때는 설계 위험을 표시합니다.</p>
  ${res.map(id=>`<div class="line spread"><b>${id} · ${parts[id].kind}</b><div class=row><input aria-label="${id} Ω" type=number min=0 max=1000000000 step=any required value="${branch(id).value}" name="${id}"><select aria-label="${id} 실장" name=m${id}>${['unknown','on','off'].map(k=>opt(k,({on:'실장 · 장착',off:'미실장 · 장착 안 함',unknown:'미상 · 확인 필요'})[k],state.mount[id]||'unknown')).join('')}</select></div></div>`).join('')}
  <div class="line spread">구동 방식<select name=drive>${['unknown','open-drain','push-pull'].map(k=>opt(k,mode({drive:k}),state.drive)).join('')}</select></div>
- <div class="paper" id=delta></div>${server?reviewFields():''}<div class="actions"><button type=button onclick="closeBox()">취소</button><button class=primary>적용 및 재검증</button></div></form>`)
+ <details class=helpFold><summary>풀업 저항과 구동 방식 알아보기</summary>${busTerms()}</details><div class="paper" id=delta></div>${server?reviewFields():''}<div class="actions"><button type=button onclick="closeBox()">취소</button><button class=primary>적용 및 재검증</button></div></form>`)
  const form=$('#edit')
  form.oninput=()=>{
   const f=new FormData(form);draft.drive=f.get('drive')
@@ -209,13 +209,13 @@ function otherPage(){
   const event=result.voltage_event
   const summary=event?`전압 충돌 사건 ${event.events}건 · 영향 ${event.conflicts.length}/${event.sites}곳${event.unknown.length?' · 미확인 '+event.unknown.length+'곳':''}`:'충돌 '+rows.filter(x=>x.status==='conflict').length+'개 위치'
   tasks=[summary,'동작 주파수와 정격 적용 조건 확인','발주 BOM과 실장값 확인','I/O 뱅크와 과도 전압 별도 확인']
-  actions=`<form class="row wrap" onsubmit="event.preventDefault();applyPower(this)"><label>VCC <input aria-label="VCC" required name=volts step=any type=number min=0 max=30 value="${state.supply}"> V</label>
+  actions=`<form class="row wrap" oninput="document.getElementById('voltagePending').hidden=false" onsubmit="event.preventDefault();applyPower(this)"><label>VCC <input aria-label="VCC" required name=volts step=any type=number min=0 max=30 value="${state.supply}"> V</label>
    <label>공차 ± <input aria-label="공차 %" required name=percent step=any type=number min=0 max=100 value="${shiftDecimal(state.tolerance??0,2)}"> %</label>
    <button class=primary>전압 재검증</button></form>`
-  actions+=btn('PDF 정격 대조','openRatings()')
+  actions+='<span id=voltagePending role=status hidden>입력이 변경됐습니다. 아래 판정은 재검증 전 값입니다.</span><small>예시　공급 전압 1.8 V · 공차 5%는 1.710 ~ 1.890 V입니다. 백분율은 5로 입력하세요.</small>'+voltageEvidence()
   body='<div class="compact row wrap voltageInputs">'+actions+'</div>'+body
   actions=''
-  links=[citation('z1','Winbond p.58','page=58'),citation('z7','전원 주석','L'+v.annotation),citation('z7','출력 라벨','L'+v.label),citation('z8','변경 패치')].join('　')
+  links=[citation('z7','전원 주석','L'+v.annotation),citation('z7','출력 라벨','L'+v.label),citation('z8','변경 패치')].join('　')
  }else if(changeCase==='lot'){
   const sh=data.shipping
   body=table(['판본','설계값','적용 범위'],[['A',data.parts[sh.target].board.value,sh.before+' 이전 출하 · 수정 '+fmt(sh.fix)],['B',sh.B.value,'공지 범위 외'],['C',sh.C.value,'공지 범위 외']])
@@ -232,7 +232,7 @@ function otherPage(){
    const report=r.fab.impact,change=report.rows[0]
    body+=`<div class=compact><b>재계산 ${change.ran.length} / ${report.counts.full}건 · ${impactList(change.ran)}</b>
     <p>재사용　${impactList(change.reused)}　 /　${report.matches_full?'전체 검사와 근거 일치':'불일치 · 검토 필요'}</p>
-    <p>전기 검사는 부품값과 핀별 넷 연결만 비교합니다. 정격과 대체 적합성은 별도 검토가 필요합니다.</p></div>`
+    <p>전기 검사는 부품값, 핀별 넷 연결, 미실장 표시를 비교합니다. 정격과 대체 적합성은 별도 검토가 필요합니다.</p></div>`
    if(change.checks.bom.missing.includes('mpn'))tasks.unshift('수정 판본의 제조사 부품번호 미기재')
    actions=btn('기판 파일 두 개 비교','openImpact()','primary')+' '+actions
   }
@@ -248,7 +248,14 @@ function otherPage(){
   links=citation('dexport','공통 실장 조건 · 생성기 37–58행','L37-L58')+'　'+citation('flLibelle_BOM','Libelle BOM')
   {
    actions=btn('BOM·배치 CSV 대조','openProduction()','primary')+'<small>원천 수와 파일 간 차이를 별도로 검사합니다.</small>'
-   body='<div class="compact row wrap">'+actions+'</div>'+productionSummary()+body
+   const examples=`<details id=examples ${lastProduction?'':'open'}><summary>기본 사례 · 공개 설계 자료</summary>
+    <p>아래 사례는 내 CSV 결과와 별개입니다. 파일을 대조해도 이 표는 바뀌지 않습니다.</p>${body}<div class=compact>${links}</div></details>`
+   const title=lastProduction?(practiceFiles?'연습용 CSV 결과 · 합성 자료':'업로드한 CSV 결과'):'내 파일 대조'
+   body=`<section class=ownCsv><div class="compact row wrap"><b>${title}</b>${actions}</div>
+    <details class=helpFold><summary>DNP와 파일 원천 알아보기</summary>${productionTerms()}</details>
+    ${productionSummary()}</section>${examples}`
+   links=''
+   if(lastProduction)tasks=lastProduction.status==='review'?['사양서와 실제 실장 지시 확인','원문 대조 후 재발행할 자료 결정']:['비교하지 않은 좌표와 회전 별도 확인']
    actions=''
    if(lastProduction?.status==='review')tasks.unshift('별도 CSV 대조 · 미결 항목 확인')
   }
@@ -267,7 +274,7 @@ async function compareFull(){
 
 const impactLabels={bom:'BOM',placement:'실장 좌표',stencil:'스텐실',electrical:'값·핀 연결'}
 const impactList=keys=>keys.map(k=>impactLabels[k]).join(' · ')||'없음'
-const impactFields={ref:'참조',at:'위치·각도',mpn:'제조사 부품번호',value:'부품값',package:'패키지',layer:'레이어',connections:'핀 연결',pad_positions:'패드 위치'}
+const impactFields={dnp_flag:'미실장 표시',exclude_from_bom:'BOM 내보내기 제외',exclude_from_pos_files:'배치 내보내기 제외',ref:'참조',at:'위치·각도',mpn:'제조사 부품번호',value:'부품값',package:'패키지',layer:'레이어',connections:'핀 연결',pad_positions:'패드 위치'}
 function readBoardPair(files){
  return new Promise((resolve,reject)=>{
   const worker=new Worker('./board-worker.mjs',{type:'module'})
@@ -284,7 +291,7 @@ function readBoardPair(files){
 }
 function openImpact(){
  showBox('KiCad 기판 개정 비교',`<form id="pcbPair" class=stack>
- <p>같은 설계의 .kicad_pcb 파일 두 개를 선택하세요. UUID 또는 기존 tstamp와 심볼 경로로 연결합니다. 두 파일 합계 ${server?'50 MiB':'12 MiB'}까지 지원합니다. ${server?'':'브라우저 안에서만 처리합니다.'} 심볼 경로 없는 항목은 보류합니다.</p>
+ <p>같은 설계의 .kicad_pcb 파일 두 개를 선택하세요. UUID 또는 기존 tstamp와 심볼 경로로 연결합니다. ${server?'파일당 50 MiB':'두 파일 합계 12 MiB'}까지 지원합니다. ${server?'':'브라우저 안에서만 처리합니다.'} 심볼 경로 없는 항목은 보류합니다.</p>
  <label>이전 기판　<input type=file name=before accept=".kicad_pcb" required></label>
  <label>수정 기판　<input type=file name=after accept=".kicad_pcb" required></label>
  <button class=primary>영향 분석 실행</button></form><div id=impactResult aria-live=polite></div>`)
@@ -299,7 +306,7 @@ function openImpact(){
    let report
    if(server){
     const response=await fetch('/api/impact',{method:'POST',body:files})
-    if(!response.ok)throw Error(response.status===413?'두 파일 합계가 50 MiB를 초과합니다.':'파일 형식, 중복 UUID와 두 판본의 공통 심볼 경로를 확인하세요.')
+    if(!response.ok)throw Error(response.status===413?'기판 파일당 50 MiB까지 지원합니다.':'파일 형식, 중복 UUID와 두 판본의 공통 심볼 경로를 확인하세요.')
     report=await response.json()
    }else{
     if(files.get('before').size+files.get('after').size>12*1024*1024)throw Error('두 파일 합계가 12 MiB를 초과합니다.')
@@ -309,7 +316,7 @@ function openImpact(){
    const labels={modified:'변경',removed:'삭제',added:'추가'}
    target.innerHTML=`<p><b>${matches_full?'전체 검사와 근거 일치':'불일치 · 검토 필요'}</b></p>
     <p>공통 ${c.matched}개 · 추가 ${c.added}개 · 삭제 ${c.removed}개<br>재계산 ${c.ran} / ${c.full}건 · 재사용 ${c.reused}건 · 폐기 ${c.retired}건</p>
-    <p>등록된 입력 항목만 비교합니다. 실제 제조 파일과 전기적 적합성은 별도 확인하세요.</p>`
+    <p>미실장 표시는 BOM·배치·스텐실·전기 검토를 다시 요청합니다. 내보내기 제외는 해당 자료만 재검토합니다. 실제 제조 파일과 전기적 적합성은 별도 확인하세요.</p>`
    const evidence=document.createElement('details')
    const label=document.createElement('summary')
    label.textContent='판본별 SHA-256'
@@ -343,7 +350,7 @@ function openImpact(){
     for(const [field,pair] of Object.entries(row.changes)){
      const line=document.createElement('div')
      line.style.overflowWrap='anywhere'
-     line.textContent=impactFields[field]+'　'+pair.map(x=>x===null?'—':x===''?'미기재':Array.isArray(x)?JSON.stringify(x):x).join(' → ')
+     line.textContent=impactFields[field]+'　'+pair.map(x=>x===null?'—':typeof x==='boolean'?(x?'있음':'없음'):x===''?'미기재':Array.isArray(x)?JSON.stringify(x):x).join(' → ')
      detail.append(line)
     }
     target.append(detail)
@@ -374,7 +381,7 @@ function readingPanel(a){
 
 function openRatings(){
  const supply=state.supply,tolerance=state.tolerance??0
- showBox('데이터시트 · VCC 정격 대조',`<form class=stack id=ratingsForm>
+ showBox('새 PDF 불러와 대조 · VCC 정격',`<form class=stack id=ratingsForm>
   <p>현재 전압 ${supply} V ±${shiftDecimal(tolerance,2)}%와 대조합니다. 원본 설계와 기존 판정은 유지됩니다.</p>
   <label>텍스트 PDF · 최대 ${server?50:10} MiB　<input type=file name=pdf required accept=".pdf,application/pdf"></label>
   <label>PDF 페이지　<input name=page type=number min=1 required value="${data.voltage.source.page}"></label>
@@ -448,7 +455,10 @@ function openResistance(){
 
 let lastProduction=null
 const productionDocs={bom:'현재 BOM',placement:'배치',previous:'이전 BOM',pcb:'현재 PCB'}
-function setProduction(report,files=null){
+let practiceFiles=false
+function setProduction(report,files=null,practice=false){
+ practiceFiles=practice
+ checkedIssues.clear()
  lastProduction=report
  productionFiles=files
  issuePage=0
@@ -508,13 +518,13 @@ function productionSummary(){
  if(!a)return ''
  const group=a.source_count==null?'원천 미확인':'선언된 원천 '+a.source_count+'건'
  return `<div class="compact prodResult" id=productionResult>
-  <div class="spread wrap"><b>별도 CSV 대조 · ${safe([a.scope.project,a.scope.revision,a.scope.variant].join(' / '))}</b>
+  <div class="spread wrap"><b>CSV 대조 · ${safe([a.scope.project,a.scope.revision,a.scope.variant].join(' / '))}</b>
    ${pill(a.status==='review'?'검토 필요':'비교 항목 일치',a.status==='review'?'':'ok')}</div>
   <div class=filePair><span>${fileTitle("bom")}</span><span>${fileTitle("placement")}</span></div>
-  <p>${group} · 실장 대상 ${a.count} · 미실장 ${a.dnp.length} · 배치 ${a.placed}</p>
+  <p>${group} · CSV 기준 실장 대상 ${a.count} · DNP 표시 ${a.dnp.length} · 배치 ${a.placed}</p>
   <b>누락 ${a.missing.length} · 초과 ${a.extra.length} · 전체 차이 ${a.issues.length}건</b>
   <p>값 대조 ${a.coverage.value}곳 · 패키지 대조 ${a.coverage.package}곳</p>
-  <small>원천 ID는 입력한 선언을 사용합니다. 양쪽에 있는 값과 패키지의 문자열을 비교하며 좌표와 회전은 검사하지 않습니다.</small>
+  <small>원천 ID는 입력한 선언을 사용합니다. DNP 열만 미실장 지시로 읽습니다. Value의 DNP, Placed 열, 수동 장착 여부는 별도로 확인하세요. 양쪽에 있는 값과 패키지의 문자열을 비교하며 좌표와 회전은 검사하지 않습니다.</small>
   <div id=issues>${issueList(a)}</div>
   ${quantityPanel(a)}
   ${a.status==='review'?btn('검토·인계에서 보기',"go('review')"):''}
@@ -540,6 +550,7 @@ function openProduction(){
   <p>같은 기판·판본·사양의 CSV 두 개를 선택하세요. 같은 설계 내보내기에서 왔다면 양쪽에 같은 원천 ID를 입력하세요. 모르면 비워 두세요.</p>
   <div class="row wrap"><button type=button id=examplePair>연습용 CSV 채우기</button><button type=button id=traceExample>수량 불일치 예제</button></div><div><small>수량 예제는 두 판본의 BOM, 배치와 PCB를 만든 합성 실습입니다. 기존 연습용 CSV는 MicroDuck에서 배치 수를 유지한 채 한 부품을 미실장 부품으로 바꾼 예제입니다. 원본은 유지됩니다.</small></div>
   <div class=prodColumns>${columns.slice(0,2).join('')}</div>
+  <div class="row wrap"><button type=button id=copyScope>기판·판본·사양을 배치에 복사</button><small>파일 원천은 각각 확인하세요.</small></div>
   <details id=traceInputs><summary>수량 원인 추적 · 이전 BOM 및 현재 PCB 추가 (선택)</summary>
    <p>동일 기판·사양의 자료만 입력하세요. 이전 BOM은 다른 판본, PCB는 현재 판본입니다. 파일마다 적용 범위를 확인하세요.</p>
    <div class=prodColumns>${columns.slice(2).join('')}</div>
@@ -548,10 +559,16 @@ function openProduction(){
   <div role=alert id=productionError></div><button class=primary>파일 대조 실행</button>
  </form>`)
  const form=$('#productionForm'),error=$('#productionError')
+ const practice=new Map()
+ $('#copyScope').onclick=()=>{
+  for(const key of ['project','revision','variant'])form.elements['placement_'+key].value=form.elements['bom_'+key].value
+  error.textContent=''
+ }
  const setFile=(key,text,ext='csv')=>{
   const dt=new DataTransfer()
   dt.items.add(new File([text],'training-'+key+'.'+ext,{type:ext==='csv'?'text/csv':'application/octet-stream'}))
   form.elements[key].files=dt.files
+  practice.set(key,form.elements[key].files[0])
  }
  function fillSource(key,values){
   for(const [field] of fields)form.elements[key+'_'+field].value=values[field]
@@ -606,9 +623,10 @@ function openProduction(){
    }else result=await portable.compareFiles(binding,body)
    if(!form.isConnected||!modal.open)return
    closeBox()
-   setProduction(result,{bom:body.get('bom'),placement:body.get('placement')})
+   setProduction(result,{bom:body.get('bom'),placement:body.get('placement')},
+    Object.keys(binding).some(key=>practice.get(key)===form.elements[key].files[0]))
    put('#modalBody','')
-   $('#productionResult').scrollIntoView({block:'nearest'})
+   $('#other').scrollTop=0
   }catch(exc){error.textContent=exc.message}
   finally{controls.forEach(c=>c.disabled=false)}
  }

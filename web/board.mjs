@@ -62,15 +62,17 @@ export function parseBoard(text){
       const net=children(p,'net')[0]
       if(net?.length>=2)pads.push({pin:p[1],role:field(p,'pinfunction'),net:net.length>2?net.at(-1):nets.get(net[1])??net[1],at:at(p),line:net.line})
      }
-     rows.push({uuid:field(row,'uuid')||field(row,'tstamp'),path:field(row,'path'),ref:props.get('Reference')??'',
+     const flags=children(row,'attr')[0]??[]
+     rows.push({dnp_flag:flags.includes('dnp'),exclude_from_bom:flags.includes('exclude_from_bom'),
+      exclude_from_pos_files:flags.includes('exclude_from_pos_files'),uuid:field(row,'uuid')||field(row,'tstamp'),path:field(row,'path'),ref:props.get('Reference')??'',
       value:props.get('Value')??'',mpn:props.get('MPN')??'',at:at(row),package:row[1],layer:field(row,'layer'),pads,start:row.line})
     }
  })
  if(!rows.length)fail()
  return rows
 }
-const reads={bom:['ref','package','value','mpn'],placement:['ref','package','at','layer'],
- stencil:['package','layer','at','pad_positions'],electrical:['value','connections']}
+const reads={bom:['ref','package','value','mpn','dnp_flag','exclude_from_bom'],placement:['ref','package','at','layer','dnp_flag','exclude_from_pos_files'],
+ stencil:['package','layer','at','pad_positions','dnp_flag'],electrical:['value','connections','dnp_flag']}
 const checks=Object.keys(reads).sort()
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
 function order(a,b){
@@ -80,12 +82,14 @@ function order(a,b){
 function inputs(row){
  if(!row)return {}
  const {ref,package:pkg,value,mpn,at,layer,pads}=row
- return {ref,package:pkg,layer,at,mpn,value,connections:pads.map(p=>[p.pin,p.role,p.net]).sort(order),
+ return {ref,package:pkg,layer,at,mpn,value,dnp_flag:row.dnp_flag??false,
+  exclude_from_bom:row.exclude_from_bom??false,exclude_from_pos_files:row.exclude_from_pos_files??false,
+  connections:pads.map(p=>[p.pin,p.role,p.net]).sort(order),
   pad_positions:pads.map(p=>p.at).sort(order)}
 }
 function inspect(part,key){
  const evidence=Object.fromEntries(reads[key].map(k=>[k,part[k]]))
- const missing=reads[key].filter(k=>!part[k]||!part[k].length)
+ const missing=reads[key].filter(k=>typeof part[k]!=='boolean'&&(!part[k]||!part[k].length))
  if(evidence.at&&![0,2,3].includes(evidence.at.length))missing.push('at')
  return {evidence,missing,status:missing.length?'review':'present'}
 }

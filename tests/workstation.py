@@ -63,7 +63,35 @@ def run(public=False):
             if not public and os.getenv("CAPTURE"):
                 page.screenshot(path=os.environ["CAPTURE"] + "/" + n + ".png")
 
+        for width in [320, 390, 768, 1024, 1366]:
+            page.set_viewport_size({"width": width, "height": 768})
+            page.wait_for_timeout(230)
+            assert page.evaluate("""() => {
+                const el = document.querySelector('#quickStart')
+                return el && el.offsetWidth > 0 && el.scrollWidth <= el.clientWidth &&
+                    document.body.scrollWidth <= innerWidth
+            }"""), width
         screen("home")
+        click("#quickStart button")
+        assert "검토 시작" in page.inner_text("#modalTitle")
+        click("#measurement summary")
+        button("#measurement", "측정 준비")
+        click("[data-nav=change]")
+        assert "측정 종료" in page.inner_text("#guide")
+        click("#guide")
+        click("#guide")
+        click("#measurement summary")
+        with page.expect_download() as saved:
+            button("#measurement", "기록 JSON 저장")
+        session = json.loads(saved.value.path().read_text())
+        trial, = session["trials"]
+        assert trial["duration_ms"] >= 0 and trial["actions"] == 1
+        assert trial["steps"] == [{"stage": "dual", "offset_ms": 0}]
+        button("#measurement", "기록 지우기")
+        assert not page.inner_text("#trialHistory")
+        button(".guideSteps", "R26 위치")
+        assert not page.locator("#quickStart").count()
+        assert page.evaluate("!trial && sel==='R26' && !revision")
         assert page.evaluate("!assembly")
         button("#tools", "3D")
         page.wait_for_function("!!assembly", timeout=60000)
@@ -232,14 +260,25 @@ def run(public=False):
                     in page.locator("#other").inner_text()
                 )
                 screen("flash")
+                link = page.locator(".ratingTools a")
+                assert link.get_attribute("href") == page.evaluate("data.sources[data.voltage.source.doc].url+'#page='+data.voltage.source.page")
+                assert link.get_attribute("target") == "_blank"
+                click("#ratingBasis summary")
+                assert "1.95 V" in page.inner_text("#ratingBasis")
+                assert "2.5 V" in page.inner_text("#ratingBasis")
+                assert not page.locator("#modal").is_visible()
+                screen("evidence")
+                click("#ratingBasis summary")
                 page.fill("[name=volts]", "2.2")
+                assert page.locator("#voltagePending").is_visible()
                 button("#other", "전압 재검증")
                 page.wait_for_function("revision===3")
+                assert not page.locator("#voltagePending").is_visible()
                 assert "정상 동작 범위 이탈" in page.locator("#other").inner_text()
                 assert page.get_by_text("-0.25 V", exact=True).count() == 4
                 assert page.get_by_text("0.3 V", exact=True).count() == 4
                 if public:
-                    button("#other", "PDF 정격 대조")
+                    button("#other", "새 PDF 불러와 대조")
                     pdf = Path(os.environ.get("RAW", "raw")) / "z1"
                     if pdf.exists():
                         page.set_input_files("#ratingsForm [name=pdf]",
@@ -252,7 +291,7 @@ def run(public=False):
                         page.wait_for_selector('#ratingEvidence:has-text("판정 보류")')
                     page.keyboard.press("Escape")
                 if not public:
-                    button("#other", "PDF 정격 대조")
+                    button("#other", "새 PDF 불러와 대조")
                     pdf = Path(os.environ.get("RAW", "raw")) / "z1"
                     if pdf.exists():
                         page.set_input_files(
@@ -399,11 +438,15 @@ def run(public=False):
                 page.wait_for_selector('#productionResult:has-text("합성 실습")')
                 assert "누락 1 · 초과 1" in page.locator("#productionResult").inner_text()
                 assert "training-bom.csv" in page.inner_text(".filePair")
+                assert "연습용 CSV 결과" in page.inner_text(".ownCsv")
+                assert not page.locator("#examples").evaluate("el=>el.open")
                 screen("production")
                 button("#issues", "배치 누락")
                 page.wait_for_selector('[data-csv=bom] pre:has-text("C1")')
                 assert "해당 행 없음" in page.inner_text("[data-csv=placement]")
+                page.check("#markIssue")
                 button("#modal", "다음 차이")
+                assert not page.locator("#markIssue").is_checked()
                 page.wait_for_selector('[data-csv=placement] pre:has-text("C22")')
                 assert "52행" in page.inner_text("[data-csv=bom]")
                 assert "50행" in page.inner_text("[data-csv=placement]")
@@ -413,6 +456,7 @@ def run(public=False):
                 assert page.evaluate("modal.scrollWidth<=modal.clientWidth")
                 page.set_viewport_size({"width":1366,"height":768})
                 page.keyboard.press("Escape")
+                assert "열람 확인 1건" in page.inner_text("#issues")
                 assert page.evaluate("productionHandoff().includes('C22')")
                 button("#productionResult", "대조 기록 지우기")
                 button("#other", "BOM·배치 CSV 대조")
@@ -435,6 +479,12 @@ def run(public=False):
                         origin="export1",
                     ).items():
                         page.fill(f"[name={key}_{field}]", val)
+                page.fill("[name=placement_origin]", "other")
+                page.fill("[name=placement_project]", "")
+                click("#copyScope")
+                assert page.input_value("[name=placement_project]") == "testboard"
+                assert page.input_value("[name=placement_origin]") == "other"
+                page.fill("[name=placement_origin]", "export1")
                 page.fill("[name=placement_variant]", "full")
                 button("#productionForm", "파일 대조 실행")
                 page.wait_for_selector('#productionError:has-text("보류")')
@@ -452,6 +502,8 @@ def run(public=False):
                     "배치 2행",
                 ):
                     assert value in text
+                assert "업로드한 CSV 결과" in page.inner_text(".ownCsv")
+                assert "열람 확인 0건" in page.inner_text("#issues")
                 screen("result05")
                 with page.expect_download() as event:
                     button("#productionResult", "전체 결과 JSON 저장")
@@ -466,6 +518,26 @@ def run(public=False):
                 page.keyboard.press("Escape")
                 button("#productionResult", "대조 기록 지우기")
                 assert page.locator("#productionResult").count() == 0
+                if "SCALE_RAW" in os.environ:
+                    root = Path(os.environ["SCALE_RAW"])
+                    button("#other", "BOM·배치 CSV 대조")
+                    for key, name in [("bom", "vnaBom"), ("placement", "vnaPos")]:
+                        page.set_input_files(f"#productionForm [name={key}]",
+                            dict(name=name+".csv", mimeType="text/csv", buffer=(root/name).read_bytes()))
+                    for field, val in dict(project="LibreVNA", revision="b282c4c", variant="snapshot").items():
+                        page.fill(f"[name=bom_{field}]", val)
+                    click("#copyScope")
+                    button("#productionForm", "파일 대조 실행")
+                    page.wait_for_selector('#productionResult:has-text("누락 4")')
+                    assert "원천 미확인" in page.inner_text("#productionResult")
+                    assert page.evaluate("lastProduction.coverage.value===568 && lastProduction.count===572")
+                    screen("scale")
+                    button("#issues", "JP1")
+                    page.wait_for_selector('[data-csv=bom] pre:has-text("JP1")')
+                    assert "73행" in page.inner_text("[data-csv=bom]")
+                    assert "해당 행 없음" in page.inner_text("[data-csv=placement]")
+                    page.keyboard.press("Escape")
+                    button("#productionResult", "대조 기록 지우기")
             button("#other", "전체 재검증")
             page.wait_for_selector('#match:text("근거 일치")')
         click("[data-nav=review]")

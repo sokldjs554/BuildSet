@@ -123,3 +123,33 @@ def test_legacy_modules_and_unlinked_artwork():
     assert report["matches_full"]
     with pytest.raises(ValueError):
         revisions.compare_uploads([dict(facts["revision"][0], path="")], [facts["revision"][1]])
+
+
+@pytest.mark.parametrize(
+    "flag,expected",
+    [
+        ("dnp", ["bom", "electrical", "placement", "stencil"]),
+        ("exclude_from_bom", ["bom"]),
+        ("exclude_from_pos_files", ["placement"]),
+        ("smd", []),
+    ],
+)
+def test_population_change_both_directions(flag, expected):
+    board = '(kicad_pcb (footprint "P" (uuid A) (path "/sym") (property "Reference" "R1") (attr smd)))'
+    edited = board.replace("attr smd", "attr " + flag)
+    for a, b in [(board, edited), (edited, board)]:
+        report = client.post("/api/impact", files={"before": a, "after": b}).json()
+        row, = report["rows"]
+        assert row["ran"] == expected
+        assert report["matches_full"]
+        for check in row["checks"].values():
+            assert not {"dnp_flag", "exclude_from_bom", "exclude_from_pos_files"}.intersection(check["missing"])
+
+
+def test_per_board_limit(monkeypatch):
+    from buildset import api
+
+    board = '(kicad_pcb (footprint "P" (uuid A) (path "/sym") (attr smd)))'
+    monkeypatch.setattr(api, "MAX_BYTES", len(board))
+    for a, b, status in [(board, board, 200), (board+" ", board, 413), (board, board+" ", 413)]:
+        assert client.post("/api/impact", files={"before": a, "after": b}).status_code == status

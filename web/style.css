@@ -225,3 +225,34 @@ button.issueRow{width:100%;display:grid;grid-template-columns:minmax(50px,18%) 1
  .issueRow b{font-size:11px}
  #edit select{font-size:12px}
 }
+
+/* Contextual help stays within the existing Workstation panes. */
+#quickStart{display:flex;align-items:center;background:#eff5ff;border-left:3px solid var(--accent);padding:5px 7px;margin:0 0 10px}
+#quickStart button{min-width:0;white-space:normal;line-height:1.5;font-size:12px;min-height:24px;padding:2px 4px;color:#164d96;border:none;text-align:left;background:none}
+#quickStart button:last-child{flex-shrink:0;margin-left:auto;font-size:16px}
+#quickStart button:hover,#guide:hover{text-decoration:underline}
+#tools #quickStart{flex-basis:100%;margin:0;padding:0 4px}
+@media(min-width:701px) and (max-width:940px){
+ body:has(#tools #quickStart){grid-template-rows:48px auto minmax(0,1fr) 24px}
+ #tools:has(#quickStart){padding-block:4px;flex-wrap:wrap}
+}
+.guideSteps>div,.guideSteps details,.ownCsv{border-bottom:1px solid var(--line);padding-bottom:12px}
+.guideSteps>div,.guideSteps details{width:100%}
+.guideSteps p,.helpFold p,#ratingBasis p,#examples>p{color:var(--muted);margin:6px 0 10px;font-size:13px}
+.guideSteps summary,.helpFold summary,#ratingBasis summary,#examples summary{cursor:pointer;color:#184d91;font-weight:600;font-size:13px}
+.helpFold{margin:6px 0 12px}
+.ownCsv .helpFold{margin-inline:14px}
+#examples{margin-top:12px;border-top:1px solid var(--line)}
+#examples>summary,#examples>p{padding:10px 14px;margin:0}
+#examples>p{padding-top:0}
+.ratingTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ratingTools a{font-size:13px;font-weight:600}
+#ratingBasis,.voltageInputs>small{width:100%}
+#ratingBasis section{padding:8px 12px;background:white;border-left:3px solid #93b5dd}
+#ratingBasis section+section{margin-top:5px}
+#guide{color:#c6e5ff;font-weight:600}
+#stopTrial{margin-left:auto}
+#tools #quickStart button{white-space:normal}
+#voltagePending{color:#88450e;background:#fff5e8;padding:4px 9px;font-size:12px}
+.ownCsv>.compact:first-child b{font-weight:650}
+@media(max-width:420px){footer .row:first-child{flex:1}footer .row:last-child{gap:0}}
