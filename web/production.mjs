@@ -24,7 +24,8 @@ export function comparePair(bom,placement,origins){
   placed:Object.keys(placement).length,status:issues.length||!valid?'review':'match'}
 }
 function invalid(){throw Error('CSV 열, 중복 참조, 따옴표와 DNP 표기를 확인하세요.')}
-function* records(text){
+function* records(text,display=false){
+ let start=0,first=1
  let cells=[],value='',quoted=false,closed=false,line=1
  text=text.replace(/\r\n?/g,'\n')+'\n'
  for(let i=0;i<text.length;i++){
@@ -38,12 +39,28 @@ function* records(text){
    if(cells.length>=256)invalid()
    if(c===','||cells.length||value||closed)cells.push(value)
    value='';closed=false
-   if(c==='\n'){if(cells.length)yield [cells,line];cells=[];line++}
+   if(c==='\n'){if(cells.length)yield display?[cells,line,first,text.slice(start,i)]:[cells,line]
+    cells=[];line++;first=line;start=i+1}
   }else if(closed)invalid()
   else if(c==='"'){if(value)invalid();quoted=true}
   else value+=c
  }
  if(quoted)invalid()
+}
+// The engine reports the last physical line of a CSV record, even when a
+// quoted field spans lines. Only project the requested records, never re-export them.
+export function sourceRows(text,lines){
+ const requested=new Set(lines),found=new Map()
+ let header
+ for(const [cells,end,start,raw] of records(text,true)){
+  if(!header){header=cells;continue}
+  if(!requested.has(end))continue
+  if(cells.length!==header.length)invalid()
+  found.set(end,{start,end,raw,cells,header})
+  if(found.size===requested.size)break
+ }
+ if(found.size!==requested.size)throw Error('원문 행을 확인할 수 없습니다.')
+ return found
 }
 export function parseCsv(text,placement=false,problems=[]){
  const out=Object.create(null)

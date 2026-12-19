@@ -192,6 +192,8 @@ def run(public=False):
         page.keyboard.press("Escape")
         button("#tools", "조건 검토")
         page.select_option("[name=mR27]", "off")
+        assert "경고 유지" in page.inner_text("#delta")
+        assert "조건 충돌 → 검사 제외" in page.inner_text("#delta")
         if not public:
             page.fill("#edit [name=variant]", "Pilot-A")
             page.fill("#edit [name=evidence]", "REQ-27 · 검토용 <가정>")
@@ -200,6 +202,13 @@ def run(public=False):
         page.wait_for_function("revision===1")
         assert page.evaluate("channel()") == ["R26"]
         assert "미실장" in page.locator("#inspector h2").inner_text()
+        click("[data-nav=change]")
+        assert "경고 유지" in page.inner_text(".pullDiff")
+        assert "R26" in page.inner_text(".remaining")
+        assert "R27" in page.inner_text(".remaining")
+        screen("change")
+        button(".pullDiff", "R27")
+        assert page.evaluate("sel==='R27' && pos.pcb.z>1 && pos.sch.z>1")
         button("#tools", "3D")
         assert page.evaluate("!assembly.models.get('R27').visible && assembly.models.get('R26').visible")
         assert "미실장 가정" in page.locator("#assemblyDock").inner_text()
@@ -299,6 +308,10 @@ def run(public=False):
                 page.wait_for_function("revision===4")
                 assert "전압 범위 충족" in page.locator("#other").inner_text()
                 assert page.get_by_text("0.01 V", exact=True).count() == 4
+                panel = page.inner_text("#voltagePanel")
+                assert "1.710 ~ 1.890 V" in panel and "10 mV 남음" in panel
+                assert "대체 승인" in panel and "보류" in panel
+                screen("power-ok")
                 assert (
                     "전압 충돌 사건 0건 · 영향 0/4곳"
                     in page.locator("#other").inner_text()
@@ -307,6 +320,10 @@ def run(public=False):
                 button("#other", "전압 재검증")
                 page.wait_for_function("revision===5")
                 assert page.get_by_text("-0.008 V", exact=True).count() == 4
+                panel = page.inner_text("#voltagePanel")
+                assert "1.692 ~ 1.908 V" in panel and "8 mV 부족" in panel
+                assert "하한" in panel and "대체 보류" in panel
+                assert page.evaluate("previousPulls.rows[0].status==='conflict'")
                 assert len(page.evaluate("result.ran")) == 4
                 assert "전압 충돌 4곳" in page.locator("body").inner_text()
                 assert (
@@ -362,6 +379,12 @@ def run(public=False):
                 assert q_log["traces"][0]["removed"] == ["R28"]
                 assert q_log["traces"][0]["evidence"][-1]["pcb_lines"] == [4]
                 screen("trace")
+                button("#issues", "수량과 참조")
+                page.wait_for_selector("#sourcePair pre")
+                page.select_option("#csvPart", label="R27")
+                page.wait_for_selector('[data-csv=placement] pre:has-text("R27,2.2k,0402")')
+                assert "R26 R27" in page.inner_text("[data-csv=bom] pre")
+                page.keyboard.press("Escape")
                 button("#productionResult", "검토·인계에서 보기")
                 page.wait_for_selector('.quantityReview:has-text("발주서")')
                 button("#other", "인계 초안 기록")
@@ -375,10 +398,26 @@ def run(public=False):
                 button("#productionForm", "파일 대조 실행")
                 page.wait_for_selector('#productionResult:has-text("합성 실습")')
                 assert "누락 1 · 초과 1" in page.locator("#productionResult").inner_text()
+                assert "training-bom.csv" in page.inner_text(".filePair")
+                screen("production")
+                button("#issues", "배치 누락")
+                page.wait_for_selector('[data-csv=bom] pre:has-text("C1")')
+                assert "해당 행 없음" in page.inner_text("[data-csv=placement]")
+                button("#modal", "다음 차이")
+                page.wait_for_selector('[data-csv=placement] pre:has-text("C22")')
+                assert "52행" in page.inner_text("[data-csv=bom]")
+                assert "50행" in page.inner_text("[data-csv=placement]")
+                assert "DNP" in page.inner_text("[data-csv=bom] pre")
+                screen("source-pair")
+                page.set_viewport_size({"width":390,"height":844})
+                assert page.evaluate("modal.scrollWidth<=modal.clientWidth")
+                page.set_viewport_size({"width":1366,"height":768})
+                page.keyboard.press("Escape")
+                assert page.evaluate("productionHandoff().includes('C22')")
                 button("#productionResult", "대조 기록 지우기")
                 button("#other", "BOM·배치 CSV 대조")
                 for key, content in [
-                    ("bom", "Ref,Value,DNP\nR1,2k2,\nR2,10k,DNP\n"),
+                    ("bom", "Ref,Value,DNP,Notes\nR1,2k2,,<img src=x>\nR2,10k,DNP,\n"),
                     ("placement", "Ref,Val\nR2,10k\n"),
                 ]:
                     page.set_input_files(
@@ -418,12 +457,22 @@ def run(public=False):
                     button("#productionResult", "전체 결과 JSON 저장")
                 saved = json.loads(event.value.path().read_text())
                 assert saved["source_count"] == 1 and saved["extra"] == ["R2"]
+                assert "bom.csv" not in json.dumps(saved)
+                button("#issues","배치 누락")
+                page.wait_for_selector('[data-csv=bom] pre:has-text("R1,2k2,")')
+                assert "training-" not in page.inner_text("#sourcePair")
+                assert "<img src=x>" in page.inner_text("#sourcePair")
+                assert not page.locator("#sourcePair img").count()
+                page.keyboard.press("Escape")
                 button("#productionResult", "대조 기록 지우기")
                 assert page.locator("#productionResult").count() == 0
             button("#other", "전체 재검증")
             page.wait_for_selector('#match:text("근거 일치")')
         click("[data-nav=review]")
         click("#task0")
+        assert "인계 확인 1 /" in page.inner_text("#counter")
+        assert page.evaluate("handoff().includes('[인계 확인] 생산 · R26') && handoff().includes('[확인 전] 생산 · R27')")
+        screen("review")
         page.fill("textarea", "작업 기록 요청")
         button("#other", "인계 초안 기록")
         assert "작업 기록 요청" in page.locator("#other").inner_text()
@@ -503,6 +552,19 @@ def run(public=False):
             assert page.evaluate(
                 'document.body.scrollWidth<=innerWidth && $("#work").clientWidth<=innerWidth'
             )
+        page.set_viewport_size({"width": 390, "height": 844})
+        before = page.evaluate("JSON.stringify(state)")
+        for anchor, target in [
+            ("change/power", "#voltagePanel"),
+            ("change/production", "button:has-text('BOM·배치 CSV 대조')"),
+            ("change/variant", ".pullDiff"),
+            ("review", "#handoffGroups"),
+        ]:
+            page.evaluate("(anchor) => {location.hash=anchor}", anchor)
+            page.wait_for_selector("#other " + target)
+            assert page.evaluate("document.body.scrollWidth<=innerWidth && $('#other').scrollWidth<=$('#other').clientWidth"), anchor
+            screen("mobile-" + anchor.split("/")[-1])
+        assert page.evaluate("JSON.stringify(state)") == before
         if public:
             assert all(m == "GET" and not u.startswith("/api/") for m,u in requests)
             assert page.evaluate("!server")

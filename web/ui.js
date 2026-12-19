@@ -173,7 +173,7 @@ function pick(id){
  if(layer!='F.Cu')switchLayer('F.Cu')
  $('#q').value='';hideFloat();refresh(true)
 }
-function go(v){page=v;focus='';hideFloat();if(page=='main')view=small?'pcb':'dual';if(page=='change')changeCase=sel=='R5'?'lot':'variant';refresh();$('#other').scrollTop=0}
+function go(v,tab){page=v;focus='';hideFloat();if(page=='main')view=small?'pcb':'dual';if(page=='change')changeCase=tab||(sel=='R5'?'lot':'variant');refresh();$('#other').scrollTop=0}
 function setView(k){if(k==='assembly')return openAssembly();if(!['pcb','dual','sch'].includes(k)){probe=null;sheetSelection=null}hideFloat();page='main';focus='';view=k=='dual'&&small?'pcb':k;refresh();if(k==='pcb')pcbHome(!probe);if(k==='sch')sheetHome()}
 function maximize(k){hideFloat();if(focus==k||(!focus&&k=='bom'&&view=='bom')){focus='';view=small?(k=='sch'?'sch':'pcb'):'dual'}else focus=k;refresh();if(focus==='pcb')pcbHome(!probe);if(focus==='sch')sheetHome()}
 function collapseBom(){if(view=='bom'){view=small?'pcb':'dual';bomClosed=true}else bomClosed=!bomClosed;refresh()}
@@ -206,24 +206,31 @@ function graphScreen(){
 function handoff(){
  const r=activeReview?.request
  const context=r?'실장 가정 · '+r.variant+' · '+(r.expires_on||'기한 없음')+'\n근거　'+r.evidence+'\n생산 변경 또는 승인 없음\n':''
- return context+`현재 가정　${label()}\n남은 저항 경고　${channel().join(', ')||'없음'}\n담당　${owner}\n확인 요청　${pending().join(' / ')}\n메모　${note||'없음'}`+productionHandoff()}
+ return context+`현재 가정　${label()}\n${changeText()}\n남은 저항 경고　${channel().join(', ')||'없음'}\n담당　${owner}\n인계 확인은 생산 승인이 아닙니다.\n${handoffList()}\n메모　${note||'없음'}`+productionHandoff()}
 const safe=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function saveNote(){reviewed=handoff();log.unshift({title:'인계 초안 기록',txt:owner+' · '+label()});tools();otherPage();flash('이 탭에만 기록했습니다. 외부 발송 없음')}
 function reviewPage(){
  const tasks=pending()
  return `<section><div class="wideTitle spread"><div><label>REVIEW　/　UEXT1 · REV A</label><h1>조립 사양 검토 및 인계</h1></div>${pill('승인 보류')}</div>
  <div class=casegrid><div class=stack><div class=box><div class=bar>전기 조건 검토 <small>가정 #${revision}</small></div>
- <div class=compact>${res.map(id=>`<div class=task>${pill(reading(id)[0],isOff(id)?'quiet':'')}<div><strong>${id} · ${parts[id].net}</strong><small>${reading(id)[1]}</small></div>${btn('근거 확인',`pick('${id}');setView('source')`)}</div>`).join('')}
+ <div class=compact>${pullSummary()}${res.map(id=>`<div class=task>${pill(reading(id)[0],isOff(id)?'quiet':'')}<div><strong>${id} · ${parts[id].net}</strong><small>${reading(id)[1]}</small></div>${btn('근거 확인',`pick('${id}');setView('source')`)}</div>`).join('')}
  <div class=task>${pill(driveText(),state.drive==='push-pull'?'quiet':'')}<div><strong>${mode()} 구동</strong><small>TI §7.3.5 · 구동 방식은 저항 검토와 독립적입니다.</small></div>${src('g3','TI 원문','page=17')}</div></div></div>
- <div class=box><div class=bar>미결 검토 · ${tasks.length}개 <span class=small>체크는 전달할 항목의 확인 표시입니다.</span></div><div class=compact>
- ${tasks.map((t,i)=>`<div class=task><input type=checkbox id="task${i}" ${audit[i]?'checked':''} onchange="audit[${i}]=this.checked;countTasks()"><div><label for="task${i}" style="font:600 14px inherit;letter-spacing:0;color:#172a40;font-size:14px;cursor:pointer">${t}</label><small>${i==0?'생산 담당 · 작업 기록 필요':'설계 담당 · 별도 증빙 필요'}</small></div></div>`).join('')}
- <div class="spread call neutral"><b id=counter></b>　실제 승인 상태는 바뀌지 않습니다.</div></div></div></div>
+ <div class=box><div class=bar>인계 점검 · ${tasks.length}개 <span class=small>확인한 항목도 증빙이 필요합니다.</span></div><div class=compact>
+ ${tasks.map((t,i)=>`<div class=task><input type=checkbox id="task${i}" ${audit[i]?'checked':''} onchange="audit[${i}]=this.checked;countTasks()"><div><label for="task${i}" style="font:600 14px inherit;letter-spacing:0;color:#172a40;font-size:14px;cursor:pointer">${t}</label><small>${taskOwner(t)==='생산'?'생산 담당 · 작업 기록 필요':'설계 담당 · 별도 증빙 필요'}</small></div></div>`).join('')}
+ <div class="spread call neutral"><b id=counter aria-live=polite></b>　승인 보류</div><div id=handoffGroups></div></div></div></div>
  <div class=stack>${productionReview(lastProduction)}<div class=box><div class=bar>인계 초안</div><div class="compact stack"><small>담당</small><select aria-label="인계 담당" onchange="owner=this.value">${['전기 설계','생산 기술','품질 검토'].map(o=>`<option ${owner==o?'selected':''}>${o}</option>`).join('')}</select><small>검토 메모</small>
  <textarea aria-label="검토 메모" maxlength=500 placeholder="확인할 원문이나 필요한 증빙 입력" oninput="note=this.value">${safe(note)}</textarea>
  ${btn('인계 초안 기록','saveNote()','primary full')}${btn('변경 영향 확인',"go('change')",'full')}<small>현재 탭에서만 유지됩니다. 승인이나 외부 발송은 진행되지 않습니다.</small></div></div>
- ${reviewed?`<div class=box><div class=bar>기록한 인계 내용</div><div class="compact small" style="white-space:pre-wrap">${safe(reviewed)}</div></div>`:''}</div></div></section>`
+ ${reviewed?`<div class=box><div class=bar>기록한 인계 내용 · 저장 시점</div><div class="compact small" style="white-space:pre-wrap">${safe(reviewed)}</div></div>`:''}</div></div></section>`
 }
-function countTasks(){if($('#counter'))$('#counter').textContent='인계 확인 '+audit.filter(Boolean).length+' / '+pending().length}
+function countTasks(){
+ if(!$('#counter'))return
+ const tasks=pending()
+ $('#counter').textContent='인계 확인 '+audit.filter(Boolean).length+' / '+tasks.length
+ const remaining=tasks.filter((_,i)=>!audit[i])
+ const checked=tasks.filter((_,i)=>audit[i])
+ put('#handoffGroups','<b>확인 전　'+remaining.length+'건</b><p>'+safe(remaining.join(' / ')||'인계 점검 완료 · 생산 승인과 별도')+'</p><b>인계 확인　'+checked.length+'건</b><p>'+safe(checked.join(' / ')||'없음')+'</p>')
+}
 const clamp=(a,x,b)=>Math.min(Math.max(x,a),Math.max(a,b))
 for(const grip of all('[data-grip]')){
  let moving=false

@@ -68,10 +68,17 @@ function importBom(){
   }catch(error){$('#problem').textContent=error.message}
  }
 }
+function openReviewLink(){
+ if(!loaded)return
+ if(location.hash==='#review')return go('review')
+ const match=/^#change\/(variant|power|production|lot|pcb)$/.exec(location.hash)
+ if(match)go('change',match[1])
+}
+window.addEventListener('hashchange',openReviewLink)
 async function start(){
  server=!!document.querySelector('meta[name=buildset-api]')
  ;[data,fixture,engine]=await Promise.all([fetch('./facts.json').then(r=>r.json()),fetch('./draw.json').then(r=>r.json()),import('./engine.mjs')])
- if(!server)portable=await import('./portable.mjs')
+ portable=await import('./portable.mjs')
  initial=engine.defaults(data);state=structuredClone(initial);last=state
  result=await compute(state)
  for(const id of refs){
@@ -82,7 +89,7 @@ async function start(){
    part.pin=path.driver.pin;part.ext=path.connector.pin;part.net=path.net.replace(/^\//,'')
   }
  }
- refresh(true);await loadDrawings();openBoardLink();openSheetLink();openAssemblyLink()
+ refresh(true);await loadDrawings();openBoardLink();openSheetLink();openAssemblyLink();openReviewLink()
 }
 start().catch(error=>{console.error(error);showBox('프로젝트 로드 실패','서버 연결과 설치 상태를 확인한 후 다시 시도하세요.')})
 

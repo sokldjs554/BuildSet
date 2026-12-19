@@ -40,7 +40,7 @@ function conditions(){
  draft=structuredClone(state)
  const opt=(v,n,c)=>`<option value="${v}" ${v===c?'selected':''}>${n}</option>`
  showBox('조립 조건 검토',`<form id="edit"><p>저항값은 Ω 단위입니다. 실장 미상일 때는 설계 위험을 표시합니다.</p>
- ${res.map(id=>`<div class="line spread"><b>${id} · ${parts[id].kind}</b><div class=row><input aria-label="${id} Ω" type=number min=0 max=1000000000 step=any required value="${branch(id).value}" name="${id}"><select aria-label="${id} 실장" name=m${id}>${['unknown','on','off'].map(k=>opt(k,mountText(id,{mount:{[id]:k}}),state.mount[id]||'unknown')).join('')}</select></div></div>`).join('')}
+ ${res.map(id=>`<div class="line spread"><b>${id} · ${parts[id].kind}</b><div class=row><input aria-label="${id} Ω" type=number min=0 max=1000000000 step=any required value="${branch(id).value}" name="${id}"><select aria-label="${id} 실장" name=m${id}>${['unknown','on','off'].map(k=>opt(k,({on:'실장 · 장착',off:'미실장 · 장착 안 함',unknown:'미상 · 확인 필요'})[k],state.mount[id]||'unknown')).join('')}</select></div></div>`).join('')}
  <div class="line spread">구동 방식<select name=drive>${['unknown','open-drain','push-pull'].map(k=>opt(k,mode({drive:k}),state.drive)).join('')}</select></div>
  <div class="paper" id=delta></div>${server?reviewFields():''}<div class="actions"><button type=button onclick="closeBox()">취소</button><button class=primary>적용 및 재검증</button></div></form>`)
  const form=$('#edit')
@@ -58,7 +58,8 @@ function conditions(){
   }
   // Local preview reads only pull-up results. applyState retains the full draft.
   const check=engine.validate(data,{...draft,tolerance:0})
-  put('#delta',info('저항 충돌',channel().length+'건 → '+check.conflicts.length+'건')+info('남은 경고',check.conflicts.join(' · ')||'없음')+info('구동',mode(draft))+'<p>'+check.todo.join(' / ')+'</p>')
+  const diff=pullComparison(check,true).map(({id,a,b,outcome})=>info(id+' · '+outcome,statusText[a.status]+' → '+statusText[b.status])).join('')
+  put('#delta',diff+info('저항 충돌',channel().length+'건 → '+check.conflicts.length+'건')+info('남은 경고',check.conflicts.join(' · ')||'없음')+info('구동',mode(draft))+'<p>'+check.todo.join(' / ')+'</p>')
  }
  if(server&&activeReview){
   form.elements.variant.value=activeReview.request.variant
@@ -90,6 +91,7 @@ async function applyState(s,reason='검토 조건 변경',action=null){
   if(record)activeReview=record
   else if(reason==='기준 복원'||reason==='조건 복원')activeReview=null
   else if(activeReview&&!activeReview.request.events.some(e=>s.mount[e.key]===activeReview.snapshot.mount[e.key]))activeReview=null
+  rememberPulls(result,computed)
   last=state;state=s;result=computed;revision++
   log.unshift({title:reason,txt:label()+' · '+result.ran.join(', '),record,snapshot:activeReview?null:structuredClone(state)})
   audit=[];reviewed='';closeBox();refresh()
@@ -194,7 +196,7 @@ function otherPage(){
  const table=(heads,rows)=>`<table class=changes><thead><tr>${heads.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table>`
  let body='',tasks=[],links='',actions=''
  if(changeCase==='variant'){
-  body=table(['대상','이전','현재','판정'],res.map(id=>[id,mountText(id,last)+' · '+fmt(last.ohms[id]??engine.resistance(data.parts[id].board.value)),mountText(id)+' · '+valueText(id),reading(id)[0]]).concat([['구동',mode(last),mode(),driveText()]]))
+  body=pullTable()
   tasks=pending()
   links=res.map(k=>sourceRef(k)).join('　')
   actions=btn('조건 변경','conditions()','primary')+btn('검토서 열기',"go('review')")
@@ -203,7 +205,7 @@ function otherPage(){
   body=`<div class=compact><b>${v.previous} → ${v.mpn}</b><p>${v.rail} · 설계 주석 ${v.nominal} V · 개별 측정값 미확인</p></div>`+table(['참조','공급 넷','동작 여유','절대최대 여유'],rows.map(x=>[citation('z2',x.ref,'L'+x.pin.line),x.pin.net,...['operating','absolute'].map(k=>{const t=x.margins.find(a=>a.kind===k);return Number.isFinite(t?.margin)?pill(t.margin+' V',t.margin<0?'':'ok'):'미상'})]))+`<div class=compact>${v.source.rows.map(l=>'<p>'+l.quote+'</p>').join('')}</div>`
   const exceeded=k=>rows.some(x=>x.margins.some(m=>m.kind===k&&m.margin<0))
   const verdict=exceeded('absolute')?'절대최대 정격 위반 · 대체 보류':exceeded('operating')?'정상 동작 범위 이탈 · 대체 보류':rows.some(x=>x.status==='unknown')?'정격 근거 부족':'전압 범위 충족 · 추가 조건 확인 필요'
-  body+='<div class=compact><b>'+verdict+'</b><p>적용 전압 '+state.supply+' V ±'+shiftDecimal(state.tolerance??0,2)+'% · 공차 양끝 중 작은 여유</p></div>'
+  body=voltagePanel(rows,verdict)+body
   const event=result.voltage_event
   const summary=event?`전압 충돌 사건 ${event.events}건 · 영향 ${event.conflicts.length}/${event.sites}곳${event.unknown.length?' · 미확인 '+event.unknown.length+'곳':''}`:'충돌 '+rows.filter(x=>x.status==='conflict').length+'개 위치'
   tasks=[summary,'동작 주파수와 정격 적용 조건 확인','발주 BOM과 실장값 확인','I/O 뱅크와 과도 전압 별도 확인']
@@ -211,6 +213,8 @@ function otherPage(){
    <label>공차 ± <input aria-label="공차 %" required name=percent step=any type=number min=0 max=100 value="${shiftDecimal(state.tolerance??0,2)}"> %</label>
    <button class=primary>전압 재검증</button></form>`
   actions+=btn('PDF 정격 대조','openRatings()')
+  body='<div class="compact row wrap voltageInputs">'+actions+'</div>'+body
+  actions=''
   links=[citation('z1','Winbond p.58','page=58'),citation('z7','전원 주석','L'+v.annotation),citation('z7','출력 라벨','L'+v.label),citation('z8','변경 패치')].join('　')
  }else if(changeCase==='lot'){
   const sh=data.shipping
@@ -244,14 +248,15 @@ function otherPage(){
   links=citation('dexport','공통 실장 조건 · 생성기 37–58행','L37-L58')+'　'+citation('flLibelle_BOM','Libelle BOM')
   {
    actions=btn('BOM·배치 CSV 대조','openProduction()','primary')+'<small>원천 수와 파일 간 차이를 별도로 검사합니다.</small>'
-   body+=productionSummary()
+   body='<div class="compact row wrap">'+actions+'</div>'+productionSummary()+body
+   actions=''
    if(lastProduction?.status==='review')tasks.unshift('별도 CSV 대조 · 미결 항목 확인')
   }
  }
  put('.project',({power:'Antmicro · Artix DC-SCM',pcb:'bonanzaDisplay',production:'생산 자료'})[changeCase]||'GateMateA1-EVB')
  $('#overall').textContent=changeCase==='variant'?'저항 충돌 '+channel().length:'생산 확인 보류'
  put('#other',`<section><div class="wideTitle spread"><h1>변경 영향 분석</h1><div class="subtabs wrap">${Object.entries(tabs).map(([k,n])=>btn(n,`changeCase='${k}';otherPage()`,k===changeCase?'on':'')).join('')}</div></div>
- <div class=casegrid><div class=stack><div class=box><div class=bar>${tabs[changeCase]}</div>${body}<div class=compact>${links}</div></div><div class="box compact row wrap">${actions}</div></div>
+ <div class=casegrid><div class=stack><div class=box><div class=bar>${tabs[changeCase]}</div>${body}<div class=compact>${links}</div></div>${actions?'<div class="box compact row wrap">'+actions+'</div>':''}</div>
  <div class=stack><div class=box><div class=bar>검토 항목</div><div class=compact>${tasks.map(t=>`<div class=todo>${t}</div>`).join('')}</div></div><div class="box compact"><b>최근 실행 · 전체 프로젝트</b><p>${result.ran.length} / ${Object.keys(r).length}개 계산</p><p class=small>${result.ran.join(' · ')||'값 변경 없음'}</p>${btn('전체 재검증과 대조','compareFull()','primary full')}<p id=match></p></div></div></div></section>`)
 }
 async function compareFull(){
@@ -443,27 +448,35 @@ function openResistance(){
 
 let lastProduction=null
 const productionDocs={bom:'현재 BOM',placement:'배치',previous:'이전 BOM',pcb:'현재 PCB'}
-function setProduction(report){
+function setProduction(report,files=null){
  lastProduction=report
+ productionFiles=files
+ issuePage=0
+ if(!report)put('#modalBody','')
  reviewed=''
  otherPage()
 }
 function productionReview(report){
- if(!report?.reviews.length)return ''
- return '<div class="box quantityReview"><div class=bar>수량 불일치 · 재검토 자료</div><div class=compact><b>'+
-  safe([report.scope.project,report.scope.revision,report.scope.variant].join(' / '))+'</b>'+
+ if(!report||report.status!=='review')return ''
+ const scope=[report.scope.project,report.scope.revision,report.scope.variant].join(' / ')
+ return '<div class="box quantityReview"><div class=bar>생산 자료 · 별도 확인</div><div class=compact><b>'+
+  safe(scope)+'</b><small>'+fileTitle('bom')+' / '+fileTitle('placement')+'</small>'+
+  productionTasks(report).map(t=>'<p>'+safe(t)+'</p>').join('')+
   report.reviews.map(r=>'<p><b>'+safe(r.document)+'</b> · '+safe(r.owner)+'<br>'+safe(r.action)+
     '<br><small>BOM '+r.bom_lines.slice(0,20).join(', ')+'행'+(r.bom_lines.length>20?' 외 '+(r.bom_lines.length-20)+'개':'')+'</small></p>').join('')+
-  '<small>실제 발주·생산 오류가 확인된 것은 아닙니다. 해당 자료의 적용 여부부터 확인하세요.</small></div></div>'
+  '<small>적용 사양을 확인한 뒤 수정할 문서를 결정하세요.</small>'+
+  (page==='review'?btn('생산 대조로 이동',"go('change','production')"):'')+'</div></div>'
 }
 function productionHandoff(){
  const r=lastProduction
- if(!r?.reviews.length)return ''
+ if(!r||r.status!=='review')return ''
  return ['','별도 생산 검토 · '+[r.scope.project,r.scope.revision,r.scope.variant].join(' / '),
-  '수량 불일치 '+r.traces.length+'건 · 원인 미확정 · BOM SHA-256 '+r.sha256.bom,
-  ...r.traces.slice(0,20).map(t=>'BOM '+t.line+'행 · '+t.title),
+  'BOM SHA-256 '+r.sha256.bom,'배치 SHA-256 '+r.sha256.placement,
+  ...productionTasks(r),
+  ...r.issues.slice(0,20).map(i=>i.ref+' · '+issueTypes[i.reason][0]+' · BOM '+issueLine(i.bom_line)+(i.reason==='quantity'?'':' / 배치 '+issueLine(i.placement_line))),
+  ...r.traces.slice(0,20).map(t=>'BOM '+t.line+'행 · '+t.title+' · 원인 미확정'),
   ...r.reviews.map(x=>x.owner+' / '+x.document+' · '+x.action),
-  '개별 증거와 전체 행은 생산 대조 JSON 참조'].join('\n')
+  '전체 차이 '+r.issues.length+'건 · 상세 근거와 전체 행은 생산 대조 JSON 참조'].join('\n')
 }
 function quantityPanel(a){
  if(!a.traces.length)return ''
@@ -487,29 +500,26 @@ function quantityPanel(a){
  const lineage=a.source_count===1?'BOM과 배치가 같은 원천이므로 두 파일을 별도 증거로 중복 집계하지 않습니다.':'원천 수는 BOM·배치에 입력한 ID 기준입니다.'
  return '<section class=qtyBlock><b>수량 불일치 추적 · '+a.traces.length+'건</b><p>'+lineage+' 수량은 DNP를 포함한 설계 참조 수입니다.</p>'+rows+
   '<small>화면에는 최대 40건, 건별 참조 40개를 표시합니다. 모든 위치는 JSON에서 확인할 수 있습니다.</small>'+
-  productionReview(a)+'<div class=actions>'+btn('검토·인계에서 보기',"go('review')")+'</div></section>'
+  productionReview(a)+'</section>'
 }
 
 function productionSummary(){
  const a=lastProduction
  if(!a)return ''
- const reasons={quantity:'BOM 수량과 참조 개수 불일치',missing:'배치 누락',extra:'BOM 외 배치',dnp_placed:'미실장 부품 배치',value:'값 표기 차이',package:'패키지 표기 차이'}
- const line=x=>x==null?'없음':x+'행'
- const items=a.issues.slice(0,100).map(i=>`<div class=task><b>${safe(i.ref)}</b><div>${reasons[i.reason]}
-  <br><small>BOM ${line(i.bom_line)} · 배치 ${line(i.placement_line)}</small>
-  ${i.reason==='quantity'?'<p>기재 수량 '+safe(i.bom_value||'빈칸')+' · 참조 '+safe(i.placement_value)+'개</p>':i.bom_value==null?'':'<p>'+safe(i.bom_value)+' → '+safe(i.placement_value)+'</p>'}</div></div>`).join('')
  const group=a.source_count==null?'원천 미확인':'선언된 원천 '+a.source_count+'건'
  return `<div class="compact prodResult" id=productionResult>
   <div class="spread wrap"><b>별도 CSV 대조 · ${safe([a.scope.project,a.scope.revision,a.scope.variant].join(' / '))}</b>
    ${pill(a.status==='review'?'검토 필요':'비교 항목 일치',a.status==='review'?'':'ok')}</div>
+  <div class=filePair><span>${fileTitle("bom")}</span><span>${fileTitle("placement")}</span></div>
   <p>${group} · 실장 대상 ${a.count} · 미실장 ${a.dnp.length} · 배치 ${a.placed}</p>
   <b>누락 ${a.missing.length} · 초과 ${a.extra.length} · 전체 차이 ${a.issues.length}건</b>
   <p>값 대조 ${a.coverage.value}곳 · 패키지 대조 ${a.coverage.package}곳</p>
   <small>원천 ID는 입력한 선언을 사용합니다. 양쪽에 있는 값과 패키지의 문자열을 비교하며 좌표와 회전은 검사하지 않습니다.</small>
+  <div id=issues>${issueList(a)}</div>
   ${quantityPanel(a)}
-  ${items}
+  ${a.status==='review'?btn('검토·인계에서 보기',"go('review')"):''}
   <details><summary>파일별 원천과 SHA-256</summary>${Object.keys(a.sha256).map(k=>'<p>'+productionDocs[k]+' · '+safe(a.sources[k].revision)+' · '+safe(a.sources[k].origin||'미확인')+'<br>'+a.sha256[k]+'</p>').join('')}</details>
-  <div class="row wrap">${a.issues.length>100?'<small>처음 100건 표시</small>':''}${btn('전체 결과 JSON 저장','saveProduction()')}${btn('대조 기록 지우기','setProduction(null)','flat')}</div>
+  <div class="row wrap">${btn('전체 결과 JSON 저장','saveProduction()')}${btn('대조 기록 지우기','setProduction(null)','flat')}</div>
  </div>`
 }
 function saveProduction(){
@@ -595,7 +605,9 @@ function openProduction(){
     result=await resp.json()
    }else result=await portable.compareFiles(binding,body)
    if(!form.isConnected||!modal.open)return
-   closeBox();setProduction(result)
+   closeBox()
+   setProduction(result,{bom:body.get('bom'),placement:body.get('placement')})
+   put('#modalBody','')
    $('#productionResult').scrollIntoView({block:'nearest'})
   }catch(exc){error.textContent=exc.message}
   finally{controls.forEach(c=>c.disabled=false)}

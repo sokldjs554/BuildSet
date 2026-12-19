@@ -49,12 +49,23 @@ export function assess(quote,notation){
  return {notation,ohms,reusable,rule,meets}
 }
 
+// Use the exact decimal interval for both endpoint display and margin decisions.
+function interval(volts,tolerance,...limits){
+ if(![volts,tolerance].every(Number.isFinite)||tolerance<0)throw Error('전압 범위를 확인하세요.')
+ const [v,p]=decimal(Math.abs(volts)),[t,q]=decimal(tolerance)
+ const [e,x,delta,...bounds]=align(decimal(volts),[v*t,p+q],...limits)
+ return [e,x-delta,x+delta,...bounds]
+}
+export function voltageSpan(volts,tolerance=0){
+ const [e,start,end]=interval(volts,tolerance)
+ return [number([start,e]),number([end,e])]
+}
+
 // Python Fraction semantics, including ties to even and tiny negative margins.
 export function margin(volts,tolerance,low,high){
  if(![volts,tolerance,low,high].every(Number.isFinite)||low>high||tolerance<0)throw Error('전압 범위를 확인하세요.')
- const [v,p]=decimal(Math.abs(volts)),[t,q]=decimal(tolerance)
- const [e,x,delta,l,h]=align(decimal(volts),[v*t,p+q],decimal(low),decimal(high),[0n,-6])
- const raw=(x-l<h-x?x-l:h-x)-delta
+ const [e,start,end,l,h]=interval(volts,tolerance,decimal(low),decimal(high),[0n,-6])
+ const raw=start-l<h-end?start-l:h-end
  const n=raw<0n?-raw:raw,unit=10n**BigInt(-6-e)
  let rounded=n/unit
  const twice=2n*(n%unit)
