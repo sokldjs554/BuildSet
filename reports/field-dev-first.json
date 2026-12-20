@@ -1,0 +1,698 @@
+{
+ "prior": {
+  "summary": {
+   "docs": 10,
+   "rows": 13,
+   "cells": 26,
+   "correct": 24,
+   "layout": 0,
+   "complete": 0,
+   "extra": 0
+  },
+  "docs": {
+   "tmp102": {
+    "page": 4,
+    "rows": [
+     {
+      "y": 477,
+      "gold": [
+       "1.4",
+       "3.6"
+      ],
+      "ocr": [
+       "1.4",
+       "3.6"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     }
+    ],
+    "auto": [],
+    "extra": 0
+   },
+   "ina226": {
+    "page": 6,
+    "rows": [
+     {
+      "y": 152,
+      "gold": [
+       "2.7",
+       "5.5"
+      ],
+      "ocr": [
+       "2.7",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     }
+    ],
+    "auto": [],
+    "extra": 0
+   },
+   "tca9548a": {
+    "page": 4,
+    "rows": [
+     {
+      "y": 413,
+      "gold": [
+       "1.65",
+       "5.5"
+      ],
+      "ocr": [
+       "1.65",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     },
+     {
+      "y": 424,
+      "gold": [
+       "1.65",
+       "3.6"
+      ],
+      "ocr": [
+       "1.65",
+       "3.6"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     }
+    ],
+    "auto": [],
+    "extra": 0
+   },
+   "sn74hc595": {
+    "page": 4,
+    "rows": [
+     {
+      "y": 444,
+      "gold": [
+       "2",
+       "6"
+      ],
+      "ocr": [
+       "2",
+       "6"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     },
+     {
+      "y": 444,
+      "gold": [
+       "2",
+       "6"
+      ],
+      "ocr": [
+       "2",
+       "6"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     }
+    ],
+    "auto": [],
+    "extra": 0
+   },
+   "txb0104": {
+    "page": 6,
+    "rows": [
+     {
+      "y": 125,
+      "gold": [
+       "1.2",
+       "3.6"
+      ],
+      "ocr": [
+       "1.2",
+       "3.6"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     },
+     {
+      "y": 139,
+      "gold": [
+       "1.65",
+       "5.5"
+      ],
+      "ocr": [
+       "1.65",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     }
+    ],
+    "auto": [],
+    "extra": 0
+   },
+   "dac80508": {
+    "page": 6,
+    "rows": [
+     {
+      "y": 581,
+      "gold": [
+       "2.7",
+       "5.5"
+      ],
+      "ocr": [
+       "2.7",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     }
+    ],
+    "auto": [],
+    "extra": 0
+   },
+   "mcp3208": {
+    "page": 3,
+    "rows": [
+     {
+      "y": 557,
+      "gold": [
+       "2.7",
+       "5.5"
+      ],
+      "ocr": [
+       "",
+       ""
+      ],
+      "correct": 0,
+      "layout": false,
+      "complete": false
+     }
+    ],
+    "auto": [],
+    "extra": 0
+   },
+   "lis2dw12": {
+    "page": 7,
+    "rows": [
+     {
+      "y": 194,
+      "gold": [
+       "1.62",
+       "3.6"
+      ],
+      "ocr": [
+       "1.62",
+       "3.6"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     }
+    ],
+    "auto": [],
+    "extra": 0
+   },
+   "adxl362": {
+    "page": 4,
+    "rows": [
+     {
+      "y": 685,
+      "gold": [
+       "1.6",
+       "3.5"
+      ],
+      "ocr": [
+       "1.6",
+       "3.5"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     }
+    ],
+    "auto": [],
+    "extra": 0
+   },
+   "bmi270": {
+    "page": 11,
+    "rows": [
+     {
+      "y": 188,
+      "gold": [
+       "1.71",
+       "3.6"
+      ],
+      "ocr": [
+       "1.71",
+       "3.6"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     }
+    ],
+    "auto": [],
+    "extra": 0
+   }
+  }
+ },
+ "current": {
+  "summary": {
+   "docs": 10,
+   "rows": 13,
+   "cells": 26,
+   "correct": 26,
+   "layout": 13,
+   "complete": 12,
+   "extra": 0
+  },
+  "docs": {
+   "tmp102": {
+    "page": 4,
+    "rows": [
+     {
+      "y": 477,
+      "gold": [
+       "1.4",
+       "3.6"
+      ],
+      "ocr": [
+       "1.4",
+       "3.6"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "V+ Supply voltage 1.4 3.3 3.6 V",
+      "ocr": [
+       "1.4",
+       "3.6"
+      ],
+      "native": [
+       "1.4",
+       "3.6"
+      ],
+      "y": 478.61
+     }
+    ],
+    "extra": 0
+   },
+   "ina226": {
+    "page": 6,
+    "rows": [
+     {
+      "y": 152,
+      "gold": [
+       "2.7",
+       "5.5"
+      ],
+      "ocr": [
+       "2.7",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "Operating supply range 2.7 5.5 V",
+      "ocr": [
+       "2.7",
+       "5.5"
+      ],
+      "native": [
+       "2.7",
+       "5.5"
+      ],
+      "y": 153.1
+     }
+    ],
+    "extra": 0
+   },
+   "tca9548a": {
+    "page": 4,
+    "rows": [
+     {
+      "y": 413,
+      "gold": [
+       "1.65",
+       "5.5"
+      ],
+      "ocr": [
+       "1.65",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     },
+     {
+      "y": 424,
+      "gold": [
+       "1.65",
+       "3.6"
+      ],
+      "ocr": [
+       "1.65",
+       "3.6"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "-40 \u2103 \u2264 TA \u2264 85 \u2103 1.65 5.5 VCC Supply voltage V",
+      "ocr": [
+       "1.65",
+       "5.5"
+      ],
+      "native": [
+       "1.65",
+       "5.5"
+      ],
+      "y": 415.65
+     },
+     {
+      "text": "VCC Supply voltage V 85 \u2103 < TA \u2264 125 \u2103 1.65 3.6",
+      "ocr": [
+       "1.65",
+       "3.6"
+      ],
+      "native": [
+       "1.65",
+       "3.6"
+      ],
+      "y": 428.31
+     }
+    ],
+    "extra": 0
+   },
+   "sn74hc595": {
+    "page": 4,
+    "rows": [
+     {
+      "y": 444,
+      "gold": [
+       "2",
+       "6"
+      ],
+      "ocr": [
+       "2",
+       "6"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     },
+     {
+      "y": 444,
+      "gold": [
+       "2",
+       "6"
+      ],
+      "ocr": [
+       "2",
+       "6"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "SN54HC595 VCC Supply voltage 2 5 6 2 5 6 V",
+      "ocr": [
+       "2",
+       "6"
+      ],
+      "native": [
+       "2",
+       "6"
+      ],
+      "y": 444.94
+     },
+     {
+      "text": "SN74HC595 VCC Supply voltage 2 5 6 2 5 6 V",
+      "ocr": [
+       "2",
+       "6"
+      ],
+      "native": [
+       "2",
+       "6"
+      ],
+      "y": 444.94
+     }
+    ],
+    "extra": 0
+   },
+   "txb0104": {
+    "page": 6,
+    "rows": [
+     {
+      "y": 125,
+      "gold": [
+       "1.2",
+       "3.6"
+      ],
+      "ocr": [
+       "1.2",
+       "3.6"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     },
+     {
+      "y": 139,
+      "gold": [
+       "1.65",
+       "5.5"
+      ],
+      "ocr": [
+       "1.65",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "VCCA Supply voltage 1.2 3.6 V",
+      "ocr": [
+       "1.2",
+       "3.6"
+      ],
+      "native": [
+       "1.2",
+       "3.6"
+      ],
+      "y": 126.56
+     },
+     {
+      "text": "V VCCB Supply voltage 1.65 5.5",
+      "ocr": [
+       "1.65",
+       "5.5"
+      ],
+      "native": [
+       "1.65",
+       "5.5"
+      ],
+      "y": 140.62
+     }
+    ],
+    "extra": 0
+   },
+   "dac80508": {
+    "page": 6,
+    "rows": [
+     {
+      "y": 581,
+      "gold": [
+       "2.7",
+       "5.5"
+      ],
+      "ocr": [
+       "2.7",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "VDD Analog supply voltage 2.7 5.5 V",
+      "ocr": [
+       "2.7",
+       "5.5"
+      ],
+      "native": [
+       "2.7",
+       "5.5"
+      ],
+      "y": 581.18
+     }
+    ],
+    "extra": 0
+   },
+   "mcp3208": {
+    "page": 3,
+    "rows": [
+     {
+      "y": 557,
+      "gold": [
+       "2.7",
+       "5.5"
+      ],
+      "ocr": [
+       "2.7",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": false
+     }
+    ],
+    "auto": [
+     {
+      "text": "Operating Voltage VDD 2.7 \u2014 5.5 V",
+      "ocr": [
+       "2.1",
+       "5.5"
+      ],
+      "native": [
+       "2.7",
+       "5.5"
+      ],
+      "y": 558.67
+     }
+    ],
+    "extra": 0
+   },
+   "lis2dw12": {
+    "page": 7,
+    "rows": [
+     {
+      "y": 194,
+      "gold": [
+       "1.62",
+       "3.6"
+      ],
+      "ocr": [
+       "1.62",
+       "3.6"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "Vdd Supply voltage 1.62 1.8 3.6 V",
+      "ocr": [
+       "1.62",
+       "3.6"
+      ],
+      "native": [
+       "1.62",
+       "3.6"
+      ],
+      "y": 195.86
+     }
+    ],
+    "extra": 0
+   },
+   "adxl362": {
+    "page": 4,
+    "rows": [
+     {
+      "y": 685,
+      "gold": [
+       "1.6",
+       "3.5"
+      ],
+      "ocr": [
+       "1.6",
+       "3.5"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "Operating Voltage Range (VS) 1.6 2.0 3.5 V",
+      "ocr": [
+       "1.6",
+       "3.5"
+      ],
+      "native": [
+       "1.6",
+       "3.5"
+      ],
+      "y": 686.09
+     }
+    ],
+    "extra": 0
+   },
+   "bmi270": {
+    "page": 11,
+    "rows": [
+     {
+      "y": 188,
+      "gold": [
+       "1.71",
+       "3.6"
+      ],
+      "ocr": [
+       "1.71",
+       "3.6"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "Supply Voltage VDD 1.71 1.8 3.6 V",
+      "ocr": [
+       "1.71",
+       "3.6"
+      ],
+      "native": [
+       "1.71",
+       "3.6"
+      ],
+      "y": 192.37
+     }
+    ],
+    "extra": 0
+   }
+  }
+ }
+}

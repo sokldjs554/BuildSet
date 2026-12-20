@@ -98,6 +98,167 @@ def rows(lines, w, h):
         prev = line
 
 
+def extra_rows(lines, w, h):
+    """Review-only evidence. Track shared units and multi-column part families explicitly."""
+    title = header = None
+
+    def quote(line):
+        return " ".join(t for t, b in line)
+
+    for i, line in enumerate(lines):
+        s = quote(line)
+        if re.fullmatch(
+            r"(?:(?:Table )?[0-9.]+ )?(?:Electrical (?:characteristics|specifications)(?: \(continued\))?|(?:Recommended )?Operating Conditions?|Specifications)",
+            s,
+            re.I,
+        ):
+            title = s
+            header = None
+            continue
+        if re.search(
+            r"absolute maximum|limiting values|storage ratings|^\d+(?:\.\d+)+ [A-Za-z]",
+            s,
+            re.I,
+        ):
+            header = title = None
+            continue
+        boxes = lambda key: [b for k, b in line if k.lower().strip(".") == key]
+        if boxes("min") and boxes("max"):
+            header = None
+            units = boxes("unit") + boxes("units")
+            low, high = boxes("min"), boxes("max")
+            family = ""
+            if (
+                len(low) == 2
+                and not units
+                and i >= 2
+                and quote(lines[i - 1]).upper() == "UNIT"
+            ):
+                units = [lines[i - 1][0][1]]
+                family = quote(lines[i - 2])
+                if not re.fullmatch(r"[\w.-]+ [\w.-]+", family):
+                    continue
+            if len(low) != len(high) or len(low) not in (1, 2) or len(units) != 1:
+                continue
+            if not title and not re.match("PARAMETER TEST CONDITIONS ", s, re.I):
+                continue
+            coords = [(_center(a), _center(b)) for a, b in zip(low, high)]
+            if any(x >= y or y >= _center(units[0]) for x, y in coords):
+                continue
+            header = (coords, _center(units[0]), line[0][1][1], s, family)
+            continue
+        if not header:
+            continue
+        coords, ux, hy, head, family = header
+        y = line[0][1][1]
+        if not 0 < y - hy < 590:
+            continue
+        near = [
+            row for row in lines[max(0, i - 1) : i + 2] if abs(row[0][1][1] - y) < 10
+        ]
+        unit = [
+            b for row in near for v, b in row if v == "V" and abs(_center(b) - ux) < 12
+        ]
+        if len(unit) != 1:
+            continue
+        label = re.match(
+            r"^(?:V(?:CC[A-Z]?|DD|S|\+) (?:Analog )?Supply voltage(?:\(\d+\))?|Operating (?:voltage(?: range)?(?: VDD| \(VS\))?|supply range)|Supply voltage VDD) ",
+            s,
+            re.I,
+        )
+        if label:
+            remainder = s[label.end() :]
+        elif s.startswith("VDD ") and any(
+            quote(row).lower() == "supply voltage" for row in near
+        ):
+            remainder = s[4:]
+        elif (
+            "℃" in s
+            and "TA" in s
+            and any(quote(row) == "VCC Supply voltage V" for row in near)
+        ):
+            remainder = s.rsplit("℃", 1)[-1].strip()
+        else:
+            continue
+        if not title and not (
+            s.lower().startswith("operating supply range ")
+            and i > 0
+            and quote(lines[i - 1]) == "POWER SUPPLY"
+        ):
+            continue
+        vals = remainder.removesuffix(" V").split()
+        if not all(NUMBER.fullmatch(t) or t in ("—", "–", "-") for t in vals):
+            continue
+        if len(vals) not in (2 * len(coords), 3 * len(coords)):
+            continue
+        context = [
+            row
+            for row in near
+            if row is line
+            or any(b is unit[0] for _, b in row)
+            or quote(row).lower() == "supply voltage"
+        ]
+        for j, (lx, hx) in enumerate(coords):
+            cells = [
+                [
+                    (v, b)
+                    for v, b in line
+                    if abs(_center(b) - x) < min(12, (hx - lx) / 3)
+                    and NUMBER.fullmatch(v)
+                ]
+                for x in (lx, hx)
+            ]
+            if any(len(c) != 1 for c in cells):
+                continue
+            (lo, lb), (hi, hb) = [c[0] for c in cells]
+            stride = len(vals) // len(coords)
+            if [lo, hi] != [
+                vals[j * stride],
+                vals[(j + 1) * stride - 1],
+            ] or not 0 < float(lo) < float(hi):
+                continue
+            variant = family.split()[j] if family else ""
+            yield dict(
+                section=title or "POWER SUPPLY · verify preceding page",
+                header=head,
+                quote=(variant + " " + " ".join(quote(row) for row in context)).strip(),
+                condition="check_notes",
+                low=lo,
+                high=hi,
+                unit="V",
+                box=hb,
+                low_box=lb,
+                row=_union([b for row in context for _, b in row], w, h, 1),
+            )
+
+
+def raster(p, box, pad):
+    x, y, a, b = box
+    w, h = p.get_size()
+    if not (0 < a - x < 100 and 0 < b - y < 50):
+        raise ValueError("bad cell")
+    with closing(
+        p.render(
+            scale=6,
+            crop=(
+                max(0, x - pad),
+                max(0, h - b - pad),
+                max(0, w - a - pad),
+                max(0, y - pad),
+            ),
+        )
+    ) as bm:
+        f = io.BytesIO()
+        bm.to_pil().save(f, format="PNG")
+        return f.getvalue()
+
+
+def recognize(page, box, pad=2):
+    # Retry only an empty reading. Never replace a conflicting number.
+    text = read(raster(page, box, pad))
+    return text if text or pad != 2 else read(raster(page, box, 1))
+
+
 def inspect(data, page, ocr=False, *, pad=2):
     with LOCK, closing(pdf.PdfDocument(data)) as doc:
         if not 1 <= page <= len(doc):
@@ -116,7 +277,10 @@ def inspect(data, page, ocr=False, *, pad=2):
             b = _box(t, h, m.start(), m[0])
             indices[id(b)] = range(m.start(), m.end())
             tokens.append(((b[1] + b[3]) / 2, m[0], b))
-        result = list(rows(_lines(tokens), w, h))
+        lines = list(_lines(tokens))
+        result = list(rows(lines, w, h))
+        seen = {tuple(r["box"]) for r in result}
+        result.extend(r for r in extra_rows(lines, w, h) if tuple(r["box"]) not in seen)
         if len(result) > 12:
             raise ValueError("too many candidates")
         # Use em boxes for text highlighting, retain ink boxes for raster OCR.
@@ -128,29 +292,15 @@ def inspect(data, page, ocr=False, *, pad=2):
                 h,
                 0,
             )
-        crops = []
         if ocr:
             for r in result:
-                x, y, a, b = r["box"]
-                if not (0 < a - x < 100 and 0 < b - y < 50):
-                    raise ValueError("bad cell")
-                with closing(
-                    p.render(
-                        scale=6,
-                        crop=(
-                            max(0, x - pad),
-                            max(0, h - b - pad),
-                            max(0, w - a - pad),
-                            max(0, y - pad),
-                        ),
-                    )
-                ) as bm:
-                    f = io.BytesIO()
-                    bm.to_pil().save(f, format="PNG")
-                    crops.append(f.getvalue())
-    for r, blob in zip(result, crops):
-        r["ocr"] = read(blob)
-        r["reading"] = "match" if r["ocr"] == r["high"] else "review"
+                r["ocr"] = recognize(p, r["box"], pad)
+                r["low_ocr"] = recognize(p, r["low_box"], 1.5)
+                r["reading"] = (
+                    "match"
+                    if (r["ocr"], r["low_ocr"]) == (r["high"], r["low"])
+                    else "review"
+                )
     return result
 
 
