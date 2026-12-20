@@ -61,7 +61,9 @@ jobs:
         timeout-minutes: 5
         run: |
           mkdir -p "$RUNNER_TEMP/empty-ca"
-          SSL_CERT_FILE=/dev/null SSL_CERT_DIR="$RUNNER_TEMP/empty-ca" bash scripts/run_paired.sh
+          export SSL_CERT_FILE=/dev/null SSL_CERT_DIR="$RUNNER_TEMP/empty-ca"
+          bash scripts/run_paired.sh
+          raw/paired-v1/env/bin/python -c 'from scripts.paired_vision import configure_tls, check_hosts; configure_tls(); check_hosts()'
   linux-arm64-container:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 15

@@ -164,3 +164,13 @@ def test_pdf_certificate_diagnostic(cases, monkeypatch):
     ):
         pv.crops(True)
     assert not pv.LEDGER.exists()
+
+
+def test_frozen_images_without_network(monkeypatch, tmp_path):
+    monkeypatch.setattr(pv, "source", lambda *a, **k: pytest.fail("network"))
+    cases = pv.crops(frozen=True)
+    assert len(cases) == 16
+    monkeypatch.setattr(pv, "FROZEN", tmp_path)
+    (tmp_path / "bosch-row.png").write_bytes(b"changed")
+    with pytest.raises(ValueError, match="image mismatch"):
+        pv.crops(frozen=True)

@@ -6,7 +6,9 @@
 bash scripts/run_paired.sh
 ```
 
-설치와 원본 확인만 실행한다. 가상 환경과 공개 PDF 8개는 Git에서 제외된 `raw/paired-v1`에 저장한다. [기존 측정](deep/vision.json)에 고정된 PDF 영역을 다시 렌더링해 행 8개와 셀 8개의 PNG 해시가 동일한지 확인한다. 파일이나 렌더링이 달라지면 전송 전에 중단한다.
+설치와 이미지 확인만 실행한다. 운영체제별 PDF 렌더링 및 PNG 인코딩 차이를 피하기 위해 [표의 행 8개와 셀 8개](../data/paired/README.md)를 사용한다. 전송 전에 [기존 측정](deep/vision.json)의 SHA-256과 하나씩 대조한다. 원본 PDF를 매번 다운로드하지 않는다. 가상 환경과 실행 기록은 Git에서 제외된 `raw/paired-v1`에 저장한다.
+
+별도로 원본부터 검증하려면 Linux에서 저장소의 의존성을 설치하고 `python -m scripts.paired_vision --fetch`를 실행한다. 제조사 PDF의 해시와 다시 렌더링한 16개 PNG의 해시를 검사한다. 운영체제에 따라 같은 페이지라도 바이트가 다르면 검사를 통과하지 못한다.
 
 ```bash
 bash scripts/run_paired.sh --live

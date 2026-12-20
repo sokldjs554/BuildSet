@@ -16,9 +16,9 @@ from pathlib import Path
 from urllib.error import URLError
 from urllib.parse import urlsplit
 
-from buildset.readings import render_cell
 from scripts.deep_inputs import manifest, source
 
+FROZEN = Path("data/paired")
 BASELINE = Path("reports/deep/vision.json")
 DIGEST = "dbf686359b9d88ddc02e1bc920f413cb49925737b835d6c962ccaefe5fb8e375"
 LEDGER = Path("raw/paired-v1")
@@ -80,7 +80,21 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def crops(fetch=False):
+def original(doc, fetch):
+    name = doc + ".pdf"
+    try:
+        return source(name, fetch=fetch).read_bytes()
+    except URLError as exc:
+        host = urlsplit(manifest[name]["url"]).hostname
+        reason = (
+            "certificate verification failed"
+            if isinstance(exc.reason, ssl.SSLCertVerificationError)
+            else f"HTTP {getattr(exc, 'code', type(exc.reason).__name__)}"
+        )
+        raise RuntimeError(f"{name} ({host}): {reason}. No API request sent.") from None
+
+
+def crops(fetch=False, *, frozen=False):
     raw = BASELINE.read_bytes()
     if digest(raw) != DIGEST:
         raise ValueError("baseline mismatch")
@@ -89,21 +103,15 @@ def crops(fetch=False):
         if not item["gold"]:
             continue
         doc, page = item["doc"], item["page"]
-        name = doc + ".pdf"
-        try:
-            data = source(name, fetch=fetch).read_bytes()
-        except URLError as exc:
-            host = urlsplit(manifest[name]["url"]).hostname
-            reason = (
-                "certificate verification failed"
-                if isinstance(exc.reason, ssl.SSLCertVerificationError)
-                else f"HTTP {getattr(exc, 'code', type(exc.reason).__name__)}"
-            )
-            raise RuntimeError(
-                f"{name} ({host}): {reason}. No API request sent."
-            ) from None
+        if not frozen:
+            from buildset.readings import render_cell
+
+            data = original(doc, fetch)
         for region in PROMPTS:
-            image = render_cell(data, page, item["layout"][region])
+            if frozen:
+                image = (FROZEN / f"{doc}-{region}.png").read_bytes()
+            else:
+                image = render_cell(data, page, item["layout"][region])
             reads = [x for x in item["reads"] if x["region"] == region]
             if len(reads) != 2 or {x["png"] for x in reads} != {digest(image)}:
                 raise ValueError(f"image mismatch: {doc} {region}")
@@ -322,6 +330,6 @@ if __name__ == "__main__":
     args = cli.parse_args()
     try:
         configure_tls()
-        run(crops(args.fetch), args.live, args.interactive)
+        run(crops(args.fetch, frozen=not args.fetch), args.live, args.interactive)
     except (ValueError, RuntimeError, getpass.GetPassWarning) as error:
         sys.exit(str(error))
