@@ -200,7 +200,11 @@ const bench=(()=>{
  }
  function save(){if(record)download('BuildSet-'+kind,record);else flash('먼저 검증을 완료하세요.')}
  function study(){openFinalTrial(download)}
- return {render,save,study}
+ function trialInput(task){
+  // Only numeric or predefined options for the assigned engineering task.
+  return page==='deep'&&record?.input.kind===task?{...record.input}:null
+ }
+ return {render,save,study,trialInput}
 })()
 
 function revisionSeries(){
@@ -245,28 +249,41 @@ function revisionSeries(){
  }
 }
 
-// Anonymous, voluntary, tab-local evaluation. No keystrokes or uploaded files recorded.
-const finalStudy={person:null,answers:[],started:null,mode:null,clicks:0}
+// Keep voluntary answers in this tab until the participant downloads them.
+const finalStudy={person:null,answers:[],started:null,clicks:0,draft:{},commit:null}
 const tasks={
- channel:'SparkFun BME280에서 U1.P$3 → SJ1.2 경로를 찾으세요. 저항은 실장, 채널은 차단으로 가정할 때의 판정과 저항 참조번호를 적으세요.',
- signal:'Grand Central 보드 D13의 저항 참조번호와 같은 채널의 반대편 신호를 찾으세요. 부품 전체의 다른 신호는 몇 개인가요?',
- dc:'LIS3DH에서 주전원 1.8 V ±5%, I/O 1.82 V ±0%일 때 위반 여부와 I/O 상한 여유를 적으세요.',
- release:'MicroDuck Full 사양에서 수정 BOM과 이전 배치를 대조하세요. 어떤 부품의 값이 달라졌고 무엇을 다시 확인해야 하나요?'
+ channel:'SparkFun BME280의 U1.P$4 → SJ1.2 구간을 확인하세요. SJ1의 1·2번은 도통하고 해당 저항은 미실장입니다. 경로 판정과 원인이 되는 부품 번호를 적으세요.',
+ signal:'Grand Central 보드에서 TXLED 신호를 선택하세요. 저항 번호, 같은 채널의 반대편 신호, 부품 전체의 다른 신호 수를 적으세요.',
+ dc:'LIS3DH의 주전원은 1.8 V ±5%이고 I/O는 1.81 V ±0%입니다. 위반 여부와 I/O 상한 여유, 그 근거를 적으세요.',
+ release:'MicroDuck Full의 이전 BOM과 수정 배치를 선택하세요. 값이 달라진 부품, 두 파일의 값과 출하 전 확인할 조치를 적으세요.'
 }
 document.addEventListener('pointerdown',e=>{
  if(finalStudy.started!==null&&!modal.open&&e.isTrusted)finalStudy.clicks++
 },true)
+async function studyVersion(){
+ try{
+  const r=await fetch(server?'/api/health':'./version.json',{cache:'no-store',signal:AbortSignal.timeout(5000)})
+  const {commit}=await r.json()
+  if(/^[a-f0-9]{40}$/.test(commit))return commit
+ }catch{}
+ return 'unverified'
+}
 function openFinalTrial(download){
  const s=finalStudy
  if(!s.person){
-  showBox('최종 사용자 평가',`<form class=stack id=finalTrial><p>4개 과제를 혼자 진행합니다. 과제 시작부터 답변 저장까지의 시간, 화면 클릭 수, 직접 입력한 답변과 난이도를 이 탭에서만 기록합니다.</p>
-  <p>완료 후 JSON을 저장해 진행자에게 전달하세요. 이름, 연락처, 회사 정보는 입력하지 마세요. 새로고침하면 기록이 사라집니다.</p>
+  s.version??=studyVersion()
+  showBox('사용자 재검증',`<form class=stack id=finalTrial><p>새 과제 4개를 혼자 진행합니다. 시작부터 답변 저장까지의 시간, 검증 화면 클릭 수, 마지막으로 확인한 과제의 입력 조건, 버전, 답변, 도움 여부와 난이도를 기록합니다.</p>
+  <p>이 탭에만 보관하며 전송하지 않습니다. 새로고침하거나 탭을 닫으면 기록이 사라집니다. 완료 후 JSON을 저장해 진행자에게 직접 전달하세요. 이름, 연락처, 회사 정보는 적지 마세요.</p>
   <label>참여자 코드<select required name=person><option value="">선택</option><option>P01</option><option>P02</option></select></label>
   <label>PCB 경험<select required name=experience><option value="">선택</option><option value="yes">있음</option><option value="no">없음</option></select></label>
   <button class=primary>동의하고 과제 보기</button></form>`)
-  $('#finalTrial').onsubmit=e=>{
+  $('#finalTrial').onsubmit=async e=>{
    e.preventDefault()
-   Object.assign(s,Object.fromEntries(new FormData(e.target)))
+   const form=e.target
+   form.querySelector('button').disabled=true
+   const commit=await s.version
+   if(!modal.open||!form.isConnected)return
+   Object.assign(s,Object.fromEntries(new FormData(form)),{commit})
    s.order=Object.keys(tasks)
    if(s.person==='P02')s.order.reverse()
    openFinalTrial(download)
@@ -274,28 +291,37 @@ function openFinalTrial(download){
   return
  }
  if(s.answers.length===s.order.length){
-  showBox('평가 완료','<div class=stack><p>4건을 이 탭에 기록했습니다. 아래 파일을 저장해 진행자에게 직접 전달하세요.</p><button class=primary id=saveFinal>평가 JSON 저장</button></div>')
-  $('#saveFinal').onclick=()=>download('BuildSet-final-'+s.person,{schema:'buildset-final-v1',participant:s.person,experience:s.experience,answers:s.answers})
+  showBox('평가 완료','<div class=stack><p>4건을 기록했습니다. 파일을 저장해 진행자에게 전달하세요.</p><button class=primary id=saveFinal>평가 JSON 저장</button></div>')
+  $('#saveFinal').onclick=()=>download('BuildSet-v2-'+s.person,{schema:'buildset-final-v2',commit:s.commit,participant:s.person,experience:s.experience,answers:s.answers})
   return
  }
  const key=s.order[s.answers.length]
  const text=tasks[key]
  if(s.started===null){
-  showBox('과제 '+(s.answers.length+1)+' / 4','<div class=stack><p>'+text+'</p><p>시작하면 상단의 <b>답변 기록</b>에서 문제를 다시 보거나 답변을 제출할 수 있습니다.</p><button id=startFinal class=primary>과제 시작</button></div>')
+  showBox('과제 '+(s.answers.length+1)+' / 4','<div class=stack><p>'+text+'</p><p>상단 <b>답변 기록</b>에서 문제를 다시 읽고 답변할 수 있습니다. 답변 작성과 원문 확인도 시간에 포함됩니다.</p><small>버전 '+(s.commit==='unverified'?'미확인 · 판본 비교 제외':s.commit.slice(0,8))+'</small><button id=startFinal class=primary>과제 시작</button></div>')
   $('#startFinal').onclick=()=>{s.started=performance.now();s.clicks=0;closeBox();go('deep')}
   return
  }
+ const input=bench.trialInput(key)
  showBox('답변 기록 · '+(s.answers.length+1)+' / 4',`<form class=stack id=finalTrial><p>${text}</p>
+ <small>${input?'현재 화면의 입력 조건을 함께 저장합니다.':'현재 과제의 검증 결과가 없습니다. 해당 화면에서 다시 확인하거나 일부 완료로 기록하세요.'}</small>
  <label>수행 결과<select name=outcome required><option value="">선택</option><option value=done>완료</option><option value=partial>일부 완료</option><option value=failed>수행하지 못함</option></select></label>
  <label>판정과 원문 근거 또는 어려웠던 점<textarea name=answer required maxlength=600 rows=3></textarea></label>
+ <label>수행 중 도움<select name=assisted required><option value="">선택</option><option value=no>혼자 수행</option><option value=yes>도움 받음</option></select></label>
  <label>난이도 · 1 쉬움, 5 어려움<select name=difficulty required><option value="">선택</option>${[1,2,3,4,5].map(x=>'<option>'+x+'</option>').join('')}</select></label>
+ <small id=answerHint role=status>검토를 계속해도 초안은 이 탭에 남습니다.</small>
  <div class=row><button type=button onclick="closeBox()">검토 계속</button><button class=primary>답변 저장</button></div></form>`)
- $('#finalTrial').onsubmit=e=>{
+ const form=$('#finalTrial')
+ for(const [k,v] of Object.entries(s.draft))form.elements.namedItem(k).value=v
+ form.oninput=()=>{s.draft=Object.fromEntries(new FormData(form))}
+ form.onsubmit=e=>{
   e.preventDefault()
-  const form=Object.fromEntries(new FormData(e.target))
-  if(!form.answer.trim())return
-  s.answers.push({...form,task:key,elapsed_ms:Math.round(performance.now()-s.started),clicks:s.clicks})
+  const values=Object.fromEntries(new FormData(form))
+  if(!values.answer.trim()){$('#answerHint').textContent='공백 외에 답변을 작성하세요.';return}
+  if(values.outcome==='done'&&!input){$('#answerHint').textContent='검토 계속을 누르고 해당 과제 화면에서 검증 결과를 확인하세요.';return}
+  s.answers.push({...values,input,task:key,elapsed_ms:Math.round(performance.now()-s.started),clicks:s.clicks})
   s.started=null
+  s.draft={}
   tools()
   openFinalTrial(download)
  }

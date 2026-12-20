@@ -119,7 +119,9 @@ def exercise(page, public):
                 expect(page.locator("#modalBody")).to_contain_text("하한 판독")
                 expect(page.locator("#modalBody")).to_contain_text("상한 판독")
                 if public and r["doc"] == "sht":
-                    expect(page.locator("#modalBody")).to_contain_text("상한 판독 · 원문 재확인")
+                    expect(page.locator("#modalBody")).to_contain_text(
+                        "상한 판독 · 원문 재확인"
+                    )
                     expect(page.locator("#modalBody")).to_contain_text("판독 충돌")
                 else:
                     expect(page.locator("#modalBody")).not_to_contain_text("판독 충돌")
@@ -143,16 +145,44 @@ def exercise(page, public):
     page.select_option("#finalTrial [name=person]", "P02" if public else "P01")
     page.select_option("#finalTrial [name=experience]", "no")
     page.click("#finalTrial .primary")
-    for _ in range(4):
+    tasks = ["channel", "signal", "dc", "release"]
+    if public:
+        tasks.reverse()
+    for task in tasks:
         page.click("#startFinal")
-        page.get_by_role("button", name="답변 기록", exact=True).click()
-        page.select_option("[name=outcome]", "partial")
+        mode(task)
+        if task == "channel":
+            select("index", "5")
+            select("enabled", "yes")
+            select("mounted", "no")
+            check("R2 미실장")
+        elif task == "signal":
+            select("signal", "TXLED")
+            check("N$7")
+            check("나머지 연결 6개")
+        elif task == "dc":
+            select("index", "0")
+            page.fill("#bench [name=io]", "1.81")
+            check("상한과 일치")
+        else:
+            select("bom_rev", "7378ea3")
+            check("판본 혼합")
+        button = page.get_by_role("button", name="답변 기록", exact=True)
+        button.click()
+        expect(page.locator("[name=answer]")).to_have_value("")
+        page.select_option("[name=outcome]", "done")
+        page.select_option("[name=assisted]", "no")
         page.fill("[name=answer]", "AUTOMATED TEST ONLY")
         page.select_option("[name=difficulty]", "3")
+        page.get_by_role("button", name="검토 계속", exact=True).click()
+        button.click()
+        expect(page.locator("[name=answer]")).to_have_value("AUTOMATED TEST ONLY")
         page.click("#finalTrial .primary")
     with page.expect_download() as file:
         page.click("#saveFinal")
     test = json.loads(file.value.path().read_text())
+    assert test["schema"] == "buildset-final-v2" and test["commit"]
+    assert [a["input"]["kind"] for a in test["answers"]] == tasks
     assert len(test["answers"]) == 4 and test["answers"][0]["task"] == (
         "release" if public else "channel"
     )
