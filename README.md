@@ -1,7 +1,7 @@
 # BuildSet
 Engineering Design Consistency & Change Intelligence
 
-[공개 Workstation](https://buildset-workstation.ykh13571.chatgpt.site) · [5분 시연](docs/DEMO.md) · [기술 검증 보고서](reports/FINAL.md) · [SECA 공고 대응표](docs/SECA.md) · [구현 포트폴리오](docs/PORTFOLIO.md)
+[공개 Workstation](https://buildset-workstation.ykh13571.chatgpt.site) · [5분 시연](docs/DEMO.md) · [새 환경에서 재현하기](docs/REPRODUCE.md) · [기술 검증 보고서](reports/FINAL.md) · [SECA 공고 대응표](docs/SECA.md) · [구현 포트폴리오](docs/PORTFOLIO.md)
 
 **R27을 이번 생산에서 제외하면 바로 출하할 수 있을까요?** BuildSet은 회로도, PCB, BOM과 데이터시트를 연결해 사양 변경 후 사라진 경고와 남은 확인 사항을 보여 줍니다. 검토용 가정은 원본과 분리합니다. 실제 장착 상태와 출하 승인은 담당자가 확인해야 합니다.
 
@@ -133,6 +133,10 @@ curl -fsS http://127.0.0.1:7316/api/health
 ```
 
 브라우저에서 http://127.0.0.1:7316 을 엽니다. API 문서는 /docs 에 있습니다. 포트 충돌 시 BUILDSET_PORT로 변경합니다. 종료는 `docker compose down`입니다. Git 체크아웃에서 빌드할 때 `BUILD_SHA=$(git rev-parse HEAD)`를 환경변수로 내보내면 상태 응답에 포함됩니다.
+
+## 처음 설치한 환경의 검증
+
+[독립 재현 안내](docs/REPRODUCE.md)에 따라 가상환경과 개발 패키지를 준비합니다. `python -m scripts.reproduce --fetch`는 공개 보드 24쌍을 다시 계산합니다. `--full`을 추가하면 생략되는 검사 없이 PDF·기판 원본, Node, API 및 Chromium 검사를 실행합니다. 외부 추론 API 키가 필요 없습니다.
 
 ## 개발 및 실습
 
