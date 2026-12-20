@@ -411,7 +411,8 @@ function openRatings(){
     const rows=candidate.alternatives||[candidate]
     const warning=candidate.status==='reading_review'?'판독 충돌 · 원문 확인':rows.length>1?'적용 조건이 다른 행 · 검토 필요':'전원 범위 후보 · 적용 조건 확인'
     dest.innerHTML='<div class=compact><b>'+warning+'</b><p>PDF p.'+o.page+' · SHA-256 '+digest.slice(0,12)+'</p></div>'+
-     rows.map(r=>'<div class="box compact"><b>'+safe(r.section)+'</b><p>'+safe(r.quote)+'</p><p>'+safe(r.low)+' ~ '+safe(r.high)+' V</p><small>MAX · '+r.cell.map(n=>n.toFixed(1)).join(', ')+' pt</small></div>').join('')+
+     rows.map(r=>'<div class="box compact"><b>'+safe(r.section)+'</b><p>'+safe(r.quote)+'</p><p>'+safe(r.low)+' ~ '+safe(r.high)+' V</p><small>'+(r.low_cell?'MIN · '+r.low_cell.map(n=>n.toFixed(1)).join(', ')+' pt<br>':'')+'MAX · '+r.cell.map(n=>n.toFixed(1)).join(', ')+' pt</small></div>').join('')+
+     (candidate.low_readings?'<p>하한 판독 · '+safe(JSON.stringify(candidate.low_readings.values))+'</p>':'')+
      (candidate.readings?'<p>상한 판독 · '+safe(JSON.stringify(candidate.readings.values))+'</p>':'')+
      '<p>조건부 후보입니다. 자동 승인에 사용하지 않습니다.</p>'
     return

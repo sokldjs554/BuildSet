@@ -109,22 +109,30 @@ def verify_max(payload, digest, obs, *, vlm=False):
     supplemental = obs.get("supply_candidate", {})
     if table["status"] != "candidate":
         if supplemental.get("status") == "candidate":
-            png = render_cell(payload, obs["page"], supplemental["cell"])
-            values, errors = _observations(png, supplemental["high"], vlm)
-            decision = reconcile_readings(values)
-            supplemental["readings"] = dict(
-                decision=decision,
-                values=values,
-                errors=errors,
-                source=dict(
-                    document=digest,
-                    page=obs["page"],
-                    box=supplemental["cell"],
-                    image=sha256(png).hexdigest(),
-                ),
-            )
-            if decision != "accept":
-                supplemental["status"] = "reading_review"
+            for field, box_key, audit in (
+                ("high", "cell", "readings"),
+                ("low", "low_cell", "low_readings"),
+            ):
+                if not supplemental.get(box_key) or not supplemental.get(field):
+                    supplemental["status"] = "reading_review"
+                    continue
+                box = supplemental[box_key]
+                png = render_cell(payload, obs["page"], box)
+                values, errors = _observations(png, supplemental[field], vlm)
+                decision = reconcile_readings(values)
+                supplemental[audit] = dict(
+                    decision=decision,
+                    values=values,
+                    errors=errors,
+                    source=dict(
+                        document=digest,
+                        page=obs["page"],
+                        box=box,
+                        image=sha256(png).hexdigest(),
+                    ),
+                )
+                if decision != "accept":
+                    supplemental["status"] = "reading_review"
         return
     row = next(r for r in table["rows"] if r["kind"] == "operating")
     x, y, r, b = row["max_box"]

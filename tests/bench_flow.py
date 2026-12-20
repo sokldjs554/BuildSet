@@ -95,6 +95,10 @@ def exercise(page, public):
                 else " ~ ".join(r["gold"]) + " V",
                 timeout=15000,
             )
+            if not public and r["gold"] != "review":
+                expect(page.locator("#modalBody")).to_contain_text("하한 판독")
+                expect(page.locator("#modalBody")).to_contain_text("상한 판독")
+                expect(page.locator("#modalBody")).not_to_contain_text("판독 충돌")
         page.keyboard.press("Escape")
     for width in [1366, 1024, 768, 390, 320]:
         page.set_viewport_size(dict(width=width, height=768))

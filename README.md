@@ -7,7 +7,7 @@ Engineering Design Consistency & Change Intelligence
 
 PCB의 한 실장 조건을 바꾸면 어느 전기 경고가 사라지고 어떤 증빙이 더 필요한지 확인하는 개발판입니다. 회로, 배선, BOM, 원문 위치를 연결합니다. 실제 생산 승인이나 장착값을 보장하지 않습니다.
 
-[심층 검증 6종](reports/DEEP.md) · [Workstation 통합과 홀드아웃](reports/WORKSTATION.md) · [실규모 기술 검증 보고서](reports/SCALE.md) · [원문 변경 행과 측정값](reports/scale.json)
+[상용 VLM과 OCR 비교](reports/PAIRED.md) · [심층 검증 6종](reports/DEEP.md) · [Workstation 통합과 홀드아웃](reports/WORKSTATION.md) · [실규모 기술 검증 보고서](reports/SCALE.md) · [원문 변경 행과 측정값](reports/scale.json)
 
 Artix DC-SCM 두 판본에서 미실장·배치 제외 표시가 함께 변경된 29곳을 원문과 대조했습니다. LibreVNA와 rusEFI 생산 자료의 관찰 결과와 오류 주입 시험을 별도로 기록했습니다.
 

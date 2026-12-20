@@ -82,7 +82,7 @@ def _candidates(lines, w, h, extended=True):
         ]
         if any(len(c) != 1 for c in cells):
             continue
-        (lo, _), (hi, box), (unit, _) = [c[0] for c in cells]
+        (lo, low_box), (hi, box), (unit, _) = [c[0] for c in cells]
         if unit != "V" or not all(
             re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", v) for v in (lo, hi)
         ):
@@ -96,6 +96,7 @@ def _candidates(lines, w, h, extended=True):
                 high=hi,
                 unit=unit,
                 row=_union([b for _, b in line], w, h, 2),
+                low_cell=_union([low_box], w, h, 3),
                 cell=_union([box], w, h, 3),
             )
 
