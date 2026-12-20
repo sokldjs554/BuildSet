@@ -8,13 +8,16 @@ import http.client
 import json
 import os
 import re
+import ssl
 import sys
 import time
 import warnings
 from pathlib import Path
+from urllib.error import URLError
+from urllib.parse import urlsplit
 
 from buildset.readings import render_cell
-from scripts.deep_inputs import source
+from scripts.deep_inputs import manifest, source
 
 BASELINE = Path("reports/deep/vision.json")
 DIGEST = "dbf686359b9d88ddc02e1bc920f413cb49925737b835d6c962ccaefe5fb8e375"
@@ -47,6 +50,32 @@ USD = 10_000_000
 LIMIT = USD
 
 
+def configure_tls():
+    # Only the CLI opts into native macOS TLS. No global Python installation changes.
+    if sys.platform == "darwin":
+        try:
+            import truststore
+        except ImportError:
+            raise RuntimeError(
+                "Run bash scripts/run_paired.sh to install macOS TLS support."
+            ) from None
+        truststore.inject_into_ssl()
+
+
+def check_hosts():
+    """TLS handshakes only, before prompting for keys or recording paid attempts."""
+    for host, *_ in MODELS.values():
+        conn = http.client.HTTPSConnection(host, timeout=15)
+        try:
+            conn.connect()
+        except OSError as exc:
+            raise RuntimeError(
+                f"{host} TLS connection failed ({type(exc).__name__}). No API request sent."
+            ) from None
+        finally:
+            conn.close()
+
+
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -60,7 +89,19 @@ def crops(fetch=False):
         if not item["gold"]:
             continue
         doc, page = item["doc"], item["page"]
-        data = source(doc + ".pdf", fetch=fetch).read_bytes()
+        name = doc + ".pdf"
+        try:
+            data = source(name, fetch=fetch).read_bytes()
+        except URLError as exc:
+            host = urlsplit(manifest[name]["url"]).hostname
+            reason = (
+                "certificate verification failed"
+                if isinstance(exc.reason, ssl.SSLCertVerificationError)
+                else f"HTTP {getattr(exc, 'code', type(exc.reason).__name__)}"
+            )
+            raise RuntimeError(
+                f"{name} ({host}): {reason}. No API request sent."
+            ) from None
         for region in PROMPTS:
             image = render_cell(data, page, item["layout"][region])
             reads = [x for x in item["reads"] if x["region"] == region]
@@ -213,6 +254,8 @@ def run(cases, live=False, interactive=False):
             if marker.exists():
                 raise RuntimeError("unresolved attempt, automatic retry blocked")
             if keys is None:
+                if interactive:
+                    check_hosts()
                 keys = read_keys(interactive)
             # O_EXCL and durable intent before charging, even on timeout or interruption.
             with marker.open("x") as f:
@@ -278,6 +321,7 @@ if __name__ == "__main__":
     )
     args = cli.parse_args()
     try:
+        configure_tls()
         run(crops(args.fetch), args.live, args.interactive)
     except (ValueError, RuntimeError, getpass.GetPassWarning) as error:
         sys.exit(str(error))

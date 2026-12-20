@@ -128,3 +128,39 @@ def test_isolated_transport(cases, monkeypatch, provider):
 @pytest.mark.skipif(not os.getenv("DEEP_RAW"), reason="external PDF inputs")
 def test_frozen_crops():
     assert len(pv.crops()) == 16
+
+
+def test_certificate_failure_before_credentials(cases, monkeypatch):
+    seen = []
+
+    class BadTLS:
+        def __init__(self, host, timeout):
+            self.host = host
+
+        def connect(self):
+            seen.append(self.host)
+            if self.host == "api.anthropic.com":
+                raise pv.ssl.SSLCertVerificationError()
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(pv.http.client, "HTTPSConnection", BadTLS)
+    monkeypatch.setattr(pv, "read_keys", lambda *_: pytest.fail("asked for keys"))
+    with pytest.raises(RuntimeError, match="api.anthropic.com TLS"):
+        pv.run(cases, True, True)
+    assert seen == ["api.openai.com", "api.anthropic.com"]
+    assert not list(pv.LEDGER.iterdir())
+
+
+def test_pdf_certificate_diagnostic(cases, monkeypatch):
+    def fail(*args, **kwargs):
+        raise pv.URLError(pv.ssl.SSLCertVerificationError("untrusted issuer"))
+
+    monkeypatch.setattr(pv, "source", fail)
+    with pytest.raises(
+        RuntimeError,
+        match=r"bosch.pdf .+certificate verification failed. No API request",
+    ):
+        pv.crops(True)
+    assert not pv.LEDGER.exists()

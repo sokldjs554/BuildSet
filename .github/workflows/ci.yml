@@ -56,6 +56,12 @@ jobs:
       - run: python -m pytest -q -rs
       - run: node --test tests/*.test.mjs
       - run: python scripts/verify_portable.py
+      - name: Check public voltage crops using native macOS trust without a Python CA bundle
+        if: github.ref == 'refs/heads/experiment/paired-vision'
+        timeout-minutes: 5
+        run: |
+          mkdir -p "$RUNNER_TEMP/empty-ca"
+          SSL_CERT_FILE=/dev/null SSL_CERT_DIR="$RUNNER_TEMP/empty-ca" bash scripts/run_paired.sh
   linux-arm64-container:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 15

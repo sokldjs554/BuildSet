@@ -16,7 +16,8 @@ done
 (
   unset OPENAI_API_KEY ANTHROPIC_API_KEY
   "$py" -m venv raw/paired-v1/env
-  raw/paired-v1/env/bin/python -m pip install --disable-pip-version-check --only-binary=:all: -q 'pypdfium2==4.30.0' 'pillow==11.3.0'
+  raw/paired-v1/env/bin/python -m pip install --disable-pip-version-check --only-binary=:all: -q 'pypdfium2==4.30.0' 'pillow==11.3.0' \
+    'truststore==0.10.4; sys_platform == "darwin"'
   raw/paired-v1/env/bin/python -m scripts.paired_vision --fetch
 )
 if [[ "${1:-}" == --live && $# == 1 ]]; then
