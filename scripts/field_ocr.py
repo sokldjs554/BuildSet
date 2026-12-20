@@ -162,7 +162,7 @@ def previous():
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("split", choices=["dev", "hold"])
+    p.add_argument("split", choices=["dev", "hold", "confirm"])
     p.add_argument("--fetch", action="store_true")
     args = p.parse_args()
     print(

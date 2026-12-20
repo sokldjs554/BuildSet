@@ -98,5 +98,35 @@
     "split": "hold",
     "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme680-ds001.pdf",
     "sha256": "8e42b591a9cabd84ae3377f2ea11e794120e4140dc4f0e4f29a30be3d1f6c9f6"
+  },
+  "ina228": {
+    "split": "confirm",
+    "url": "https://www.ti.com/lit/ds/symlink/ina228.pdf",
+    "sha256": "6dd06c522c1ea8847ca6c7486b35fc59fc9571a7129f4f3b26e15bdd453abaf9"
+  },
+  "ads124s08": {
+    "split": "confirm",
+    "url": "https://www.ti.com/lit/ds/symlink/ads124s08.pdf",
+    "sha256": "663d92a4a90afa2655b41b9504461ff751943f2660f03f9e7abb168a780cdf32"
+  },
+  "sn74lvc1g04": {
+    "split": "confirm",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf",
+    "sha256": "0b191e6446a4f9f6ccf64643836b2c9eb4846920ce3b08ea4b8dedc758bfb0b0"
+  },
+  "txu0304": {
+    "split": "confirm",
+    "url": "https://www.ti.com/lit/ds/symlink/txu0304.pdf",
+    "sha256": "425338d941c0f63da7c2f9dc23136161de457e137394d9b10e38bb0bd602550f"
+  },
+  "tca9535": {
+    "split": "confirm",
+    "url": "https://www.ti.com/lit/ds/symlink/tca9535.pdf",
+    "sha256": "f98f7289df3edb710c102e28510861539006fe75f3cf3d417b2b1edf809f5009"
+  },
+  "tmp116": {
+    "split": "confirm",
+    "url": "https://www.ti.com/lit/ds/symlink/tmp116.pdf",
+    "sha256": "7567f35adc22c6d0b7367e5f1af40233efe1283f9407133a39944788113fe7a4"
   }
 }
