@@ -78,8 +78,48 @@ export async function readPDF(file,page,supply,tolerance){
     return {text:i.str.trim(),width:i.width,height:i.height,x,y}
    })
    if(items.filter(i=>/^Supply Voltage/i.test(i.text)).length>40)throw Error()
-   return {digest,observations:{page:Number(page),vcc_table:extract(items,supply,tolerance)}}
+   const vcc_table=extract(items,supply,tolerance)
+   return {digest,observations:{page:Number(page),vcc_table,supply_candidate:!vcc_table.rows.length&&vcc_table.status!=='unbound_row'?supplyCandidates(items):null}}
   }
   return await Promise.race([read(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error()),20000)})])
  }finally{clearTimeout(timer);await task.destroy()}
+}
+
+// Supplemental native layouts. Retain every voltage row and its conditions.
+// Never pass these observations to the legacy single-rail approval path.
+export function supplyCandidates(items){
+ const lines=[]
+ for(const item of [...items].sort((a,b)=>a.y-b.y)){
+  if(!lines.length||item.y-lines.at(-1)[0].y>4)lines.push([])
+  lines.at(-1).push(item)
+ }
+ let section,columns
+ const rows=[]
+ for(const line of lines){
+  const quote=line.sort((a,b)=>a.x-b.x).map(i=>i.text).join(' ')
+  if(/absolute[- ]maximum|storage ratings/i.test(quote)){section=null;columns=null;continue}
+  if(/electrical (?:characteristics|specification)|parameter specification|^specifications$|recommended operating conditions$/i.test(quote)){
+   section=quote;columns=null
+  }
+  if(!section)continue
+  const head=re=>line.find(i=>re.test(i.text))
+  const min=head(/^min\.?$/i),max=head(/^max\.?$/i)
+  let unit=head(/^units?$/i)
+  if(!unit){
+   const merged=head(/^units? comments?$/i)
+   if(merged)unit={...merged,width:merged.width*merged.text.split(' ')[0].length/merged.text.length}
+  }
+  if(min&&max){
+   columns=unit&&head(/^(typ|nom)/i)&&min.x<max.x&&max.x<unit.x?[min,max,unit]:null
+   continue
+  }
+  if(!columns||line[0].y-columns[0].y>320||
+     !/^(?:(?:Sensor )?Supply voltage V\s*DD |Vdd Supply voltage |Operating Voltage Range (?:VDD|\(V\s*S\s*\)) |V\+ Supply voltage, )/i.test(quote))continue
+  const cells=columns.map(h=>line.filter(i=>Math.abs(center(h)-center(i))<11))
+  if(cells.some(hit=>hit.length!==1))continue
+  const [lo,hi,v]=cells.flat()
+  if(v.text!=='V'||![lo,hi].every(i=>/^\d+(?:\.\d+)?$/.test(i.text))||!(+lo.text>0&&+lo.text<+hi.text))continue
+  rows.push({section,quote,low:lo.text,high:hi.text,cell:box(hi)})
+ }
+ return rows.length===1&&!/^V\+ Supply voltage,/i.test(rows[0].quote)?{status:'candidate',...rows[0]}:{status:'review',alternatives:rows}
 }

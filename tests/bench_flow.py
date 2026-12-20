@@ -1,0 +1,131 @@
+"""In-memory Workstation checks with ephemeral files, never participant results."""
+
+import json
+import os
+from pathlib import Path
+
+from playwright.sync_api import expect
+
+
+def exercise(page, public):
+    page.set_viewport_size(dict(width=1366, height=768))
+    page.locator("[data-nav=deep]").click()
+    out = page.locator("#benchResult")
+
+    def mode(key):
+        page.locator(f'#bench [data-mode="{key}"]').click()
+
+    def select(key, value):
+        page.select_option(f"#benchForm [name={key}]", value)
+
+    def check(message):
+        expect(out).to_contain_text(message)
+
+    check("도통 여부 미확인")
+    select("enabled", "yes")
+    check("신호 경로 연결")
+    select("mounted", "no")
+    check("경로 차단")
+    select("mounted", "yes")
+    select("index", "4")
+    check("풀업 분기 연결")
+    out.locator("[data-net]").click()
+    check("4.7K")
+    select("board", "f11")
+    select("signal", "D13")
+    check("TXLED")
+    check("G$1")
+    check("N$1")
+    assert out.locator("a").count() >= 3
+    if os.getenv("BENCH_CAPTURE"):
+        page.screenshot(path=str(Path(os.environ["BENCH_CAPTURE"]) / "net.png"))
+    mode("dc")
+    check("전기 조건 위반")
+    page.fill("[name=io]", "1.81")
+    check("입력한 범위 내")
+    page.fill("[name=io]", "")
+    check("측정값 확인 필요")
+    select("index", "2")
+    page.fill("[name=ripple_mv]", "51")
+    check("전기 조건 위반")
+    mode("fields")
+    check("표기 검토 필요")
+    page.fill("[name=other]", "no")
+    check("표기 해석 완료")
+    check("2200")
+    mode("release")
+    check("판본 혼합")
+    select("variant", "full")
+    check("판본 혼합")
+    assert out.locator("a").nth(1).get_attribute("href").endswith("#L22")
+    select("pos_rev", "95c6056")
+    check("선택 판본 일치")
+    with page.expect_download() as file:
+        page.get_by_role("button", name="결과 저장", exact=True).click()
+    assert not json.loads(file.value.path().read_text())["result"]["mixed"]
+    page.get_by_role("button", name="연속 개정 추적").click()
+    page.locator("#addRevision").click()
+    for i, dnp in enumerate(["DNP", "", ""]):
+        text = (
+            f'(kicad_pcb (footprint "X" (path "/a") (uuid abc) (property "Reference" "R1") (property "DNP" "{dnp}")))'
+            + (" " * i)
+        )
+        page.locator("#seriesFiles input").nth(i).set_input_files(
+            dict(name=f"v{i}.kicad_pcb", mimeType="text/plain", buffer=text.encode())
+        )
+    page.locator("#seriesForm .primary").click()
+    expect(page.locator("#seriesResult")).to_contain_text("누적 미결 4건")
+    with page.expect_download() as file:
+        page.locator("#downloadSeries").click()
+    result = json.loads(file.value.path().read_text())
+    assert len(result["pending"]) == 4 and result["steps"][1]["changed"] == 0
+    page.keyboard.press("Escape")
+    if os.getenv("DEEP_RAW"):
+        page.locator('#bench button:has-text("PDF 대조")').click()
+        for r in json.loads(Path("reports/deep/layout.json").read_text()):
+            page.set_input_files(
+                "#ratingsForm [name=pdf]",
+                Path(os.environ["DEEP_RAW"]) / (r["doc"] + ".pdf"),
+            )
+            page.fill("#ratingsForm [name=page]", str(r["page"]))
+            page.locator("#ratingsForm .primary").click()
+            expect(page.locator("#modalBody")).to_contain_text(
+                "적용 조건이 다른 행"
+                if r["gold"] == "review"
+                else " ~ ".join(r["gold"]) + " V",
+                timeout=15000,
+            )
+        page.keyboard.press("Escape")
+    for width in [1366, 1024, 768, 390, 320]:
+        page.set_viewport_size(dict(width=width, height=768))
+        page.wait_for_timeout(200)
+        for k in ["channel", "signal", "dc", "release", "fields"]:
+            mode(k)
+            expect(out.locator("h2")).to_be_visible()
+            if os.getenv("BENCH_CAPTURE") and k == "channel":
+                page.screenshot(
+                    path=str(Path(os.environ["BENCH_CAPTURE"]) / f"bench{width}.png")
+                )
+            dims = page.evaluate(
+                "['body','header','#other','#tools','#bench'].map(sel=>{const e=document.querySelector(sel);return [sel,e.scrollWidth,e.clientWidth]})"
+            )
+            assert all(a <= b + 1 for _, a, b in dims), (k, width, dims)
+    page.set_viewport_size(dict(width=1366, height=768))
+    page.evaluate("location.hash='study'")
+    page.select_option("#finalTrial [name=person]", "P02" if public else "P01")
+    page.select_option("#finalTrial [name=experience]", "no")
+    page.click("#finalTrial .primary")
+    for _ in range(4):
+        page.click("#startFinal")
+        page.get_by_role("button", name="답변 기록", exact=True).click()
+        page.select_option("[name=outcome]", "partial")
+        page.fill("[name=answer]", "AUTOMATED TEST ONLY")
+        page.select_option("[name=difficulty]", "3")
+        page.click("#finalTrial .primary")
+    with page.expect_download() as file:
+        page.click("#saveFinal")
+    test = json.loads(file.value.path().read_text())
+    assert len(test["answers"]) == 4 and test["answers"][0]["task"] == (
+        "release" if public else "channel"
+    )
+    page.keyboard.press("Escape")

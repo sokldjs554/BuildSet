@@ -111,6 +111,11 @@ function tools(){
  t+=btn(ic('gear')+'조건 검토','conditions()','auto','조건 검토')+(v==='assembly'?'':btn(ic('info')+'<span class=mobileonly>판정</span>',"toggleSide('right')",'panelToggle','판정 보기 / 접기'))
  }else t=btn(ic('left')+'설계 검토',"go('main')",'flat')+`<div class=sep></div><b>${page=='review'?'검토·인계':'변경 분석'}</b><span class=spacer></span><small class=hideSmall>${label()}</small>`+btn('조건 검토','conditions()')
  if(innerWidth<=940&&v!=='assembly')t+=firstStep()
+ $('footer .meta').textContent=page==='deep'?'원문 기반':'KiCad · Rev A'
+ if(page==='deep'){
+  put('.project','Engineering <span>/</span> Validation')
+  t=btn(ic('left')+'설계 검토',"go('main')",'flat')+'<div class=sep></div><b>심층 검증</b><span class=spacer></span>'+btn(finalStudy.started!==null?'답변 기록':'평가 참여','bench.study()','flat')+btn(ic('doc')+'결과 저장','bench.save()')
+ }
  put('#tools',t)
  const entry=$('#tools [title="3D"]')
  if(entry)entry.disabled=!loaded
@@ -118,7 +123,8 @@ function tools(){
  all('nav button').forEach(b=>b.classList.toggle('current',b.dataset.nav==page))
  $('#overall').textContent=ext?'생산 확인 보류':channel().length?`충돌 ${channel().length} · 보류`:'검토 보류'
  $('#hnum').textContent=log.length||''
- $('#status').textContent=page=='main'?`${sel}　·　${label()}　 /　${desc()}`:page=='change'?'변경 분석　·　변경된 입력 기준 재계산':'검토·인계　·　세션 내 기록'
+ if(page==='deep')$('#overall').textContent='검토용 가정'
+ $('#status').textContent=page==='deep'?'심층 검증　·　원본 유지　/　세션 내 계산':page=='main'?`${sel}　·　${label()}　 /　${desc()}`:page=='change'?'변경 분석　·　변경된 입력 기준 재계산':'검토·인계　·　세션 내 기록'
 }
 function tableBody(){
  const old=$('#bomScroll')?.scrollTop||0

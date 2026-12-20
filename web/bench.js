@@ -1,0 +1,283 @@
+// Cross-document verification. Scenarios are separate from the active GateMate review.
+const bench=(()=>{
+ const modes={channel:'조건부 경로',signal:'신호 추적',dc:'전원 한계',release:'생산 판본',fields:'BOM 표기'}
+ const stateByMode={
+  channel:{index:0,enabled:'unknown',mounted:'yes'},
+  signal:{board:'f11',signal:'D13'},
+  dc:{index:0,volts:'1.8',tolerance:'5',io:'1.82',io_tolerance:'0',ripple_mv:'50'},
+  release:{variant:'base',bom_rev:'95c6056',pos_rev:'7378ea3'},
+  fields:{notation:'R_2k2_0402',dnp:'NO',other:'yes',include:'yes'}
+ }
+ let kind='channel',runId=0,d,engine,record,loading
+ const esc=x=>safe(String(x)).replaceAll('"','&quot;').replaceAll("'",'&#39;')
+ const option=(v,name,value)=>'<option value="'+esc(v)+'" '+(String(v)===String(value)?'selected':'')+'>'+esc(name)+'</option>'
+ const pickField=(key,name,items)=>'<label>'+name+'<select name="'+key+'">'+Object.entries(items).map(([v,n])=>option(v,n,stateByMode[kind][key])).join('')+'</select></label>'
+ const edit=(k,name,numeric=false)=>'<label>'+name+'<input autocomplete=off name="'+k+'" '+(numeric?'inputmode=decimal':'')+' maxlength=128 value="'+esc(stateByMode[kind][k])+'"></label>'
+ const source=(s,label,line)=>'<a class="src" target="_blank" rel="noreferrer" href="'+esc(line?s.url.replace(/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\//,'github.com/$1/blob/')+'#L'+line:s.url)+'">'+esc(label)+(line?' · L'+line:'')+' ↗</a>'
+ const path=xs=>'<div class=signalPath>'+xs.map(x=>'<code>'+esc(x)+'</code>').join('<i>→</i>')+'</div>'
+ const meta=(k,v)=>'<div class=benchPair><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>'
+ const jump=(key,name)=>'<button class="flat blue" data-net="'+esc(key)+'">'+esc(name)+' ↗</button>'
+ function controls(){
+  const a=stateByMode[kind]
+  if(kind==='channel'){
+   const [k,start,end,r,x,y,p]=d.channels[a.index]
+   return pickField('index','보드와 구간',d.channels.map(([board,a,b])=>d.boards[board].name+' · '+a+' → '+b))+
+    pickField('enabled',r+' 채널 '+x+' ↔ '+y,{unknown:'미확인',yes:'도통 가정',no:'차단 가정'})+
+    pickField('mounted',(p||r)+' 실장 상태',{yes:'실장',no:'미실장',unknown:'미확인'})+
+    '<small>선택한 핀쌍의 도통 여부를 가정합니다. 나머지 부품은 실장으로 두며 실제 바이어스는 별도 확인합니다.</small>'
+  }
+  if(kind==='signal'){
+   const b=d.boards[a.board]
+   return pickField('board','보드 · 개정 고정',Object.fromEntries(Object.entries(d.boards).map(([k,v])=>[k,v.name])))+
+    pickField('signal','신호명',Object.fromEntries(Object.keys(b.nets).sort().map(n=>[n,n])))+
+    meta('부품 / 신호',Object.keys(b.parts).length+' / '+Object.keys(b.nets).length)+meta('커밋',b.pcb.url.split('/')[5].slice(0,10))+
+    '<small>같은 설계에서 파생된 PCB와 회로도입니다. 참조번호와 값, 같은 부품의 다른 신호를 추적합니다.</small>'
+  }
+  if(kind==='dc'){
+   const spec=d.specs[a.index]
+   return pickField('index','데이터시트',d.specs.map(s=>s.name))+
+   edit('volts','주전원 V',true)+edit('tolerance','주전원 공차 ±%',true)+
+   (spec.params.io_rule?edit('io','I/O 전원 V',true)+edit('io_tolerance','I/O 공차 ±%',true):edit('ripple_mv','리플 mVpp',true))+
+   '<small>독립 전원 최악 조건입니다. 측정하지 않은 값은 비워 두세요.</small>'
+  }
+  if(kind==='release'){
+   const revisions=Object.fromEntries(Object.keys(d.releases[a.variant]).map((r,i)=>[r,(i?'수정':'이전')+' · '+r]))
+   return pickField('variant','MicroDuck Head · 조립 사양',{base:'Base',full:'Full'})+pickField('bom_rev','BOM',revisions)+pickField('pos_rev','부품 배치',revisions)+
+   '<small>같은 설계의 공개 출력물입니다. 다른 판본 조합은 오류 재현에만 사용합니다.</small>'
+  }
+  return edit('notation','저항 표기')+edit('dnp','DNP')+edit('other','Do not place')+edit('include','In BOM')+
+   '<small>빈 열은 무시합니다. 서로 다른 지시가 있으면 판정을 보류합니다. BOM 제외만으로 미실장을 단정하지 않습니다.</small>'
+ }
+ function query(){
+  const a=stateByMode[kind],index=Number(a.index)
+  const tri=v=>v==='unknown'?null:v==='yes'
+  if(kind==='channel')return {kind,index,mounted:tri(a.mounted),enabled:tri(a.enabled)}
+  if(kind==='dc'){
+   function read(k,max=100){
+    const text=a[k].trim()
+    if(!text)return null
+    if(!/^(?:\d+\.?\d{0,5}|\.\d{1,5})$/.test(text)||Number(text)>max)throw Error('입력 범위를 확인하세요. 0~100, 리플은 0~10000, 소수 다섯 자리까지 지원합니다.')
+    return Number(text)
+   }
+   const tol=read('tolerance'),ioTol=read('io_tolerance')
+   if(tol==null||(d.specs[index].params.io_rule&&ioTol==null))throw Error('공차를 입력하세요. 공차가 없는 경우 0을 입력하세요.')
+   return {kind,index,volts:read('volts'),tolerance:shiftDecimal(tol,-2),io:read('io'),io_tolerance:shiftDecimal(ioTol||0,-2),ripple_mv:read('ripple_mv',10000)}
+  }
+  if(kind==='fields')return {kind,notation:a.notation,flags:{DNP:a.dnp,'Do not place':a.other,'In BOM':a.include}}
+  return {kind,...a}
+ }
+ function explain(q,r){
+  let title,desc,body='',proof='',warning=true
+  if(kind==='channel'){
+   const [k,a,b,ref,x,y,pull]=d.channels[q.index],board=d.boards[k]
+   const net=(ref,pin)=>board.pads[ref].find(p=>p.pin===pin).net
+   const start=net(...a.split('.')),end=net(...b.split('.'))
+   warning=r.status!=='reachable'
+   title=({review:'도통 여부 미확인',blocked:'경로 차단',reachable:pull?'풀업 분기 연결':'신호 경로 연결'})[r.status]
+   desc=board.name+' · '+a+' → '+b
+   body=(r.path.length?path([a,...r.path,b]):'<p>확정된 연결이 없습니다. 실장 상태와 채널 조건을 확인하세요.</p>')+
+    meta('입력 신호',start)+meta('채널',ref+'.'+x+' ↔ '+ref+'.'+y)+meta('목표 신호',end)+jump(start,'연결 저항과 다른 신호 추적')
+   proof=source(board.pcb,'PCB · '+start,board.netLines[start])+source(board.sch,'회로도 · '+ref,board.partLines[ref])+source(board.pcb,'PCB · '+end,board.netLines[end])
+   if(pull)proof+=source(board.sch,pull+' · '+board.parts[pull],board.partLines[pull])
+  }else if(kind==='signal'){
+   const b=d.boards[q.board],rows=r.rows
+   title=rows?.length?'연결 저항 '+rows.length+'개':rows?'직접 연결 저항 없음':'문서 연결 보류'
+   warning=!rows||Object.values(r.channels).some(v=>!v)
+   desc=q.signal+' · '+b.name
+   body=(rows||[]).map(([ref,value,nets])=>{
+    const pairs=r.channels[ref]
+    const mapped=pairs?.map(p=>'<div class="row wrap">'+path([q.signal,ref+'.'+p.start,p.gate,ref+'.'+p.end])+jump(p.net,p.net)+'</div>'+
+     '<div class="row wrap">'+source(b.sch,'입력 핀',p.line)+source(b.sch,'반대 핀',p.other_line)+'</div>').join('')||'<p>핀 대응 미확인 · 채널 추적 보류</p>'
+    return '<section class=netBlock><b>'+esc(ref)+' · '+esc(value)+'</b>'+mapped+
+     '<small>부품 전체의 다른 신호 '+nets.length+'개 · 채널 연결과 구분</small><div class="row wrap">'+nets.map(n=>jump(n,n)).join('')+'</div></section>'
+   }).join('')+'<small>채널은 회로도 라이브러리의 핀과 PCB 패드를 대조했습니다. 실제 실장 여부와 전류는 별도 확인하세요.</small>'
+   proof=source(b.pcb,'PCB · '+q.signal,b.netLines[q.signal])+
+    (rows||[]).map(([ref])=>source(b.sch,'회로도 · '+ref,b.partLines[ref])+
+      '<div class=pinFacts><small>실제 패드별 신호</small><div class="row wrap">'+b.pads[ref].map(p=>source(b.pcb,ref+'.'+p.pin+' · '+p.net,b.netLines[p.net])).join('')+'</div>').join('')
+  }else if(kind==='dc'){
+   const spec=d.specs[q.index],row=spec.source
+   warning=r.status!=='within'
+   title=({within:'입력한 범위 내',violated:'전기 조건 위반',review:'측정값 확인 필요'})[r.status]
+   desc=spec.name+' · 정상 동작 '+row.low+' ~ '+row.high+' V'
+   const units={operating:'주전원 여유',io_min_v:'I/O 하한 여유',io_relative_v:'I/O 상한 여유',ripple_mvpp:'리플 여유'}
+   body=Object.entries(r.margins).map(([k,v])=>meta(units[k],(v>0?'+':'')+v+(k==='ripple_mvpp'?' mVpp':' V'))).join('')+
+    '<p>'+esc(spec.params.io_rule?'I/O 상한 = 주전원 최솟값 + '+spec.params.io_rule.offset_v+' V':'리플 상한 '+spec.params.ripple_max_mv+' mVpp')+'</p><small>추가 제약식은 원문을 보고 등록했습니다. 온도와 부하, 주석 확인 후 적용하세요.</small>'
+   proof=source({url:spec.doc.url+'#page='+row.page},'데이터시트 · p.'+row.page)+'<p>'+esc(row.header)+'</p><code>'+esc(row.quote)+'</code>'+meta('MAX 좌표 · pt',row.cell.map(v=>v.toFixed(1)).join(', '))
+  }else if(kind==='release'){
+   const variant=d.releases[q.variant],bom=variant[q.bom_rev].bom,pos=variant[q.pos_rev].pos
+   warning=r.mixed||!!r.issues.length
+   title=r.mixed?'판본 혼합 · 출하 보류':r.issues.length?'자료 불일치':'선택 판본 일치'
+   desc='MicroDuck · '+q.variant+' / 검토 항목 '+r.issues.length+'개'
+   const [old,now]=Object.values(variant)
+   for(const [ref,item] of Object.entries(now.bom.rows)){
+    const before=old.bom.rows[ref]
+    if(!before||before.value===item.value&&before.mpn===item.mpn)continue
+    body+=path([ref,before.value,item.value])+meta('선택한 BOM',bom.rows[ref].value)+meta('선택한 배치',pos.rows[ref]?.value||'없음')+meta('BOM 부품번호',bom.rows[ref].mpn)
+    proof+=source(bom.source,'BOM · '+ref,bom.rows[ref].line)+source(pos.source,'배치 · '+ref,pos.rows[ref]?.line)
+   }
+   body+='<small>'+(r.mixed?'같은 판본에서 다시 생성한 BOM과 배치 파일을 대조하세요.':'선택한 출력물 기준입니다. 출하 승인을 대신하지 않습니다.')+'</small>'
+  }else{
+   warning=r.fitted==null||r.ohms==null
+   title=warning?'표기 검토 필요':'표기 해석 완료'
+   desc='가져오기 전 확인'
+   body=meta('실장용 BOM',r.fitted==null?'보류':r.fitted?'포함':'제외')+meta('저항값',r.ohms==null?'보류':r.ohms+' Ω')
+   proof=Object.entries(q.flags).map(([k,v])=>meta(k,v||'미기재')).join('')+meta('원래 표기',q.notation)
+  }
+  return '<div class="benchVerdict '+(warning?'warn':'ok')+'"><small>'+esc(desc)+'</small><h2>'+esc(title)+'</h2></div><div class=benchBody>'+body+'</div><div class=bar>원문 근거</div><div class="benchBody proof">'+proof+'</div>'
+ }
+ async function calculate(){
+  const id=++runId,area=$('#benchResult')
+  record=null
+  area.textContent='검증 중…'
+  try{
+   const q=query()
+   let r
+   if(server){
+    const resp=await fetch('/api/workbench',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)})
+    if(!resp.ok)throw Error('검증 서버에서 입력을 확인할 수 없습니다.')
+    r=await resp.json()
+   }else r=engine.evaluate(d,q)
+   if(id!==runId||!area.isConnected)return
+   area.innerHTML=explain(q,r)
+   record={input:q,result:r,evidence:area.innerText,links:[...area.querySelectorAll('a')].map(a=>a.href)}
+  }catch(e){if(id===runId)area.textContent=e.message||'입력을 확인하세요.'}
+ }
+ async function render(){
+  const id=++runId
+  record=null
+  put('#other','<section>설계 자료 준비 중…</section>')
+  try{
+   loading??=Promise.all([fetch('./workbench.json').then(r=>r.json()),import('./workbench.mjs')])
+   ;[d,engine]=await loading
+  }catch{loading=null;if(page==='deep')put('#other','<section>자료를 열지 못했습니다. <button onclick="bench.render()">다시 시도</button></section>');return}
+  if(page!=='deep'||id!==runId)return
+  put('#other','<section id=bench><div class="wideTitle spread wrap"><h1>설계 조건 검증</h1><div class="subtabs wrap">'+Object.entries(modes).map(([k,n])=>'<button data-mode="'+k+'" class="'+(kind===k?'on':'')+'">'+n+'</button>').join('')+'</div></div>'+
+   '<div class=benchGrid><div class=stack><div class=box><div class=bar>입력 조건</div><form id=benchForm class="stack benchBody">'+controls()+'<button class=primary>다시 검증</button></form></div><div class="row wrap"><button onclick="openRatings()">PDF 대조</button><button onclick="openImpact()">KiCad 개정 비교</button><button onclick="revisionSeries()">연속 개정 추적</button></div></div>'+
+   '<div class=box id=benchResult aria-live=polite></div></div></section>')
+  $('#bench').onclick=e=>{
+   const el=e.target.closest('button')
+   if(!el)return
+   if(el.dataset.mode){kind=el.dataset.mode;render()}
+   if(el.dataset.net){
+    if(kind==='channel')stateByMode.signal.board=d.channels[stateByMode.channel.index][0]
+    kind='signal';stateByMode.signal.signal=el.dataset.net;render()
+   }
+  }
+  const form=$('#benchForm')
+  form.onsubmit=e=>{e.preventDefault();calculate()}
+  form.oninput=e=>{
+   const {name,value}=e.target
+   stateByMode[kind][name]=value
+   if(name==='board')stateByMode.signal.signal=Object.keys(d.boards[value].nets).sort()[0]
+   if(['board','index','variant'].includes(name)){render().then(()=>$('#benchForm [name='+name+']')?.focus({preventScroll:true}));return}
+   calculate()
+  }
+  calculate()
+ }
+ function download(name,obj){
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}))
+  a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ }
+ function save(){if(record)download('BuildSet-'+kind,record);else flash('먼저 검증을 완료하세요.')}
+ function study(){openFinalTrial(download)}
+ return {render,save,study}
+})()
+
+function revisionSeries(){
+ showBox('연속 개정 추적',`<form id=seriesForm class=stack>
+ <p>동일한 보드와 조립 사양의 KiCad PCB를 오래된 순서로 추가하세요. 2~5개, 각 50 MiB까지 브라우저 안에서 처리합니다.</p>
+ <div id=seriesFiles class=stack></div>
+ <div class=row><button type=button id=addRevision>판본 추가</button><button class=primary>이력 계산</button></div>
+ </form><div id=seriesResult aria-live=polite></div>`)
+ const form=$('#seriesForm'),dest=$('#seriesResult'),add=$('#addRevision')
+ function insert(){
+  const n=form.querySelectorAll('input').length+1
+  $('#seriesFiles').insertAdjacentHTML('beforeend','<label>판본 '+n+' <input type=file required accept=".kicad_pcb"></label>')
+  add.disabled=n===5;dest.textContent=''
+ }
+ add.onclick=insert;insert();insert()
+ form.onchange=()=>{dest.textContent='판본 변경 · 다시 계산하세요.'}
+ form.onsubmit=e=>{
+  e.preventDefault()
+  const files=[...form.querySelectorAll('input')].map(i=>i.files[0])
+  if(files.some(f=>!f||f.size>50*1024*1024)){dest.textContent='파일 크기를 확인하세요.';return}
+  const w=new Worker('./series-worker.mjs',{type:'module'})
+  for(const el of form.elements)el.disabled=true
+  const stop=()=>{
+   clearTimeout(timer);w.terminate()
+   for(const el of form.elements)el.disabled=false
+   add.disabled=files.length===5
+   modal.removeEventListener('close',stop)
+  }
+  const timer=setTimeout(()=>{stop();dest.textContent='시간 초과 · 파일 수를 줄여 주세요.'},120000)
+  modal.addEventListener('close',stop)
+  dest.textContent='판본별 입력과 연결 경로 비교 중…'
+  w.onerror=()=>{stop();dest.textContent='파일 형식을 확인하세요.'}
+  w.onmessage=({data:r})=>{
+   stop()
+   if(r.error){dest.textContent=r.error;return}
+   dest.innerHTML='<h3>누적 미결 '+r.pending.length+'건</h3><p>부품별 검사 작업 수입니다. 사용자 DNP 속성은 별도 검토하며 경로 단절은 보류합니다.</p>'+
+    r.steps.map(s=>'<div class="compact box"><b>판본 '+(s.revision-1)+' → '+s.revision+'</b><p>신규 변경 영향 '+s.changed+'건 · 경로 보류 '+s.unlinked+'개 · 누적 미결 '+s.pending+'건</p><small>사용자 DNP 변경 '+s.notes.length+'개　'+safe(s.notes.slice(0,20).join(', '))+'</small></div>').join('')+
+    '<button id=downloadSeries>미결 목록과 판본 해시 저장</button>'
+   $('#downloadSeries').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));a.download='BuildSet-series.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+  }
+  w.postMessage(files)
+ }
+}
+
+// Anonymous, voluntary, tab-local evaluation. No keystrokes or uploaded files recorded.
+const finalStudy={person:null,answers:[],started:null,mode:null,clicks:0}
+const tasks={
+ channel:'SparkFun BME280에서 U1.P$3 → SJ1.2 경로를 찾으세요. 저항은 실장, 채널은 차단으로 가정할 때의 판정과 저항 참조번호를 적으세요.',
+ signal:'Grand Central 보드 D13의 저항 참조번호와 같은 채널의 반대편 신호를 찾으세요. 부품 전체의 다른 신호는 몇 개인가요?',
+ dc:'LIS3DH에서 주전원 1.8 V ±5%, I/O 1.82 V ±0%일 때 위반 여부와 I/O 상한 여유를 적으세요.',
+ release:'MicroDuck Full 사양에서 수정 BOM과 이전 배치를 대조하세요. 어떤 부품의 값이 달라졌고 무엇을 다시 확인해야 하나요?'
+}
+document.addEventListener('pointerdown',e=>{
+ if(finalStudy.started!==null&&!modal.open&&e.isTrusted)finalStudy.clicks++
+},true)
+function openFinalTrial(download){
+ const s=finalStudy
+ if(!s.person){
+  showBox('최종 사용자 평가',`<form class=stack id=finalTrial><p>4개 과제를 혼자 진행합니다. 과제 시작부터 답변 저장까지의 시간, 화면 클릭 수, 직접 입력한 답변과 난이도를 이 탭에서만 기록합니다.</p>
+  <p>완료 후 JSON을 저장해 진행자에게 전달하세요. 이름, 연락처, 회사 정보는 입력하지 마세요. 새로고침하면 기록이 사라집니다.</p>
+  <label>참여자 코드<select required name=person><option value="">선택</option><option>P01</option><option>P02</option></select></label>
+  <label>PCB 경험<select required name=experience><option value="">선택</option><option value="yes">있음</option><option value="no">없음</option></select></label>
+  <button class=primary>동의하고 과제 보기</button></form>`)
+  $('#finalTrial').onsubmit=e=>{
+   e.preventDefault()
+   Object.assign(s,Object.fromEntries(new FormData(e.target)))
+   s.order=Object.keys(tasks)
+   if(s.person==='P02')s.order.reverse()
+   openFinalTrial(download)
+  }
+  return
+ }
+ if(s.answers.length===s.order.length){
+  showBox('평가 완료','<div class=stack><p>4건을 이 탭에 기록했습니다. 아래 파일을 저장해 진행자에게 직접 전달하세요.</p><button class=primary id=saveFinal>평가 JSON 저장</button></div>')
+  $('#saveFinal').onclick=()=>download('BuildSet-final-'+s.person,{schema:'buildset-final-v1',participant:s.person,experience:s.experience,answers:s.answers})
+  return
+ }
+ const key=s.order[s.answers.length]
+ const text=tasks[key]
+ if(s.started===null){
+  showBox('과제 '+(s.answers.length+1)+' / 4','<div class=stack><p>'+text+'</p><p>시작하면 상단의 <b>답변 기록</b>에서 문제를 다시 보거나 답변을 제출할 수 있습니다.</p><button id=startFinal class=primary>과제 시작</button></div>')
+  $('#startFinal').onclick=()=>{s.started=performance.now();s.clicks=0;closeBox();go('deep')}
+  return
+ }
+ showBox('답변 기록 · '+(s.answers.length+1)+' / 4',`<form class=stack id=finalTrial><p>${text}</p>
+ <label>수행 결과<select name=outcome required><option value="">선택</option><option value=done>완료</option><option value=partial>일부 완료</option><option value=failed>수행하지 못함</option></select></label>
+ <label>판정과 원문 근거 또는 어려웠던 점<textarea name=answer required maxlength=600 rows=3></textarea></label>
+ <label>난이도 · 1 쉬움, 5 어려움<select name=difficulty required><option value="">선택</option>${[1,2,3,4,5].map(x=>'<option>'+x+'</option>').join('')}</select></label>
+ <div class=row><button type=button onclick="closeBox()">검토 계속</button><button class=primary>답변 저장</button></div></form>`)
+ $('#finalTrial').onsubmit=e=>{
+  e.preventDefault()
+  const form=Object.fromEntries(new FormData(e.target))
+  if(!form.answer.trim())return
+  s.answers.push({...form,task:key,elapsed_ms:Math.round(performance.now()-s.started),clicks:s.clicks})
+  s.started=null
+  tools()
+  openFinalTrial(download)
+ }
+}

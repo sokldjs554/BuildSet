@@ -190,6 +190,7 @@ function supplyRows(){
 }
 function otherPage(){
  tools()
+ if(page==='deep')return bench.render()
  if(page==='review'){put('#other',reviewPage());countTasks();return}
  const v=data.voltage,r=result.results
  const tabs={variant:'UEXT 조립 조건',power:'Artix 전압',lot:'R5 출하 이력',pcb:'C26 기판 개정',production:'생산 대조'}
@@ -405,6 +406,16 @@ function openRatings(){
     report=await resp.json()
    }else report=await (await import('./ratings.mjs')).readPDF(file,page,supply,tolerance)
    const {digest,observations:o}=report
+   const candidate=o.supply_candidate
+   if(candidate?.quote||candidate?.alternatives?.length){
+    const rows=candidate.alternatives||[candidate]
+    const warning=candidate.status==='reading_review'?'판독 충돌 · 원문 확인':rows.length>1?'적용 조건이 다른 행 · 검토 필요':'전원 범위 후보 · 적용 조건 확인'
+    dest.innerHTML='<div class=compact><b>'+warning+'</b><p>PDF p.'+o.page+' · SHA-256 '+digest.slice(0,12)+'</p></div>'+
+     rows.map(r=>'<div class="box compact"><b>'+safe(r.section)+'</b><p>'+safe(r.quote)+'</p><p>'+safe(r.low)+' ~ '+safe(r.high)+' V</p><small>MAX · '+r.cell.map(n=>n.toFixed(1)).join(', ')+' pt</small></div>').join('')+
+     (candidate.readings?'<p>상한 판독 · '+safe(JSON.stringify(candidate.readings.values))+'</p>':'')+
+     '<p>조건부 후보입니다. 자동 승인에 사용하지 않습니다.</p>'
+    return
+   }
    const v=o.vcc_table
    const message={reading_review:'MAX 셀 판독 불일치 또는 누락',missing_guard:'동작 조건 미확인',unbound_row:'행과 표 머리글 연결 불확실',no_anchors:'지원하는 VCC 표를 찾지 못함',no_unique_operating_row:'정상 동작 행을 한 개로 특정할 수 없음'}
    const summary=v.comparison?`동작 상한 후보 ${v.operating_max_v} V · 동작 여유 ${v.comparison.margins.operating} V`:'판정 보류 · '+message[v.status]

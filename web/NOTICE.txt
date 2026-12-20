@@ -90,3 +90,11 @@ R_Array_Convex_4x0603.wrl
 # *USE 3D CAD DATA AT YOUR OWN RISK*
 # *DO NOT RELY UPON ANY INFORMATION FOUND HERE WITHOUT INDEPENDENT VERIFICATION.*
 #
+
+Additional engineering observations in workbench.json are extracted from paired
+EAGLE sources by Adafruit Industries and SparkFun Electronics and hardware exports
+by maakleerplek. The original authors retain their rights. Source and attribution
+links with pinned commits and file digests are included per board and variant.
+Supply limits are excerpts from ST LIS3DH, Analog Devices ADXL345 and Bosch BME280
+datasheets. Supply ranges, switch assumptions and reviewer scenarios do not
+constitute product or manufacturing approval.

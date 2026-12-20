@@ -637,6 +637,9 @@ def run(public=False):
             assert page.evaluate("document.body.scrollWidth<=innerWidth && $('#other').scrollWidth<=$('#other').clientWidth"), anchor
             screen("mobile-" + anchor.split("/")[-1])
         assert page.evaluate("JSON.stringify(state)") == before
+        from bench_flow import exercise
+        exercise(page,public)
+        assert page.evaluate("JSON.stringify(state)") == before
         if public:
             assert all(m == "GET" and not u.startswith("/api/") for m,u in requests)
             assert page.evaluate("!server")

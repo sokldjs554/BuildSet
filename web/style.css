@@ -256,3 +256,20 @@ button.issueRow{width:100%;display:grid;grid-template-columns:minmax(50px,18%) 1
 #voltagePending{color:#88450e;background:#fff5e8;padding:4px 9px;font-size:12px}
 .ownCsv>.compact:first-child b{font-weight:650}
 @media(max-width:420px){footer .row:first-child{flex:1}footer .row:last-child{gap:0}}
+.benchGrid{display:grid;grid-template-columns:minmax(270px,32%) minmax(0,1fr);gap:16px;align-items:start}
+.benchGrid .box{min-width:0}.benchBody{padding:16px;display:flex;flex-direction:column;gap:12px}
+.benchBody label,#finalTrial label{display:grid;gap:5px;color:var(--muted);font-family:inherit;font-size:13px;font-weight:600;line-height:1.5}
+.benchBody :is(input,select),#finalTrial :is(input,select,textarea){min-width:0;width:100%;border:1px solid #c1cfde;border-radius:5px;background:white;padding:8px;color:var(--ink);font-family:inherit;font-size:14px;line-height:1.4}
+.benchVerdict{padding:17px 20px;border-left:4px solid var(--green);background:#eef8f5;color:#155b4c}
+.benchVerdict.warn{border-color:#d78e29;background:#fff7eb;color:#904a11}
+.benchVerdict h2{margin-top:5px}.benchPair{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0;font-size:13px}.benchPair span{color:var(--muted)}
+.signalPath{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.signalPath code{border:1px solid #bed1e9;border-radius:4px;background:#f2f7fd;color:#184e8c;font-weight:600;padding:6px 10px}
+.signalPath i{color:#718aa8}.netBlock{display:grid;gap:6px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.proof{align-items:flex-start}.proof .benchPair{width:100%}.benchBody button{align-self:flex-start}
+#bench .wideTitle{margin-bottom:16px}#bench .subtabs{max-width:100%}#bench .subtabs button{font-size:13px}
+@media(max-width:1050px){header .project{display:none}}
+@media(max-width:760px){.benchGrid{grid-template-columns:minmax(0,1fr)}.benchBody{padding:12px;gap:8px}#bench .subtabs{flex-wrap:wrap;display:flex;gap:4px}#bench .subtabs button{padding:5px 8px}nav button{font-size:12px;padding-inline:5px}}
+@media(max-width:490px){header .brand{font-size:0;gap:0}header .brand svg{display:block;width:20px}header nav{flex:1;justify-content:space-evenly}header{gap:3px;padding-inline:5px}nav button{padding-inline:3px;font-size:11px}}
+@media(max-width:365px){header .brand{display:none}#tools b{font-size:11px}}
+.pinFacts{background:var(--bg);width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:5px}
+.pinFacts .row{margin-top:5px;gap:5px 16px}.pinFacts .src{font-size:12px}

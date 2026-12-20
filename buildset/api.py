@@ -17,7 +17,7 @@ from .evidence import Index
 from .fusion import BoardSearch
 from .revisions import compare, compare_uploads, READS, PROPERTY_READS
 from .supply import supply_range
-from . import reviews, readings, production
+from . import reviews, readings, production, workbench
 from .resistors import pull_checks, assess
 from .evaluation import Evaluation, evaluate, voltage_summary
 from lab.limits import check_limits
@@ -55,6 +55,14 @@ class Run(BaseModel):
     model_config = ConfigDict(extra="forbid")
     state: Inputs
     before: Inputs | None = None
+
+
+@app.post("/api/workbench")
+def workbench_query(query: workbench.Query):
+    try:
+        return workbench.run(query)
+    except (IndexError, KeyError, ValueError):
+        raise HTTPException(422, "invalid scenario or observation")
 
 
 @app.get("/api/health")

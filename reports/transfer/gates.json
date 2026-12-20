@@ -1,0 +1,89 @@
+{
+  "f00": {
+    "total": 12,
+    "all_pads": 12,
+    "gate": 12,
+    "abstained": 0,
+    "exceptions": []
+  },
+  "f01": {
+    "total": 24,
+    "all_pads": 10,
+    "gate": 24,
+    "abstained": 0,
+    "exceptions": []
+  },
+  "f02": {
+    "total": 20,
+    "all_pads": 14,
+    "gate": 20,
+    "abstained": 0,
+    "exceptions": []
+  },
+  "f04": {
+    "total": 26,
+    "all_pads": 26,
+    "gate": 26,
+    "abstained": 0,
+    "exceptions": []
+  },
+  "f05": {
+    "total": 24,
+    "all_pads": 10,
+    "gate": 24,
+    "abstained": 0,
+    "exceptions": []
+  },
+  "f06": {
+    "total": 24,
+    "all_pads": 18,
+    "gate": 24,
+    "abstained": 0,
+    "exceptions": [
+      {
+        "ref": "R3",
+        "gate": "G$3",
+        "nets": [
+          "VSENSOR",
+          "VSENSOR"
+        ],
+        "reason": "not two distinct nets"
+      }
+    ]
+  },
+  "f07": {
+    "total": 16,
+    "all_pads": 16,
+    "gate": 16,
+    "abstained": 0,
+    "exceptions": []
+  },
+  "f10": {
+    "total": 20,
+    "all_pads": 20,
+    "gate": 20,
+    "abstained": 0,
+    "exceptions": []
+  },
+  "f11": {
+    "total": 24,
+    "all_pads": 10,
+    "gate": 24,
+    "abstained": 0,
+    "exceptions": []
+  },
+  "f12": {
+    "total": 14,
+    "all_pads": 14,
+    "gate": 14,
+    "abstained": 0,
+    "exceptions": []
+  },
+  "f14": {
+    "total": 42,
+    "all_pads": 26,
+    "gate": 42,
+    "abstained": 0,
+    "exceptions": []
+  }
+}
