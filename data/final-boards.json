@@ -1,0 +1,194 @@
+{
+  "n00.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/32U4_Breakout_Board/981e78306afbdc00b0573c7a48853ce2c6ddbdee/Hardware/32U4_Breakout.brd",
+    "sha256": "d5cdeafe1ef344313b5fb3844ee12c65c701c4d61a6357d1b8dce64f5e0c0f37"
+  },
+  "n00.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/32U4_Breakout_Board/981e78306afbdc00b0573c7a48853ce2c6ddbdee/Hardware/32U4_Breakout.sch",
+    "sha256": "719f82ce928f7ddd6e5886396cdeb057b303cf1915b43eaa98846d92f5bcc2d4"
+  },
+  "n01.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/OpenSegment/ad36ec250b4b8f2ed147187e00e6092aab4048ca/Hardware/OpenSegment.brd",
+    "sha256": "8659973b2f3ed9aca290aee2b616bc22171c1e62352eaa50b9ec9cfd315f136e"
+  },
+  "n01.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/OpenSegment/ad36ec250b4b8f2ed147187e00e6092aab4048ca/Hardware/OpenSegment.sch",
+    "sha256": "b51482eedf615b3dde82439b7941c733eff5eeab16f18960253a4e3d070d9136"
+  },
+  "n03.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/SX1509_IO-Expander/cc235c16a1f2104c928b55bb81e4c9e06d7613f7/Hardware/SparkFun-SX1509-Breakout.brd",
+    "sha256": "25e7d43b3c777ecea034e4f0a6e56997984e6cf947d41190173f128ed45fae57"
+  },
+  "n03.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/SX1509_IO-Expander/cc235c16a1f2104c928b55bb81e4c9e06d7613f7/Hardware/SparkFun-SX1509-Breakout.sch",
+    "sha256": "e9b932104b18db885c025564964a1ddf989a51249524480fe15517330035067c"
+  },
+  "n04.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Wake_on_shake/9c799010b82c0b1b83de27bc0d8b451f91ff98d4/Hardware/ADXL362WakeOnShake.brd",
+    "sha256": "c4afd0938d0f84ccb5b51b06c4b4a721c9c1cd623c63a9c20d578314c07a6d47"
+  },
+  "n04.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Wake_on_shake/9c799010b82c0b1b83de27bc0d8b451f91ff98d4/Hardware/ADXL362WakeOnShake.sch",
+    "sha256": "feafa7d3054a5df8f01f46005c0b0846be8d9731fb45ea2ea9712ead7059e8cb"
+  },
+  "n05.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/LilyPad_Arduino_USB/ab40ec3970fc62972de5cc36dda570109d56ed40/Hardware/Lilypad_Arduino_USB.brd",
+    "sha256": "97fe466395ff4456f4b2497d1ec31cffd92f8673294b8a35fce9bea0dfcd8e96"
+  },
+  "n05.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/LilyPad_Arduino_USB/ab40ec3970fc62972de5cc36dda570109d56ed40/Hardware/Lilypad_Arduino_USB.sch",
+    "sha256": "cdc40272f31e6c76e8b5c1474482a8f0b950c393ba28054d1c530a9092bc56f4"
+  },
+  "n06.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/GraphicLCD_Serial_Backpack/f41e4db7f4e8a4f3f234828f05c8eb336d4986d7/Hardware/Graphic%20LCD%20Backpack.brd",
+    "sha256": "d313c948faf1c68393d5d52c04c20b74adc777292e2e250ebc513dd99d85dec8"
+  },
+  "n06.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/GraphicLCD_Serial_Backpack/f41e4db7f4e8a4f3f234828f05c8eb336d4986d7/Hardware/Graphic%20LCD%20Backpack.sch",
+    "sha256": "fe1bc88105adb59d39f7652a8c566ddf9ba4d5de7d34a1cb149ad8f7573e02a4"
+  },
+  "n07.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/FT231X_Breakout/d2e1c4d47918c22910eefd6794f0705f62567c08/hardware/ft231x-breakout.brd",
+    "sha256": "a8063ec9f59ba611bcd13b87be75ab35540a87692c0efb51767d5a75a6515ce5"
+  },
+  "n07.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/FT231X_Breakout/d2e1c4d47918c22910eefd6794f0705f62567c08/hardware/ft231x-breakout.sch",
+    "sha256": "e6e54fe6948afbe3ac15ea59def583ffbda3234a9fb7884da9362dd565640cd1"
+  },
+  "n08.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/XBee_Explorer_USB/1c268163f47bea2f6d020cf3382618237049e284/Hardware/XBee-Explorer.brd",
+    "sha256": "539c232b151f170fb9ea7d2d71211ba955a54b6648c09764ce57cadfeb4b46a1"
+  },
+  "n08.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/XBee_Explorer_USB/1c268163f47bea2f6d020cf3382618237049e284/Hardware/XBee-Explorer.sch",
+    "sha256": "a20c2e5ff41f2497cb6f51d79124d4889c32ee72395c0697f8689470c8e3820a"
+  },
+  "n10.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_PWM_Block/944a0e9369a9f3e0a617156ac0c0905018b991e0/Hardware/PWM_Block.brd",
+    "sha256": "b051372e6d21444fb27552197fa53b534c31bce657f3675f684d412e02b37796"
+  },
+  "n10.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_PWM_Block/944a0e9369a9f3e0a617156ac0c0905018b991e0/Hardware/PWM_Block.sch",
+    "sha256": "79900bdc65f2f727cdc3c8a4c7c35c87e149825a648594cda4c511253a33d0d6"
+  },
+  "n11.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_ADC_Block/2ff2ae361431d845ffb789b75f7db6487891174c/Hardware/ADC_Block.brd",
+    "sha256": "1be8cad70a8f9bb6971d077ce3c7e89257f1427b6535fd8352b66e846e805cc0"
+  },
+  "n11.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_ADC_Block/2ff2ae361431d845ffb789b75f7db6487891174c/Hardware/ADC_Block.sch",
+    "sha256": "4126409a178fba6bd0d4f689927b63eac9b6654a95e95279a1743f5bac4b5de3"
+  },
+  "n12.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_9DOF_Block/b90f8ad45691ceff9fc1e30a1689f87de48f6d63/Hardware/9dof_block.brd",
+    "sha256": "e010a45cc0412a3d5c9613eda39fb8643b06107d4c27c6940c3a5fade198f1f5"
+  },
+  "n12.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_9DOF_Block/b90f8ad45691ceff9fc1e30a1689f87de48f6d63/Hardware/9dof_block.sch",
+    "sha256": "767dc4eb69e11b6bceca9841028369664235a42a0c7ef22d9fa86f6b76f1d064"
+  },
+  "n13.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_OLED_Block/5491d5a190750d4ebae4b6f5b79faff9a4ab0354/Hardware/oled_block.brd",
+    "sha256": "eff8def75f22fc4ccc4b65aabf8639c64c7768648a8a17c80a93b8a7f5a3ba7b"
+  },
+  "n13.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_OLED_Block/5491d5a190750d4ebae4b6f5b79faff9a4ab0354/Hardware/oled_block.sch",
+    "sha256": "d201e3a43fef9e0ecc3f69533a6e2b378e9e1b51ca5df281066da634145c1571"
+  },
+  "n14.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_UART_Block/1ccd50c0ecbe2c3ab83c7970174aadbecdbcbe8d/Hardware/UART_Block.brd",
+    "sha256": "96075d21510f6bbaef70190725b825e53bf01b5ce534fbf6f96670cba467cdf1"
+  },
+  "n14.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_UART_Block/1ccd50c0ecbe2c3ab83c7970174aadbecdbcbe8d/Hardware/UART_Block.sch",
+    "sha256": "f5482b87f3fa147ff2c2d597951ef676734371b672d16579ba3ce06b66b2476d"
+  },
+  "n15.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_Battery_Block/7f123c3883c4510620ad29da9a627db0399efa7c/Hardware/Battery_Block.brd",
+    "sha256": "5a934e49b0dd38940bb925fb4ccf176c6ad57db1f5f6646e1241e6bbed11a498"
+  },
+  "n15.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_Battery_Block/7f123c3883c4510620ad29da9a627db0399efa7c/Hardware/Battery_Block.sch",
+    "sha256": "bd1c3e9ba7152ab75afc40df530f2526dbd0700c2becbb75f3f9eabf3d45b470"
+  },
+  "n16.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_GPIO_Block/9227b280c031cd8f25467adebc820bf22b5fd24c/Hardware/GPIO_Block.brd",
+    "sha256": "6eaeb5134dd1c095b7f0a8885c6c09ebf9300d84de4e8c2569b0ba112f210ddd"
+  },
+  "n16.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_GPIO_Block/9227b280c031cd8f25467adebc820bf22b5fd24c/Hardware/GPIO_Block.sch",
+    "sha256": "276b1a671e49c5c8a606919b73d5dd2b8420a86127dc6f832b36fabad948ab18"
+  },
+  "n17.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_Arduino_Block/267f42c4b2452155ca24f66a2d3da049321a3a5b/Hardware/arduino_block.brd",
+    "sha256": "6c9c27146af514603deb95e3d6925fcab1755a987bd804994d234dfebb1ca37b"
+  },
+  "n17.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Edison_Arduino_Block/267f42c4b2452155ca24f66a2d3da049321a3a5b/Hardware/arduino_block.sch",
+    "sha256": "2a0a98c2e27e1eb8e83614ce16e384ea1810683ae834b50b8c4e34114b99c4de"
+  },
+  "n18.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/ESP8266_Thing/9f412e78a48587f9689b4d6eafaf941f308822ea/Hardware/SparkFun_ESP8266_Thing_V10a.brd",
+    "sha256": "0bbf25ec0e94daa6e877b7f298fea8531a975b89b33758a0267e498c3bff70ee"
+  },
+  "n18.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/ESP8266_Thing/9f412e78a48587f9689b4d6eafaf941f308822ea/Hardware/SparkFun_ESP8266_Thing_V10a.sch",
+    "sha256": "740a8aa63ecfd4e98f27d33b6d914493ed61aeb6f3f9fed316bcb719a2c77a1e"
+  },
+  "n19.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_Spectral_Sensor_AS726X/4a5ba39e5a32962e019a8dc454d0946af5c83de7/Hardware/Qwiic_Spectral_Sensor-AS726x.brd",
+    "sha256": "79532581816523d002253a8a430ca3d5a56e1a4dd77a368ae01511feb737a086"
+  },
+  "n19.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_Spectral_Sensor_AS726X/4a5ba39e5a32962e019a8dc454d0946af5c83de7/Hardware/Qwiic_Spectral_Sensor-AS726x.sch",
+    "sha256": "375c6e1d2e246c9328b6afd6083170efa6fb880ca77074373310dc00be06e65d"
+  },
+  "n20.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Digital_Load/087005447889529a44c1487b79c4d8498423ca34/Hardware/SparkFun_FreeSoC2_load.brd",
+    "sha256": "4e704e0c06ebccadc6da1e3dcd2cfbfe39cd799229712c28736ee47524821efc"
+  },
+  "n20.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Digital_Load/087005447889529a44c1487b79c4d8498423ca34/Hardware/SparkFun_FreeSoC2_load.sch",
+    "sha256": "e20f4b8fa1cd7c82003f471ffdfb45b93f9a5dfcdf16e31bb1d5c2af499bdc73"
+  },
+  "n21.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Variable_Load/71ae9ecd46493cfdd94b00d553651951da92e3f5/Hardware/Variable_Load.brd",
+    "sha256": "4c6347a6aea0aa8bdda6d7901b657f5f7f4730e1bb174e6329b874cf6271d372"
+  },
+  "n21.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Variable_Load/71ae9ecd46493cfdd94b00d553651951da92e3f5/Hardware/Variable_Load.sch",
+    "sha256": "2357936a5dd1e771e0766ffcb1f0e2e84e1ebc32f1fa456857cd1126905eda7f"
+  },
+  "n22.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/RedBoard_Edge/186dc531b1e939833299b7234856fb3991a4389b/Hardware/modified_eagle_files/RedBoard.brd",
+    "sha256": "6a4e4ac3a6eadd06d20819d8ca5e5ad12be7beac114aab99d20c05ef8f7e76f8"
+  },
+  "n22.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/RedBoard_Edge/186dc531b1e939833299b7234856fb3991a4389b/Hardware/modified_eagle_files/RedBoard.sch",
+    "sha256": "33290094b7301885ca5f0dcc026ff7164edf68a084b53e9183b8b7a52fcc23cf"
+  },
+  "n23.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/LilyPad_ProtoSnap_Plus/ff39a1d13a5c4cbcdf37a7034ed86c8452ca2286/Hardware/LilyPad_ProtoSnap_Plus.brd",
+    "sha256": "fb6e6537b2c57d4c6886ee79bea30a94647ece5239b5c9fe23db96f5e16d16fd"
+  },
+  "n23.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/LilyPad_ProtoSnap_Plus/ff39a1d13a5c4cbcdf37a7034ed86c8452ca2286/Hardware/LilyPad_ProtoSnap_Plus.sch",
+    "sha256": "e0f02da55ab25a4bff5860026b20bd179ef89addea64a78db9786259bb8dbb80"
+  },
+  "n24.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Pi_Servo_Hat/612f2398355650d2f3a6270dcfd83d8760738eac/Hardware/Pi_Servo_pHAT.brd",
+    "sha256": "19dc77af098f7101589fdabebba4297c469361aa8a92f9046d82645906e3e981"
+  },
+  "n24.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Pi_Servo_Hat/612f2398355650d2f3a6270dcfd83d8760738eac/Hardware/Pi_Servo_pHAT.sch",
+    "sha256": "ffdf340c4ee99e87f4066a5eaa1ffc475870afabdd6b66aee2108b624e84340f"
+  },
+  "n25.brd": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Micro_Bit_Moto_Bit/f14cd3a1d9eeb3a06cc89ea6326e031a7a247cff/Hardware/SparkFun_Micro_Bit_Moto_Bit.brd",
+    "sha256": "103353428144e667ba6fb359416b0e19efdf2bd631c20fe26c6195fc8dfdcb9c"
+  },
+  "n25.sch": {
+    "url": "https://raw.githubusercontent.com/sparkfun/Micro_Bit_Moto_Bit/f14cd3a1d9eeb3a06cc89ea6326e031a7a247cff/Hardware/SparkFun_Micro_Bit_Moto_Bit.sch",
+    "sha256": "e81fceeaeb6d11f1e01b5a027b9364cc60f6a5fb8ad58223fff2d2db7d6b5c46"
+  }
+}
