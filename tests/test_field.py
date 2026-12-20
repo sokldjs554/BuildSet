@@ -57,7 +57,14 @@ def test_auto_bounds_and_exclusion():
 
 
 def test_field_scores():
-    for name in ("dev", "held-first", "dev-retest", "held-retest"):
+    for name in (
+        "dev",
+        "held-first",
+        "dev-retest",
+        "held-retest",
+        "confirm-first",
+        "confirm-retest",
+    ):
         for run in json.loads(Path(f"reports/field-{name}.json").read_text()).values():
             rows = [x for doc in run["docs"].values() for x in doc["rows"]]
             assert run["summary"] == dict(
@@ -150,3 +157,37 @@ def test_return_rejects_wrong_or_partial_run():
     for sha in ("right", "wrong"):
         with pytest.raises(ValueError):
             field.validate(report, sha, "eks")
+
+
+def test_review_shared_unit_and_skip_other_reference():
+    from buildset.rails import extra_rows
+
+    def line(y, items):
+        return [(s, [x, y, x + 3, y + 4]) for x, s in items]
+
+    base = [
+        line(10, [(5, "Recommended Operating Conditions")]),
+        line(30, [(100, "MIN"), (150, "MAX"), (200, "UNIT")]),
+        line(42, [(10, "AVDD to AVSS"), (100, "2.7"), (150, "5.25")]),
+    ]
+    tail = line(
+        54,
+        [
+            (5, "Analog"),
+            (20, "power"),
+            (30, "supply"),
+            (40, "AVSS to DGND"),
+            (100, "–2.625"),
+            (125, "0"),
+            (150, "0.05"),
+            (200, "V"),
+        ],
+    )
+    rows = list(extra_rows(base + [tail], 300, 300))
+    assert (
+        len(rows) == 1 and rows[0]["high"] == "5.25" and "0.05" not in rows[0]["quote"]
+    )
+    for k, word in [(7, "mV"), (3, "IOVDD to DGND")]:
+        other = tail.copy()
+        other[k] = (word, tail[k][1])
+        assert not list(extra_rows(base + [other], 300, 300))

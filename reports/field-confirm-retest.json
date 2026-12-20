@@ -1,0 +1,489 @@
+{
+ "prior": {
+  "summary": {
+   "docs": 6,
+   "rows": 8,
+   "cells": 16,
+   "correct": 14,
+   "layout": 4,
+   "complete": 4,
+   "extra": 0
+  },
+  "docs": {
+   "ina228": {
+    "page": 4,
+    "rows": [
+     {
+      "y": 249,
+      "gold": [
+       "2.7",
+       "5.5"
+      ],
+      "ocr": [
+       "2.7",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     }
+    ],
+    "auto": [],
+    "extra": 0
+   },
+   "ads124s08": {
+    "page": 8,
+    "rows": [
+     {
+      "y": 129,
+      "gold": [
+       "2.7",
+       "5.25"
+      ],
+      "ocr": [
+       "2.7",
+       "5.25"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     },
+     {
+      "y": 166,
+      "gold": [
+       "2.7",
+       "3.6"
+      ],
+      "ocr": [
+       "2.7",
+       "3.6"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     }
+    ],
+    "auto": [],
+    "extra": 0
+   },
+   "sn74lvc1g04": {
+    "page": 5,
+    "rows": [
+     {
+      "y": 110,
+      "gold": [
+       "1.65",
+       "5.5"
+      ],
+      "ocr": [
+       "1.65",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "Operating 1.65 5.5 VCC Supply voltage V",
+      "ocr": [
+       "1.65",
+       "5.5"
+      ],
+      "native": [
+       "1.65",
+       "5.5"
+      ],
+      "y": 111.69
+     }
+    ],
+    "extra": 0
+   },
+   "txu0304": {
+    "page": 6,
+    "rows": [
+     {
+      "y": 116,
+      "gold": [
+       "1.08",
+       "5.5"
+      ],
+      "ocr": [
+       "1.08",
+       "55."
+      ],
+      "correct": 1,
+      "layout": true,
+      "complete": true
+     },
+     {
+      "y": 130,
+      "gold": [
+       "1.08",
+       "5.5"
+      ],
+      "ocr": [
+       "1.08",
+       "55"
+      ],
+      "correct": 1,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "VCCA Supply voltage A 1.08 5.5 V",
+      "ocr": [
+       "1.08",
+       "5.5"
+      ],
+      "native": [
+       "1.08",
+       "5.5"
+      ],
+      "y": 117.67
+     },
+     {
+      "text": "VCCB Supply voltage B 1.08 5.5 V",
+      "ocr": [
+       "1.08",
+       "5.5"
+      ],
+      "native": [
+       "1.08",
+       "5.5"
+      ],
+      "y": 131.62
+     }
+    ],
+    "extra": 0
+   },
+   "tca9535": {
+    "page": 6,
+    "rows": [
+     {
+      "y": 128,
+      "gold": [
+       "1.65",
+       "5.5"
+      ],
+      "ocr": [
+       "1.65",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "VCC Supply voltage 1.65 5.5 V",
+      "ocr": [
+       "1.65",
+       "5.5"
+      ],
+      "native": [
+       "1.65",
+       "5.5"
+      ],
+      "y": 129.67
+     }
+    ],
+    "extra": 0
+   },
+   "tmp116": {
+    "page": 4,
+    "rows": [
+     {
+      "y": 308,
+      "gold": [
+       "1.9",
+       "5.5"
+      ],
+      "ocr": [
+       "1.9",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": false,
+      "complete": false
+     }
+    ],
+    "auto": [],
+    "extra": 0
+   }
+  }
+ },
+ "current": {
+  "summary": {
+   "docs": 6,
+   "rows": 8,
+   "cells": 16,
+   "correct": 16,
+   "layout": 8,
+   "complete": 8,
+   "extra": 0
+  },
+  "docs": {
+   "ina228": {
+    "page": 4,
+    "rows": [
+     {
+      "y": 249,
+      "gold": [
+       "2.7",
+       "5.5"
+      ],
+      "ocr": [
+       "2.7",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "VS Operating supply range 2.7 5.5 V",
+      "ocr": [
+       "2.7",
+       "5.5"
+      ],
+      "native": [
+       "2.7",
+       "5.5"
+      ],
+      "y": 250.24
+     }
+    ],
+    "extra": 0
+   },
+   "ads124s08": {
+    "page": 8,
+    "rows": [
+     {
+      "y": 129,
+      "gold": [
+       "2.7",
+       "5.25"
+      ],
+      "ocr": [
+       "2.7",
+       "5.25"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     },
+     {
+      "y": 166,
+      "gold": [
+       "2.7",
+       "3.6"
+      ],
+      "ocr": [
+       "2.7",
+       "3.6"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "AVDD to AVSS 2.7 5.25 Analog power supply V",
+      "ocr": [
+       "2.7",
+       "5.25"
+      ],
+      "native": [
+       "2.7",
+       "5.25"
+      ],
+      "y": 129.28
+     },
+     {
+      "text": "Digital core power supply DVDD to DGND 2.7 3.6 V",
+      "ocr": [
+       "2.7",
+       "3.6"
+      ],
+      "native": [
+       "2.7",
+       "3.6"
+      ],
+      "y": 165.88
+     }
+    ],
+    "extra": 0
+   },
+   "sn74lvc1g04": {
+    "page": 5,
+    "rows": [
+     {
+      "y": 110,
+      "gold": [
+       "1.65",
+       "5.5"
+      ],
+      "ocr": [
+       "1.65",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "Operating 1.65 5.5 VCC Supply voltage V",
+      "ocr": [
+       "1.65",
+       "5.5"
+      ],
+      "native": [
+       "1.65",
+       "5.5"
+      ],
+      "y": 111.69
+     }
+    ],
+    "extra": 0
+   },
+   "txu0304": {
+    "page": 6,
+    "rows": [
+     {
+      "y": 116,
+      "gold": [
+       "1.08",
+       "5.5"
+      ],
+      "ocr": [
+       "1.08",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     },
+     {
+      "y": 130,
+      "gold": [
+       "1.08",
+       "5.5"
+      ],
+      "ocr": [
+       "1.08",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "VCCA Supply voltage A 1.08 5.5 V",
+      "ocr": [
+       "1.08",
+       "5.5"
+      ],
+      "native": [
+       "1.08",
+       "5.5"
+      ],
+      "y": 117.67
+     },
+     {
+      "text": "VCCB Supply voltage B 1.08 5.5 V",
+      "ocr": [
+       "1.08",
+       "5.5"
+      ],
+      "native": [
+       "1.08",
+       "5.5"
+      ],
+      "y": 131.62
+     }
+    ],
+    "extra": 0
+   },
+   "tca9535": {
+    "page": 6,
+    "rows": [
+     {
+      "y": 128,
+      "gold": [
+       "1.65",
+       "5.5"
+      ],
+      "ocr": [
+       "1.65",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "VCC Supply voltage 1.65 5.5 V",
+      "ocr": [
+       "1.65",
+       "5.5"
+      ],
+      "native": [
+       "1.65",
+       "5.5"
+      ],
+      "y": 129.67
+     }
+    ],
+    "extra": 0
+   },
+   "tmp116": {
+    "page": 4,
+    "rows": [
+     {
+      "y": 308,
+      "gold": [
+       "1.9",
+       "5.5"
+      ],
+      "ocr": [
+       "1.9",
+       "5.5"
+      ],
+      "correct": 2,
+      "layout": true,
+      "complete": true
+     }
+    ],
+    "auto": [
+     {
+      "text": "V+ Supply voltage 1.9 3.3 5.5 V",
+      "ocr": [
+       "1.9",
+       "5.5"
+      ],
+      "native": [
+       "1.9",
+       "5.5"
+      ],
+      "y": 308.4
+     }
+    ],
+    "extra": 0
+   }
+  }
+ }
+}

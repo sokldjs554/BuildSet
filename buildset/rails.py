@@ -162,20 +162,31 @@ def extra_rows(lines, w, h):
         near = [
             row for row in lines[max(0, i - 1) : i + 2] if abs(row[0][1][1] - y) < 10
         ]
+        # Only the paired analog supply and ground rows may share this unit.
+        if s.startswith("AVDD to AVSS ") and i + 1 < len(lines):
+            following = lines[i + 1]
+            if 0 < following[0][1][1] - y < 15 and re.fullmatch(
+                r"Analog power supply AVSS to DGND [–−-]?\d+(?:\.\d+)? 0 \d+(?:\.\d+)? V",
+                quote(following),
+                re.I,
+            ):
+                near = [line, following[:3] + following[-1:]]
         unit = [
             b for row in near for v, b in row if v == "V" and abs(_center(b) - ux) < 12
         ]
         if len(unit) != 1:
             continue
         label = re.match(
-            r"^(?:VVS Operating supply voltage|VSUPPLY Operating[0-9]*|V(?:CC[A-Z]?|DD|S|\+) (?:Analog )?Supply voltage(?:\(\d+\))?|Operating (?:voltage(?: range)?(?: VDD| \(VS\))?|supply range)|Supply voltage VDD) ",
+            r"^(?:VS Operating supply range|Digital core power supply DVDD to DGND|VVS Operating supply voltage|VSUPPLY Operating[0-9]*|V(?:CC[A-Z]?|DD|S|\+) (?:Analog )?Supply voltage(?:\(\d+\))?|Operating (?:voltage(?: range)?(?: VDD| \(VS\))?|supply range)|Supply voltage VDD) ",
             s,
             re.I,
         )
         if label:
             remainder = s[label.end() :]
         elif s.startswith("AVDD to AVSS ") and any(
-            quote(row).lower() == "unipolar analog power supply v" for row in near
+            quote(row).lower()
+            in ("unipolar analog power supply v", "analog power supply v")
+            for row in near
         ):
             remainder = s[len("AVDD to AVSS ") :]
         elif s.startswith("VDD ") and any(
