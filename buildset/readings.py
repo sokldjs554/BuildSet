@@ -11,7 +11,7 @@ import subprocess
 from threading import Lock
 
 import pypdfium2 as pdf
-from PIL import Image
+from PIL import Image, ImageOps
 from lab.reading import reconcile_readings
 from .documents import LOCK
 
@@ -29,6 +29,16 @@ def render_cell(payload, page, box):
         image = pix.to_pil().copy()
     out = BytesIO()
     image.save(out, format="PNG")
+    return out.getvalue()
+
+
+def white_margin(png):
+    """Add whitespace without including the next glyph in tightly printed units."""
+    out = BytesIO()
+    with Image.open(BytesIO(png)) as im:
+        ImageOps.expand(im.convert("RGB"), border=10, fill="white").save(
+            out, format="PNG"
+        )
     return out.getvalue()
 
 
@@ -61,7 +71,7 @@ def _model(path):
     return proc, model
 
 
-def read_vlm(png):
+def read_vlm(png, *, prompt=None):
     path = os.getenv("BUILDSET_VISION_DIR")
     if not path or not Path(path).is_dir():
         raise RuntimeError("local vision model disabled")
@@ -76,7 +86,8 @@ def read_vlm(png):
                     {"type": "image"},
                     {
                         "type": "text",
-                        "text": "Transcribe only the number exactly as printed. Preserve the sign and decimal point.",
+                        "text": prompt
+                        or "Transcribe only the number exactly as printed. Preserve the sign and decimal point.",
                     },
                 ],
             }
@@ -95,7 +106,25 @@ def read_vlm(png):
 
 def verify_max(payload, digest, obs, *, vlm=False):
     table = obs["vcc_table"]
+    supplemental = obs.get("supply_candidate", {})
     if table["status"] != "candidate":
+        if supplemental.get("status") == "candidate":
+            png = render_cell(payload, obs["page"], supplemental["cell"])
+            values, errors = _observations(png, supplemental["high"], vlm)
+            decision = reconcile_readings(values)
+            supplemental["readings"] = dict(
+                decision=decision,
+                values=values,
+                errors=errors,
+                source=dict(
+                    document=digest,
+                    page=obs["page"],
+                    box=supplemental["cell"],
+                    image=sha256(png).hexdigest(),
+                ),
+            )
+            if decision != "accept":
+                supplemental["status"] = "reading_review"
         return
     row = next(r for r in table["rows"] if r["kind"] == "operating")
     x, y, r, b = row["max_box"]
@@ -110,7 +139,23 @@ def verify_max(payload, digest, obs, *, vlm=False):
         unit=row.get("printed_unit", row["unit"]),
         image=sha256(png).hexdigest(),
     )
-    values = {"native": row["max_text"]}
+    values, errors = _observations(png, row["max_text"], vlm)
+    decision = reconcile_readings(values)
+    table["readings"] = dict(
+        decision=decision,
+        values=values,
+        errors=errors,
+        source=source,
+        preview=base64.b64encode(png).decode("ascii"),
+    )
+    if decision != "accept":
+        table["status"] = "reading_review"
+        table["operating_max_v"] = None
+        table.pop("comparison", None)
+
+
+def _observations(png, native, vlm):
+    values = {"native": native}
     errors = {}
     readers = {"ocr": read_ocr}
     if vlm:
@@ -130,15 +175,4 @@ def verify_max(payload, digest, obs, *, vlm=False):
         ):
             errors[name] = "unavailable"
             values[name] = None
-    decision = reconcile_readings(values)
-    table["readings"] = dict(
-        decision=decision,
-        values=values,
-        errors=errors,
-        source=source,
-        preview=base64.b64encode(png).decode("ascii"),
-    )
-    if decision != "accept":
-        table["status"] = "reading_review"
-        table["operating_max_v"] = None
-        table.pop("comparison", None)
+    return values, errors

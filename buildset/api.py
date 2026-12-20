@@ -15,7 +15,8 @@ from .adapters import native, bom, copper
 from .documents import candidates, page_region
 from .evidence import Index
 from .fusion import BoardSearch
-from .revisions import compare, compare_uploads
+from .revisions import compare, compare_uploads, READS, PROPERTY_READS
+from .supply import supply_range
 from . import reviews, readings, production
 from .resistors import pull_checks, assess
 from .evaluation import Evaluation, evaluate, voltage_summary
@@ -252,7 +253,7 @@ def evaluation(batch: Evaluation):
 
 
 @app.post("/api/impact")
-def pcb_impact(before: UploadFile, after: UploadFile):
+def pcb_impact(before: UploadFile, after: UploadFile, track_properties: bool = False):
     files = (before, after)
     # Parse sequentially so a pair of production boards can use the per-file budget.
     if any(f.size is None or f.size > MAX_BYTES for f in files):
@@ -262,9 +263,9 @@ def pcb_impact(before: UploadFile, after: UploadFile):
         for upload in files:
             blob = upload.file.read()
             digests.append(hashlib.sha256(blob).hexdigest())
-            boards.append(native(blob.decode("utf-8-sig"), "pcb")["objects"])
+            boards.append(native(blob.decode("utf-8-sig"), "pcb", track_properties=track_properties)["objects"])
             del blob
-        report = compare_uploads(*boards)
+        report = compare_uploads(*boards, reads=PROPERTY_READS if track_properties else READS)
         report["sha256"] = digests
         return report
     except (ValueError, KeyError, TypeError, IndexError, OverflowError):
@@ -322,6 +323,10 @@ def ingest(payload, kind, page, ocr, query, verify=False, vlm=False):
         if not payload.startswith(b"%PDF-"):
             raise ValueError("wrong MIME")
         obj = page_region(payload, page, query, ocr, tables=True)
+        if obj["vcc_table"]["status"] == "no_anchors":
+            # Broader layouts may contain unresolved conditions. Do not pass
+            # these candidates to the automatic VCC comparison below.
+            obj["supply_candidate"] = supply_range(payload, page)
         obj["limits"] = candidates(obj["text"] or obj.get("ocr", ""))
         if verify or vlm or ocr:
             readings.verify_max(payload, digest, obj, vlm=vlm)

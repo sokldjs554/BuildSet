@@ -1,0 +1,892 @@
+{
+  "replay": [
+    {
+      "doc": "z1",
+      "page": 58,
+      "field": "absolute",
+      "pad": 3,
+      "border": false,
+      "crop": [
+        433.6489562988281,
+        161.37811279296875,
+        452.90570068359375,
+        174.55926513671875
+      ],
+      "gold": "2.5",
+      "readings": {
+        "native": "2.5",
+        "ocr": "2.5",
+        "vlm": "2.5"
+      },
+      "decision": "accept"
+    },
+    {
+      "doc": "z1",
+      "page": 58,
+      "field": "absolute",
+      "pad": 0.5,
+      "border": false,
+      "crop": [
+        436.1489562988281,
+        163.87811279296875,
+        450.40570068359375,
+        172.05926513671875
+      ],
+      "gold": "2.5",
+      "readings": {
+        "native": "2.5",
+        "ocr": "2.5",
+        "vlm": "2.5"
+      },
+      "decision": "accept"
+    },
+    {
+      "doc": "z1",
+      "page": 58,
+      "field": "absolute",
+      "pad": 0.5,
+      "border": true,
+      "crop": [
+        436.1489562988281,
+        163.87811279296875,
+        450.40570068359375,
+        172.05926513671875
+      ],
+      "gold": "2.5",
+      "readings": {
+        "native": "2.5",
+        "ocr": "2.5",
+        "vlm": "2.5"
+      },
+      "decision": "accept"
+    },
+    {
+      "doc": "z1",
+      "page": 58,
+      "field": "operating",
+      "pad": 3,
+      "border": false,
+      "crop": [
+        460.1959533691406,
+        453.0281066894531,
+        484.1004333496094,
+        466.20928955078125
+      ],
+      "gold": "1.95",
+      "readings": {
+        "native": "1.95",
+        "ocr": "1.95",
+        "vlm": "1.95"
+      },
+      "decision": "accept"
+    },
+    {
+      "doc": "z1",
+      "page": 58,
+      "field": "operating",
+      "pad": 0.5,
+      "border": false,
+      "crop": [
+        462.6959533691406,
+        455.5281066894531,
+        481.6004333496094,
+        463.70928955078125
+      ],
+      "gold": "1.95",
+      "readings": {
+        "native": "1.95",
+        "ocr": "1.95",
+        "vlm": "1.95"
+      },
+      "decision": "accept"
+    },
+    {
+      "doc": "z1",
+      "page": 58,
+      "field": "operating",
+      "pad": 0.5,
+      "border": true,
+      "crop": [
+        462.6959533691406,
+        455.5281066894531,
+        481.6004333496094,
+        463.70928955078125
+      ],
+      "gold": "1.95",
+      "readings": {
+        "native": "1.95",
+        "ocr": "1.95",
+        "vlm": "1.95"
+      },
+      "decision": "accept"
+    },
+    {
+      "doc": "g3",
+      "page": 17,
+      "field": "pullup",
+      "pad": 3,
+      "border": false,
+      "crop": [
+        129.89199829101562,
+        343.58099365234375,
+        146.11199951171875,
+        356.990966796875
+      ],
+      "gold": "50",
+      "readings": {
+        "native": "50",
+        "ocr": "50!",
+        "vlm": "50\n\nThe number 50 is written in a standard format, which includes the number itself, the digit zero, and the decimal point."
+      },
+      "decision": "review"
+    },
+    {
+      "doc": "g3",
+      "page": 17,
+      "field": "pullup",
+      "pad": 0.5,
+      "border": false,
+      "crop": [
+        132.39199829101562,
+        346.08099365234375,
+        143.61199951171875,
+        354.490966796875
+      ],
+      "gold": "50",
+      "readings": {
+        "native": "50",
+        "ocr": "5O",
+        "vlm": "50"
+      },
+      "decision": "review"
+    },
+    {
+      "doc": "g3",
+      "page": 17,
+      "field": "pullup",
+      "pad": 0.5,
+      "border": true,
+      "crop": [
+        132.39199829101562,
+        346.08099365234375,
+        143.61199951171875,
+        354.490966796875
+      ],
+      "gold": "50",
+      "readings": {
+        "native": "50",
+        "ocr": "50",
+        "vlm": "50"
+      },
+      "decision": "accept"
+    }
+  ],
+  "threads": 3,
+  "peak_kib": 1924344,
+  "runs": [
+    {
+      "doc": "bosch",
+      "page": 8,
+      "gold": [
+        "1.71",
+        "3.6"
+      ],
+      "base": "no_anchors",
+      "layout": {
+        "status": "candidate",
+        "page": 8,
+        "section": "Table 1: Electrical parameter specification",
+        "header": "Parameter Symbol Condition Min Typ Max Unit",
+        "quote": "Supply Voltage VDD ripple max. 50 mVpp 1.71 1.8 3.6 V",
+        "low": "1.71",
+        "high": "3.6",
+        "unit": "V",
+        "row": [
+          76.18684387207031,
+          340.9001770019531,
+          523.434326171875,
+          354.3422546386719
+        ],
+        "cell": [
+          459.1494140625,
+          340.18902587890625,
+          478.3374328613281,
+          353.479736328125
+        ]
+      },
+      "layout_ms": 24.6,
+      "reads": [
+        {
+          "region": "row",
+          "engine": "ocr",
+          "png": "d7edb7e296d0732f13d31d1d316a3497f9d0c6211900af4d74f4409ef10c88d1",
+          "text": "Supply Voltage Vop ripple max. 50 mVpp 1.71 1.8 3.6 Vv",
+          "value": null,
+          "exact": false,
+          "ms": 718.4
+        },
+        {
+          "region": "row",
+          "engine": "vlm",
+          "png": "d7edb7e296d0732f13d31d1d316a3497f9d0c6211900af4d74f4409ef10c88d1",
+          "text": "100",
+          "value": "100",
+          "exact": false,
+          "ms": 11819.9
+        },
+        {
+          "region": "cell",
+          "engine": "ocr",
+          "png": "c97b159532d766ce11af1d0613d8086348dfc3600b3c06b9ea0b87776986f78c",
+          "text": "3.6",
+          "value": "3.6",
+          "exact": true,
+          "ms": 228.1
+        },
+        {
+          "region": "cell",
+          "engine": "vlm",
+          "png": "c97b159532d766ce11af1d0613d8086348dfc3600b3c06b9ea0b87776986f78c",
+          "text": "3.6",
+          "value": "3.6",
+          "exact": true,
+          "ms": 6780.7
+        }
+      ],
+      "ocr_postprocessed": "3.6",
+      "decision": "accept"
+    },
+    {
+      "doc": "bosch",
+      "page": 1,
+      "gold": null,
+      "base": "no_anchors",
+      "layout": {
+        "status": "review",
+        "candidates": 0,
+        "alternatives": []
+      },
+      "layout_ms": 8.9,
+      "reads": []
+    },
+    {
+      "doc": "st",
+      "page": 12,
+      "gold": [
+        "1.71",
+        "3.6"
+      ],
+      "base": "no_anchors",
+      "layout": {
+        "status": "candidate",
+        "page": 12,
+        "section": "Table 6. Electrical characteristics",
+        "header": "Symbol Parameter Test conditions Min. Typ.(1) Max. Unit",
+        "quote": "Vdd Supply voltage 1.71 2.5 3.6 V",
+        "low": "1.71",
+        "high": "3.6",
+        "unit": "V",
+        "row": [
+          76.4355697631836,
+          366.1979064941406,
+          521.2825317382812,
+          378.63092041015625
+        ],
+        "cell": [
+          468.9911193847656,
+          365.2789001464844,
+          486.7091064453125,
+          377.85791015625
+        ]
+      },
+      "layout_ms": 6.7,
+      "reads": [
+        {
+          "region": "row",
+          "engine": "ocr",
+          "png": "7e9ab63031b6ce12ea66f0a7aa01d9d29904a8e5ad0dd7f88ba02bdc7de60a18",
+          "text": "Vdd | Supply voltage | } 1.71 | 25 | 3.6 | Vv",
+          "value": null,
+          "exact": false,
+          "ms": 189.6
+        },
+        {
+          "region": "row",
+          "engine": "vlm",
+          "png": "7e9ab63031b6ce12ea66f0a7aa01d9d29904a8e5ad0dd7f88ba02bdc7de60a18",
+          "text": "The maximum operating supply voltage is 120V.",
+          "value": "The maximum operating supply voltage is 120V.",
+          "exact": false,
+          "ms": 2996.2
+        },
+        {
+          "region": "cell",
+          "engine": "ocr",
+          "png": "7ced2fc50045e7abcd8a035271913fc94cbc71102497c5ac8848d312960faec6",
+          "text": "3.6",
+          "value": "3.6",
+          "exact": true,
+          "ms": 170.4
+        },
+        {
+          "region": "cell",
+          "engine": "vlm",
+          "png": "7ced2fc50045e7abcd8a035271913fc94cbc71102497c5ac8848d312960faec6",
+          "text": "3.6",
+          "value": "3.6",
+          "exact": true,
+          "ms": 2555.2
+        }
+      ],
+      "ocr_postprocessed": "3.6",
+      "decision": "accept"
+    },
+    {
+      "doc": "st",
+      "page": 1,
+      "gold": null,
+      "base": "no_anchors",
+      "layout": {
+        "status": "review",
+        "reason": "ambiguous offsets"
+      },
+      "layout_ms": 6.6,
+      "reads": []
+    },
+    {
+      "doc": "st",
+      "page": 15,
+      "gold": null,
+      "base": "no_anchors",
+      "layout": {
+        "status": "review",
+        "candidates": 0,
+        "alternatives": []
+      },
+      "layout_ms": 5.6,
+      "reads": []
+    },
+    {
+      "doc": "adi",
+      "page": 4,
+      "gold": [
+        "2.0",
+        "3.6"
+      ],
+      "base": "no_anchors",
+      "layout": {
+        "status": "candidate",
+        "page": 4,
+        "section": "SPECIFICATIONS",
+        "header": "Parameter Test Conditions Min Typ1 Max Unit",
+        "quote": "Operating Voltage Range (VS) 2.0 2.5 3.6 V",
+        "low": "2.0",
+        "high": "3.6",
+        "unit": "V",
+        "row": [
+          60.68621826171875,
+          151.60284423828125,
+          545.6060180664062,
+          164.143798828125
+        ],
+        "cell": [
+          503.1098937988281,
+          150.69281005859375,
+          517.8983764648438,
+          163.37078857421875
+        ]
+      },
+      "layout_ms": 10.3,
+      "reads": [
+        {
+          "region": "row",
+          "engine": "ocr",
+          "png": "8f5ef705283b0a1d7b8f64d82f1a0a6642192da6ac84b540c25dbe6e128a3850",
+          "text": "Operating Voltage Range (Vs) | | 2.0 25 3.6 | V",
+          "value": null,
+          "exact": false,
+          "ms": 178.2
+        },
+        {
+          "region": "row",
+          "engine": "vlm",
+          "png": "8f5ef705283b0a1d7b8f64d82f1a0a6642192da6ac84b540c25dbe6e128a3850",
+          "text": "11",
+          "value": "11",
+          "exact": false,
+          "ms": 2342.0
+        },
+        {
+          "region": "cell",
+          "engine": "ocr",
+          "png": "48889bb93ad6398015af0dabe29a4375306395231d3d2c3b18b6311a06e6dd55",
+          "text": "3.6",
+          "value": "3.6",
+          "exact": true,
+          "ms": 134.4
+        },
+        {
+          "region": "cell",
+          "engine": "vlm",
+          "png": "48889bb93ad6398015af0dabe29a4375306395231d3d2c3b18b6311a06e6dd55",
+          "text": "3.6",
+          "value": "3.6",
+          "exact": true,
+          "ms": 2450.9
+        }
+      ],
+      "ocr_postprocessed": "3.6",
+      "decision": "accept"
+    },
+    {
+      "doc": "adi",
+      "page": 1,
+      "gold": null,
+      "base": "no_anchors",
+      "layout": {
+        "status": "review",
+        "candidates": 0,
+        "alternatives": []
+      },
+      "layout_ms": 13.6,
+      "reads": []
+    },
+    {
+      "doc": "micro",
+      "page": 3,
+      "gold": [
+        "2.7",
+        "5.5"
+      ],
+      "base": "no_anchors",
+      "layout": {
+        "status": "candidate",
+        "page": 3,
+        "section": "Electrical Specifications: Unless otherwise indicated, VDD = 2.7V to 5.5V, GND = Ground and",
+        "header": "Parameters Sym Min Typ Max Unit Conditions",
+        "quote": "Operating Voltage Range VDD 2.7 \u2014 5.5 V",
+        "low": "2.7",
+        "high": "5.5",
+        "unit": "V",
+        "row": [
+          82.34971618652344,
+          413.4469909667969,
+          369.739013671875,
+          426.23968505859375
+        ],
+        "cell": [
+          320.32489013671875,
+          412.8877258300781,
+          338.222900390625,
+          425.24169921875
+        ]
+      },
+      "layout_ms": 9.6,
+      "reads": [
+        {
+          "region": "row",
+          "engine": "ocr",
+          "png": "9a0d8f807efa25ade0b6626aa60acee34535c4e90c2171103cb61f656e4b91ba",
+          "text": "Operating Voltage Range Vpp 2.7 _ 5.5 Vv",
+          "value": null,
+          "exact": false,
+          "ms": 305.2
+        },
+        {
+          "region": "row",
+          "engine": "vlm",
+          "png": "9a0d8f807efa25ade0b6626aa60acee34535c4e90c2171103cb61f656e4b91ba",
+          "text": "35",
+          "value": "35",
+          "exact": false,
+          "ms": 2183.5
+        },
+        {
+          "region": "cell",
+          "engine": "ocr",
+          "png": "5fe119fafd9ba0e2eaf0cfc1dc51c18f0c9c65986034dddd98b8ba257e8211a5",
+          "text": "5.5",
+          "value": "5.5",
+          "exact": true,
+          "ms": 99.3
+        },
+        {
+          "region": "cell",
+          "engine": "vlm",
+          "png": "5fe119fafd9ba0e2eaf0cfc1dc51c18f0c9c65986034dddd98b8ba257e8211a5",
+          "text": "5.5",
+          "value": "5.5",
+          "exact": true,
+          "ms": 2140.9
+        }
+      ],
+      "ocr_postprocessed": "5.5",
+      "decision": "accept"
+    },
+    {
+      "doc": "micro",
+      "page": 1,
+      "gold": null,
+      "base": "no_anchors",
+      "layout": {
+        "status": "review",
+        "candidates": 0,
+        "alternatives": []
+      },
+      "layout_ms": 13.2,
+      "reads": []
+    },
+    {
+      "doc": "sht",
+      "page": 6,
+      "gold": [
+        "2.15",
+        "5.5"
+      ],
+      "base": "no_anchors",
+      "layout": {
+        "status": "candidate",
+        "page": 6,
+        "section": "2.1 Electrical Specifications",
+        "header": "Parameter Symbol Condition Min. Typ. Max. Units Comments",
+        "quote": "Supply voltage VDD 2.15 3.3 5.5 V",
+        "low": "2.15",
+        "high": "5.5",
+        "unit": "V",
+        "row": [
+          55.6085205078125,
+          239.169189453125,
+          435.4083557128906,
+          252.501708984375
+        ],
+        "cell": [
+          380.31866455078125,
+          238.3883056640625,
+          397.0421447753906,
+          251.52960205078125
+        ]
+      },
+      "layout_ms": 9.1,
+      "reads": [
+        {
+          "region": "row",
+          "engine": "ocr",
+          "png": "4873adcf705360390ccc3cb6864144537c582c5bb68634122f73b56da818e7a0",
+          "text": "Supply voltage Vop 2.15 3.3 5.5 V",
+          "value": "5.5",
+          "exact": true,
+          "ms": 131.4
+        },
+        {
+          "region": "row",
+          "engine": "vlm",
+          "png": "4873adcf705360390ccc3cb6864144537c582c5bb68634122f73b56da818e7a0",
+          "text": "The maximum operating supply voltage is 220V.",
+          "value": "The maximum operating supply voltage is 220V.",
+          "exact": false,
+          "ms": 2333.2
+        },
+        {
+          "region": "cell",
+          "engine": "ocr",
+          "png": "2539dd047219fc5cb445481d7b7796239aad00fe8f6731c1811541ac55d1fd0d",
+          "text": "5.5",
+          "value": "5.5",
+          "exact": true,
+          "ms": 118.1
+        },
+        {
+          "region": "cell",
+          "engine": "vlm",
+          "png": "2539dd047219fc5cb445481d7b7796239aad00fe8f6731c1811541ac55d1fd0d",
+          "text": "5.5",
+          "value": "5.5",
+          "exact": true,
+          "ms": 1320.8
+        }
+      ],
+      "ocr_postprocessed": "5.5",
+      "decision": "accept"
+    },
+    {
+      "doc": "sht",
+      "page": 1,
+      "gold": null,
+      "base": "no_anchors",
+      "layout": {
+        "status": "review",
+        "candidates": 0,
+        "alternatives": []
+      },
+      "layout_ms": 13.2,
+      "reads": []
+    },
+    {
+      "doc": "sht",
+      "page": 7,
+      "gold": null,
+      "base": "no_anchors",
+      "layout": {
+        "status": "review",
+        "candidates": 0,
+        "alternatives": []
+      },
+      "layout_ms": 11.1,
+      "reads": []
+    },
+    {
+      "doc": "lis2",
+      "page": 12,
+      "gold": [
+        "1.71",
+        "3.6"
+      ],
+      "base": "no_anchors",
+      "layout": {
+        "status": "candidate",
+        "page": 12,
+        "section": "Table 6. Electrical characteristics",
+        "header": "Symbol Parameter Test conditions Min. Typ.(1) Max. Unit",
+        "quote": "Vdd Supply voltage 1.71 2.5 3.6 V",
+        "low": "1.71",
+        "high": "3.6",
+        "unit": "V",
+        "row": [
+          87.86641693115234,
+          179.85784912109375,
+          510.8550720214844,
+          192.29083251953125
+        ],
+        "cell": [
+          449.2729797363281,
+          178.9388427734375,
+          466.990966796875,
+          191.517822265625
+        ]
+      },
+      "layout_ms": 4.9,
+      "reads": [
+        {
+          "region": "row",
+          "engine": "ocr",
+          "png": "b7d4e98ea8fcfe54a7a4865f90d547ff55207e12b1815832bfab17297849963a",
+          "text": "Vdd | Supply voltage | } 171 | 25 | 3.6 |} Vv",
+          "value": null,
+          "exact": false,
+          "ms": 136.1
+        },
+        {
+          "region": "row",
+          "engine": "vlm",
+          "png": "b7d4e98ea8fcfe54a7a4865f90d547ff55207e12b1815832bfab17297849963a",
+          "text": "The maximum operating supply voltage is 120V.",
+          "value": "The maximum operating supply voltage is 120V.",
+          "exact": false,
+          "ms": 2270.4
+        },
+        {
+          "region": "cell",
+          "engine": "ocr",
+          "png": "2f4da5023e78f37ad54c36bc62df169cb4b4be275b4fc4065602a91ea002ba58",
+          "text": "3.6",
+          "value": "3.6",
+          "exact": true,
+          "ms": 139.9
+        },
+        {
+          "region": "cell",
+          "engine": "vlm",
+          "png": "2f4da5023e78f37ad54c36bc62df169cb4b4be275b4fc4065602a91ea002ba58",
+          "text": "3.6",
+          "value": "3.6",
+          "exact": true,
+          "ms": 1237.8
+        }
+      ],
+      "ocr_postprocessed": "3.6",
+      "decision": "accept"
+    },
+    {
+      "doc": "lis2",
+      "page": 1,
+      "gold": null,
+      "base": "no_anchors",
+      "layout": {
+        "status": "review",
+        "reason": "ambiguous offsets"
+      },
+      "layout_ms": 4.5,
+      "reads": []
+    },
+    {
+      "doc": "ad375",
+      "page": 3,
+      "gold": [
+        "2.0",
+        "3.6"
+      ],
+      "base": "no_anchors",
+      "layout": {
+        "status": "candidate",
+        "page": 3,
+        "section": "SPECIFICATIONS",
+        "header": "Parameter Test Conditions/Comments Min Typ1 Max Unit",
+        "quote": "Operating Voltage Range (VS) 2.0 2.5 3.6 V",
+        "low": "2.0",
+        "high": "3.6",
+        "unit": "V",
+        "row": [
+          61.68400192260742,
+          371.64990234375,
+          543.2090454101562,
+          383.91192626953125
+        ],
+        "cell": [
+          483.02099609375,
+          371.0909118652344,
+          499.4429931640625,
+          383.1299133300781
+        ]
+      },
+      "layout_ms": 16.8,
+      "reads": [
+        {
+          "region": "row",
+          "engine": "ocr",
+          "png": "6f234f8d2dc55c377bf54569209769b2c5ee539f54e404720ef543141ebd2c8e",
+          "text": "Operating Voltage Range (Vs) | | 2.0 25 3.6 | Vv",
+          "value": null,
+          "exact": false,
+          "ms": 284.0
+        },
+        {
+          "region": "row",
+          "engine": "vlm",
+          "png": "6f234f8d2dc55c377bf54569209769b2c5ee539f54e404720ef543141ebd2c8e",
+          "text": "The maximum operating supply voltage is 120V.",
+          "value": "The maximum operating supply voltage is 120V.",
+          "exact": false,
+          "ms": 2353.6
+        },
+        {
+          "region": "cell",
+          "engine": "ocr",
+          "png": "76f13885eb01dd13e9a7cda32343ab76d21071c4aeb0147ad2cdc101533c8bf5",
+          "text": "3.6",
+          "value": "3.6",
+          "exact": true,
+          "ms": 105.9
+        },
+        {
+          "region": "cell",
+          "engine": "vlm",
+          "png": "76f13885eb01dd13e9a7cda32343ab76d21071c4aeb0147ad2cdc101533c8bf5",
+          "text": "3.6",
+          "value": "3.6",
+          "exact": true,
+          "ms": 2087.0
+        }
+      ],
+      "ocr_postprocessed": "3.6",
+      "decision": "accept"
+    },
+    {
+      "doc": "ad375",
+      "page": 1,
+      "gold": null,
+      "base": "no_anchors",
+      "layout": {
+        "status": "review",
+        "candidates": 0,
+        "alternatives": []
+      },
+      "layout_ms": 18.6,
+      "reads": []
+    },
+    {
+      "doc": "bmp",
+      "page": 7,
+      "gold": [
+        "1.71",
+        "3.6"
+      ],
+      "base": "no_anchors",
+      "layout": {
+        "status": "candidate",
+        "page": 7,
+        "section": "Table 2: Parameter specification",
+        "header": "Parameter Symbol Condition Min Typ Max Units",
+        "quote": "Sensor supply voltage VDD ripple max. 50mVpp 1.71 1.8 3.6 V",
+        "low": "1.71",
+        "high": "3.6",
+        "unit": "V",
+        "row": [
+          79.74747467041016,
+          401.50018310546875,
+          524.7543334960938,
+          414.9422607421875
+        ],
+        "cell": [
+          465.3894348144531,
+          400.7890319824219,
+          484.57745361328125,
+          414.0797424316406
+        ]
+      },
+      "layout_ms": 18.7,
+      "reads": [
+        {
+          "region": "row",
+          "engine": "ocr",
+          "png": "7b3abc138443bfd7cb6370cf34130e2b709dec736fd8bbe863f7b1ca67296f89",
+          "text": "Sensor supply voltage Vop ripple max. 50mVpp 1.71 1.8 3.6 Vv",
+          "value": null,
+          "exact": false,
+          "ms": 165.7
+        },
+        {
+          "region": "row",
+          "engine": "vlm",
+          "png": "7b3abc138443bfd7cb6370cf34130e2b709dec736fd8bbe863f7b1ca67296f89",
+          "text": "The maximum operating supply voltage is 120V.",
+          "value": "The maximum operating supply voltage is 120V.",
+          "exact": false,
+          "ms": 1807.8
+        },
+        {
+          "region": "cell",
+          "engine": "ocr",
+          "png": "55f25e575a19f2e4cf53e30288f5a13c3b7237ccf9c9a9a9269dcb13c420f53c",
+          "text": "3.6",
+          "value": "3.6",
+          "exact": true,
+          "ms": 118.6
+        },
+        {
+          "region": "cell",
+          "engine": "vlm",
+          "png": "55f25e575a19f2e4cf53e30288f5a13c3b7237ccf9c9a9a9269dcb13c420f53c",
+          "text": "3.6",
+          "value": "3.6",
+          "exact": true,
+          "ms": 1540.2
+        }
+      ],
+      "ocr_postprocessed": "3.6",
+      "decision": "accept"
+    },
+    {
+      "doc": "bmp",
+      "page": 1,
+      "gold": null,
+      "base": "no_anchors",
+      "layout": {
+        "status": "review",
+        "candidates": 0,
+        "alternatives": []
+      },
+      "layout_ms": 9.8,
+      "reads": []
+    }
+  ]
+}

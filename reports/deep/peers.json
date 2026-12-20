@@ -1,0 +1,1232 @@
+{
+  "preflight": "36df0c13f5ac6b8761fa1773bba6169271397e38",
+  "quantity": [
+    {
+      "sha256": "df7f380c3d3dced913c8bedb9c6da0d0d63be8cba3208d3f06f2ab0cb801a49c",
+      "changed": null,
+      "preflight": 0,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": []
+    },
+    {
+      "sha256": "74b9dddf00b82c2db9cd4c28345a902298e007bbd87ba1bdd1955baa97dd8dd6",
+      "changed": 2,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        2
+      ]
+    },
+    {
+      "sha256": "060073a9ad701c6dfb0dd4fb3909b9114bd1ee6aee66eb711e240ba1cf942950",
+      "changed": 3,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        3
+      ]
+    },
+    {
+      "sha256": "b6207aefb8a065d1ef567a039a579b9d420b5af922d01ba4c8dc34d9f9a986c8",
+      "changed": 4,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        4
+      ]
+    },
+    {
+      "sha256": "5b711bb06026e759d34f77ef52244bb36a3f558354e22ce6bd03198db4778514",
+      "changed": 5,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        5
+      ]
+    },
+    {
+      "sha256": "c3bd11545d64b48a174ebd3364b6f68740058ad3d1910c14fd8ec3dce2e2550d",
+      "changed": 6,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        6
+      ]
+    },
+    {
+      "sha256": "884906c668bb84e88a5cbe61ff0643203fb558f383da8f034e3eca33abc7188d",
+      "changed": 7,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        7
+      ]
+    },
+    {
+      "sha256": "aaec520db07dcbc3430d21f66654277199a619401ddcd2b4977b9daff8494780",
+      "changed": 8,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        8
+      ]
+    },
+    {
+      "sha256": "770c2c2013e23b4a6af7c58b23110c18ed4f7c5b3a94c4edd366c7da86c02484",
+      "changed": 9,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        9
+      ]
+    },
+    {
+      "sha256": "878f1eea0e8992c0a5a2eb3e4bd18d4f16640c79b458f7b3421a41421ef30573",
+      "changed": 10,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        10
+      ]
+    },
+    {
+      "sha256": "133e5bd52cb7e9c8ab228e4b41cf398b63f873105fbb9714aaf8d665b0299b89",
+      "changed": 11,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        11
+      ]
+    },
+    {
+      "sha256": "5cd935d0b6ce8347bcd8eb85b186513c54d84edbdfe88cec0ef5351cf86d3782",
+      "changed": 12,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        12
+      ]
+    },
+    {
+      "sha256": "aca58ab63d59cc0c95373ae2a003bee5dcfe97d9b8763979e750089f3f9db7e4",
+      "changed": 13,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        13
+      ]
+    },
+    {
+      "sha256": "418589a9ac499704c1c77308a9598016b57fe7a02751c2251194c46df44c01e2",
+      "changed": 14,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        14
+      ]
+    },
+    {
+      "sha256": "fed8dc3160af2f5d30d7f9ad8eb414c46d204e815c0a16db5a6d2fd3cf3afaaa",
+      "changed": 15,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        15
+      ]
+    },
+    {
+      "sha256": "d5e8d065b4c149121214c23253bc994f00d7534ba03a4eea6b2611869b52c95f",
+      "changed": 16,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        16
+      ]
+    },
+    {
+      "sha256": "889226d8de25353b08eb8d6141c9c39732588a5005515f41555c388d997d437b",
+      "changed": 17,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        17
+      ]
+    },
+    {
+      "sha256": "dd12119b78f4ba48548fb3b9924ffd6019503a0722730e3d97f6e745282a72c9",
+      "changed": 18,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        18
+      ]
+    },
+    {
+      "sha256": "fec2d0fffa0249f03af4b0e4c71314c20ce2f644124a7626bee0357c2426ff90",
+      "changed": 19,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        19
+      ]
+    },
+    {
+      "sha256": "3d18fb355deb421fbe399d169556dafc338803a9c4377782c8ece8d1ef25e48e",
+      "changed": 20,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        20
+      ]
+    },
+    {
+      "sha256": "9ab512b9a4d94ee53da3979040d14e73069418994ea29c7e6a539ddc11e0f1ad",
+      "changed": 21,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        21
+      ]
+    },
+    {
+      "sha256": "6c16a2a84e06f882d3939001cae37c5da796ae1097f108835aae277eac758397",
+      "changed": 22,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        22
+      ]
+    },
+    {
+      "sha256": "88de53f5b0d34031f9c349f08793f3549049f8b3c71f39fc42d749acef95b085",
+      "changed": 23,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        23
+      ]
+    },
+    {
+      "sha256": "155281ddc0b1cd1840e3fffd60ab96620f28858ffed149bec05aca917a586d57",
+      "changed": 24,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        24
+      ]
+    },
+    {
+      "sha256": "61fbc3b1de23e73f6ba420b49b1f4756bf0d1355f3c157b67edfbabeca470405",
+      "changed": 25,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        25
+      ]
+    },
+    {
+      "sha256": "bcc0f70fa01d348f4346d3f6ffd1e6e1b8a1425939ceb3267da44aac5381edd7",
+      "changed": 26,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        26
+      ]
+    },
+    {
+      "sha256": "d502757e96d25778a33814037e7e668cfb4e46775282c32d05e89684e4e97a5f",
+      "changed": 27,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        27
+      ]
+    },
+    {
+      "sha256": "9ccd3b91286c63c10c1628d88d2a3397fe3a9085012bbc05c262f91f296b6b05",
+      "changed": 28,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        28
+      ]
+    },
+    {
+      "sha256": "328073b8f585853eef8103475f9a311d2991040a21bf6304f1a2200bf245e330",
+      "changed": 29,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        29
+      ]
+    },
+    {
+      "sha256": "01312bec18f1e70b3878e9f29a46025c0eadd5576437e45705b367f539f73f5b",
+      "changed": 30,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        30
+      ]
+    },
+    {
+      "sha256": "64269f7f9842bcd4325c37d40ee2b32fe5cdb47dee7ee5c175b1b1538695fbc4",
+      "changed": 31,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        31
+      ]
+    },
+    {
+      "sha256": "7e2c7faa1ed63df213b82cde6c0ff0bedb9be668eff18dcb7d79bd85a72edaeb",
+      "changed": 32,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        32
+      ]
+    },
+    {
+      "sha256": "6385bcc3cacc1efa9a4a6426f83c68ba292ea1f661e4992ed64f524a6cb4d7e1",
+      "changed": 33,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        33
+      ]
+    },
+    {
+      "sha256": "9ea9dbb6c4caa88f41fd2acdaa2e9f6f96c4a98e8316b2d806e0fa6b10064b10",
+      "changed": 34,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        34
+      ]
+    },
+    {
+      "sha256": "79b62418ab7bd4a3fa6bfaadb03fc3c900a7de6d0a979f850e6f1639fef8aa34",
+      "changed": 35,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        35
+      ]
+    },
+    {
+      "sha256": "5e08a2fc815efba390d55f1f38b85b7f0a1538e22d55b256cd696b7af6f47ce3",
+      "changed": 36,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        36
+      ]
+    },
+    {
+      "sha256": "2b926b75ad98f12175c9db8160a425caeaf0d6951075f6ee66227745c3f28a44",
+      "changed": 37,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        37
+      ]
+    },
+    {
+      "sha256": "bb920a773cdafd921c7545be8e5d7b463b052bda67b8690bd70077bb353d5c9c",
+      "changed": 38,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        38
+      ]
+    },
+    {
+      "sha256": "810398cb6b2ec52397c1e827b97740720630a1c84d77738549df8acfc0fb754f",
+      "changed": 39,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        39
+      ]
+    },
+    {
+      "sha256": "2857f6d07f3d84d02aeb0431d705fb6aad22fa57a2b7e647c7820fafead76aee",
+      "changed": 40,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        40
+      ]
+    },
+    {
+      "sha256": "1af09ed64475b7ae9d38027e55a3dda81a5a131119d6ba673a54d8e3422d5305",
+      "changed": 41,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        41
+      ]
+    },
+    {
+      "sha256": "85ebdc1599fbf9f47c841dcb15dc16282bfe5fe615490c64acd95404105006b0",
+      "changed": 42,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        42
+      ]
+    },
+    {
+      "sha256": "cd98b2c89678a1c91db43119dd05cb6680952b025fda6db28ff031ea54c87a90",
+      "changed": 43,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        43
+      ]
+    },
+    {
+      "sha256": "0852b9c8521c01778f829c0e8a31b226e384c5e790a2aaa6c905d2fe04028355",
+      "changed": 44,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        44
+      ]
+    },
+    {
+      "sha256": "59678a2a386f2806dbac6b5aeb0bfaa9a09d45b4761dc3f647a56dd89c385813",
+      "changed": 45,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        45
+      ]
+    },
+    {
+      "sha256": "58d20b8bde08ee6992a465e81227eb0fbaf9f61e6be6d7ee8047952df0ed6d64",
+      "changed": 46,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        46
+      ]
+    },
+    {
+      "sha256": "c3536b1594bdae21a5d9c4e2471928545c00ee569a5db75746056494222f9dc6",
+      "changed": 47,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        47
+      ]
+    },
+    {
+      "sha256": "036844ffe68ba5ce41d443df3291bf2ddebcda50f01e830906a40e7d2840956f",
+      "changed": 48,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        48
+      ]
+    },
+    {
+      "sha256": "b70b6a2b92e6306b17c4b1c634a5d38f8584772a2c5591b010efe10e1461dcd8",
+      "changed": 49,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        49
+      ]
+    },
+    {
+      "sha256": "90c0ab146190eae7a30c428e123d9e5becd8666d885ab0b88222c17f83315565",
+      "changed": 50,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        50
+      ]
+    },
+    {
+      "sha256": "10d61b4bc456129855238deb0e24486543a9b41d4d48300f92f967cf19deec5d",
+      "changed": 51,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        51
+      ]
+    },
+    {
+      "sha256": "8badd867be138ec8045115faa7e106bb6d7426fd05ec1a4cc41422f15257cee0",
+      "changed": 52,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        52
+      ]
+    },
+    {
+      "sha256": "442f2e678771d4b17f817c00cc7dd5ab03c97c9278e5ff55023baa0dfb196c1c",
+      "changed": 53,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        53
+      ]
+    },
+    {
+      "sha256": "b32b517a9dab30948581c42236b687138577d80b29d1b29f9caab8c6659d5e62",
+      "changed": 54,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        54
+      ]
+    },
+    {
+      "sha256": "1372b2522608329848f362a9ff877bb837289b4b5c270c9212c285124ca871df",
+      "changed": 55,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        55
+      ]
+    },
+    {
+      "sha256": "24b770f14779b0f0772db2cd1ec6ff3c3d64dd916aad6252a1a778db920929ae",
+      "changed": 56,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        56
+      ]
+    },
+    {
+      "sha256": "413e8eb9a9789795f1fdd103d45be0104abe6cf4382b21ebe0c4a9df925141f5",
+      "changed": 57,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        57
+      ]
+    },
+    {
+      "sha256": "cc005c07671b16f418e7822dfb50f84ff28b47567e2fea71aec31f4d3332bae9",
+      "changed": 58,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        58
+      ]
+    },
+    {
+      "sha256": "553cb57941ffa011a2346ccc81cd44c62dc62e87e6b0661a9d04d42fa72ba3ef",
+      "changed": 59,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        59
+      ]
+    },
+    {
+      "sha256": "80e67d2f66d63ecaea778861cf731759db4afe05a27b80308f79275b5e0e8c34",
+      "changed": 60,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        60
+      ]
+    },
+    {
+      "sha256": "3d8d484b9cf4ee349dd31795c1ba57108f1be20cc31817f7d4f0651a14e02c66",
+      "changed": 61,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        61
+      ]
+    },
+    {
+      "sha256": "19f67967ef8edfb52fe4f913354e7c4ec3739e575ca78b0ec272049f1a7b1add",
+      "changed": 62,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        62
+      ]
+    },
+    {
+      "sha256": "8519d57e4262fd8f01ca4c9fcac3c261d63f9db573e7a848e2df13da301e688d",
+      "changed": 63,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        63
+      ]
+    },
+    {
+      "sha256": "b6f2a4510d11b290613b96886341d9369af1b65d59072ac3f402fb7e882301fd",
+      "changed": 64,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        64
+      ]
+    },
+    {
+      "sha256": "66c2c1c61cb14c9b8891de37bb1b9fad70ea38d5d32b252591f0b021f53cdfd8",
+      "changed": 65,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        65
+      ]
+    },
+    {
+      "sha256": "78566710ecfb7b1ad1649f91a9d497f177fba8549483d83dc87c7d5d15480b77",
+      "changed": 66,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        66
+      ]
+    },
+    {
+      "sha256": "8004a711a27bab4b5933f91e14c9164666da361ca58536a0ce0129f3d8c8e980",
+      "changed": 67,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        67
+      ]
+    },
+    {
+      "sha256": "d4c49129bb110e185c4555c424a6dedf7d094ad9fd5dccd968be32ceae9c4e3d",
+      "changed": 68,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        68
+      ]
+    },
+    {
+      "sha256": "30b34741e793ff9605e015e7316e06511e8f72d733aa0d1ee7050c46f18ae133",
+      "changed": 69,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        69
+      ]
+    },
+    {
+      "sha256": "df6bab6febbe2a3acf56625df68144ddfc855aa653141f3e1477d80dd713932f",
+      "changed": 70,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        70
+      ]
+    },
+    {
+      "sha256": "13d202033f26dd3100e862670c95d06e8f023f2cfc01db3e75c02f879161185a",
+      "changed": 71,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        71
+      ]
+    },
+    {
+      "sha256": "8ad095669b8b53a09cec281a6449d01301b43f839617d064000dc9eb24dfc125",
+      "changed": 72,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        72
+      ]
+    },
+    {
+      "sha256": "21ee218cd2655a6f6d45593fa2151526621e851c9b46052eac47442232460dc6",
+      "changed": 73,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        73
+      ]
+    },
+    {
+      "sha256": "d8484a8abeb691faa30a6b7c994a7f46df6b597297c1d0696fb89544bcd434e1",
+      "changed": 74,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        74
+      ]
+    },
+    {
+      "sha256": "0ecb31954f104fc82f5068ad26756e10aa99f93695877c5c42d9694eca84c03d",
+      "changed": 75,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        75
+      ]
+    },
+    {
+      "sha256": "fea188a39d999fcfc3a0c92f73c96ec96707f4a022680103fe353aebc036602b",
+      "changed": 76,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        76
+      ]
+    },
+    {
+      "sha256": "072ee69d1906597d79ab9292c99eef4d19291ea3ace949a8dd54a9eba5596d49",
+      "changed": 77,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        77
+      ]
+    },
+    {
+      "sha256": "e9e9b1660d59f2444e9926c16c45d5116dcc8813881a6bd41ff48f49d147ef89",
+      "changed": 78,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        78
+      ]
+    },
+    {
+      "sha256": "4c9cb854280904faa950f5152a40365676547a94b19082da55cd0ab1003d994d",
+      "changed": 79,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        79
+      ]
+    },
+    {
+      "sha256": "a6448b323705d81ad73b71015898477253f51b45b12dd59a5c2f64582bdf4271",
+      "changed": 80,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        80
+      ]
+    },
+    {
+      "sha256": "cac10ba9532aac16fa8ae53a3db3ad31ce134222d79620256a4946bba4662fdb",
+      "changed": 81,
+      "preflight": 1,
+      "other": [
+        "BOM_MISSING_MPN",
+        "BOM_ONLY_MODE"
+      ],
+      "buildset": [
+        81
+      ]
+    }
+  ],
+  "population": [
+    {
+      "input": {},
+      "gold": true,
+      "prism": true,
+      "before": true,
+      "after": true
+    },
+    {
+      "input": {
+        "DNP": "DNP"
+      },
+      "gold": false,
+      "prism": false,
+      "before": false,
+      "after": false
+    },
+    {
+      "input": {
+        "DNP": "NO"
+      },
+      "gold": true,
+      "prism": true,
+      "before": true,
+      "after": true
+    },
+    {
+      "input": {
+        "DNP": "yes"
+      },
+      "gold": false,
+      "prism": false,
+      "before": null,
+      "after": false
+    },
+    {
+      "input": {
+        "Do Not Place": "1"
+      },
+      "gold": false,
+      "prism": false,
+      "before": true,
+      "after": false
+    },
+    {
+      "input": {
+        "Do Not Populate": "true"
+      },
+      "gold": false,
+      "prism": false,
+      "before": true,
+      "after": false
+    },
+    {
+      "input": {
+        "No Stuff": "x"
+      },
+      "gold": false,
+      "prism": false,
+      "before": true,
+      "after": false
+    },
+    {
+      "input": {
+        "In BOM": "no"
+      },
+      "gold": false,
+      "prism": false,
+      "before": true,
+      "after": false
+    },
+    {
+      "input": {
+        "Excluded from BOM": "Excluded from BOM"
+      },
+      "gold": false,
+      "prism": false,
+      "before": true,
+      "after": false
+    },
+    {
+      "input": {
+        "DNP": "?"
+      },
+      "gold": null,
+      "prism": true,
+      "before": null,
+      "after": null
+    },
+    {
+      "input": {
+        "DNP": "NO",
+        "Do not place": "yes"
+      },
+      "gold": null,
+      "prism": false,
+      "before": true,
+      "after": null
+    },
+    {
+      "input": {
+        "In BOM": "yes",
+        "DNP": "DNP"
+      },
+      "gold": false,
+      "prism": false,
+      "before": false,
+      "after": false
+    },
+    {
+      "input": {
+        "DNP": "",
+        "In BOM": "1"
+      },
+      "gold": true,
+      "prism": true,
+      "before": true,
+      "after": true
+    },
+    {
+      "input": {
+        "DNP": "0"
+      },
+      "gold": true,
+      "prism": true,
+      "before": null,
+      "after": true
+    }
+  ],
+  "resistance": [
+    {
+      "raw": "4.7K",
+      "gold": 4700,
+      "deeperc": 4700.0,
+      "before": 4700,
+      "after": 4700
+    },
+    {
+      "raw": "R47",
+      "gold": 0.47,
+      "deeperc": 0.47,
+      "before": 0.47,
+      "after": 0.47
+    },
+    {
+      "raw": "2k2",
+      "gold": 2200,
+      "deeperc": 2200.0,
+      "before": 2200,
+      "after": 2200
+    },
+    {
+      "raw": "10kR",
+      "gold": 10000,
+      "deeperc": 10000.0,
+      "before": null,
+      "after": 10000
+    },
+    {
+      "raw": "4,7K",
+      "gold": 4700,
+      "deeperc": 4700.0,
+      "before": null,
+      "after": 4700
+    },
+    {
+      "raw": "R_2k2_0402",
+      "gold": 2200,
+      "deeperc": 2200.0,
+      "before": null,
+      "after": 2200
+    },
+    {
+      "raw": "R0402_4K7_1%_0.0625W_100PPM",
+      "gold": 4700,
+      "deeperc": 4700.0,
+      "before": null,
+      "after": 4700
+    },
+    {
+      "raw": "2.2k/R0402",
+      "gold": 2200,
+      "deeperc": 2200.0,
+      "before": 2200,
+      "after": 2200
+    },
+    {
+      "raw": "50mΩ",
+      "gold": 0.05,
+      "deeperc": null,
+      "before": 0.05,
+      "after": 0.05
+    },
+    {
+      "raw": "50 MΩ",
+      "gold": 50000000,
+      "deeperc": null,
+      "before": 50000000,
+      "after": 50000000
+    },
+    {
+      "raw": "0R",
+      "gold": 0,
+      "deeperc": 0.0,
+      "before": 0,
+      "after": 0
+    },
+    {
+      "raw": "R_1k_2k",
+      "gold": null,
+      "deeperc": 1000.0,
+      "before": null,
+      "after": null
+    },
+    {
+      "raw": "4k7/10k",
+      "gold": null,
+      "deeperc": 4700.0,
+      "before": null,
+      "after": null
+    },
+    {
+      "raw": "R0402",
+      "gold": null,
+      "deeperc": 0.0402,
+      "before": 0.0402,
+      "after": null
+    },
+    {
+      "raw": "10k ±5%",
+      "gold": null,
+      "deeperc": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "raw": "DNP",
+      "gold": null,
+      "deeperc": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "raw": "10k..12k",
+      "gold": null,
+      "deeperc": null,
+      "before": null,
+      "after": null
+    },
+    {
+      "raw": "1,000k",
+      "gold": null,
+      "deeperc": 1000.0,
+      "before": null,
+      "after": null
+    }
+  ]
+}

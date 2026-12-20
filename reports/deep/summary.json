@@ -1,0 +1,86 @@
+{
+  "vision": {
+    "targets": 8,
+    "post_ocr": 8,
+    "replay_final": 3,
+    "row_ocr": {
+      "exact": 1,
+      "median_ms": 183.9
+    },
+    "row_vlm": {
+      "exact": 0,
+      "median_ms": 2337.6
+    },
+    "cell_ocr": {
+      "exact": 8,
+      "median_ms": 126.5
+    },
+    "cell_vlm": {
+      "exact": 8,
+      "median_ms": 2113.95
+    }
+  },
+  "layout": {
+    "pages": 408,
+    "targets": 8,
+    "first": 6,
+    "second": 8,
+    "other_candidates": 0
+  },
+  "graph": {
+    "hybrid": {
+      "positive": 3,
+      "negative": 15
+    },
+    "anchor": {
+      "positive": 7,
+      "negative": 15
+    },
+    "two_pass": {
+      "positive": 17,
+      "negative": 15
+    },
+    "graph": {
+      "positive": 17,
+      "negative": 15
+    }
+  },
+  "circuit": {
+    "routes": {
+      "total": 40,
+      "before": 16,
+      "after": 40
+    },
+    "limits": {
+      "total": 14,
+      "before": 5,
+      "after": 14
+    }
+  },
+  "history": {
+    "full": 8704,
+    "reused": 8182,
+    "ran": 522,
+    "equal": 4,
+    "open": 538,
+    "unlinked": 320,
+    "mixed": 4
+  },
+  "peers": {
+    "population": {
+      "before": 6,
+      "after": 14,
+      "prism": 12
+    },
+    "resistance": {
+      "before": 13,
+      "after": 18,
+      "deeperc": 12
+    },
+    "quantity": {
+      "total": 81,
+      "preflight": 81,
+      "buildset": 81
+    }
+  }
+}

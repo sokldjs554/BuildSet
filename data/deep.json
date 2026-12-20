@@ -1,0 +1,146 @@
+{
+  "acc.brd": {
+    "sha256": "03ae0f643a10cde2a20468fbc716cbca3c4fd3d74e87913ea638f4fb324686e3",
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861/Adafruit%20LIS3DH.brd"
+  },
+  "acc.sch": {
+    "sha256": "fdee8a7a1cd28bd324830d8cdf851ab6ca27c0557e228aad0a3c4603d373e27d",
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861/Adafruit%20LIS3DH.sch"
+  },
+  "ada.brd": {
+    "sha256": "63b1e8a9b0b54b5bc9d352977e5ebe291e6f45c6409181c8db318636447edf64",
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-BME280-Breakout-PCB/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd"
+  },
+  "ada.sch": {
+    "sha256": "76af03eeb6b1b9805baa656ed900d6f3a7d160bdcb2f5bcc7aab9898859148fa",
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-BME280-Breakout-PCB/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.sch"
+  },
+  "oled.brd": {
+    "sha256": "2b544b4274e4b7049abdd823f1da822f5be284a95bf99d95a5b649739f2ac72f",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_OLED_1.3in/fe1cef157c993c8265288fbccf211043df3708be/Hardware/Qwiic_OLED_1.3in.brd"
+  },
+  "oled.sch": {
+    "sha256": "cc99dd3fe23c88a3bf097a21e986d807953843935962e729da82e7bc1351fbc5",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_OLED_1.3in/fe1cef157c993c8265288fbccf211043df3708be/Hardware/Qwiic_OLED_1.3in.sch"
+  },
+  "spark.brd": {
+    "sha256": "40ec150503438dc1be8200f557fa0d89ff1842bc98d29d757f7d38e0d931b3c1",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_BME280_Breakout_Board/91f0c754a30c304afdd3717e64423aaae459d84a/Hardware/SparkFun_BME280_Breakout.brd"
+  },
+  "spark.sch": {
+    "sha256": "7af5da495178987d748538128477fc1e250d6957fccd4c63435be700c9d7dfab",
+    "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_BME280_Breakout_Board/91f0c754a30c304afdd3717e64423aaae459d84a/Hardware/SparkFun_BME280_Breakout.sch"
+  },
+  "temp.brd": {
+    "sha256": "9f8553805cb39c8c9b6dbe70a0551db0d1cac0e65b0e644b2a50c74dcee2f524",
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-MCP9808-Breakout-PCB/5a46deacf915eeeb5fcafd82e214ce162bf4a464/Adafruit%20MCP9808%20STEMMA%20QT.brd"
+  },
+  "temp.sch": {
+    "sha256": "bd72035fd65c13b701682ff9983401fd11122d6ce32499222683a0d3f0de3cb7",
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-MCP9808-Breakout-PCB/5a46deacf915eeeb5fcafd82e214ce162bf4a464/Adafruit%20MCP9808%20STEMMA%20QT.sch"
+  },
+  "bosch.pdf": {
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf",
+    "sha256": "a2ccdb449fec94380742fe8eec851a11d9bd4142252d332b34682b4deecd7d89"
+  },
+  "st.pdf": {
+    "url": "https://www.st.com/resource/en/datasheet/lis3dh.pdf",
+    "sha256": "852bfcf1a993f04cc147f26a26612a22fdc307c234f3e53d2c24c850ad421533"
+  },
+  "adi.pdf": {
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/adxl345.pdf",
+    "sha256": "87ae2212498c35a6759d8732adee0ec9b9d8d60fa95688bc5904f1f07ceb8ff6"
+  },
+  "micro.pdf": {
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/25095A.pdf",
+    "sha256": "9578bb72de18d76830ce34f256ef36b400542a3e7bbb9c6d0b74f0a72577ee11"
+  },
+  "sht.pdf": {
+    "url": "https://sensirion.com/media/documents/213E6A3B/63A5A569/Datasheet_SHT3x_DIS.pdf",
+    "sha256": "095b1853e7f4328f5897c9ca6c392a7dd8b0202eda66b0a2629f9cb840dd496d"
+  },
+  "artix6": {
+    "url": "https://raw.githubusercontent.com/antmicro/artix-dc-scm/bd765dbadc64b96832c37ec6c64690c931cee0de/artix-dc-scm.kicad_pcb",
+    "sha256": "5c121e67d3606fd560d50bb03e1cb45b588e504467bde8d5df254aeca0b46cff"
+  },
+  "artix5": {
+    "url": "https://raw.githubusercontent.com/antmicro/artix-dc-scm/89d8a1d59b96231b2e485d1b5f62ece5cdfa642e/artix-dc-scm.kicad_pcb",
+    "sha256": "50f3ad6f54448f34690bbdf9cd091295f07953ef9df8f234c2ebe667d002bcf5"
+  },
+  "artix0": {
+    "url": "https://raw.githubusercontent.com/antmicro/artix-dc-scm/b396782e702616d7f7583c66d1a7919cf69a7488/artix-dc-scm.kicad_pcb",
+    "sha256": "9c7ad947959a9b51814baeadee1b6113ca8c6211550489c26422b2dd4649f965"
+  },
+  "KiCAD-Prism/backend/app/services/supply/bom_fields.py": {
+    "url": "https://raw.githubusercontent.com/krishna-swaroop/KiCAD-Prism/121f6c9c166e5011cf5dfcef8f15f93f90fa2d30/backend/app/services/supply/bom_fields.py",
+    "sha256": "14935c33bb73d837d03fa8f595bc5d95a3191406a98a697b4bd06cee77159e1b"
+  },
+  "deeperc/schematic_checker_poc/steps/component_values.py": {
+    "url": "https://raw.githubusercontent.com/deeperc/deeperc/5168978b5c231b606287dac32185eeba55c79645/schematic_checker_poc/steps/component_values.py",
+    "sha256": "3a4e9c1ecf2b042fcb79112581979a9ef0403d2c7e7373491f73561a62475ba9"
+  },
+  "vnaBom": {
+    "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/bom/LibreVNA%20Kicad%20PCB.csv",
+    "sha256": "df7f380c3d3dced913c8bedb9c6da0d0d63be8cba3208d3f06f2ab0cb801a49c"
+  },
+  "vnaPos": {
+    "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/Production/Mar2024Production/VNA-top-pos.csv",
+    "sha256": "a5cdf611225a01ef21ddfa5cd1bb12a6a169716e5cb62fdadc38238ff2ba65aa"
+  },
+  "artixBefore": {
+    "url": "https://raw.githubusercontent.com/antmicro/artix-dc-scm/e566741a77a30ed44a24c5334af908363f9cb37c/artix-dc-scm.kicad_pcb",
+    "sha256": "6ae1c5d9c38caf2b06681a2d0d7746e314a7adf3d56e5d5d7523f2ab0c0fbaa5"
+  },
+  "artixAfter": {
+    "url": "https://raw.githubusercontent.com/antmicro/artix-dc-scm/c98006331019d45ab2c4b0f54b1d45b22cc60c6d/artix-dc-scm.kicad_pcb",
+    "sha256": "bbe0682c25a02d64efe95556080bb9ac1ed0410387e71398ddf83f49d65b932b"
+  },
+  "dfullbom_95c6056": {
+    "url": "https://raw.githubusercontent.com/maakleerplek/microduck/95c60562428fd38aa968d34e8498968c37951b94/hardware/head/fab/variant_full/microduck_head_full_bom.csv",
+    "sha256": "184ae039d6276dbabc6a82e5dcf3b1bbf8a66bac676e92678dd5e8243d3d49ab"
+  },
+  "dfullbom_7378ea3": {
+    "url": "https://raw.githubusercontent.com/maakleerplek/microduck/7378ea3466f8510703dc7ab57fd3939d8292221b/hardware/head/fab/variant_full/microduck_head_full_bom.csv",
+    "sha256": "ce226fd161ab7ad5351b5c7ca5d3fb88d8c977cbae497050ce0046f739bc5fb3"
+  },
+  "dfullpos_95c6056": {
+    "url": "https://raw.githubusercontent.com/maakleerplek/microduck/95c60562428fd38aa968d34e8498968c37951b94/hardware/head/fab/variant_full/microduck_head_full_pos.csv",
+    "sha256": "9a4d9741876b1f763fa185f9b8f5ae497ff94d343599c50a34fe8c8e40ca27e1"
+  },
+  "dfullpos_7378ea3": {
+    "url": "https://raw.githubusercontent.com/maakleerplek/microduck/7378ea3466f8510703dc7ab57fd3939d8292221b/hardware/head/fab/variant_full/microduck_head_full_pos.csv",
+    "sha256": "d637730429332f8005802a73fc1901d0a6d7270cae4c344c06105091652597ee"
+  },
+  "dbasebom_95c6056": {
+    "url": "https://raw.githubusercontent.com/maakleerplek/microduck/95c60562428fd38aa968d34e8498968c37951b94/hardware/head/fab/variant_base/microduck_head_base_bom.csv",
+    "sha256": "f3890e3240b384ef4c8154473c35164c59596e5d89b585cbc89b626f128e0cd5"
+  },
+  "dbasebom_7378ea3": {
+    "url": "https://raw.githubusercontent.com/maakleerplek/microduck/7378ea3466f8510703dc7ab57fd3939d8292221b/hardware/head/fab/variant_base/microduck_head_base_bom.csv",
+    "sha256": "3c4f93082faefd68f7ca3e343ceda0638de59ed6b8fdcc4f52be08e8c099655f"
+  },
+  "dbasepos_95c6056": {
+    "url": "https://raw.githubusercontent.com/maakleerplek/microduck/95c60562428fd38aa968d34e8498968c37951b94/hardware/head/fab/variant_base/microduck_head_base_pos.csv",
+    "sha256": "5f08cce0a6857cda93f7ea9f425c295445523cabd9a51c062486cb3b67ce37fe"
+  },
+  "dbasepos_7378ea3": {
+    "url": "https://raw.githubusercontent.com/maakleerplek/microduck/7378ea3466f8510703dc7ab57fd3939d8292221b/hardware/head/fab/variant_base/microduck_head_base_pos.csv",
+    "sha256": "3a16f93a055130e54ecc5ff7801acb815009a92e776084a40201ba1c9b9baebf"
+  },
+  "lis2.pdf": {
+    "url": "https://www.st.com/resource/en/datasheet/lis2dh12.pdf",
+    "sha256": "eb79e6ee9ca70ef91f17c695fd5d2c6c6b24525b87b9ae41537bcb348f6cad56"
+  },
+  "ad375.pdf": {
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/adxl375.pdf",
+    "sha256": "8250d9a22b8a56d7070810c89a3ed40f4abcd326a89633719359fe0be7a4ef81"
+  },
+  "bmp.pdf": {
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf",
+    "sha256": "473ff27d9df698b4757e36b36209f83b9f637b592c999d5fabe2a9453a488da6"
+  },
+  "tmp117.pdf": {
+    "url": "https://www.ti.com/lit/ds/symlink/tmp117.pdf",
+    "sha256": "78212e91e478035a91165397a8de8a90bfc776759dc445243c033537f0c4b789"
+  }
+}

@@ -1,0 +1,1118 @@
+{
+  "routes": [
+    {
+      "board": "ada",
+      "start": "U1.4",
+      "target": "JP2.4",
+      "channel": [
+        "Q3",
+        "2",
+        "3"
+      ],
+      "pull": null,
+      "enabled": true,
+      "mounted": true,
+      "gold": "reachable",
+      "base": "blocked",
+      "status": "reachable",
+      "path": [
+        "SCK_3V",
+        "Q3",
+        "SCK/SCL_5V"
+      ]
+    },
+    {
+      "board": "ada",
+      "start": "U1.4",
+      "target": "JP2.4",
+      "channel": [
+        "Q3",
+        "2",
+        "3"
+      ],
+      "pull": null,
+      "enabled": false,
+      "mounted": true,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "ada",
+      "start": "U1.4",
+      "target": "JP2.4",
+      "channel": [
+        "Q3",
+        "2",
+        "3"
+      ],
+      "pull": null,
+      "enabled": null,
+      "mounted": true,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    },
+    {
+      "board": "ada",
+      "start": "U1.4",
+      "target": "JP2.4",
+      "channel": [
+        "Q3",
+        "2",
+        "3"
+      ],
+      "pull": null,
+      "enabled": true,
+      "mounted": false,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "ada",
+      "start": "U1.4",
+      "target": "JP2.4",
+      "channel": [
+        "Q3",
+        "2",
+        "3"
+      ],
+      "pull": null,
+      "enabled": true,
+      "mounted": null,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    },
+    {
+      "board": "ada",
+      "start": "U1.3",
+      "target": "JP2.6",
+      "channel": [
+        "Q4",
+        "2",
+        "3"
+      ],
+      "pull": null,
+      "enabled": true,
+      "mounted": true,
+      "gold": "reachable",
+      "base": "blocked",
+      "status": "reachable",
+      "path": [
+        "SDI_3V",
+        "Q4",
+        "SDI/SDA_5V"
+      ]
+    },
+    {
+      "board": "ada",
+      "start": "U1.3",
+      "target": "JP2.6",
+      "channel": [
+        "Q4",
+        "2",
+        "3"
+      ],
+      "pull": null,
+      "enabled": false,
+      "mounted": true,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "ada",
+      "start": "U1.3",
+      "target": "JP2.6",
+      "channel": [
+        "Q4",
+        "2",
+        "3"
+      ],
+      "pull": null,
+      "enabled": null,
+      "mounted": true,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    },
+    {
+      "board": "ada",
+      "start": "U1.3",
+      "target": "JP2.6",
+      "channel": [
+        "Q4",
+        "2",
+        "3"
+      ],
+      "pull": null,
+      "enabled": true,
+      "mounted": false,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "ada",
+      "start": "U1.3",
+      "target": "JP2.6",
+      "channel": [
+        "Q4",
+        "2",
+        "3"
+      ],
+      "pull": null,
+      "enabled": true,
+      "mounted": null,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    },
+    {
+      "board": "acc",
+      "start": "U1.4",
+      "target": "JP3.4",
+      "channel": [
+        "Q2",
+        "1",
+        "6"
+      ],
+      "pull": null,
+      "enabled": true,
+      "mounted": true,
+      "gold": "reachable",
+      "base": "blocked",
+      "status": "reachable",
+      "path": [
+        "SCL_3V",
+        "Q2",
+        "SCL"
+      ]
+    },
+    {
+      "board": "acc",
+      "start": "U1.4",
+      "target": "JP3.4",
+      "channel": [
+        "Q2",
+        "1",
+        "6"
+      ],
+      "pull": null,
+      "enabled": false,
+      "mounted": true,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "acc",
+      "start": "U1.4",
+      "target": "JP3.4",
+      "channel": [
+        "Q2",
+        "1",
+        "6"
+      ],
+      "pull": null,
+      "enabled": null,
+      "mounted": true,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    },
+    {
+      "board": "acc",
+      "start": "U1.4",
+      "target": "JP3.4",
+      "channel": [
+        "Q2",
+        "1",
+        "6"
+      ],
+      "pull": null,
+      "enabled": true,
+      "mounted": false,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "acc",
+      "start": "U1.4",
+      "target": "JP3.4",
+      "channel": [
+        "Q2",
+        "1",
+        "6"
+      ],
+      "pull": null,
+      "enabled": true,
+      "mounted": null,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    },
+    {
+      "board": "acc",
+      "start": "U1.6",
+      "target": "JP3.5",
+      "channel": [
+        "Q2",
+        "4",
+        "3"
+      ],
+      "pull": null,
+      "enabled": true,
+      "mounted": true,
+      "gold": "reachable",
+      "base": "blocked",
+      "status": "reachable",
+      "path": [
+        "SDA_3V",
+        "Q2",
+        "SDA"
+      ]
+    },
+    {
+      "board": "acc",
+      "start": "U1.6",
+      "target": "JP3.5",
+      "channel": [
+        "Q2",
+        "4",
+        "3"
+      ],
+      "pull": null,
+      "enabled": false,
+      "mounted": true,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "acc",
+      "start": "U1.6",
+      "target": "JP3.5",
+      "channel": [
+        "Q2",
+        "4",
+        "3"
+      ],
+      "pull": null,
+      "enabled": null,
+      "mounted": true,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    },
+    {
+      "board": "acc",
+      "start": "U1.6",
+      "target": "JP3.5",
+      "channel": [
+        "Q2",
+        "4",
+        "3"
+      ],
+      "pull": null,
+      "enabled": true,
+      "mounted": false,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "acc",
+      "start": "U1.6",
+      "target": "JP3.5",
+      "channel": [
+        "Q2",
+        "4",
+        "3"
+      ],
+      "pull": null,
+      "enabled": true,
+      "mounted": null,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    },
+    {
+      "board": "spark",
+      "start": "U1.P$3",
+      "target": "SJ1.2",
+      "channel": [
+        "SJ1",
+        "3",
+        "2"
+      ],
+      "pull": "R1",
+      "enabled": true,
+      "mounted": true,
+      "gold": "reachable",
+      "base": "blocked",
+      "status": "reachable",
+      "path": [
+        "SDI/SDA",
+        "R1",
+        "N$1",
+        "SJ1",
+        "3.3V"
+      ]
+    },
+    {
+      "board": "spark",
+      "start": "U1.P$3",
+      "target": "SJ1.2",
+      "channel": [
+        "SJ1",
+        "3",
+        "2"
+      ],
+      "pull": "R1",
+      "enabled": false,
+      "mounted": true,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "spark",
+      "start": "U1.P$3",
+      "target": "SJ1.2",
+      "channel": [
+        "SJ1",
+        "3",
+        "2"
+      ],
+      "pull": "R1",
+      "enabled": null,
+      "mounted": true,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    },
+    {
+      "board": "spark",
+      "start": "U1.P$3",
+      "target": "SJ1.2",
+      "channel": [
+        "SJ1",
+        "3",
+        "2"
+      ],
+      "pull": "R1",
+      "enabled": true,
+      "mounted": false,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "spark",
+      "start": "U1.P$3",
+      "target": "SJ1.2",
+      "channel": [
+        "SJ1",
+        "3",
+        "2"
+      ],
+      "pull": "R1",
+      "enabled": true,
+      "mounted": null,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    },
+    {
+      "board": "spark",
+      "start": "U1.P$4",
+      "target": "SJ1.2",
+      "channel": [
+        "SJ1",
+        "1",
+        "2"
+      ],
+      "pull": "R2",
+      "enabled": true,
+      "mounted": true,
+      "gold": "reachable",
+      "base": "blocked",
+      "status": "reachable",
+      "path": [
+        "SCK/SCL",
+        "R2",
+        "N$2",
+        "SJ1",
+        "3.3V"
+      ]
+    },
+    {
+      "board": "spark",
+      "start": "U1.P$4",
+      "target": "SJ1.2",
+      "channel": [
+        "SJ1",
+        "1",
+        "2"
+      ],
+      "pull": "R2",
+      "enabled": false,
+      "mounted": true,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "spark",
+      "start": "U1.P$4",
+      "target": "SJ1.2",
+      "channel": [
+        "SJ1",
+        "1",
+        "2"
+      ],
+      "pull": "R2",
+      "enabled": null,
+      "mounted": true,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    },
+    {
+      "board": "spark",
+      "start": "U1.P$4",
+      "target": "SJ1.2",
+      "channel": [
+        "SJ1",
+        "1",
+        "2"
+      ],
+      "pull": "R2",
+      "enabled": true,
+      "mounted": false,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "spark",
+      "start": "U1.P$4",
+      "target": "SJ1.2",
+      "channel": [
+        "SJ1",
+        "1",
+        "2"
+      ],
+      "pull": "R2",
+      "enabled": true,
+      "mounted": null,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    },
+    {
+      "board": "oled",
+      "start": "OLED.19",
+      "target": "I2C.2",
+      "channel": [
+        "I2C",
+        "3",
+        "2"
+      ],
+      "pull": "R13",
+      "enabled": true,
+      "mounted": true,
+      "gold": "reachable",
+      "base": "blocked",
+      "status": "reachable",
+      "path": [
+        "SDA",
+        "R13",
+        "N$4",
+        "I2C",
+        "VDD"
+      ]
+    },
+    {
+      "board": "oled",
+      "start": "OLED.19",
+      "target": "I2C.2",
+      "channel": [
+        "I2C",
+        "3",
+        "2"
+      ],
+      "pull": "R13",
+      "enabled": false,
+      "mounted": true,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "oled",
+      "start": "OLED.19",
+      "target": "I2C.2",
+      "channel": [
+        "I2C",
+        "3",
+        "2"
+      ],
+      "pull": "R13",
+      "enabled": null,
+      "mounted": true,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    },
+    {
+      "board": "oled",
+      "start": "OLED.19",
+      "target": "I2C.2",
+      "channel": [
+        "I2C",
+        "3",
+        "2"
+      ],
+      "pull": "R13",
+      "enabled": true,
+      "mounted": false,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "oled",
+      "start": "OLED.19",
+      "target": "I2C.2",
+      "channel": [
+        "I2C",
+        "3",
+        "2"
+      ],
+      "pull": "R13",
+      "enabled": true,
+      "mounted": null,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    },
+    {
+      "board": "oled",
+      "start": "OLED.18",
+      "target": "I2C.2",
+      "channel": [
+        "I2C",
+        "1",
+        "2"
+      ],
+      "pull": "R14",
+      "enabled": true,
+      "mounted": true,
+      "gold": "reachable",
+      "base": "blocked",
+      "status": "reachable",
+      "path": [
+        "SCL",
+        "R14",
+        "N$5",
+        "I2C",
+        "VDD"
+      ]
+    },
+    {
+      "board": "oled",
+      "start": "OLED.18",
+      "target": "I2C.2",
+      "channel": [
+        "I2C",
+        "1",
+        "2"
+      ],
+      "pull": "R14",
+      "enabled": false,
+      "mounted": true,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "oled",
+      "start": "OLED.18",
+      "target": "I2C.2",
+      "channel": [
+        "I2C",
+        "1",
+        "2"
+      ],
+      "pull": "R14",
+      "enabled": null,
+      "mounted": true,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    },
+    {
+      "board": "oled",
+      "start": "OLED.18",
+      "target": "I2C.2",
+      "channel": [
+        "I2C",
+        "1",
+        "2"
+      ],
+      "pull": "R14",
+      "enabled": true,
+      "mounted": false,
+      "gold": "blocked",
+      "base": "blocked",
+      "status": "blocked",
+      "path": []
+    },
+    {
+      "board": "oled",
+      "start": "OLED.18",
+      "target": "I2C.2",
+      "channel": [
+        "I2C",
+        "1",
+        "2"
+      ],
+      "pull": "R14",
+      "enabled": true,
+      "mounted": null,
+      "gold": "review",
+      "base": "blocked",
+      "status": "review",
+      "path": []
+    }
+  ],
+  "limits": [
+    {
+      "doc": "st",
+      "page": 12,
+      "main": {
+        "kind": "operating",
+        "unit": "V",
+        "low": 1.71,
+        "high": 3.6
+      },
+      "volts": 1.8,
+      "tolerance": 0.05,
+      "conditions": {
+        "io_rule": {
+          "min_v": 1.71,
+          "offset_v": 0.1
+        },
+        "io": 1.81,
+        "io_tolerance": 0
+      },
+      "gold": "within",
+      "base": "within",
+      "status": "within",
+      "margins": {
+        "operating": 0.0,
+        "io_min_v": 0.1,
+        "io_relative_v": 0.0
+      },
+      "missing": []
+    },
+    {
+      "doc": "st",
+      "page": 12,
+      "main": {
+        "kind": "operating",
+        "unit": "V",
+        "low": 1.71,
+        "high": 3.6
+      },
+      "volts": 1.8,
+      "tolerance": 0.05,
+      "conditions": {
+        "io_rule": {
+          "min_v": 1.71,
+          "offset_v": 0.1
+        },
+        "io": 1.82,
+        "io_tolerance": 0
+      },
+      "gold": "violated",
+      "base": "within",
+      "status": "violated",
+      "margins": {
+        "operating": 0.0,
+        "io_min_v": 0.11,
+        "io_relative_v": -0.01
+      },
+      "missing": []
+    },
+    {
+      "doc": "st",
+      "page": 12,
+      "main": {
+        "kind": "operating",
+        "unit": "V",
+        "low": 1.71,
+        "high": 3.6
+      },
+      "volts": 1.8,
+      "tolerance": 0.05,
+      "conditions": {
+        "io_rule": {
+          "min_v": 1.71,
+          "offset_v": 0.1
+        },
+        "io": 1.8,
+        "io_tolerance": 0.01
+      },
+      "gold": "violated",
+      "base": "within",
+      "status": "violated",
+      "margins": {
+        "operating": 0.0,
+        "io_min_v": 0.072,
+        "io_relative_v": -0.008
+      },
+      "missing": []
+    },
+    {
+      "doc": "st",
+      "page": 12,
+      "main": {
+        "kind": "operating",
+        "unit": "V",
+        "low": 1.71,
+        "high": 3.6
+      },
+      "volts": 1.8,
+      "tolerance": 0.05,
+      "conditions": {
+        "io_rule": {
+          "min_v": 1.71,
+          "offset_v": 0.1
+        },
+        "io": 1.7,
+        "io_tolerance": 0
+      },
+      "gold": "violated",
+      "base": "within",
+      "status": "violated",
+      "margins": {
+        "operating": 0.0,
+        "io_min_v": -0.01,
+        "io_relative_v": 0.11
+      },
+      "missing": []
+    },
+    {
+      "doc": "st",
+      "page": 12,
+      "main": {
+        "kind": "operating",
+        "unit": "V",
+        "low": 1.71,
+        "high": 3.6
+      },
+      "volts": 1.8,
+      "tolerance": 0.051,
+      "conditions": {
+        "io_rule": {
+          "min_v": 1.71,
+          "offset_v": 0.1
+        },
+        "io": 1.8,
+        "io_tolerance": 0
+      },
+      "gold": "violated",
+      "base": "violated",
+      "status": "violated",
+      "margins": {
+        "operating": -0.0018,
+        "io_min_v": 0.09,
+        "io_relative_v": 0.0082
+      },
+      "missing": []
+    },
+    {
+      "doc": "st",
+      "page": 12,
+      "main": {
+        "kind": "operating",
+        "unit": "V",
+        "low": 1.71,
+        "high": 3.6
+      },
+      "volts": 3.3,
+      "tolerance": 0.05,
+      "conditions": {
+        "io_rule": {
+          "min_v": 1.71,
+          "offset_v": 0.1
+        },
+        "io": null,
+        "io_tolerance": null
+      },
+      "gold": "review",
+      "base": "within",
+      "status": "review",
+      "margins": {
+        "operating": 0.135
+      },
+      "missing": [
+        "io"
+      ]
+    },
+    {
+      "doc": "adi",
+      "page": 4,
+      "main": {
+        "kind": "operating",
+        "unit": "V",
+        "low": 2.0,
+        "high": 3.6
+      },
+      "volts": 2.5,
+      "tolerance": 0.1,
+      "conditions": {
+        "io_rule": {
+          "min_v": 1.7,
+          "offset_v": 0
+        },
+        "io": 2.25,
+        "io_tolerance": 0
+      },
+      "gold": "within",
+      "base": "within",
+      "status": "within",
+      "margins": {
+        "operating": 0.25,
+        "io_min_v": 0.55,
+        "io_relative_v": 0.0
+      },
+      "missing": []
+    },
+    {
+      "doc": "adi",
+      "page": 4,
+      "main": {
+        "kind": "operating",
+        "unit": "V",
+        "low": 2.0,
+        "high": 3.6
+      },
+      "volts": 2.5,
+      "tolerance": 0.1,
+      "conditions": {
+        "io_rule": {
+          "min_v": 1.7,
+          "offset_v": 0
+        },
+        "io": 2.26,
+        "io_tolerance": 0
+      },
+      "gold": "violated",
+      "base": "within",
+      "status": "violated",
+      "margins": {
+        "operating": 0.25,
+        "io_min_v": 0.56,
+        "io_relative_v": -0.01
+      },
+      "missing": []
+    },
+    {
+      "doc": "adi",
+      "page": 4,
+      "main": {
+        "kind": "operating",
+        "unit": "V",
+        "low": 2.0,
+        "high": 3.6
+      },
+      "volts": 2.5,
+      "tolerance": 0.1,
+      "conditions": {
+        "io_rule": {
+          "min_v": 1.7,
+          "offset_v": 0
+        },
+        "io": 1.7,
+        "io_tolerance": 0.01
+      },
+      "gold": "violated",
+      "base": "within",
+      "status": "violated",
+      "margins": {
+        "operating": 0.25,
+        "io_min_v": -0.017,
+        "io_relative_v": 0.533
+      },
+      "missing": []
+    },
+    {
+      "doc": "adi",
+      "page": 4,
+      "main": {
+        "kind": "operating",
+        "unit": "V",
+        "low": 2.0,
+        "high": 3.6
+      },
+      "volts": 3.6,
+      "tolerance": 0.01,
+      "conditions": {
+        "io_rule": {
+          "min_v": 1.7,
+          "offset_v": 0
+        },
+        "io": 1.8,
+        "io_tolerance": 0.01
+      },
+      "gold": "violated",
+      "base": "violated",
+      "status": "violated",
+      "margins": {
+        "operating": -0.036,
+        "io_min_v": 0.082,
+        "io_relative_v": 1.746
+      },
+      "missing": []
+    },
+    {
+      "doc": "adi",
+      "page": 4,
+      "main": {
+        "kind": "operating",
+        "unit": "V",
+        "low": 2.0,
+        "high": 3.6
+      },
+      "volts": 3.3,
+      "tolerance": 0.05,
+      "conditions": {
+        "io_rule": {
+          "min_v": 1.7,
+          "offset_v": 0
+        },
+        "io": null,
+        "io_tolerance": null
+      },
+      "gold": "review",
+      "base": "within",
+      "status": "review",
+      "margins": {
+        "operating": 0.135
+      },
+      "missing": [
+        "io"
+      ]
+    },
+    {
+      "doc": "bosch",
+      "page": 8,
+      "main": {
+        "kind": "operating",
+        "unit": "V",
+        "low": 1.71,
+        "high": 3.6
+      },
+      "volts": 3.3,
+      "tolerance": 0.05,
+      "conditions": {
+        "ripple_max_mv": 50,
+        "ripple_mv": 50
+      },
+      "gold": "within",
+      "base": "within",
+      "status": "within",
+      "margins": {
+        "operating": 0.135,
+        "ripple_mvpp": 0.0
+      },
+      "missing": []
+    },
+    {
+      "doc": "bosch",
+      "page": 8,
+      "main": {
+        "kind": "operating",
+        "unit": "V",
+        "low": 1.71,
+        "high": 3.6
+      },
+      "volts": 3.3,
+      "tolerance": 0.05,
+      "conditions": {
+        "ripple_max_mv": 50,
+        "ripple_mv": 50.1
+      },
+      "gold": "violated",
+      "base": "within",
+      "status": "violated",
+      "margins": {
+        "operating": 0.135,
+        "ripple_mvpp": -0.1
+      },
+      "missing": []
+    },
+    {
+      "doc": "bosch",
+      "page": 8,
+      "main": {
+        "kind": "operating",
+        "unit": "V",
+        "low": 1.71,
+        "high": 3.6
+      },
+      "volts": 3.3,
+      "tolerance": 0.05,
+      "conditions": {
+        "ripple_max_mv": 50,
+        "ripple_mv": null
+      },
+      "gold": "review",
+      "base": "within",
+      "status": "review",
+      "margins": {
+        "operating": 0.135
+      },
+      "missing": [
+        "ripple"
+      ]
+    }
+  ]
+}

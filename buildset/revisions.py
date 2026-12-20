@@ -12,6 +12,9 @@ READS = {
 }
 
 
+PROPERTY_READS = {k: fields + ("population_note",) for k, fields in READS.items()}
+
+
 def index(rows):
     result = {}
     for part in rows:
@@ -31,6 +34,7 @@ def inputs(row):
     return {
         **{k: row[k] for k in ("ref", "package", "layer", "at", "mpn", "value")},
         **{k: row.get(k, False) for k in ("dnp_flag", "exclude_from_bom", "exclude_from_pos_files")},
+        **({"population_note": row["population_note"]} if "population_note" in row else {}),
         "connections": sorted([p["pin"], p["role"], p["net"]] for p in row["pads"]),
         "pad_positions": sorted(p["at"] for p in row["pads"]),
     }
@@ -46,7 +50,7 @@ def evaluate(fields, part):
     )
 
 
-def compare(before, after):
+def compare(before, after, *, reads=READS):
     old, new = index(before), index(after)
     common = old.keys() & new.keys()
     if not common or any(
@@ -59,18 +63,18 @@ def compare(before, after):
     for uid in sorted(old.keys() | new.keys()):
         a, b = old.get(uid), new.get(uid)
         left, right = inputs(a), inputs(b)
-        affected = affected_checks(dict(before=left, after=right, reads=READS))
-        prior = {k: evaluate(fields, left) for k, fields in READS.items()} if a else {}
+        affected = affected_checks(dict(before=left, after=right, reads=reads))
+        prior = {k: evaluate(fields, left) for k, fields in reads.items()} if a else {}
         # A removal evicts old checks. It must never create a new production row.
         actual = dict(prior)
         for key in affected:
             if b:
-                actual[key] = evaluate(READS[key], right)
+                actual[key] = evaluate(reads[key], right)
             else:
                 actual.pop(key, None)
         # Audit the complete new snapshot independently of the invalidation plan.
-        full = {k: evaluate(fields, right) for k, fields in READS.items()} if b else {}
-        for key in READS:
+        full = {k: evaluate(fields, right) for k, fields in reads.items()} if b else {}
+        for key in reads:
             if actual.get(key) != full.get(key):
                 mismatches.append(dict(uuid=uid, check=key))
         rows.append(
@@ -105,7 +109,7 @@ def compare(before, after):
             ran=sum(len(r["ran"]) for r in rows),
             retired=sum(len(r["retired"]) for r in rows),
             reused=sum(len(r["reused"]) for r in rows),
-            full=len(new) * len(READS),
+            full=len(new) * len(reads),
         ),
         matches_full=not mismatches,
         mismatches=mismatches,
@@ -113,7 +117,7 @@ def compare(before, after):
     )
 
 
-def compare_uploads(before, after):
+def compare_uploads(before, after, *, reads=READS):
     """Compare path-bound rows. Quarantine both sides of any missing path."""
     old, new = index(before), index(after)
     blocked = {
@@ -125,6 +129,7 @@ def compare_uploads(before, after):
     report = compare(
         [row for uid, row in old.items() if uid not in blocked],
         [row for uid, row in new.items() if uid not in blocked],
+        reads=reads,
     )
     report["unlinked"] = [
         dict(side=side, uuid=uid, ref=board[uid]["ref"], line=board[uid]["start"])

@@ -69,7 +69,7 @@ def at(f):
     return [float(v) for v in f.one("at")[1:4] if v != "locked"]
 
 
-def native(text, kind, selected=None):
+def native(text, kind, selected=None, *, track_properties=False):
     root, fields = {
         "pcb": ("kicad_pcb", {"footprint", "module", "net"}),
         "sch": ("kicad_sch", {"symbol", "uuid", "wire", "label"}),
@@ -124,6 +124,12 @@ def native(text, kind, selected=None):
                         at=at(pad),
                     )
                 )
+            if track_properties:
+                # Custom fields are source annotations, never native assembly flags.
+                row["population_note"] = sorted(
+                    [p[1], p[2]] for p in f.children("property")
+                    if p[1].casefold()=="dnp" and p[2].strip()
+                ) or False
             flags = f.one("attr")[1:]
             row.update(
                 dnp_flag="dnp" in flags,

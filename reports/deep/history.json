@@ -1,0 +1,5268 @@
+{
+  "ducks": [
+    {
+      "variant": "base",
+      "revisions": [
+        "7378ea3466f8510703dc7ab57fd3939d8292221b",
+        "95c60562428fd38aa968d34e8498968c37951b94"
+      ],
+      "changes": [
+        {
+          "artifact": "bom",
+          "ref": "R3",
+          "lines": [
+            13,
+            13
+          ],
+          "fields": {
+            "value": [
+              "100k",
+              "10k"
+            ],
+            "mpn": [
+              "RC0603FR-07100KL",
+              "RC0603FR-0710KL"
+            ]
+          }
+        },
+        {
+          "artifact": "placement",
+          "ref": "R3",
+          "lines": [
+            15,
+            15
+          ],
+          "fields": {
+            "value": [
+              "100k",
+              "10k"
+            ]
+          }
+        }
+      ],
+      "scenarios": {
+        "old_bom": [
+          {
+            "ref": "R3",
+            "reason": "value",
+            "bom_line": 13,
+            "placement_line": 15,
+            "bom_value": "100k",
+            "placement_value": "10k"
+          }
+        ],
+        "old_placement": [
+          {
+            "ref": "R3",
+            "reason": "value",
+            "bom_line": 13,
+            "placement_line": 15,
+            "bom_value": "10k",
+            "placement_value": "100k"
+          }
+        ]
+      }
+    },
+    {
+      "variant": "full",
+      "revisions": [
+        "7378ea3466f8510703dc7ab57fd3939d8292221b",
+        "95c60562428fd38aa968d34e8498968c37951b94"
+      ],
+      "changes": [
+        {
+          "artifact": "bom",
+          "ref": "R3",
+          "lines": [
+            13,
+            13
+          ],
+          "fields": {
+            "value": [
+              "100k",
+              "10k"
+            ],
+            "mpn": [
+              "RC0603FR-07100KL",
+              "RC0603FR-0710KL"
+            ]
+          }
+        },
+        {
+          "artifact": "placement",
+          "ref": "R3",
+          "lines": [
+            22,
+            22
+          ],
+          "fields": {
+            "value": [
+              "100k",
+              "10k"
+            ]
+          }
+        }
+      ],
+      "scenarios": {
+        "old_bom": [
+          {
+            "ref": "R3",
+            "reason": "value",
+            "bom_line": 13,
+            "placement_line": 22,
+            "bom_value": "100k",
+            "placement_value": "10k"
+          }
+        ],
+        "old_placement": [
+          {
+            "ref": "R3",
+            "reason": "value",
+            "bom_line": 13,
+            "placement_line": 22,
+            "bom_value": "10k",
+            "placement_value": "100k"
+          }
+        ]
+      }
+    }
+  ],
+  "steps": [
+    {
+      "source": "artix6",
+      "sha": "bd765dbadc64b96832c37ec6c64690c931cee0de",
+      "parts": 546,
+      "custom_dnp": 44,
+      "dnp": 0,
+      "parse_ms": 5703.72,
+      "audit_ms": 23.82
+    },
+    {
+      "source": "artix5",
+      "sha": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "parts": 546,
+      "custom_dnp": 29,
+      "dnp": 0,
+      "parse_ms": 9273.44,
+      "attr_only_dirty": 0,
+      "note_changes": [
+        "TP2",
+        "TP5",
+        "TP6",
+        "TP13",
+        "TP14",
+        "TP12",
+        "TP1",
+        "TP7",
+        "TP3",
+        "TP4",
+        "TP10",
+        "TP11",
+        "TP8",
+        "MP1",
+        "MP2"
+      ],
+      "counts": {
+        "matched": 543,
+        "added": 0,
+        "removed": 0,
+        "ran": 60,
+        "retired": 0,
+        "reused": 2112,
+        "full": 2172
+      },
+      "quarantined": [
+        {
+          "side": "before",
+          "uuid": "95124832-da6c-48f9-a2bb-2d52cca819ca",
+          "ref": "REF**",
+          "line": 192173
+        },
+        {
+          "side": "before",
+          "uuid": "adcad7fe-b821-4205-92b7-cbbb0c021fb7",
+          "ref": "REF**",
+          "line": 196811
+        },
+        {
+          "side": "after",
+          "uuid": "95124832-da6c-48f9-a2bb-2d52cca819ca",
+          "ref": "REF**",
+          "line": 192143
+        },
+        {
+          "side": "after",
+          "uuid": "adcad7fe-b821-4205-92b7-cbbb0c021fb7",
+          "ref": "REF**",
+          "line": 196781
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-000060136b08",
+          "ref": "J9",
+          "line": 153159,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-000060136b08",
+          "ref": "J9",
+          "line": 153141,
+          "reason": "path_changed"
+        }
+      ],
+      "full_equal": true,
+      "rebuilt": 4,
+      "full_size": 2176,
+      "pair_only": 60,
+      "pending": 72,
+      "carried_linked": 0,
+      "by_kind": {
+        "bom": 18,
+        "placement": 18,
+        "stencil": 18,
+        "electrical": 18
+      },
+      "audit_ms": 130.91
+    },
+    {
+      "source": "artixBefore",
+      "sha": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "parts": 546,
+      "custom_dnp": 29,
+      "dnp": 0,
+      "parse_ms": 7139.45,
+      "attr_only_dirty": 31,
+      "note_changes": [],
+      "counts": {
+        "matched": 468,
+        "added": 0,
+        "removed": 0,
+        "ran": 31,
+        "retired": 0,
+        "reused": 1841,
+        "full": 1872
+      },
+      "quarantined": [
+        {
+          "side": "before",
+          "uuid": "95124832-da6c-48f9-a2bb-2d52cca819ca",
+          "ref": "REF**",
+          "line": 192143
+        },
+        {
+          "side": "before",
+          "uuid": "adcad7fe-b821-4205-92b7-cbbb0c021fb7",
+          "ref": "REF**",
+          "line": 196781
+        },
+        {
+          "side": "after",
+          "uuid": "19aed241-8820-40f8-95be-a88e98d65de5",
+          "ref": "REF**",
+          "line": 191898
+        },
+        {
+          "side": "after",
+          "uuid": "e55388c0-b838-4216-a385-0955115096ba",
+          "ref": "REF**",
+          "line": 196782
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fd97ed1",
+          "ref": "D1",
+          "line": 12595,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fd97ed1",
+          "ref": "D1",
+          "line": 12599,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fda246c",
+          "ref": "C92",
+          "line": 199171,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fda246c",
+          "ref": "C92",
+          "line": 199174,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fda24b0",
+          "ref": "C96",
+          "line": 201473,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fda24b0",
+          "ref": "C96",
+          "line": 201479,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fda24d0",
+          "ref": "C98",
+          "line": 203775,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fda24d0",
+          "ref": "C98",
+          "line": 203782,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fda24f0",
+          "ref": "C100",
+          "line": 204926,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fda24f0",
+          "ref": "C100",
+          "line": 204934,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fda2510",
+          "ref": "C102",
+          "line": 206077,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fda2510",
+          "ref": "C102",
+          "line": 206086,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fda2530",
+          "ref": "C104",
+          "line": 207228,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fda2530",
+          "ref": "C104",
+          "line": 207237,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fda2550",
+          "ref": "C106",
+          "line": 209530,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fda2550",
+          "ref": "C106",
+          "line": 209540,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fda2570",
+          "ref": "C108",
+          "line": 210681,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fda2570",
+          "ref": "C108",
+          "line": 210692,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fda2838",
+          "ref": "C145",
+          "line": 214134,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fda2838",
+          "ref": "C145",
+          "line": 214147,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fdc52ce",
+          "ref": "C94",
+          "line": 219602,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fdc52ce",
+          "ref": "C94",
+          "line": 219619,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fdc7048",
+          "ref": "C156",
+          "line": 220753,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fdc7048",
+          "ref": "C156",
+          "line": 220771,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fdc707b",
+          "ref": "C150",
+          "line": 37862,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fdc707b",
+          "ref": "C150",
+          "line": 37866,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fdc7126",
+          "ref": "C164",
+          "line": 221904,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fdc7126",
+          "ref": "C164",
+          "line": 221923,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fdc7222",
+          "ref": "C158",
+          "line": 223055,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fdc7222",
+          "ref": "C158",
+          "line": 223075,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fdc742c",
+          "ref": "C160",
+          "line": 224206,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fdc742c",
+          "ref": "C160",
+          "line": 224227,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe026a9",
+          "ref": "C161",
+          "line": 226508,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe026a9",
+          "ref": "C161",
+          "line": 226530,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe026d6",
+          "ref": "C163",
+          "line": 227657,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe026d6",
+          "ref": "C163",
+          "line": 227681,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe027e4",
+          "ref": "C175",
+          "line": 228806,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe027e4",
+          "ref": "C175",
+          "line": 228832,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe08df3",
+          "ref": "C140",
+          "line": 229955,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe08df3",
+          "ref": "C140",
+          "line": 229983,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe08e28",
+          "ref": "C142",
+          "line": 231376,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe08e28",
+          "ref": "C142",
+          "line": 231405,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe263f7",
+          "ref": "C110",
+          "line": 242277,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe263f7",
+          "ref": "C110",
+          "line": 242310,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe264ba",
+          "ref": "C116",
+          "line": 243698,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe264ba",
+          "ref": "C116",
+          "line": 243732,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe2657d",
+          "ref": "C122",
+          "line": 245119,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe2657d",
+          "ref": "C122",
+          "line": 245154,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe26640",
+          "ref": "C128",
+          "line": 246540,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe26640",
+          "ref": "C128",
+          "line": 246576,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe2cd62",
+          "ref": "C117",
+          "line": 249382,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe2cd62",
+          "ref": "C117",
+          "line": 249419,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe3350b",
+          "ref": "C112",
+          "line": 252224,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe3350b",
+          "ref": "C112",
+          "line": 252262,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe335ba",
+          "ref": "C118",
+          "line": 253645,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe335ba",
+          "ref": "C118",
+          "line": 253684,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe33669",
+          "ref": "C124",
+          "line": 255066,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe33669",
+          "ref": "C124",
+          "line": 255106,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe3ddf7",
+          "ref": "D9",
+          "line": 50416,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe3ddf7",
+          "ref": "D9",
+          "line": 50426,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe3e5d3",
+          "ref": "R1",
+          "line": 261162,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe3e5d3",
+          "ref": "R1",
+          "line": 261205,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe3e5e2",
+          "ref": "R2",
+          "line": 261236,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe3e5e2",
+          "ref": "R2",
+          "line": 261279,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe3f2c7",
+          "ref": "R135",
+          "line": 261459,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe3f2c7",
+          "ref": "R135",
+          "line": 261502,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe404d9",
+          "ref": "C114",
+          "line": 261533,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe404d9",
+          "ref": "C114",
+          "line": 261577,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe40574",
+          "ref": "C120",
+          "line": 262954,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe40574",
+          "ref": "C120",
+          "line": 262999,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe4060f",
+          "ref": "C126",
+          "line": 264375,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe4060f",
+          "ref": "C126",
+          "line": 264421,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe406aa",
+          "ref": "C132",
+          "line": 265796,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe406aa",
+          "ref": "C132",
+          "line": 265843,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe42ee6",
+          "ref": "C152",
+          "line": 267217,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe42ee6",
+          "ref": "C152",
+          "line": 267265,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe4312f",
+          "ref": "C138",
+          "line": 268366,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe4312f",
+          "ref": "C138",
+          "line": 268416,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe56a3e",
+          "ref": "C167",
+          "line": 269515,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe56a3e",
+          "ref": "C167",
+          "line": 269567,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe6f3fb",
+          "ref": "R134",
+          "line": 273927,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe6f3fb",
+          "ref": "R134",
+          "line": 273980,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fe6fab4",
+          "ref": "D10",
+          "line": 52006,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fe6fab4",
+          "ref": "D10",
+          "line": 52024,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005ff650c3",
+          "ref": "R133",
+          "line": 334344,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005ff650c3",
+          "ref": "R133",
+          "line": 334408,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005ff65ef2",
+          "ref": "U14",
+          "line": 82592,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005ff65ef2",
+          "ref": "U14",
+          "line": 82602,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005ff6ff84",
+          "ref": "D12",
+          "line": 84812,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005ff6ff84",
+          "ref": "D12",
+          "line": 84822,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005ff6ffd2",
+          "ref": "D13",
+          "line": 85476,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005ff6ffd2",
+          "ref": "D13",
+          "line": 85477,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005ff97f64",
+          "ref": "D14",
+          "line": 90245,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005ff97f64",
+          "ref": "D14",
+          "line": 90246,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005ffb56de",
+          "ref": "C147",
+          "line": 343520,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005ffb56de",
+          "ref": "C147",
+          "line": 343587,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00005fff773c",
+          "ref": "R161",
+          "line": 366529,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00005fff773c",
+          "ref": "R161",
+          "line": 366608,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006000b859",
+          "ref": "C157",
+          "line": 372774,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006000b859",
+          "ref": "C157",
+          "line": 372856,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006000b886",
+          "ref": "C171",
+          "line": 373923,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006000b886",
+          "ref": "C171",
+          "line": 374007,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006000b914",
+          "ref": "C159",
+          "line": 375072,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006000b914",
+          "ref": "C159",
+          "line": 375158,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006000bd9c",
+          "ref": "C235",
+          "line": 376221,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006000bd9c",
+          "ref": "C235",
+          "line": 376309,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006001b520",
+          "ref": "C151",
+          "line": 101627,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006001b520",
+          "ref": "C151",
+          "line": 101631,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006001b566",
+          "ref": "D4",
+          "line": 102778,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006001b566",
+          "ref": "D4",
+          "line": 102784,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006001b5b4",
+          "ref": "D5",
+          "line": 103442,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006001b5b4",
+          "ref": "D5",
+          "line": 103439,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006001b602",
+          "ref": "D6",
+          "line": 104106,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006001b602",
+          "ref": "D6",
+          "line": 104094,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006001b650",
+          "ref": "D7",
+          "line": 104770,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006001b650",
+          "ref": "D7",
+          "line": 104749,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006001b69e",
+          "ref": "D8",
+          "line": 105434,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006001b69e",
+          "ref": "D8",
+          "line": 105404,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006001f3c8",
+          "ref": "C236",
+          "line": 377642,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006001f3c8",
+          "ref": "C236",
+          "line": 377731,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-000060043944",
+          "ref": "C238",
+          "line": 398915,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-000060043944",
+          "ref": "C238",
+          "line": 399005,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-000060084835",
+          "ref": "D3",
+          "line": 123854,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-000060084835",
+          "ref": "D3",
+          "line": 123824,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-0000600855ce",
+          "ref": "D11",
+          "line": 131707,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-0000600855ce",
+          "ref": "D11",
+          "line": 131683,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-000060099c7d",
+          "ref": "C233",
+          "line": 132371,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-000060099c7d",
+          "ref": "C233",
+          "line": 132338,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006009c33d",
+          "ref": "U15",
+          "line": 133792,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006009c33d",
+          "ref": "U15",
+          "line": 133760,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-0000600b1b4e",
+          "ref": "C153",
+          "line": 406244,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-0000600b1b4e",
+          "ref": "C153",
+          "line": 406338,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-0000600e6df9",
+          "ref": "C165",
+          "line": 417340,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-0000600e6df9",
+          "ref": "C165",
+          "line": 417436,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-0000601126c1",
+          "ref": "C130",
+          "line": 425322,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-0000601126c1",
+          "ref": "C130",
+          "line": 425421,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006012f8d8",
+          "ref": "C243",
+          "line": 431154,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006012f8d8",
+          "ref": "C243",
+          "line": 431254,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006012f8e7",
+          "ref": "C244",
+          "line": 432575,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006012f8e7",
+          "ref": "C244",
+          "line": 432676,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-000060136b08",
+          "ref": "J9",
+          "line": 153141,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-000060136b08",
+          "ref": "J9",
+          "line": 153119,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006020a008",
+          "ref": "R111",
+          "line": 435792,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006020a008",
+          "ref": "R111",
+          "line": 435894,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006020a038",
+          "ref": "R109",
+          "line": 435867,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006020a038",
+          "ref": "R109",
+          "line": 435969,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006020a0ad",
+          "ref": "R108",
+          "line": 436017,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006020a0ad",
+          "ref": "R108",
+          "line": 436119,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006020a104",
+          "ref": "R112",
+          "line": 436167,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006020a104",
+          "ref": "R112",
+          "line": 436269,
+          "reason": "path_changed"
+        },
+        {
+          "side": "before",
+          "uuid": "00000000-0000-0000-0000-00006020a131",
+          "ref": "R110",
+          "line": 436242,
+          "reason": "path_changed"
+        },
+        {
+          "side": "after",
+          "uuid": "00000000-0000-0000-0000-00006020a131",
+          "ref": "R110",
+          "line": 436344,
+          "reason": "path_changed"
+        }
+      ],
+      "full_equal": true,
+      "rebuilt": 304,
+      "full_size": 2176,
+      "pair_only": 31,
+      "pending": 411,
+      "carried_linked": 60,
+      "by_kind": {
+        "bom": 95,
+        "placement": 95,
+        "stencil": 96,
+        "electrical": 125
+      },
+      "audit_ms": 180.36
+    },
+    {
+      "source": "artixAfter",
+      "sha": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "parts": 546,
+      "custom_dnp": 0,
+      "dnp": 29,
+      "parse_ms": 8169.65,
+      "attr_only_dirty": 127,
+      "note_changes": [
+        "R82",
+        "R83",
+        "U7",
+        "R100",
+        "R99",
+        "R55",
+        "R56",
+        "R162",
+        "R163",
+        "R164",
+        "R167",
+        "R168",
+        "R169",
+        "R170",
+        "R171",
+        "R172",
+        "R173",
+        "R174",
+        "R175",
+        "R176",
+        "R177",
+        "R178",
+        "R179",
+        "R181",
+        "R182",
+        "R183",
+        "R184",
+        "R54",
+        "R180",
+        "U21",
+        "U7"
+      ],
+      "counts": {
+        "matched": 543,
+        "added": 1,
+        "removed": 1,
+        "ran": 123,
+        "retired": 4,
+        "reused": 2053,
+        "full": 2176
+      },
+      "quarantined": [
+        {
+          "side": "before",
+          "uuid": "19aed241-8820-40f8-95be-a88e98d65de5",
+          "ref": "REF**",
+          "line": 191898
+        },
+        {
+          "side": "before",
+          "uuid": "e55388c0-b838-4216-a385-0955115096ba",
+          "ref": "REF**",
+          "line": 196782
+        },
+        {
+          "side": "after",
+          "uuid": "19aed241-8820-40f8-95be-a88e98d65de5",
+          "ref": "REF**",
+          "line": 930697
+        },
+        {
+          "side": "after",
+          "uuid": "e55388c0-b838-4216-a385-0955115096ba",
+          "ref": "REF**",
+          "line": 934216
+        }
+      ],
+      "full_equal": true,
+      "rebuilt": 0,
+      "full_size": 2176,
+      "pair_only": 127,
+      "pending": 538,
+      "carried_linked": 91,
+      "by_kind": {
+        "bom": 126,
+        "placement": 126,
+        "stencil": 127,
+        "electrical": 159
+      },
+      "audit_ms": 90.63
+    },
+    {
+      "source": "artix0",
+      "sha": "b396782e702616d7f7583c66d1a7919cf69a7488",
+      "parts": 546,
+      "custom_dnp": 0,
+      "dnp": 29,
+      "parse_ms": 7718.89,
+      "attr_only_dirty": 0,
+      "note_changes": [],
+      "counts": {
+        "matched": 544,
+        "added": 0,
+        "removed": 0,
+        "ran": 0,
+        "retired": 0,
+        "reused": 2176,
+        "full": 2176
+      },
+      "quarantined": [
+        {
+          "side": "before",
+          "uuid": "19aed241-8820-40f8-95be-a88e98d65de5",
+          "ref": "REF**",
+          "line": 930697
+        },
+        {
+          "side": "before",
+          "uuid": "e55388c0-b838-4216-a385-0955115096ba",
+          "ref": "REF**",
+          "line": 934216
+        },
+        {
+          "side": "after",
+          "uuid": "19aed241-8820-40f8-95be-a88e98d65de5",
+          "ref": "REF**",
+          "line": 930699
+        },
+        {
+          "side": "after",
+          "uuid": "e55388c0-b838-4216-a385-0955115096ba",
+          "ref": "REF**",
+          "line": 934218
+        }
+      ],
+      "full_equal": true,
+      "rebuilt": 0,
+      "full_size": 2176,
+      "pair_only": 0,
+      "pending": 538,
+      "carried_linked": 218,
+      "by_kind": {
+        "bom": 126,
+        "placement": 126,
+        "stencil": 127,
+        "electrical": 159
+      },
+      "audit_ms": 93.85
+    }
+  ],
+  "peak_kib": 190420,
+  "open_items": [
+    {
+      "uuid": "00000000-0000-0000-0000-00005fd97ed1",
+      "kind": "bom",
+      "ref": "D1",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fd97ed1",
+      "kind": "electrical",
+      "ref": "D1",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fd97ed1",
+      "kind": "placement",
+      "ref": "D1",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fd97ed1",
+      "kind": "stencil",
+      "ref": "D1",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fd987f3",
+      "kind": "electrical",
+      "ref": "R18",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda246c",
+      "kind": "bom",
+      "ref": "C92",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda246c",
+      "kind": "electrical",
+      "ref": "C92",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda246c",
+      "kind": "placement",
+      "ref": "C92",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda246c",
+      "kind": "stencil",
+      "ref": "C92",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda24b0",
+      "kind": "bom",
+      "ref": "C96",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda24b0",
+      "kind": "electrical",
+      "ref": "C96",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda24b0",
+      "kind": "placement",
+      "ref": "C96",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda24b0",
+      "kind": "stencil",
+      "ref": "C96",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda24d0",
+      "kind": "bom",
+      "ref": "C98",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda24d0",
+      "kind": "electrical",
+      "ref": "C98",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda24d0",
+      "kind": "placement",
+      "ref": "C98",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda24d0",
+      "kind": "stencil",
+      "ref": "C98",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda24f0",
+      "kind": "bom",
+      "ref": "C100",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda24f0",
+      "kind": "electrical",
+      "ref": "C100",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda24f0",
+      "kind": "placement",
+      "ref": "C100",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda24f0",
+      "kind": "stencil",
+      "ref": "C100",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2510",
+      "kind": "bom",
+      "ref": "C102",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2510",
+      "kind": "electrical",
+      "ref": "C102",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2510",
+      "kind": "placement",
+      "ref": "C102",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2510",
+      "kind": "stencil",
+      "ref": "C102",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2530",
+      "kind": "bom",
+      "ref": "C104",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2530",
+      "kind": "electrical",
+      "ref": "C104",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2530",
+      "kind": "placement",
+      "ref": "C104",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2530",
+      "kind": "stencil",
+      "ref": "C104",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2550",
+      "kind": "bom",
+      "ref": "C106",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2550",
+      "kind": "electrical",
+      "ref": "C106",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2550",
+      "kind": "placement",
+      "ref": "C106",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2550",
+      "kind": "stencil",
+      "ref": "C106",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2570",
+      "kind": "bom",
+      "ref": "C108",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2570",
+      "kind": "electrical",
+      "ref": "C108",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2570",
+      "kind": "placement",
+      "ref": "C108",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2570",
+      "kind": "stencil",
+      "ref": "C108",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2838",
+      "kind": "bom",
+      "ref": "C145",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2838",
+      "kind": "electrical",
+      "ref": "C145",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2838",
+      "kind": "placement",
+      "ref": "C145",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda2838",
+      "kind": "stencil",
+      "ref": "C145",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda3c7b",
+      "kind": "electrical",
+      "ref": "R98",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda747c",
+      "kind": "electrical",
+      "ref": "R97",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fda7675",
+      "kind": "electrical",
+      "ref": "R96",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdaee29",
+      "kind": "electrical",
+      "ref": "R94",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdbc414",
+      "kind": "bom",
+      "ref": "R82",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdbc414",
+      "kind": "electrical",
+      "ref": "R82",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdbc414",
+      "kind": "placement",
+      "ref": "R82",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdbc414",
+      "kind": "stencil",
+      "ref": "R82",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdbc423",
+      "kind": "bom",
+      "ref": "R83",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdbc423",
+      "kind": "electrical",
+      "ref": "R83",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdbc423",
+      "kind": "placement",
+      "ref": "R83",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdbc423",
+      "kind": "stencil",
+      "ref": "R83",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc52ce",
+      "kind": "bom",
+      "ref": "C94",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc52ce",
+      "kind": "electrical",
+      "ref": "C94",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc52ce",
+      "kind": "placement",
+      "ref": "C94",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc52ce",
+      "kind": "stencil",
+      "ref": "C94",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc7048",
+      "kind": "bom",
+      "ref": "C156",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc7048",
+      "kind": "electrical",
+      "ref": "C156",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc7048",
+      "kind": "placement",
+      "ref": "C156",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc7048",
+      "kind": "stencil",
+      "ref": "C156",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc707b",
+      "kind": "bom",
+      "ref": "C150",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc707b",
+      "kind": "electrical",
+      "ref": "C150",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc707b",
+      "kind": "placement",
+      "ref": "C150",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc707b",
+      "kind": "stencil",
+      "ref": "C150",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc7126",
+      "kind": "bom",
+      "ref": "C164",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc7126",
+      "kind": "electrical",
+      "ref": "C164",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc7126",
+      "kind": "placement",
+      "ref": "C164",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc7126",
+      "kind": "stencil",
+      "ref": "C164",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc7222",
+      "kind": "bom",
+      "ref": "C158",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc7222",
+      "kind": "electrical",
+      "ref": "C158",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc7222",
+      "kind": "placement",
+      "ref": "C158",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc7222",
+      "kind": "stencil",
+      "ref": "C158",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc742c",
+      "kind": "bom",
+      "ref": "C160",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc742c",
+      "kind": "electrical",
+      "ref": "C160",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc742c",
+      "kind": "placement",
+      "ref": "C160",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fdc742c",
+      "kind": "stencil",
+      "ref": "C160",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe026a9",
+      "kind": "bom",
+      "ref": "C161",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe026a9",
+      "kind": "electrical",
+      "ref": "C161",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe026a9",
+      "kind": "placement",
+      "ref": "C161",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe026a9",
+      "kind": "stencil",
+      "ref": "C161",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe026d6",
+      "kind": "bom",
+      "ref": "C163",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe026d6",
+      "kind": "electrical",
+      "ref": "C163",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe026d6",
+      "kind": "placement",
+      "ref": "C163",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe026d6",
+      "kind": "stencil",
+      "ref": "C163",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe027e4",
+      "kind": "bom",
+      "ref": "C175",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe027e4",
+      "kind": "electrical",
+      "ref": "C175",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe027e4",
+      "kind": "placement",
+      "ref": "C175",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe027e4",
+      "kind": "stencil",
+      "ref": "C175",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe05693",
+      "kind": "bom",
+      "ref": "U7",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "removed"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe05693",
+      "kind": "electrical",
+      "ref": "U7",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "removed"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe05693",
+      "kind": "placement",
+      "ref": "U7",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "removed"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe05693",
+      "kind": "stencil",
+      "ref": "U7",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "removed"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe08df3",
+      "kind": "bom",
+      "ref": "C140",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe08df3",
+      "kind": "electrical",
+      "ref": "C140",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe08df3",
+      "kind": "placement",
+      "ref": "C140",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe08df3",
+      "kind": "stencil",
+      "ref": "C140",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe08e28",
+      "kind": "bom",
+      "ref": "C142",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe08e28",
+      "kind": "electrical",
+      "ref": "C142",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe08e28",
+      "kind": "placement",
+      "ref": "C142",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe08e28",
+      "kind": "stencil",
+      "ref": "C142",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe115cb",
+      "kind": "bom",
+      "ref": "R100",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe115cb",
+      "kind": "electrical",
+      "ref": "R100",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe115cb",
+      "kind": "placement",
+      "ref": "R100",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe115cb",
+      "kind": "stencil",
+      "ref": "R100",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe263f7",
+      "kind": "bom",
+      "ref": "C110",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe263f7",
+      "kind": "electrical",
+      "ref": "C110",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe263f7",
+      "kind": "placement",
+      "ref": "C110",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe263f7",
+      "kind": "stencil",
+      "ref": "C110",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe264ba",
+      "kind": "bom",
+      "ref": "C116",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe264ba",
+      "kind": "electrical",
+      "ref": "C116",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe264ba",
+      "kind": "placement",
+      "ref": "C116",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe264ba",
+      "kind": "stencil",
+      "ref": "C116",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe2657d",
+      "kind": "bom",
+      "ref": "C122",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe2657d",
+      "kind": "electrical",
+      "ref": "C122",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe2657d",
+      "kind": "placement",
+      "ref": "C122",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe2657d",
+      "kind": "stencil",
+      "ref": "C122",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe26640",
+      "kind": "bom",
+      "ref": "C128",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe26640",
+      "kind": "electrical",
+      "ref": "C128",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe26640",
+      "kind": "placement",
+      "ref": "C128",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe26640",
+      "kind": "stencil",
+      "ref": "C128",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe2cd62",
+      "kind": "bom",
+      "ref": "C117",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe2cd62",
+      "kind": "electrical",
+      "ref": "C117",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe2cd62",
+      "kind": "placement",
+      "ref": "C117",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe2cd62",
+      "kind": "stencil",
+      "ref": "C117",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3350b",
+      "kind": "bom",
+      "ref": "C112",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3350b",
+      "kind": "electrical",
+      "ref": "C112",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3350b",
+      "kind": "placement",
+      "ref": "C112",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3350b",
+      "kind": "stencil",
+      "ref": "C112",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe335ba",
+      "kind": "bom",
+      "ref": "C118",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe335ba",
+      "kind": "electrical",
+      "ref": "C118",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe335ba",
+      "kind": "placement",
+      "ref": "C118",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe335ba",
+      "kind": "stencil",
+      "ref": "C118",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe33669",
+      "kind": "bom",
+      "ref": "C124",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe33669",
+      "kind": "electrical",
+      "ref": "C124",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe33669",
+      "kind": "placement",
+      "ref": "C124",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe33669",
+      "kind": "stencil",
+      "ref": "C124",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3ddf7",
+      "kind": "bom",
+      "ref": "D9",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3ddf7",
+      "kind": "electrical",
+      "ref": "D9",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3ddf7",
+      "kind": "placement",
+      "ref": "D9",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3ddf7",
+      "kind": "stencil",
+      "ref": "D9",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3e570",
+      "kind": "electrical",
+      "ref": "Q13",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3e5d3",
+      "kind": "bom",
+      "ref": "R1",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3e5d3",
+      "kind": "electrical",
+      "ref": "R1",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3e5d3",
+      "kind": "placement",
+      "ref": "R1",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3e5d3",
+      "kind": "stencil",
+      "ref": "R1",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3e5e2",
+      "kind": "bom",
+      "ref": "R2",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3e5e2",
+      "kind": "electrical",
+      "ref": "R2",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3e5e2",
+      "kind": "placement",
+      "ref": "R2",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3e5e2",
+      "kind": "stencil",
+      "ref": "R2",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f25e",
+      "kind": "electrical",
+      "ref": "R128",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f26d",
+      "kind": "electrical",
+      "ref": "R129",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f2c7",
+      "kind": "bom",
+      "ref": "R135",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f2c7",
+      "kind": "electrical",
+      "ref": "R135",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f2c7",
+      "kind": "placement",
+      "ref": "R135",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f2c7",
+      "kind": "stencil",
+      "ref": "R135",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f2d6",
+      "kind": "electrical",
+      "ref": "R136",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f333",
+      "kind": "bom",
+      "ref": "TP2",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f333",
+      "kind": "electrical",
+      "ref": "TP2",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f333",
+      "kind": "placement",
+      "ref": "TP2",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f333",
+      "kind": "stencil",
+      "ref": "TP2",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f38c",
+      "kind": "bom",
+      "ref": "TP5",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f38c",
+      "kind": "electrical",
+      "ref": "TP5",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f38c",
+      "kind": "placement",
+      "ref": "TP5",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f38c",
+      "kind": "stencil",
+      "ref": "TP5",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f391",
+      "kind": "bom",
+      "ref": "TP6",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f391",
+      "kind": "electrical",
+      "ref": "TP6",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f391",
+      "kind": "placement",
+      "ref": "TP6",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f391",
+      "kind": "stencil",
+      "ref": "TP6",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f3b4",
+      "kind": "bom",
+      "ref": "TP13",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f3b4",
+      "kind": "electrical",
+      "ref": "TP13",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f3b4",
+      "kind": "placement",
+      "ref": "TP13",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f3b4",
+      "kind": "stencil",
+      "ref": "TP13",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f3b9",
+      "kind": "bom",
+      "ref": "TP14",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f3b9",
+      "kind": "electrical",
+      "ref": "TP14",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f3b9",
+      "kind": "placement",
+      "ref": "TP14",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe3f3b9",
+      "kind": "stencil",
+      "ref": "TP14",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe404d9",
+      "kind": "bom",
+      "ref": "C114",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe404d9",
+      "kind": "electrical",
+      "ref": "C114",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe404d9",
+      "kind": "placement",
+      "ref": "C114",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe404d9",
+      "kind": "stencil",
+      "ref": "C114",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe40574",
+      "kind": "bom",
+      "ref": "C120",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe40574",
+      "kind": "electrical",
+      "ref": "C120",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe40574",
+      "kind": "placement",
+      "ref": "C120",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe40574",
+      "kind": "stencil",
+      "ref": "C120",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe4060f",
+      "kind": "bom",
+      "ref": "C126",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe4060f",
+      "kind": "electrical",
+      "ref": "C126",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe4060f",
+      "kind": "placement",
+      "ref": "C126",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe4060f",
+      "kind": "stencil",
+      "ref": "C126",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe406aa",
+      "kind": "bom",
+      "ref": "C132",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe406aa",
+      "kind": "electrical",
+      "ref": "C132",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe406aa",
+      "kind": "placement",
+      "ref": "C132",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe406aa",
+      "kind": "stencil",
+      "ref": "C132",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe42ee6",
+      "kind": "bom",
+      "ref": "C152",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe42ee6",
+      "kind": "electrical",
+      "ref": "C152",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe42ee6",
+      "kind": "placement",
+      "ref": "C152",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe42ee6",
+      "kind": "stencil",
+      "ref": "C152",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe4312f",
+      "kind": "bom",
+      "ref": "C138",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe4312f",
+      "kind": "electrical",
+      "ref": "C138",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe4312f",
+      "kind": "placement",
+      "ref": "C138",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe4312f",
+      "kind": "stencil",
+      "ref": "C138",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe56a3e",
+      "kind": "bom",
+      "ref": "C167",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe56a3e",
+      "kind": "electrical",
+      "ref": "C167",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe56a3e",
+      "kind": "placement",
+      "ref": "C167",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe56a3e",
+      "kind": "stencil",
+      "ref": "C167",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe6f3fb",
+      "kind": "bom",
+      "ref": "R134",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe6f3fb",
+      "kind": "electrical",
+      "ref": "R134",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe6f3fb",
+      "kind": "placement",
+      "ref": "R134",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe6f3fb",
+      "kind": "stencil",
+      "ref": "R134",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe6fab4",
+      "kind": "bom",
+      "ref": "D10",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe6fab4",
+      "kind": "electrical",
+      "ref": "D10",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe6fab4",
+      "kind": "placement",
+      "ref": "D10",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fe6fab4",
+      "kind": "stencil",
+      "ref": "D10",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005feba15e",
+      "kind": "electrical",
+      "ref": "U20",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fedcb03",
+      "kind": "bom",
+      "ref": "R99",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fedcb03",
+      "kind": "electrical",
+      "ref": "R99",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fedcb03",
+      "kind": "placement",
+      "ref": "R99",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fedcb03",
+      "kind": "stencil",
+      "ref": "R99",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff650c3",
+      "kind": "bom",
+      "ref": "R133",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff650c3",
+      "kind": "electrical",
+      "ref": "R133",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff650c3",
+      "kind": "placement",
+      "ref": "R133",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff650c3",
+      "kind": "stencil",
+      "ref": "R133",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff65ef2",
+      "kind": "bom",
+      "ref": "U14",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff65ef2",
+      "kind": "electrical",
+      "ref": "U14",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff65ef2",
+      "kind": "placement",
+      "ref": "U14",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff65ef2",
+      "kind": "stencil",
+      "ref": "U14",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff6ff84",
+      "kind": "bom",
+      "ref": "D12",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff6ff84",
+      "kind": "electrical",
+      "ref": "D12",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff6ff84",
+      "kind": "placement",
+      "ref": "D12",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff6ff84",
+      "kind": "stencil",
+      "ref": "D12",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff6ffd2",
+      "kind": "bom",
+      "ref": "D13",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff6ffd2",
+      "kind": "electrical",
+      "ref": "D13",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff6ffd2",
+      "kind": "placement",
+      "ref": "D13",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff6ffd2",
+      "kind": "stencil",
+      "ref": "D13",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff70021",
+      "kind": "electrical",
+      "ref": "Q14",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff70072",
+      "kind": "electrical",
+      "ref": "Q15",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff700c3",
+      "kind": "electrical",
+      "ref": "Q16",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff70107",
+      "kind": "electrical",
+      "ref": "R130",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff70131",
+      "kind": "electrical",
+      "ref": "R131",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff7015b",
+      "kind": "electrical",
+      "ref": "R132",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff8c05a",
+      "kind": "bom",
+      "ref": "TP12",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff8c05a",
+      "kind": "electrical",
+      "ref": "TP12",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff8c05a",
+      "kind": "placement",
+      "ref": "TP12",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff8c05a",
+      "kind": "stencil",
+      "ref": "TP12",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff93b45",
+      "kind": "electrical",
+      "ref": "R190",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff97f64",
+      "kind": "bom",
+      "ref": "D14",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff97f64",
+      "kind": "electrical",
+      "ref": "D14",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff97f64",
+      "kind": "placement",
+      "ref": "D14",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ff97f64",
+      "kind": "stencil",
+      "ref": "D14",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ffb56de",
+      "kind": "bom",
+      "ref": "C147",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ffb56de",
+      "kind": "electrical",
+      "ref": "C147",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ffb56de",
+      "kind": "placement",
+      "ref": "C147",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005ffb56de",
+      "kind": "stencil",
+      "ref": "C147",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fff773c",
+      "kind": "bom",
+      "ref": "R161",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fff773c",
+      "kind": "electrical",
+      "ref": "R161",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fff773c",
+      "kind": "placement",
+      "ref": "R161",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00005fff773c",
+      "kind": "stencil",
+      "ref": "R161",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060009faf",
+      "kind": "electrical",
+      "ref": "Q12",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000b5bf",
+      "kind": "electrical",
+      "ref": "R143",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000b859",
+      "kind": "bom",
+      "ref": "C157",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000b859",
+      "kind": "electrical",
+      "ref": "C157",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000b859",
+      "kind": "placement",
+      "ref": "C157",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000b859",
+      "kind": "stencil",
+      "ref": "C157",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000b886",
+      "kind": "bom",
+      "ref": "C171",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000b886",
+      "kind": "electrical",
+      "ref": "C171",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000b886",
+      "kind": "placement",
+      "ref": "C171",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000b886",
+      "kind": "stencil",
+      "ref": "C171",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000b914",
+      "kind": "bom",
+      "ref": "C159",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000b914",
+      "kind": "electrical",
+      "ref": "C159",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000b914",
+      "kind": "placement",
+      "ref": "C159",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000b914",
+      "kind": "stencil",
+      "ref": "C159",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000bd9c",
+      "kind": "bom",
+      "ref": "C235",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000bd9c",
+      "kind": "electrical",
+      "ref": "C235",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000bd9c",
+      "kind": "placement",
+      "ref": "C235",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006000bd9c",
+      "kind": "stencil",
+      "ref": "C235",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b520",
+      "kind": "bom",
+      "ref": "C151",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b520",
+      "kind": "electrical",
+      "ref": "C151",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b520",
+      "kind": "placement",
+      "ref": "C151",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b520",
+      "kind": "stencil",
+      "ref": "C151",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b566",
+      "kind": "bom",
+      "ref": "D4",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b566",
+      "kind": "electrical",
+      "ref": "D4",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b566",
+      "kind": "placement",
+      "ref": "D4",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b566",
+      "kind": "stencil",
+      "ref": "D4",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b5b4",
+      "kind": "bom",
+      "ref": "D5",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b5b4",
+      "kind": "electrical",
+      "ref": "D5",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b5b4",
+      "kind": "placement",
+      "ref": "D5",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b5b4",
+      "kind": "stencil",
+      "ref": "D5",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b602",
+      "kind": "bom",
+      "ref": "D6",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b602",
+      "kind": "electrical",
+      "ref": "D6",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b602",
+      "kind": "placement",
+      "ref": "D6",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b602",
+      "kind": "stencil",
+      "ref": "D6",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b650",
+      "kind": "bom",
+      "ref": "D7",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b650",
+      "kind": "electrical",
+      "ref": "D7",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b650",
+      "kind": "placement",
+      "ref": "D7",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b650",
+      "kind": "stencil",
+      "ref": "D7",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b69e",
+      "kind": "bom",
+      "ref": "D8",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b69e",
+      "kind": "electrical",
+      "ref": "D8",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b69e",
+      "kind": "placement",
+      "ref": "D8",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001b69e",
+      "kind": "stencil",
+      "ref": "D8",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001f3c8",
+      "kind": "bom",
+      "ref": "C236",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001f3c8",
+      "kind": "electrical",
+      "ref": "C236",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001f3c8",
+      "kind": "placement",
+      "ref": "C236",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006001f3c8",
+      "kind": "stencil",
+      "ref": "C236",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060027573",
+      "kind": "electrical",
+      "ref": "Q1",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006002757a",
+      "kind": "electrical",
+      "ref": "Q2",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060027581",
+      "kind": "electrical",
+      "ref": "Q3",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060027588",
+      "kind": "electrical",
+      "ref": "Q4",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006002758f",
+      "kind": "electrical",
+      "ref": "Q5",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006002b3f1",
+      "kind": "electrical",
+      "ref": "R95",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060033f64",
+      "kind": "bom",
+      "ref": "R55",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060033f64",
+      "kind": "electrical",
+      "ref": "R55",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060033f64",
+      "kind": "placement",
+      "ref": "R55",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060033f64",
+      "kind": "stencil",
+      "ref": "R55",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060033f73",
+      "kind": "bom",
+      "ref": "R56",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060033f73",
+      "kind": "electrical",
+      "ref": "R56",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060033f73",
+      "kind": "placement",
+      "ref": "R56",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060033f73",
+      "kind": "stencil",
+      "ref": "R56",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b3a",
+      "kind": "bom",
+      "ref": "R162",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b3a",
+      "kind": "electrical",
+      "ref": "R162",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b3a",
+      "kind": "placement",
+      "ref": "R162",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b3a",
+      "kind": "stencil",
+      "ref": "R162",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b49",
+      "kind": "bom",
+      "ref": "R163",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b49",
+      "kind": "electrical",
+      "ref": "R163",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b49",
+      "kind": "placement",
+      "ref": "R163",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b49",
+      "kind": "stencil",
+      "ref": "R163",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b58",
+      "kind": "bom",
+      "ref": "R164",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b58",
+      "kind": "electrical",
+      "ref": "R164",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b58",
+      "kind": "placement",
+      "ref": "R164",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b58",
+      "kind": "stencil",
+      "ref": "R164",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b9f",
+      "kind": "bom",
+      "ref": "R167",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b9f",
+      "kind": "electrical",
+      "ref": "R167",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b9f",
+      "kind": "placement",
+      "ref": "R167",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034b9f",
+      "kind": "stencil",
+      "ref": "R167",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bae",
+      "kind": "bom",
+      "ref": "R168",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bae",
+      "kind": "electrical",
+      "ref": "R168",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bae",
+      "kind": "placement",
+      "ref": "R168",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bae",
+      "kind": "stencil",
+      "ref": "R168",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bbd",
+      "kind": "bom",
+      "ref": "R169",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bbd",
+      "kind": "electrical",
+      "ref": "R169",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bbd",
+      "kind": "placement",
+      "ref": "R169",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bbd",
+      "kind": "stencil",
+      "ref": "R169",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bcc",
+      "kind": "bom",
+      "ref": "R170",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bcc",
+      "kind": "electrical",
+      "ref": "R170",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bcc",
+      "kind": "placement",
+      "ref": "R170",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bcc",
+      "kind": "stencil",
+      "ref": "R170",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bdb",
+      "kind": "bom",
+      "ref": "R171",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bdb",
+      "kind": "electrical",
+      "ref": "R171",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bdb",
+      "kind": "placement",
+      "ref": "R171",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bdb",
+      "kind": "stencil",
+      "ref": "R171",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bea",
+      "kind": "bom",
+      "ref": "R172",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bea",
+      "kind": "electrical",
+      "ref": "R172",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bea",
+      "kind": "placement",
+      "ref": "R172",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bea",
+      "kind": "stencil",
+      "ref": "R172",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bf9",
+      "kind": "bom",
+      "ref": "R173",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bf9",
+      "kind": "electrical",
+      "ref": "R173",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bf9",
+      "kind": "placement",
+      "ref": "R173",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034bf9",
+      "kind": "stencil",
+      "ref": "R173",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c08",
+      "kind": "bom",
+      "ref": "R174",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c08",
+      "kind": "electrical",
+      "ref": "R174",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c08",
+      "kind": "placement",
+      "ref": "R174",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c08",
+      "kind": "stencil",
+      "ref": "R174",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c17",
+      "kind": "bom",
+      "ref": "R175",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c17",
+      "kind": "electrical",
+      "ref": "R175",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c17",
+      "kind": "placement",
+      "ref": "R175",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c17",
+      "kind": "stencil",
+      "ref": "R175",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c26",
+      "kind": "bom",
+      "ref": "R176",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c26",
+      "kind": "electrical",
+      "ref": "R176",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c26",
+      "kind": "placement",
+      "ref": "R176",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c26",
+      "kind": "stencil",
+      "ref": "R176",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c35",
+      "kind": "bom",
+      "ref": "R177",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c35",
+      "kind": "electrical",
+      "ref": "R177",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c35",
+      "kind": "placement",
+      "ref": "R177",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c35",
+      "kind": "stencil",
+      "ref": "R177",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c44",
+      "kind": "bom",
+      "ref": "R178",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c44",
+      "kind": "electrical",
+      "ref": "R178",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c44",
+      "kind": "placement",
+      "ref": "R178",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c44",
+      "kind": "stencil",
+      "ref": "R178",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c53",
+      "kind": "bom",
+      "ref": "R179",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c53",
+      "kind": "electrical",
+      "ref": "R179",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c53",
+      "kind": "placement",
+      "ref": "R179",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c53",
+      "kind": "stencil",
+      "ref": "R179",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c71",
+      "kind": "bom",
+      "ref": "R181",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c71",
+      "kind": "electrical",
+      "ref": "R181",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c71",
+      "kind": "placement",
+      "ref": "R181",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c71",
+      "kind": "stencil",
+      "ref": "R181",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c80",
+      "kind": "bom",
+      "ref": "R182",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c80",
+      "kind": "electrical",
+      "ref": "R182",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c80",
+      "kind": "placement",
+      "ref": "R182",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c80",
+      "kind": "stencil",
+      "ref": "R182",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c8f",
+      "kind": "bom",
+      "ref": "R183",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c8f",
+      "kind": "electrical",
+      "ref": "R183",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c8f",
+      "kind": "placement",
+      "ref": "R183",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c8f",
+      "kind": "stencil",
+      "ref": "R183",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c9e",
+      "kind": "bom",
+      "ref": "R184",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c9e",
+      "kind": "electrical",
+      "ref": "R184",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c9e",
+      "kind": "placement",
+      "ref": "R184",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060034c9e",
+      "kind": "stencil",
+      "ref": "R184",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060035a52",
+      "kind": "bom",
+      "ref": "R54",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060035a52",
+      "kind": "electrical",
+      "ref": "R54",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060035a52",
+      "kind": "placement",
+      "ref": "R54",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060035a52",
+      "kind": "stencil",
+      "ref": "R54",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060043944",
+      "kind": "bom",
+      "ref": "C238",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060043944",
+      "kind": "electrical",
+      "ref": "C238",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060043944",
+      "kind": "placement",
+      "ref": "C238",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060043944",
+      "kind": "stencil",
+      "ref": "C238",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060054740",
+      "kind": "bom",
+      "ref": "R180",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060054740",
+      "kind": "electrical",
+      "ref": "R180",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060054740",
+      "kind": "placement",
+      "ref": "R180",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060054740",
+      "kind": "stencil",
+      "ref": "R180",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060064234",
+      "kind": "electrical",
+      "ref": "Q6",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060074694",
+      "kind": "electrical",
+      "ref": "L1",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600847fd",
+      "kind": "bom",
+      "ref": "TP1",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600847fd",
+      "kind": "electrical",
+      "ref": "TP1",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600847fd",
+      "kind": "placement",
+      "ref": "TP1",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600847fd",
+      "kind": "stencil",
+      "ref": "TP1",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060084813",
+      "kind": "electrical",
+      "ref": "U25",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060084835",
+      "kind": "bom",
+      "ref": "D3",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060084835",
+      "kind": "electrical",
+      "ref": "D3",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060084835",
+      "kind": "placement",
+      "ref": "D3",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060084835",
+      "kind": "stencil",
+      "ref": "D3",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060084b6d",
+      "kind": "electrical",
+      "ref": "C71",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600855ce",
+      "kind": "bom",
+      "ref": "D11",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600855ce",
+      "kind": "electrical",
+      "ref": "D11",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600855ce",
+      "kind": "placement",
+      "ref": "D11",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600855ce",
+      "kind": "stencil",
+      "ref": "D11",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060099c7d",
+      "kind": "bom",
+      "ref": "C233",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060099c7d",
+      "kind": "electrical",
+      "ref": "C233",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060099c7d",
+      "kind": "placement",
+      "ref": "C233",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060099c7d",
+      "kind": "stencil",
+      "ref": "C233",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006009c33d",
+      "kind": "bom",
+      "ref": "U15",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006009c33d",
+      "kind": "electrical",
+      "ref": "U15",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006009c33d",
+      "kind": "placement",
+      "ref": "U15",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006009c33d",
+      "kind": "stencil",
+      "ref": "U15",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600b1b4e",
+      "kind": "bom",
+      "ref": "C153",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600b1b4e",
+      "kind": "electrical",
+      "ref": "C153",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600b1b4e",
+      "kind": "placement",
+      "ref": "C153",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600b1b4e",
+      "kind": "stencil",
+      "ref": "C153",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600b7c64",
+      "kind": "bom",
+      "ref": "TP7",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600b7c64",
+      "kind": "electrical",
+      "ref": "TP7",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600b7c64",
+      "kind": "placement",
+      "ref": "TP7",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600b7c64",
+      "kind": "stencil",
+      "ref": "TP7",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600e6df9",
+      "kind": "bom",
+      "ref": "C165",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600e6df9",
+      "kind": "electrical",
+      "ref": "C165",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600e6df9",
+      "kind": "placement",
+      "ref": "C165",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000600e6df9",
+      "kind": "stencil",
+      "ref": "C165",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000601126c1",
+      "kind": "bom",
+      "ref": "C130",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000601126c1",
+      "kind": "electrical",
+      "ref": "C130",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000601126c1",
+      "kind": "placement",
+      "ref": "C130",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000601126c1",
+      "kind": "stencil",
+      "ref": "C130",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060115434",
+      "kind": "electrical",
+      "ref": "R85",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000601198a8",
+      "kind": "electrical",
+      "ref": "J5",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006011f956",
+      "kind": "electrical",
+      "ref": "J10",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060128869",
+      "kind": "bom",
+      "ref": "TP3",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060128869",
+      "kind": "electrical",
+      "ref": "TP3",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060128869",
+      "kind": "placement",
+      "ref": "TP3",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060128869",
+      "kind": "stencil",
+      "ref": "TP3",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006012f8d8",
+      "kind": "bom",
+      "ref": "C243",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006012f8d8",
+      "kind": "electrical",
+      "ref": "C243",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006012f8d8",
+      "kind": "placement",
+      "ref": "C243",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006012f8d8",
+      "kind": "stencil",
+      "ref": "C243",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006012f8e7",
+      "kind": "bom",
+      "ref": "C244",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006012f8e7",
+      "kind": "electrical",
+      "ref": "C244",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006012f8e7",
+      "kind": "placement",
+      "ref": "C244",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006012f8e7",
+      "kind": "stencil",
+      "ref": "C244",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060136b08",
+      "kind": "bom",
+      "ref": "J9",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060136b08",
+      "kind": "electrical",
+      "ref": "J9",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060136b08",
+      "kind": "placement",
+      "ref": "J9",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060136b08",
+      "kind": "stencil",
+      "ref": "J9",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060138586",
+      "kind": "bom",
+      "ref": "U21",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060138586",
+      "kind": "electrical",
+      "ref": "U21",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060138586",
+      "kind": "placement",
+      "ref": "U21",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060138586",
+      "kind": "stencil",
+      "ref": "U21",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006014f7d6",
+      "kind": "bom",
+      "ref": "TP4",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006014f7d6",
+      "kind": "electrical",
+      "ref": "TP4",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006014f7d6",
+      "kind": "placement",
+      "ref": "TP4",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006014f7d6",
+      "kind": "stencil",
+      "ref": "TP4",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000601515c4",
+      "kind": "stencil",
+      "ref": "U6",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000601591a3",
+      "kind": "electrical",
+      "ref": "D2",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a008",
+      "kind": "bom",
+      "ref": "R111",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a008",
+      "kind": "electrical",
+      "ref": "R111",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a008",
+      "kind": "placement",
+      "ref": "R111",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a008",
+      "kind": "stencil",
+      "ref": "R111",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a038",
+      "kind": "bom",
+      "ref": "R109",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a038",
+      "kind": "electrical",
+      "ref": "R109",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a038",
+      "kind": "placement",
+      "ref": "R109",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a038",
+      "kind": "stencil",
+      "ref": "R109",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a0ad",
+      "kind": "bom",
+      "ref": "R108",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a0ad",
+      "kind": "electrical",
+      "ref": "R108",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a0ad",
+      "kind": "placement",
+      "ref": "R108",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a0ad",
+      "kind": "stencil",
+      "ref": "R108",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a104",
+      "kind": "bom",
+      "ref": "R112",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a104",
+      "kind": "electrical",
+      "ref": "R112",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a104",
+      "kind": "placement",
+      "ref": "R112",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a104",
+      "kind": "stencil",
+      "ref": "R112",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a131",
+      "kind": "bom",
+      "ref": "R110",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a131",
+      "kind": "electrical",
+      "ref": "R110",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a131",
+      "kind": "placement",
+      "ref": "R110",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006020a131",
+      "kind": "stencil",
+      "ref": "R110",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006023dd73",
+      "kind": "bom",
+      "ref": "TP10",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006023dd73",
+      "kind": "electrical",
+      "ref": "TP10",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006023dd73",
+      "kind": "placement",
+      "ref": "TP10",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006023dd73",
+      "kind": "stencil",
+      "ref": "TP10",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006023dd78",
+      "kind": "bom",
+      "ref": "TP11",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006023dd78",
+      "kind": "electrical",
+      "ref": "TP11",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006023dd78",
+      "kind": "placement",
+      "ref": "TP11",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006023dd78",
+      "kind": "stencil",
+      "ref": "TP11",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006062a5aa",
+      "kind": "bom",
+      "ref": "TP8",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006062a5aa",
+      "kind": "electrical",
+      "ref": "TP8",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006062a5aa",
+      "kind": "placement",
+      "ref": "TP8",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-00006062a5aa",
+      "kind": "stencil",
+      "ref": "TP8",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060688812",
+      "kind": "bom",
+      "ref": "MP1",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060688812",
+      "kind": "electrical",
+      "ref": "MP1",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060688812",
+      "kind": "placement",
+      "ref": "MP1",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060688812",
+      "kind": "stencil",
+      "ref": "MP1",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060688817",
+      "kind": "bom",
+      "ref": "MP2",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060688817",
+      "kind": "electrical",
+      "ref": "MP2",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060688817",
+      "kind": "placement",
+      "ref": "MP2",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-000060688817",
+      "kind": "stencil",
+      "ref": "MP2",
+      "last_changed": "89d8a1d59b96231b2e485d1b5f62ece5cdfa642e",
+      "reason": "modified"
+    },
+    {
+      "uuid": "19aed241-8820-40f8-95be-a88e98d65de5",
+      "kind": "bom",
+      "ref": "REF**",
+      "last_changed": "b396782e702616d7f7583c66d1a7919cf69a7488",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "19aed241-8820-40f8-95be-a88e98d65de5",
+      "kind": "electrical",
+      "ref": "REF**",
+      "last_changed": "b396782e702616d7f7583c66d1a7919cf69a7488",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "19aed241-8820-40f8-95be-a88e98d65de5",
+      "kind": "placement",
+      "ref": "REF**",
+      "last_changed": "b396782e702616d7f7583c66d1a7919cf69a7488",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "19aed241-8820-40f8-95be-a88e98d65de5",
+      "kind": "stencil",
+      "ref": "REF**",
+      "last_changed": "b396782e702616d7f7583c66d1a7919cf69a7488",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "7d752a7d-f9f2-443c-9722-9217bedaf8ba",
+      "kind": "bom",
+      "ref": "U7",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "added"
+    },
+    {
+      "uuid": "7d752a7d-f9f2-443c-9722-9217bedaf8ba",
+      "kind": "electrical",
+      "ref": "U7",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "added"
+    },
+    {
+      "uuid": "7d752a7d-f9f2-443c-9722-9217bedaf8ba",
+      "kind": "placement",
+      "ref": "U7",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "added"
+    },
+    {
+      "uuid": "7d752a7d-f9f2-443c-9722-9217bedaf8ba",
+      "kind": "stencil",
+      "ref": "U7",
+      "last_changed": "c98006331019d45ab2c4b0f54b1d45b22cc60c6d",
+      "reason": "added"
+    },
+    {
+      "uuid": "95124832-da6c-48f9-a2bb-2d52cca819ca",
+      "kind": "bom",
+      "ref": "REF**",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "95124832-da6c-48f9-a2bb-2d52cca819ca",
+      "kind": "electrical",
+      "ref": "REF**",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "95124832-da6c-48f9-a2bb-2d52cca819ca",
+      "kind": "placement",
+      "ref": "REF**",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "95124832-da6c-48f9-a2bb-2d52cca819ca",
+      "kind": "stencil",
+      "ref": "REF**",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "adcad7fe-b821-4205-92b7-cbbb0c021fb7",
+      "kind": "bom",
+      "ref": "REF**",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "adcad7fe-b821-4205-92b7-cbbb0c021fb7",
+      "kind": "electrical",
+      "ref": "REF**",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "adcad7fe-b821-4205-92b7-cbbb0c021fb7",
+      "kind": "placement",
+      "ref": "REF**",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "adcad7fe-b821-4205-92b7-cbbb0c021fb7",
+      "kind": "stencil",
+      "ref": "REF**",
+      "last_changed": "e566741a77a30ed44a24c5334af908363f9cb37c",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "e55388c0-b838-4216-a385-0955115096ba",
+      "kind": "bom",
+      "ref": "REF**",
+      "last_changed": "b396782e702616d7f7583c66d1a7919cf69a7488",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "e55388c0-b838-4216-a385-0955115096ba",
+      "kind": "electrical",
+      "ref": "REF**",
+      "last_changed": "b396782e702616d7f7583c66d1a7919cf69a7488",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "e55388c0-b838-4216-a385-0955115096ba",
+      "kind": "placement",
+      "ref": "REF**",
+      "last_changed": "b396782e702616d7f7583c66d1a7919cf69a7488",
+      "reason": "unlinked"
+    },
+    {
+      "uuid": "e55388c0-b838-4216-a385-0955115096ba",
+      "kind": "stencil",
+      "ref": "REF**",
+      "last_changed": "b396782e702616d7f7583c66d1a7919cf69a7488",
+      "reason": "unlinked"
+    }
+  ]
+}

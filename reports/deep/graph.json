@@ -1,0 +1,1400 @@
+[
+  {
+    "board": "spark",
+    "scope": "sparkfun/SparkFun_BME280_Breakout_Board/91f0c754a30c304afdd3717e64423aaae459d84a",
+    "net": "SDI/SDA",
+    "gold": [
+      "R1",
+      "4.7K"
+    ],
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SDI/SDA']",
+        "parts/part[@name='U1']"
+      ],
+      "exact": false,
+      "ms": 2.223
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SDI/SDA']",
+        "parts/part[@name='U1']"
+      ],
+      "exact": false,
+      "ms": 0.509
+    },
+    "two_pass": {
+      "answer": [
+        "R1",
+        "4.7K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDI/SDA']",
+        "parts/part[@name='R1']"
+      ],
+      "exact": true,
+      "ms": 0.37
+    },
+    "graph": {
+      "answer": [
+        "R1",
+        "4.7K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDI/SDA']",
+        "parts/part[@name='R1']"
+      ],
+      "exact": true,
+      "ms": 0.226
+    }
+  },
+  {
+    "board": "spark",
+    "scope": "sparkfun/SparkFun_BME280_Breakout_Board/91f0c754a30c304afdd3717e64423aaae459d84a",
+    "net": "SCK/SCL",
+    "gold": [
+      "R2",
+      "4.7K"
+    ],
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SCK/SCL']",
+        "parts/part[@name='U1']"
+      ],
+      "exact": false,
+      "ms": 0.253
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SCK/SCL']",
+        "parts/part[@name='U1']"
+      ],
+      "exact": false,
+      "ms": 0.207
+    },
+    "two_pass": {
+      "answer": [
+        "R2",
+        "4.7K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCK/SCL']",
+        "parts/part[@name='R2']"
+      ],
+      "exact": true,
+      "ms": 0.221
+    },
+    "graph": {
+      "answer": [
+        "R2",
+        "4.7K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCK/SCL']",
+        "parts/part[@name='R2']"
+      ],
+      "exact": true,
+      "ms": 0.665
+    }
+  },
+  {
+    "board": "spark",
+    "scope": "sparkfun/SparkFun_BME280_Breakout_Board/91f0c754a30c304afdd3717e64423aaae459d84a",
+    "net": "!CS",
+    "gold": [
+      "R3",
+      "4.7K"
+    ],
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "parts/part[@name='U1']",
+        "signals/signal[@name='!CS']"
+      ],
+      "exact": false,
+      "ms": 0.195
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='!CS']",
+        "parts/part[@name='U1']"
+      ],
+      "exact": false,
+      "ms": 0.181
+    },
+    "two_pass": {
+      "answer": [
+        "R3",
+        "4.7K"
+      ],
+      "evidence": [
+        "signals/signal[@name='!CS']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.201
+    },
+    "graph": {
+      "answer": [
+        "R3",
+        "4.7K"
+      ],
+      "evidence": [
+        "signals/signal[@name='!CS']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.224
+    }
+  },
+  {
+    "board": "spark",
+    "scope": "sparkfun/SparkFun_BME280_Breakout_Board/91f0c754a30c304afdd3717e64423aaae459d84a",
+    "net": "GND",
+    "gold": null,
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "parts/part[@name='GND1']",
+        "parts/part[@name='GND4']"
+      ],
+      "exact": true,
+      "ms": 0.187
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='GND']",
+        "parts/part[@name='GND1']"
+      ],
+      "exact": true,
+      "ms": 0.18
+    },
+    "two_pass": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='GND']"
+      ],
+      "exact": true,
+      "ms": 0.197
+    },
+    "graph": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='GND']"
+      ],
+      "exact": true,
+      "ms": 0.173
+    }
+  },
+  {
+    "board": "spark",
+    "scope": "sparkfun/SparkFun_BME280_Breakout_Board/91f0c754a30c304afdd3717e64423aaae459d84a",
+    "net": "unknown",
+    "gold": null,
+    "hybrid": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.002
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "two_pass": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "graph": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    }
+  },
+  {
+    "board": "spark",
+    "scope": "unbound",
+    "net": "SDI/SDA",
+    "gold": null,
+    "hybrid": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "two_pass": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "graph": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    }
+  },
+  {
+    "board": "ada",
+    "scope": "adafruit/Adafruit-BME280-Breakout-PCB/93e2b97928ba906ba19b265e9f2d0024d29472f0",
+    "net": "SCK_3V",
+    "gold": [
+      "R2",
+      "10K"
+    ],
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "parts/part[@name='R2']",
+        "parts/part[@name='R1']"
+      ],
+      "exact": false,
+      "ms": 0.388
+    },
+    "anchor": {
+      "answer": [
+        "R2",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCK_3V']",
+        "parts/part[@name='R2']"
+      ],
+      "exact": true,
+      "ms": 0.22
+    },
+    "two_pass": {
+      "answer": [
+        "R2",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCK_3V']",
+        "parts/part[@name='R2']"
+      ],
+      "exact": true,
+      "ms": 0.225
+    },
+    "graph": {
+      "answer": [
+        "R2",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCK_3V']",
+        "parts/part[@name='R2']"
+      ],
+      "exact": true,
+      "ms": 0.252
+    }
+  },
+  {
+    "board": "ada",
+    "scope": "adafruit/Adafruit-BME280-Breakout-PCB/93e2b97928ba906ba19b265e9f2d0024d29472f0",
+    "net": "SDI_3V",
+    "gold": [
+      "R1",
+      "10K"
+    ],
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "parts/part[@name='R1']",
+        "parts/part[@name='R4']"
+      ],
+      "exact": false,
+      "ms": 0.202
+    },
+    "anchor": {
+      "answer": [
+        "R1",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDI_3V']",
+        "parts/part[@name='R1']"
+      ],
+      "exact": true,
+      "ms": 0.196
+    },
+    "two_pass": {
+      "answer": [
+        "R1",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDI_3V']",
+        "parts/part[@name='R1']"
+      ],
+      "exact": true,
+      "ms": 0.214
+    },
+    "graph": {
+      "answer": [
+        "R1",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDI_3V']",
+        "parts/part[@name='R1']"
+      ],
+      "exact": true,
+      "ms": 0.229
+    }
+  },
+  {
+    "board": "ada",
+    "scope": "adafruit/Adafruit-BME280-Breakout-PCB/93e2b97928ba906ba19b265e9f2d0024d29472f0",
+    "net": "SCK/SCL_5V",
+    "gold": [
+      "R7",
+      "10K"
+    ],
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SCK/SCL_5V']",
+        "parts/part[@name='R2']"
+      ],
+      "exact": false,
+      "ms": 0.223
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SCK/SCL_5V']",
+        "parts/part[@name='R2']"
+      ],
+      "exact": false,
+      "ms": 0.218
+    },
+    "two_pass": {
+      "answer": [
+        "R7",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCK/SCL_5V']",
+        "parts/part[@name='R7']"
+      ],
+      "exact": true,
+      "ms": 0.587
+    },
+    "graph": {
+      "answer": [
+        "R7",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCK/SCL_5V']",
+        "parts/part[@name='R7']"
+      ],
+      "exact": true,
+      "ms": 0.238
+    }
+  },
+  {
+    "board": "ada",
+    "scope": "adafruit/Adafruit-BME280-Breakout-PCB/93e2b97928ba906ba19b265e9f2d0024d29472f0",
+    "net": "SDI/SDA_5V",
+    "gold": [
+      "R8",
+      "10K"
+    ],
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SDI/SDA_5V']",
+        "parts/part[@name='R1']"
+      ],
+      "exact": false,
+      "ms": 0.223
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SDI/SDA_5V']",
+        "parts/part[@name='R1']"
+      ],
+      "exact": false,
+      "ms": 0.217
+    },
+    "two_pass": {
+      "answer": [
+        "R8",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDI/SDA_5V']",
+        "parts/part[@name='R8']"
+      ],
+      "exact": true,
+      "ms": 0.384
+    },
+    "graph": {
+      "answer": [
+        "R8",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDI/SDA_5V']",
+        "parts/part[@name='R8']"
+      ],
+      "exact": true,
+      "ms": 0.232
+    }
+  },
+  {
+    "board": "ada",
+    "scope": "adafruit/Adafruit-BME280-Breakout-PCB/93e2b97928ba906ba19b265e9f2d0024d29472f0",
+    "net": "CS_3V",
+    "gold": null,
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "parts/part[@name='R4']",
+        "parts/part[@name='R2']"
+      ],
+      "exact": true,
+      "ms": 0.205
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='CS_3V']",
+        "parts/part[@name='R4']"
+      ],
+      "exact": true,
+      "ms": 0.197
+    },
+    "two_pass": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='CS_3V']"
+      ],
+      "exact": true,
+      "ms": 0.236
+    },
+    "graph": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='CS_3V']"
+      ],
+      "exact": true,
+      "ms": 0.192
+    }
+  },
+  {
+    "board": "ada",
+    "scope": "adafruit/Adafruit-BME280-Breakout-PCB/93e2b97928ba906ba19b265e9f2d0024d29472f0",
+    "net": "unknown",
+    "gold": null,
+    "hybrid": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "two_pass": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "graph": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    }
+  },
+  {
+    "board": "ada",
+    "scope": "unbound",
+    "net": "SCK_3V",
+    "gold": null,
+    "hybrid": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "two_pass": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "graph": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    }
+  },
+  {
+    "board": "acc",
+    "scope": "adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861",
+    "net": "SDA",
+    "gold": [
+      "R3",
+      "10K"
+    ],
+    "hybrid": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "parts/part[@name='R3']",
+        "signals/signal[@name='SDA']"
+      ],
+      "exact": true,
+      "ms": 0.474
+    },
+    "anchor": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDA']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.87
+    },
+    "two_pass": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDA']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.264
+    },
+    "graph": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDA']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.289
+    }
+  },
+  {
+    "board": "acc",
+    "scope": "adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861",
+    "net": "SCL",
+    "gold": [
+      "R3",
+      "10K"
+    ],
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SCL']",
+        "signals/signal[@name='SCL_3V']"
+      ],
+      "exact": false,
+      "ms": 0.368
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SCL']",
+        "signals/signal[@name='SCL_3V']"
+      ],
+      "exact": false,
+      "ms": 0.207
+    },
+    "two_pass": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCL']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.257
+    },
+    "graph": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCL']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.21
+    }
+  },
+  {
+    "board": "acc",
+    "scope": "adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861",
+    "net": "SDA_3V",
+    "gold": [
+      "R3",
+      "10K"
+    ],
+    "hybrid": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDA_3V']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.212
+    },
+    "anchor": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDA_3V']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.197
+    },
+    "two_pass": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDA_3V']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.213
+    },
+    "graph": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDA_3V']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.245
+    }
+  },
+  {
+    "board": "acc",
+    "scope": "adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861",
+    "net": "SCL_3V",
+    "gold": [
+      "R3",
+      "10K"
+    ],
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SCL_3V']",
+        "signals/signal[@name='SCL']"
+      ],
+      "exact": false,
+      "ms": 0.181
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SCL_3V']",
+        "signals/signal[@name='SCL']"
+      ],
+      "exact": false,
+      "ms": 0.179
+    },
+    "two_pass": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCL_3V']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 3.637
+    },
+    "graph": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCL_3V']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.28
+    }
+  },
+  {
+    "board": "acc",
+    "scope": "adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861",
+    "net": "INT1",
+    "gold": null,
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='INT1']",
+        "parts/part[@name='R1']"
+      ],
+      "exact": true,
+      "ms": 0.194
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='INT1']",
+        "parts/part[@name='R1']"
+      ],
+      "exact": true,
+      "ms": 0.258
+    },
+    "two_pass": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='INT1']"
+      ],
+      "exact": true,
+      "ms": 0.246
+    },
+    "graph": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='INT1']"
+      ],
+      "exact": true,
+      "ms": 0.179
+    }
+  },
+  {
+    "board": "acc",
+    "scope": "adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861",
+    "net": "unknown",
+    "gold": null,
+    "hybrid": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "two_pass": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "graph": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    }
+  },
+  {
+    "board": "acc",
+    "scope": "unbound",
+    "net": "SDA",
+    "gold": null,
+    "hybrid": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "two_pass": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "graph": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    }
+  },
+  {
+    "board": "temp",
+    "scope": "adafruit/Adafruit-MCP9808-Breakout-PCB/5a46deacf915eeeb5fcafd82e214ce162bf4a464",
+    "net": "SDA",
+    "gold": [
+      "R3",
+      "10K"
+    ],
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "parts/part[@name='R3']",
+        "parts/part[@name='R2']"
+      ],
+      "exact": false,
+      "ms": 0.447
+    },
+    "anchor": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDA']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.22
+    },
+    "two_pass": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDA']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 1.717
+    },
+    "graph": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDA']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.21
+    }
+  },
+  {
+    "board": "temp",
+    "scope": "adafruit/Adafruit-MCP9808-Breakout-PCB/5a46deacf915eeeb5fcafd82e214ce162bf4a464",
+    "net": "SCL",
+    "gold": [
+      "R3",
+      "10K"
+    ],
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "parts/part[@name='R3']",
+        "parts/part[@name='R2']"
+      ],
+      "exact": false,
+      "ms": 0.19
+    },
+    "anchor": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCL']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.185
+    },
+    "two_pass": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCL']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.242
+    },
+    "graph": {
+      "answer": [
+        "R3",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCL']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.183
+    }
+  },
+  {
+    "board": "temp",
+    "scope": "adafruit/Adafruit-MCP9808-Breakout-PCB/5a46deacf915eeeb5fcafd82e214ce162bf4a464",
+    "net": "A0",
+    "gold": [
+      "R2",
+      "10K"
+    ],
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "parts/part[@name='R3']",
+        "parts/part[@name='R2']"
+      ],
+      "exact": false,
+      "ms": 0.183
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='A0']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": false,
+      "ms": 0.179
+    },
+    "two_pass": {
+      "answer": [
+        "R2",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='A0']",
+        "parts/part[@name='R2']"
+      ],
+      "exact": true,
+      "ms": 0.198
+    },
+    "graph": {
+      "answer": [
+        "R2",
+        "10K"
+      ],
+      "evidence": [
+        "signals/signal[@name='A0']",
+        "parts/part[@name='R2']"
+      ],
+      "exact": true,
+      "ms": 0.228
+    }
+  },
+  {
+    "board": "temp",
+    "scope": "adafruit/Adafruit-MCP9808-Breakout-PCB/5a46deacf915eeeb5fcafd82e214ce162bf4a464",
+    "net": "ALERT",
+    "gold": null,
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "parts/part[@name='R3']",
+        "parts/part[@name='R2']"
+      ],
+      "exact": true,
+      "ms": 0.188
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='ALERT']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.186
+    },
+    "two_pass": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='ALERT']"
+      ],
+      "exact": true,
+      "ms": 0.883
+    },
+    "graph": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='ALERT']"
+      ],
+      "exact": true,
+      "ms": 0.22
+    }
+  },
+  {
+    "board": "temp",
+    "scope": "adafruit/Adafruit-MCP9808-Breakout-PCB/5a46deacf915eeeb5fcafd82e214ce162bf4a464",
+    "net": "unknown",
+    "gold": null,
+    "hybrid": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "two_pass": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "graph": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    }
+  },
+  {
+    "board": "temp",
+    "scope": "unbound",
+    "net": "SDA",
+    "gold": null,
+    "hybrid": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "two_pass": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "graph": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    }
+  },
+  {
+    "board": "oled",
+    "scope": "sparkfun/SparkFun_Qwiic_OLED_1.3in/fe1cef157c993c8265288fbccf211043df3708be",
+    "net": "SDA",
+    "gold": [
+      "R13",
+      "2.2k"
+    ],
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SDA']",
+        "parts/part[@name='OLED']"
+      ],
+      "exact": false,
+      "ms": 1.96
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SDA']",
+        "parts/part[@name='OLED']"
+      ],
+      "exact": false,
+      "ms": 0.259
+    },
+    "two_pass": {
+      "answer": [
+        "R13",
+        "2.2k"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDA']",
+        "parts/part[@name='R13']"
+      ],
+      "exact": true,
+      "ms": 0.3
+    },
+    "graph": {
+      "answer": [
+        "R13",
+        "2.2k"
+      ],
+      "evidence": [
+        "signals/signal[@name='SDA']",
+        "parts/part[@name='R13']"
+      ],
+      "exact": true,
+      "ms": 0.236
+    }
+  },
+  {
+    "board": "oled",
+    "scope": "sparkfun/SparkFun_Qwiic_OLED_1.3in/fe1cef157c993c8265288fbccf211043df3708be",
+    "net": "SCL",
+    "gold": [
+      "R14",
+      "2.2k"
+    ],
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SCL']",
+        "parts/part[@name='C2']"
+      ],
+      "exact": false,
+      "ms": 0.229
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='SCL']",
+        "parts/part[@name='C2']"
+      ],
+      "exact": false,
+      "ms": 0.221
+    },
+    "two_pass": {
+      "answer": [
+        "R14",
+        "2.2k"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCL']",
+        "parts/part[@name='R14']"
+      ],
+      "exact": true,
+      "ms": 0.276
+    },
+    "graph": {
+      "answer": [
+        "R14",
+        "2.2k"
+      ],
+      "evidence": [
+        "signals/signal[@name='SCL']",
+        "parts/part[@name='R14']"
+      ],
+      "exact": true,
+      "ms": 0.231
+    }
+  },
+  {
+    "board": "oled",
+    "scope": "sparkfun/SparkFun_Qwiic_OLED_1.3in/fe1cef157c993c8265288fbccf211043df3708be",
+    "net": "IREF",
+    "gold": [
+      "R1",
+      "390k"
+    ],
+    "hybrid": {
+      "answer": [
+        "R1",
+        "390k"
+      ],
+      "evidence": [
+        "signals/signal[@name='IREF']",
+        "parts/part[@name='R1']"
+      ],
+      "exact": true,
+      "ms": 0.225
+    },
+    "anchor": {
+      "answer": [
+        "R1",
+        "390k"
+      ],
+      "evidence": [
+        "signals/signal[@name='IREF']",
+        "parts/part[@name='R1']"
+      ],
+      "exact": true,
+      "ms": 1.687
+    },
+    "two_pass": {
+      "answer": [
+        "R1",
+        "390k"
+      ],
+      "evidence": [
+        "signals/signal[@name='IREF']",
+        "parts/part[@name='R1']"
+      ],
+      "exact": true,
+      "ms": 0.306
+    },
+    "graph": {
+      "answer": [
+        "R1",
+        "390k"
+      ],
+      "evidence": [
+        "signals/signal[@name='IREF']",
+        "parts/part[@name='R1']"
+      ],
+      "exact": true,
+      "ms": 0.226
+    }
+  },
+  {
+    "board": "oled",
+    "scope": "sparkfun/SparkFun_Qwiic_OLED_1.3in/fe1cef157c993c8265288fbccf211043df3708be",
+    "net": "VDD",
+    "gold": null,
+    "hybrid": {
+      "answer": null,
+      "evidence": [
+        "parts/part[@name='SUPPLY3']",
+        "parts/part[@name='SUPPLY5']"
+      ],
+      "exact": true,
+      "ms": 0.282
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='VDD']",
+        "parts/part[@name='SUPPLY3']"
+      ],
+      "exact": true,
+      "ms": 0.238
+    },
+    "two_pass": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='VDD']",
+        "parts/part[@name='R3']"
+      ],
+      "exact": true,
+      "ms": 0.256
+    },
+    "graph": {
+      "answer": null,
+      "evidence": [
+        "signals/signal[@name='VDD']"
+      ],
+      "exact": true,
+      "ms": 0.223
+    }
+  },
+  {
+    "board": "oled",
+    "scope": "sparkfun/SparkFun_Qwiic_OLED_1.3in/fe1cef157c993c8265288fbccf211043df3708be",
+    "net": "unknown",
+    "gold": null,
+    "hybrid": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.002
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "two_pass": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "graph": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    }
+  },
+  {
+    "board": "oled",
+    "scope": "unbound",
+    "net": "SDA",
+    "gold": null,
+    "hybrid": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "anchor": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "two_pass": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    },
+    "graph": {
+      "answer": null,
+      "evidence": [],
+      "exact": true,
+      "ms": 0.001
+    }
+  }
+]
