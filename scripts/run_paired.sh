@@ -20,8 +20,14 @@ done
   fi
   raw/paired-v1/env/bin/python -m scripts.paired_vision
 )
-if [[ "${1:-}" == --live && $# == 1 ]]; then
-  raw/paired-v1/env/bin/python -m scripts.paired_vision --interactive --live
+if [[ $# == 1 && ( "$1" == --live || "$1" == --resume-anthropic-401 ) ]]; then
+  if [[ "$1" == --resume-anthropic-401 ]]; then
+    # Ignore a stale exported value in this child shell only.
+    unset ANTHROPIC_API_KEY
+    raw/paired-v1/env/bin/python -m scripts.paired_vision --interactive --live --resume-anthropic-401
+  else
+    raw/paired-v1/env/bin/python -m scripts.paired_vision --interactive --live
+  fi
   if [[ "$(uname -s)" == Darwin ]]; then
     open -R raw/paired-v1/comparison.json || true
   fi

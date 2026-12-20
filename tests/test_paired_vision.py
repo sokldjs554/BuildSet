@@ -174,3 +174,101 @@ def test_frozen_images_without_network(monkeypatch, tmp_path):
     (tmp_path / "bosch-row.png").write_bytes(b"changed")
     with pytest.raises(ValueError, match="image mismatch"):
         pv.crops(frozen=True)
+
+
+def legacy_first_401(cases):
+    case = cases[0]
+    pv.LEDGER.mkdir()
+    for p in pv.MODELS:
+        pv.start_path(p, case).write_text(pv.MODELS[p][2])
+    saved = pv.start_path("openai", case).with_suffix(".json")
+    saved.write_text(
+        json.dumps(pv.observation("openai", case, response("openai"), 879))
+    )
+    return saved
+
+
+def test_recover_legacy_401(cases, monkeypatch):
+    saved = legacy_first_401(cases)
+    original = saved.read_bytes()
+    calls = []
+    monkeypatch.setattr(pv, "check_hosts", lambda: None)
+    monkeypatch.setattr(pv, "read_keys", lambda *_: dict(openai="a", anthropic="b"))
+    monkeypatch.setattr(pv, "check_anthropic", lambda k: calls.append(("check", k)))
+
+    def mock(provider, case, key):
+        calls.append((provider, case["png"]))
+        return response(provider)
+
+    monkeypatch.setattr(pv, "request", mock)
+    with pytest.raises(RuntimeError, match="unresolved"):
+        pv.run(cases, live=True)
+    assert calls == []
+    pv.run(cases, live=True, interactive=True, resume_401=True)
+    assert calls.pop(0) == ("check", "b")
+    assert calls[0] == ("anthropic", cases[0]["png"])
+    assert len(calls) == len(set(calls)) == 31
+    assert ("openai", cases[0]["png"]) not in calls
+    assert saved.read_bytes() == original
+    assert len(json.loads((pv.LEDGER / "comparison.json").read_text())["records"]) == 32
+    with pytest.raises(RuntimeError, match="No matching"):
+        pv.run(cases, live=True, resume_401=True)
+
+
+@pytest.mark.parametrize("status", [401, 403, 404])
+def test_failed_model_access_sends_no_image(cases, monkeypatch, status, capsys):
+    legacy_first_401(cases)
+    before = set(pv.LEDGER.iterdir())
+
+    class Metadata:
+        def __init__(self, host, timeout):
+            assert host == "api.anthropic.com"
+
+        def request(self, method, path, headers):
+            assert method == "GET" and path == "/v1/models/" + pv.MODELS["anthropic"][2]
+            assert headers["x-api-key"] == "test-1"
+
+        def getresponse(self):
+            self.status = status
+            return self
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(pv.http.client, "HTTPSConnection", Metadata)
+    monkeypatch.setattr(pv, "request", lambda *_: pytest.fail("image sent"))
+    with pytest.raises(RuntimeError, match=f"model check HTTP {status}") as e:
+        pv.run(cases, live=True, resume_401=True)
+    assert "test-1" not in str(e.value) + capsys.readouterr().out
+    assert set(pv.LEDGER.iterdir()) == before
+
+
+def test_no_401_recovery_on_new_folder_or_uncertain_result(cases, monkeypatch):
+    with pytest.raises(RuntimeError, match="No matching"):
+        pv.run(cases, live=True, resume_401=True)
+
+    def interrupted(p, case, key):
+        if p == "anthropic":
+            raise TimeoutError()
+        return response(p)
+
+    monkeypatch.setattr(pv, "request", interrupted)
+    with pytest.raises(RuntimeError, match="TimeoutError"):
+        pv.run(cases, live=True)
+    with pytest.raises(RuntimeError, match="Retry blocked"):
+        pv.run(cases, live=True, resume_401=True)
+
+
+def test_retry_401_preserves_uncertain_retry(cases, monkeypatch):
+    legacy_first_401(cases)
+    monkeypatch.setattr(pv, "check_anthropic", lambda *_: None)
+    failures = iter([pv.AuthRejected(), TimeoutError()])
+
+    def reject(*_):
+        raise next(failures)
+
+    monkeypatch.setattr(pv, "request", reject)
+    for expected in ["HTTP 401", "TimeoutError", "Retry blocked"]:
+        with pytest.raises(RuntimeError, match=expected):
+            pv.run(cases, live=True, resume_401=True)
+    assert len(list(pv.LEDGER.glob("*.started"))) == 4

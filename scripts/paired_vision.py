@@ -136,6 +136,33 @@ def price(provider, n_in=INPUT_RESERVE, n_out=OUTPUT_LIMIT):
     return n_in * a + n_out * b
 
 
+class AuthRejected(RuntimeError):
+    """The provider explicitly returned HTTP 401 before a model result."""
+
+
+def check_anthropic(key):
+    """Read model metadata only. No prompt or image is sent by this check."""
+    host, _, model = MODELS["anthropic"][:3]
+    conn = http.client.HTTPSConnection(host, timeout=15)
+    try:
+        conn.request(
+            "GET",
+            "/v1/models/" + model,
+            headers={"x-api-key": key, "anthropic-version": "2023-06-01"},
+        )
+        status = conn.getresponse().status
+    except (OSError, http.client.HTTPException) as exc:
+        raise RuntimeError(
+            f"Anthropic model check failed ({type(exc).__name__}). No image sent."
+        ) from None
+    finally:
+        conn.close()
+    if status != 200:
+        raise RuntimeError(
+            f"Anthropic model check HTTP {status}. No image sent. Check your Anthropic Console API key and model access."
+        )
+
+
 def request(provider, case, key):
     host, path, model = MODELS[provider][:3]
     prompt = PROMPTS[case["region"]]
@@ -173,6 +200,8 @@ def request(provider, case, key):
     try:
         conn.request("POST", path, json.dumps(body).encode(), headers)
         response = conn.getresponse()
+        if response.status == 401:
+            raise AuthRejected(f"{provider} HTTP 401")
         if response.status != 200:
             raise RuntimeError(f"{provider} HTTP {response.status}")
         return json.loads(response.read(262144))
@@ -230,13 +259,46 @@ def read_keys(interactive):
                 key = getpass.getpass(spec[3] + " (hidden): ").strip()
         if not key or not key.isascii() or not key.isprintable() or " " in key:
             raise ValueError(spec[3] + " missing or invalid")
+        if interactive and (key.startswith("sk-ant-") != (name == "anthropic")):
+            raise ValueError(f"Check {spec[3]} provider. No image sent.")
         keys[name] = key
     if len(set(keys.values())) != 2:
         raise ValueError("distinct credentials required")
     return keys
 
 
-def run(cases, live=False, interactive=False):
+def start_path(provider, case):
+    return LEDGER / (provider + "-" + case["png"] + ".started")
+
+
+def auth_retry_target(work):
+    """Only the first missing result can be retried. Never overwrite prior attempts."""
+    for index, (provider, case) in enumerate(work):
+        first = start_path(provider, case)
+        if first.with_suffix(".json").exists():
+            continue
+        if provider != "anthropic" or not first.is_file():
+            break
+        # The original launcher wrote only a model ID. The operator confirms
+        # a 401 via the explicit flag, only for the first Claude attempt.
+        legacy = (
+            index == 1
+            and first.read_text() == MODELS[provider][2]
+            and len(list(LEDGER.glob("*.json"))) == 1
+            and start_path(*work[0]).is_file()
+        )
+        attempt = first
+        number = 0
+        while attempt.is_file():
+            if not ((number == 0 and legacy) or attempt.with_suffix(".401").is_file()):
+                raise RuntimeError("Unresolved attempt. Retry blocked.")
+            number += 1
+            attempt = first.with_suffix(f".retry{number}.started")
+        return attempt
+    raise RuntimeError("No matching Anthropic 401 in this folder. No API request sent.")
+
+
+def run(cases, live=False, interactive=False, resume_401=False):
     work = [(p, c) for c in cases for p in MODELS]
     reserve = sum(price(p) for p, _ in work)
     if len(work) != 32 or reserve > LIMIT:
@@ -246,11 +308,13 @@ def run(cases, live=False, interactive=False):
         print("Offline check only. No API requests.")
         return
     LEDGER.mkdir(parents=True, exist_ok=True, mode=0o700)
+    retry = auth_retry_target(work) if resume_401 else None
     records, keys = [], None
     for provider, case in work:
-        marker = LEDGER / (provider + "-" + case["png"] + ".started")
+        marker = start_path(provider, case)
         saved = marker.with_suffix(".json")
-        if saved.exists():
+        cached = saved.exists()
+        if cached:
             row = json.loads(saved.read_text())
             if (row["provider"], row["png"], row["model"]) != (
                 provider,
@@ -259,15 +323,22 @@ def run(cases, live=False, interactive=False):
             ):
                 raise ValueError("stale record")
         else:
+            if retry is not None:
+                if retry != auth_retry_target(work):
+                    raise RuntimeError("Run state changed. Retry blocked.")
+                marker, retry = retry, None
             if marker.exists():
                 raise RuntimeError("unresolved attempt, automatic retry blocked")
             if keys is None:
                 if interactive:
                     check_hosts()
                 keys = read_keys(interactive)
+                if interactive or resume_401:
+                    check_anthropic(keys["anthropic"])
+                    print("Anthropic model access verified.")
             # O_EXCL and durable intent before charging, even on timeout or interruption.
             with marker.open("x") as f:
-                f.write(MODELS[provider][2])
+                f.write("v2:" + MODELS[provider][2])
                 f.flush()
                 os.fsync(f.fileno())
             start = time.monotonic()
@@ -276,6 +347,12 @@ def run(cases, live=False, interactive=False):
                 row = observation(
                     provider, case, result, round((time.monotonic() - start) * 1000)
                 )
+            except AuthRejected:
+                with marker.with_suffix(".401").open("x") as rejection:
+                    rejection.write("HTTP 401")
+                raise RuntimeError(
+                    f"{provider} HTTP 401. No automatic retry."
+                ) from None
             except Exception as exc:
                 reason = (
                     str(exc)
@@ -291,7 +368,14 @@ def run(cases, live=False, interactive=False):
         records.append(row)
         if row["input_tokens"] > INPUT_RESERVE or row["output_tokens"] > OUTPUT_LIMIT:
             raise RuntimeError("token reserve exceeded, further requests blocked")
-        print(len(records), provider, case["doc"], case["region"], flush=True)
+        print(
+            len(records),
+            provider,
+            case["doc"],
+            case["region"],
+            "cached" if cached else "saved",
+            flush=True,
+        )
     summary = {
         p: {
             region: sum(
@@ -327,9 +411,21 @@ if __name__ == "__main__":
     cli.add_argument(
         "--interactive", action="store_true", help="allow hidden local terminal entry"
     )
+    cli.add_argument(
+        "--resume-anthropic-401",
+        action="store_true",
+        help="confirm the previous Anthropic rejection was HTTP 401",
+    )
     args = cli.parse_args()
+    if args.resume_anthropic_401 and not (args.interactive and args.live):
+        cli.error("Recovery requires --interactive --live")
     try:
         configure_tls()
-        run(crops(args.fetch, frozen=not args.fetch), args.live, args.interactive)
+        run(
+            crops(args.fetch, frozen=not args.fetch),
+            args.live,
+            args.interactive,
+            args.resume_anthropic_401,
+        )
     except (ValueError, RuntimeError, getpass.GetPassWarning) as error:
         sys.exit(str(error))
