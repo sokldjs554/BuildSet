@@ -22,9 +22,9 @@ const bench=(()=>{
   if(kind==='channel'){
    const [k,start,end,r,x,y,p]=d.channels[a.index]
    return pickField('index','보드와 구간',d.channels.map(([board,a,b])=>d.boards[board].name+' · '+a+' → '+b))+
-    pickField('enabled',r+' 채널 '+x+' ↔ '+y,{unknown:'미확인',yes:'도통 가정',no:'차단 가정'})+
-    pickField('mounted',(p||r)+' 실장 상태',{yes:'실장',no:'미실장',unknown:'미확인'})+
-    '<small>선택한 핀쌍의 도통 여부를 가정합니다. 나머지 부품은 실장으로 두며 실제 바이어스는 별도 확인합니다.</small>'
+    pickField('enabled',r+' 채널 '+x+' ↔ '+y,{unknown:'미확인',yes:'도통 · 전기가 통함',no:'차단 · 전기가 통하지 않음'})+
+    pickField('mounted',(p||r)+' 실장 상태',{yes:'실장 · 부품 장착',no:'미실장 · 장착 안 함',unknown:'미확인'})+
+    '<small>선택한 두 핀 사이의 연결을 가정합니다. 나머지 부품은 장착한 상태이며 실제 동작 전압은 따로 확인하세요.</small>'
   }
   if(kind==='signal'){
    const b=d.boards[a.board]
@@ -38,7 +38,7 @@ const bench=(()=>{
    return pickField('index','데이터시트',d.specs.map(s=>s.name))+
    edit('volts','주전원 V',true)+edit('tolerance','주전원 공차 ±%',true)+
    (spec.params.io_rule?edit('io','I/O 전원 V',true)+edit('io_tolerance','I/O 공차 ±%',true):edit('ripple_mv','리플 mVpp',true))+
-   '<small>독립 전원 최악 조건입니다. 측정하지 않은 값은 비워 두세요.</small>'
+   '<small>공차는 기준 전압에서 달라질 수 있는 범위입니다. 각 전원이 독립적으로 변할 때의 최악 조건을 계산합니다.</small>'
   }
   if(kind==='release'){
    const revisions=Object.fromEntries(Object.keys(d.releases[a.variant]).map((r,i)=>[r,(i?'수정':'이전')+' · '+r]))
@@ -75,7 +75,11 @@ const bench=(()=>{
    warning=r.status!=='reachable'
    title=({review:'도통 여부 미확인',blocked:'경로 차단',reachable:pull?'풀업 분기 연결':'신호 경로 연결'})[r.status]
    desc=board.name+' · '+a+' → '+b
-   body=(r.path.length?path([a,...r.path,b]):'<p>확정된 연결이 없습니다. 실장 상태와 채널 조건을 확인하세요.</p>')+
+   const blocked=[]
+   if(q.mounted===false)blocked.push((pull||ref)+' 미실장')
+   if(q.enabled===false)blocked.push(ref+' '+x+'번과 '+y+'번 핀 사이 차단')
+   const reason=r.status==='blocked'&&blocked.length?blocked.join(' · '):'연결을 확정할 수 없습니다. 실장 상태와 채널 조건을 확인하세요.'
+   body=(r.path.length?path([a,...r.path,b]):'<p>'+esc(reason)+'</p>')+
     meta('입력 신호',start)+meta('채널',ref+'.'+x+' ↔ '+ref+'.'+y)+meta('목표 신호',end)+jump(start,'연결 저항과 다른 신호 추적')
    proof=source(board.pcb,'PCB · '+start,board.netLines[start])+source(board.sch,'회로도 · '+ref,board.partLines[ref])+source(board.pcb,'PCB · '+end,board.netLines[end])
    if(pull)proof+=source(board.sch,pull+' · '+board.parts[pull],board.partLines[pull])
@@ -86,10 +90,13 @@ const bench=(()=>{
    desc=q.signal+' · '+b.name
    body=(rows||[]).map(([ref,value,nets])=>{
     const pairs=r.channels[ref]
-    const mapped=pairs?.map(p=>'<div class="row wrap">'+path([q.signal,ref+'.'+p.start,p.gate,ref+'.'+p.end])+jump(p.net,p.net)+'</div>'+
+    const opposite=new Set((pairs||[]).map(p=>p.net))
+    const rest=nets.filter(n=>!opposite.has(n))
+    const mapped=pairs?.map(p=>'<small>같은 채널의 반대편 신호</small><div class="row wrap">'+path([q.signal,ref+'.'+p.start,p.gate,ref+'.'+p.end])+jump(p.net,p.net)+'</div>'+
      '<div class="row wrap">'+source(b.sch,'입력 핀',p.line)+source(b.sch,'반대 핀',p.other_line)+'</div>').join('')||'<p>핀 대응 미확인 · 채널 추적 보류</p>'
     return '<section class=netBlock><b>'+esc(ref)+' · '+esc(value)+'</b>'+mapped+
-     '<small>부품 전체의 다른 신호 '+nets.length+'개 · 채널 연결과 구분</small><div class="row wrap">'+nets.map(n=>jump(n,n)).join('')+'</div></section>'
+     '<small>부품 전체의 다른 신호 '+nets.length+'개'+(nets.length>rest.length?' · 위 반대편 신호 포함':'')+'</small>'+
+     (rest.length?'<div class="row wrap"><small>'+(rest.length<nets.length?'나머지 연결':'부품의 연결')+' '+rest.length+'개</small>'+rest.map(n=>jump(n,n)).join('')+'</div>':'')+'</section>'
    }).join('')+'<small>채널은 회로도 라이브러리의 핀과 PCB 패드를 대조했습니다. 실제 실장 여부와 전류는 별도 확인하세요.</small>'
    proof=source(b.pcb,'PCB · '+q.signal,b.netLines[q.signal])+
     (rows||[]).map(([ref])=>source(b.sch,'회로도 · '+ref,b.partLines[ref])+
@@ -100,8 +107,20 @@ const bench=(()=>{
    title=({within:'입력한 범위 내',violated:'전기 조건 위반',review:'측정값 확인 필요'})[r.status]
    desc=spec.name+' · 정상 동작 '+row.low+' ~ '+row.high+' V'
    const units={operating:'주전원 여유',io_min_v:'I/O 하한 여유',io_relative_v:'I/O 상한 여유',ripple_mvpp:'리플 여유'}
-   body=Object.entries(r.margins).map(([k,v])=>meta(units[k],(v>0?'+':'')+v+(k==='ripple_mvpp'?' mVpp':' V'))).join('')+
-    '<p>'+esc(spec.params.io_rule?'I/O 상한 = 주전원 최솟값 + '+spec.params.io_rule.offset_v+' V':'리플 상한 '+spec.params.ripple_max_mv+' mVpp')+'</p><small>추가 제약식은 원문을 보고 등록했습니다. 온도와 부하, 주석 확인 후 적용하세요.</small>'
+   const span=q.volts==null?null:portable.voltageSpan(q.volts,q.tolerance)
+   const rule=spec.params.io_rule
+   const formula=rule?'I/O 상한 = 주전원 최솟값 + '+rule.offset_v+' V'+(span?' = '+Number((span[0]+rule.offset_v).toFixed(12))+' V':''):'리플 상한 '+spec.params.ripple_max_mv+' mVpp'
+   body=(span?meta('주전원 범위',span[0]+' ~ '+span[1]+' V'):'')+
+    Object.entries(r.margins).map(([k,v])=>{
+     const unit=k==='ripple_mvpp'?' mVpp':' V'
+     let note=''
+     if(k==='io_relative_v'||k==='io_min_v'||k==='ripple_mvpp'){
+      const edge=k==='io_min_v'?'하한':'상한'
+      note=v===0?' · '+edge+'과 일치':v>0?' · '+edge+'까지 '+v+unit+' 남음':' · '+edge+'보다 '+Math.abs(v)+unit+(k==='io_min_v'?' 낮음':' 높음')
+     }
+     return meta(units[k],(v>0?'+':'')+v+unit+note)
+    }).join('')+
+    '<p>'+esc(formula)+'</p><small>추가 제약식은 원문을 보고 등록했습니다. 온도와 부하, 주석 확인 후 적용하세요.</small>'
    proof=source({url:spec.doc.url+'#page='+row.page},'데이터시트 · p.'+row.page)+'<p>'+esc(row.header)+'</p><code>'+esc(row.quote)+'</code>'+meta('MAX 좌표 · pt',row.cell.map(v=>v.toFixed(1)).join(', '))
   }else if(kind==='release'){
    const variant=d.releases[q.variant],bom=variant[q.bom_rev].bom,pos=variant[q.pos_rev].pos
@@ -115,7 +134,7 @@ const bench=(()=>{
     body+=path([ref,before.value,item.value])+meta('선택한 BOM',bom.rows[ref].value)+meta('선택한 배치',pos.rows[ref]?.value||'없음')+meta('BOM 부품번호',bom.rows[ref].mpn)
     proof+=source(bom.source,'BOM · '+ref,bom.rows[ref].line)+source(pos.source,'배치 · '+ref,pos.rows[ref]?.line)
    }
-   body+='<small>'+(r.mixed?'같은 판본에서 다시 생성한 BOM과 배치 파일을 대조하세요.':'선택한 출력물 기준입니다. 출하 승인을 대신하지 않습니다.')+'</small>'
+   body+='<small>'+(r.mixed?'서로 다른 버전의 자료가 섞였습니다. 같은 설계 버전과 조립 사양으로 BOM과 배치 파일을 다시 생성해 대조하세요.':'선택한 출력물 기준입니다. 출하 승인을 대신하지 않습니다.')+'</small>'
   }else{
    warning=r.fitted==null||r.ohms==null
    title=warning?'표기 검토 필요':'표기 해석 완료'
