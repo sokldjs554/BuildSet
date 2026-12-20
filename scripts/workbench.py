@@ -71,7 +71,17 @@ def build():
         ("bosch", "BME280", 8, dict(ripple_max_mv=50)),
     ]:
         k = name + ".pdf"
-        row = supply_range(source(k).read_bytes(), page)
+        row = supply_range(
+            source(k).read_bytes(), page, include_interface="io_rule" in params
+        )
+        if row.get("status") != "candidate":
+            raise ValueError(f"{name}: missing main supply evidence")
+        if "io_rule" in params:
+            interface = row.get("interface")
+            if not interface or params["io_rule"] != dict(
+                min_v=float(interface["low"]), offset_v=interface["offset_v"]
+            ):
+                raise ValueError(f"{name}: I/O source and reviewed rule disagree")
         specs.append(
             dict(
                 name=title,

@@ -101,7 +101,60 @@ def _candidates(lines, w, h, extended=True):
             )
 
 
-def supply_range(payload, page, *, extended=True):
+def _interface_row(lines, main, w, h):
+    """Only bind a relative I/O limit to its adjacent main rail in the same columns."""
+
+    def quote(line):
+        return " ".join(word for word, _ in line)
+
+    indices = [i for i, line in enumerate(lines) if quote(line) == main["quote"]]
+    if len(indices) != 1 or indices[0] + 1 >= len(lines):
+        return None
+    i = indices[0]
+    rail = re.fullmatch(
+        r"(\w+) Supply voltage .*", main["quote"], re.I
+    ) or re.fullmatch(r"Operating Voltage Range \((\w+)\) .*", main["quote"], re.I)
+    if not rail:
+        return None
+    label = r"^(?:\w+ I/O pins supply voltage(?:\(\d+\))?|Interface Voltage Range \([^)]+\)) "
+    candidates = [
+        j for j, line in enumerate(lines) if re.match(label, quote(line), re.I)
+    ]
+    if candidates != [i + 1]:
+        return None
+    line = lines[i + 1]
+    if not 0 < line[0][1][1] - lines[i][0][1][1] < 32:
+        return None
+    axes = [_center(main["low_cell"]), _center(main["cell"]), _center(lines[i][-1][1])]
+    cells = [
+        [(word, box) for word, box in line if abs(_center(box) - x) < 11] for x in axes
+    ]
+    if any(len(col) != 1 for col in cells):
+        return None
+    (low, _), (limit, box), (unit, _) = (col[0] for col in cells)
+    expr = re.fullmatch(re.escape(rail[1]) + r"(?:\+(\d+(?:\.\d+)?))?", limit)
+    if unit != "V" or not expr or not re.fullmatch(r"\d+(?:\.\d+)?", low):
+        return None
+    # Do not truncate a split expression, e.g. "VS - 0.1", to just "VS".
+    values = re.sub(label, "", quote(line), flags=re.I).split()
+    if (
+        len(values) not in (3, 4)
+        or values[0] != low
+        or values[-2:] != [limit, unit]
+        or (len(values) == 4 and not re.fullmatch(r"\d+(?:\.\d+)?", values[1]))
+    ):
+        return None
+    return dict(
+        quote=quote(line),
+        low=low,
+        limit=limit,
+        offset_v=float(expr[1] or 0),
+        row=_union([b for _, b in line], w, h, 2),
+        cell=_union([box], w, h, 3),
+    )
+
+
+def supply_range(payload, page, *, extended=True, include_interface=False):
     with LOCK, closing(pdf.PdfDocument(payload)) as doc:
         if not 1 <= page <= len(doc):
             raise ValueError("invalid page")
@@ -117,9 +170,13 @@ def supply_range(payload, page, *, extended=True):
         for m in re.finditer(r"\S+", raw):
             box = _box(t, h, m.start(), m[0])
             tokens.append(((box[1] + box[3]) / 2, m[0], box))
-        found = list(_candidates(_lines(tokens), w, h, extended))
+        lines = list(_lines(tokens))
+        found = list(_candidates(lines, w, h, extended))
         if len(found) != 1:
             return dict(status="review", candidates=len(found), alternatives=found)
         if re.search(r"TA\s*=", found[0]["quote"]):
             return dict(status="review", candidates=1, alternatives=found)
-        return dict(status="candidate", page=page, **found[0])
+        result = dict(status="candidate", page=page, **found[0])
+        if include_interface:
+            result["interface"] = _interface_row(lines, found[0], w, h)
+        return result

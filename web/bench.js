@@ -29,6 +29,8 @@ const bench=(()=>{
   if(kind==='signal'){
    const b=d.boards[a.board]
    return pickField('board','보드 · 개정 고정',Object.fromEntries(Object.entries(d.boards).map(([k,v])=>[k,v.name])))+
+    '<label>신호명 검색<input id=netFilter type=search placeholder="신호명 일부 입력" autocomplete=off aria-controls=signalChoices maxlength=256></label>'+
+    '<small id=netCount role=status></small>'+
     pickField('signal','신호명',Object.fromEntries(Object.keys(b.nets).sort().map(n=>[n,n])))+
     meta('부품 / 신호',Object.keys(b.parts).length+' / '+Object.keys(b.nets).length)+meta('커밋',b.pcb.url.split('/')[5].slice(0,10))+
     '<small>같은 설계에서 파생된 PCB와 회로도입니다. 참조번호와 값, 같은 부품의 다른 신호를 추적합니다.</small>'
@@ -37,12 +39,12 @@ const bench=(()=>{
    const spec=d.specs[a.index]
    return pickField('index','데이터시트',d.specs.map(s=>s.name))+
    edit('volts','주전원 V',true)+edit('tolerance','주전원 공차 ±%',true)+
-   (spec.params.io_rule?edit('io','I/O 전원 V',true)+edit('io_tolerance','I/O 공차 ±%',true):edit('ripple_mv','리플 mVpp',true))+
+   (spec.params.io_rule?edit('io','입출력 전원 (I/O) V',true)+edit('io_tolerance','입출력 공차 (I/O) ±%',true):edit('ripple_mv','리플 mVpp',true))+
    '<small>공차는 기준 전압에서 달라질 수 있는 범위입니다. 각 전원이 독립적으로 변할 때의 최악 조건을 계산합니다.</small>'
   }
   if(kind==='release'){
    const revisions=Object.fromEntries(Object.keys(d.releases[a.variant]).map((r,i)=>[r,(i?'수정':'이전')+' · '+r]))
-   return pickField('variant','MicroDuck Head · 조립 사양',{base:'Base',full:'Full'})+pickField('bom_rev','BOM',revisions)+pickField('pos_rev','부품 배치',revisions)+
+   return pickField('variant','MicroDuck Head · 조립 사양',{base:'Base',full:'Full'})+pickField('bom_rev','부품 목록 (BOM)',revisions)+pickField('pos_rev','부품 배치',revisions)+
    '<small>같은 설계의 공개 출력물입니다. 다른 판본 조합은 오류 재현에만 사용합니다.</small>'
   }
   return edit('notation','저항 표기')+edit('dnp','DNP')+edit('other','Do not place')+edit('include','In BOM')+
@@ -76,8 +78,8 @@ const bench=(()=>{
    title=({review:'도통 여부 미확인',blocked:'경로 차단',reachable:pull?'풀업 분기 연결':'신호 경로 연결'})[r.status]
    desc=board.name+' · '+a+' → '+b
    const blocked=[]
-   if(q.mounted===false)blocked.push((pull||ref)+' 미실장')
-   if(q.enabled===false)blocked.push(ref+' '+x+'번과 '+y+'번 핀 사이 차단')
+   if(q.mounted===false)blocked.push((pull||ref)+' 미실장 · '+(pull||ref)+' 부품이 장착되지 않아 이 경로가 끊깁니다.')
+   if(q.enabled===false)blocked.push(ref+' '+x+'번과 '+y+'번 핀 사이 차단 · 두 핀 사이에 전기가 통하지 않습니다.')
    const reason=r.status==='blocked'&&blocked.length?blocked.join(' · '):'연결을 확정할 수 없습니다. 실장 상태와 채널 조건을 확인하세요.'
    body=(r.path.length?path([a,...r.path,b]):'<p>'+esc(reason)+'</p>')+
     meta('입력 신호',start)+meta('채널',ref+'.'+x+' ↔ '+ref+'.'+y)+meta('목표 신호',end)+jump(start,'연결 저항과 다른 신호 추적')
@@ -121,7 +123,13 @@ const bench=(()=>{
      return meta(units[k],(v>0?'+':'')+v+unit+note)
     }).join('')+
     '<p>'+esc(formula)+'</p><small>추가 제약식은 원문을 보고 등록했습니다. 온도와 부하, 주석 확인 후 적용하세요.</small>'
-   proof=source({url:spec.doc.url+'#page='+row.page},'데이터시트 · p.'+row.page)+'<p>'+esc(row.header)+'</p><code>'+esc(row.quote)+'</code>'+meta('MAX 좌표 · pt',row.cell.map(v=>v.toFixed(1)).join(', '))
+   const io=row.interface
+   const coords=cell=>cell.map(v=>v.toFixed(1)).join(', ')
+   proof=source({url:spec.doc.url+'#page='+row.page},'데이터시트 · p.'+row.page)+
+    '<small>'+esc(row.section)+' · '+esc(row.header)+'</small>'+
+    '<b>주전원</b><code>'+esc(row.quote)+'</code>'+meta('주전원 MAX 좌표 · pt',coords(row.cell))
+   if(io)proof+='<b>입출력 전원 (I/O)</b><code>'+esc(io.quote)+'</code>'+
+    meta('I/O 허용 범위',io.low+' V ~ '+io.limit+' V')+meta('I/O MAX 좌표 · pt',coords(io.cell))
   }else if(kind==='release'){
    const variant=d.releases[q.variant],bom=variant[q.bom_rev].bom,pos=variant[q.pos_rev].pos
    warning=r.mixed||!!r.issues.length
@@ -183,7 +191,51 @@ const bench=(()=>{
    }
   }
   const form=$('#benchForm')
-  form.onsubmit=e=>{e.preventDefault();calculate()}
+  if(kind==='signal'){
+   const input=form.querySelector('#netFilter'),select=form.elements.signal
+   select.id='signalChoices'
+   const nets=Object.keys(d.boards[stateByMode.signal.board].nets).sort()
+   const count=form.querySelector('#netCount')
+   count.textContent='전체 '+nets.length+'개'
+   input.onkeydown=e=>{
+    if(e.key==='Escape'&&input.value){
+     e.preventDefault();e.stopPropagation()
+     input.value=''
+     input.dispatchEvent(new Event('input',{bubbles:true}))
+    }
+   }
+   input.oninput=e=>{
+    e.stopPropagation()
+    const term=input.value.trim(),lower=term.toLowerCase()
+    const hits=nets.filter(n=>n.toLowerCase().includes(lower))
+    const exact=hits.filter(n=>n.toLowerCase()===lower)
+    const next=!term?stateByMode.signal.signal:
+     hits.includes(term)?term:exact.length===1?exact[0]:hits.length===1?hits[0]:null
+    select.replaceChildren(...hits.map(n=>new Option(n,n)))
+    select.disabled=!hits.length
+    count.textContent=term?'검색 결과 '+hits.length+'개 / 전체 '+nets.length+'개':'전체 '+nets.length+'개'
+    if(next!=null){
+     select.value=next
+     stateByMode.signal.signal=next
+     calculate()
+    }else{
+     select.add(new Option(hits.length?'신호 선택':'검색 결과 없음',''),0)
+     select.options[0].disabled=true
+     select.selectedIndex=0
+     runId++
+     record=null
+     const status=document.createElement('p')
+     status.className='benchBody'
+     status.textContent=hits.length?'일치하는 신호가 여러 개입니다. 목록에서 선택하세요.':'일치하는 신호가 없습니다. 검색어를 지우거나 바꿔 주세요.'
+     $('#benchResult').replaceChildren(status)
+    }
+   }
+  }
+  form.onsubmit=e=>{
+   e.preventDefault()
+   if(kind==='signal'&&!form.elements.signal.value){form.querySelector('#netFilter').focus();return}
+   calculate()
+  }
   form.oninput=e=>{
    const {name,value}=e.target
    stateByMode[kind][name]=value
