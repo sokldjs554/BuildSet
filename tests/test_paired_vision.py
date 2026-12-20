@@ -1,0 +1,130 @@
+"""Offline checks only. All credentials, provider responses and transports are fixtures."""
+
+import json
+import os
+
+import pytest
+
+from scripts import paired_vision as pv
+
+
+@pytest.fixture
+def cases(tmp_path, monkeypatch):
+    monkeypatch.setattr(pv, "LEDGER", tmp_path / "test-only")
+    for i, spec in enumerate(pv.MODELS.values()):
+        monkeypatch.setenv(spec[3], f"test-{i}")
+    monkeypatch.setattr(
+        pv.http.client, "HTTPSConnection", lambda *a, **k: pytest.fail("network")
+    )
+    return [
+        dict(
+            doc=str(i),
+            page=3,
+            region=region,
+            png=pv.digest(str(i).encode()),
+            gold="1.95",
+            image=b"mock",
+            baseline={"ocr": True, "vlm": False},
+        )
+        for i, region in enumerate(list(pv.PROMPTS) * 8)
+    ]
+
+
+def response(provider, value="1.95", count=90):
+    body = dict(
+        model=pv.MODELS[provider][2], usage=dict(input_tokens=count, output_tokens=4)
+    )
+    if provider == "openai":
+        body.update(
+            status="completed",
+            output=[
+                dict(type="message", content=[dict(type="output_text", text=value)])
+            ],
+        )
+    else:
+        body.update(stop_reason="end_turn", content=[dict(type="text", text=value)])
+    return body
+
+
+def test_dry_run_and_budget(cases, monkeypatch):
+    pv.run(cases)
+    assert not pv.LEDGER.exists()
+    monkeypatch.setattr(pv, "LIMIT", 985087)
+    with pytest.raises(ValueError, match="budget"):
+        pv.run(cases, True)
+
+
+def test_both_keys_required_before_first_call(cases, monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY")
+    with pytest.raises(ValueError, match="ANTHROPIC_API_KEY"):
+        pv.run(cases, True)
+    assert list(pv.LEDGER.iterdir()) == []
+
+
+def test_replay_does_not_charge_again(cases, monkeypatch):
+    calls = []
+
+    def mock(p, c, key):
+        calls.append((p, c["png"]))
+        return response(p, "1.95 V" if c["region"] == "cell" else "1.95")
+
+    monkeypatch.setattr(pv, "request", mock)
+    pv.run(cases, True)
+    pv.run(cases, True)
+    assert len(set(calls)) == len(calls) == 32
+    raw = (pv.LEDGER / "comparison.json").read_text()
+    assert "test-0" not in raw and "test-1" not in raw
+    report = json.loads(raw)
+    assert report["exact_out_of_8"]["openai"] == {"row": 8, "cell": 0}
+    assert report["estimated_usd"] == 16 * (90 * 14 + 4 * 66) / pv.USD
+
+
+@pytest.mark.parametrize("failure", ["timeout", "overflow"])
+def test_fail_closed(cases, monkeypatch, failure):
+    calls = []
+
+    def mock(p, c, key):
+        calls.append(p)
+        if failure == "timeout":
+            raise TimeoutError(key)
+        return response(p, count=4097)
+
+    monkeypatch.setattr(pv, "request", mock)
+    for _ in range(2):
+        with pytest.raises(RuntimeError) as err:
+            pv.run(cases, True)
+        assert "test-0" not in str(err.value)
+    assert calls == ["openai"]
+
+
+@pytest.mark.parametrize("provider", ["openai", "anthropic"])
+def test_isolated_transport(cases, monkeypatch, provider):
+    class Connection:
+        def __init__(self, host, timeout):
+            assert host == pv.MODELS[provider][0]
+
+        def request(self, method, path, body, headers):
+            assert method == "POST" and path == pv.MODELS[provider][1]
+            assert ("Authorization" in headers) == (provider == "openai")
+            assert ("x-api-key" in headers) == (provider == "anthropic")
+            assert all(s not in body for s in (b"1.95", b"test-0", b"test-1", b"gold"))
+            assert "64" in body.decode()
+
+        def getresponse(self):
+            self.status = 200
+            return self
+
+        def read(self, n):
+            return json.dumps(response(provider)).encode()
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(pv.http.client, "HTTPSConnection", Connection)
+    r = pv.request(provider, cases[0], "test-0")
+    assert pv.observation(provider, cases[0], r, 1)["exact"]
+
+
+@pytest.mark.skipif(not os.getenv("DEEP_RAW"), reason="external PDF inputs")
+def test_frozen_crops():
+    assert len(pv.crops()) == 16
