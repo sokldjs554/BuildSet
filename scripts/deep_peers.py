@@ -19,7 +19,7 @@ from scripts.deep_inputs import source
 from scripts.verify_scale import binding
 
 
-def quantities(repo):
+def quantities(repo, commit=COMMIT):
     checkout = repo.resolve()
 
     def git(*args):
@@ -27,7 +27,7 @@ def quantities(repo):
             ["git", "-C", checkout, *args], text=True
         ).strip()
 
-    if git("rev-parse", "HEAD") != COMMIT or git("status", "--porcelain"):
+    if git("rev-parse", "HEAD") != commit or git("status", "--porcelain"):
         raise ValueError("expected clean pinned Preflight checkout")
     blob = source("vnaBom").read_bytes()
     pos = source("vnaPos").read_bytes()
@@ -79,13 +79,16 @@ def quantities(repo):
             )
 
 
-def fields():
+def fields(deep_path=None):
     # Only execute the two reviewed, digest-verified pure helpers.
     prism = runpy.run_path(
         str(source("KiCAD-Prism/backend/app/services/supply/bom_fields.py"))
     )["is_fitted"]
     deep = runpy.run_path(
-        str(source("deeperc/schematic_checker_poc/steps/component_values.py"))
+        str(
+            deep_path
+            or source("deeperc/schematic_checker_poc/steps/component_values.py")
+        )
     )["resistance_ohms"]
     resistance = []
     for s, gold in [
