@@ -2,6 +2,8 @@
 Engineering Design Consistency & Change Intelligence
 
 [공개 Workstation](https://buildset-workstation.ykh13571.chatgpt.site) · [5분 시연](docs/DEMO.md) · [새 환경에서 재현하기](docs/REPRODUCE.md) · [기술 검증 보고서](reports/FINAL.md) · [SECA 공고 대응표](docs/SECA.md) · [구현 포트폴리오](docs/PORTFOLIO.md)
+[제조사 회신 추적과 OCR 추가 검증](reports/FIELD.md) · [Mac 확인 요청](docs/FIELD_MAC.md) · [EKS 담당자용 절차](docs/FIELD_EKS.md)
+
 
 **R27을 이번 생산에서 제외하면 바로 출하할 수 있을까요?** BuildSet은 회로도, PCB, BOM과 데이터시트를 연결해 사양 변경 후 사라진 경고와 남은 확인 사항을 보여 줍니다. 검토용 가정은 원본과 분리합니다. 실제 장착 상태와 출하 승인은 담당자가 확인해야 합니다.
 
