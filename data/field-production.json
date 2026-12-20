@@ -1,0 +1,14 @@
+{
+ "original.xlsx": {
+  "url": "https://raw.githubusercontent.com/nikki-uwu/Meower/c6f410268a16cf4e0ecb313ea7b957a4a2afa690/hardware/meower_V1/2025_05_24_meower_order_files/BOM_BCI_Board_2025-05-24.xlsx",
+  "sha256": "aaa979f0b9a89dd1e9d4f2286f76787938df667deb408d7724041fa3ebd37bb0"
+ },
+ "placement.xlsx": {
+  "url": "https://raw.githubusercontent.com/nikki-uwu/Meower/c6f410268a16cf4e0ecb313ea7b957a4a2afa690/hardware/meower_V1/2025_05_24_meower_order_files/PickAndPlace_BCI_Board_2025-05-24.xlsx",
+  "sha256": "c38a2c3dca784a4a2129ff12eea33755ff5e0a9a494c815f8ecb588b109b0724"
+ },
+ "feedback.xls": {
+  "url": "https://github.com/user-attachments/files/31251897/W1086603ASG2-T-G3W1086603A-1units-BOM_BCI_Board_2025-05-24.2026-08-19.xls",
+  "sha256": "3ebc3c87c369941954c4ae63b51f53b7c5719690862024167d8751f5e629c1fb"
+ }
+}

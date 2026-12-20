@@ -1,0 +1,71 @@
+{
+ "bom": [
+  {
+   "line": 16,
+   "refs": [
+    "D11"
+   ],
+   "mpn": "RB161QS-40T18R",
+   "package": "X2-DFN1006-2_L1.0-W0.6-P0.65-RD"
+  },
+  {
+   "line": 19,
+   "refs": [
+    "L1"
+   ],
+   "mpn": "DFE201610E-R47M=P2",
+   "package": "L1008"
+  },
+  {
+   "line": 22,
+   "refs": [
+    "LED2"
+   ],
+   "mpn": "XL-1606UWC",
+   "package": "LED-SMD_L1.7-W0.6-RD"
+  }
+ ],
+ "placements": [
+  {
+   "line": 81,
+   "ref": "D11",
+   "mpn": "RB161QS-40T18R",
+   "package": "X2-DFN1006-2_L1.0-W0.6-P0.65-RD"
+  },
+  {
+   "line": 141,
+   "ref": "L1",
+   "mpn": "DFE201610E-R47M=P2",
+   "package": "L1008"
+  },
+  {
+   "line": 150,
+   "ref": "LED2",
+   "mpn": "XL-1606UWC",
+   "package": "LED-SMD_L1.7-W0.6-RD"
+  }
+ ],
+ "replies": [
+  {
+   "line": 17,
+   "ref": "D11",
+   "mpn": "RB161QS-40T18R",
+   "package": "X2-DFN1006-2_L1.0-W0.6-P0.65-RD",
+   "note": "The correct package for the listed Part Number [RB161QS-40T18R] is indeed [0402], not [X2-DFN1006-2_L1.0-W0.6-P0.65-RD].Please confirm."
+  },
+  {
+   "line": 20,
+   "ref": "L1",
+   "mpn": "DFE201610E-R47M=P2",
+   "package": "L1008",
+   "note": "The correct package for the listed Part Number [DFE201610E-R47M=P2] is indeed [0806], not [1008].Please confirm."
+  },
+  {
+   "line": 23,
+   "ref": "LED2",
+   "mpn": "XL-1606UWC",
+   "package": "LED-SMD_L1.7-W0.6-RD",
+   "note": "The correct package for the listed Part Number [XL-1606UWC] is indeed [SMD,1.7x1.1mm], not [-SMD_L1.7-W0.6-RD].Please confirm."
+  }
+ ]
+}

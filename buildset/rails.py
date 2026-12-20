@@ -108,7 +108,7 @@ def extra_rows(lines, w, h):
     for i, line in enumerate(lines):
         s = quote(line)
         if re.fullmatch(
-            r"(?:(?:Table )?[0-9.]+ )?(?:Electrical (?:characteristics|specifications)(?: \(continued\))?|(?:Recommended )?Operating Conditions?|Specifications)",
+            r"(?:(?:Table )?[0-9.]+ )?(?:Electrical (?:characteristics|specifications)(?: \(continued\))?|(?:Recommended )?Operating Conditions?(?:\(\d+\)| [A-Z0-9_-]*\d[A-Z0-9_-]*)?|Specifications)",
             s,
             re.I,
         ):
@@ -119,10 +119,16 @@ def extra_rows(lines, w, h):
             r"absolute maximum|limiting values|storage ratings|^\d+(?:\.\d+)+ [A-Za-z]",
             s,
             re.I,
+        ) and (
+            line[0][1][0] < 0.3 * w
+            or re.search(r"absolute maximum|limiting values|storage ratings", s, re.I)
         ):
             header = title = None
             continue
-        boxes = lambda key: [b for k, b in line if k.lower().strip(".") == key]
+
+        def boxes(key):
+            return [b for k, b in line if k.lower().strip(".") == key]
+
         if boxes("min") and boxes("max"):
             header = None
             units = boxes("unit") + boxes("units")
@@ -162,16 +168,20 @@ def extra_rows(lines, w, h):
         if len(unit) != 1:
             continue
         label = re.match(
-            r"^(?:V(?:CC[A-Z]?|DD|S|\+) (?:Analog )?Supply voltage(?:\(\d+\))?|Operating (?:voltage(?: range)?(?: VDD| \(VS\))?|supply range)|Supply voltage VDD) ",
+            r"^(?:VVS Operating supply voltage|VSUPPLY Operating[0-9]*|V(?:CC[A-Z]?|DD|S|\+) (?:Analog )?Supply voltage(?:\(\d+\))?|Operating (?:voltage(?: range)?(?: VDD| \(VS\))?|supply range)|Supply voltage VDD) ",
             s,
             re.I,
         )
         if label:
             remainder = s[label.end() :]
+        elif s.startswith("AVDD to AVSS ") and any(
+            quote(row).lower() == "unipolar analog power supply v" for row in near
+        ):
+            remainder = s[len("AVDD to AVSS ") :]
         elif s.startswith("VDD ") and any(
             quote(row).lower() == "supply voltage" for row in near
         ):
-            remainder = s[4:]
+            remainder = re.sub(r"^ripple max\. \d+(?:\.\d+)? mVpp ", "", s[4:])
         elif (
             "℃" in s
             and "TA" in s
@@ -255,8 +265,10 @@ def raster(p, box, pad):
 
 def recognize(page, box, pad=2):
     # Retry only an empty reading. Never replace a conflicting number.
+    if pad == 2 and box[3] - box[1] >= 8:
+        pad = 1.5
     text = read(raster(page, box, pad))
-    return text if text or pad != 2 else read(raster(page, box, 1))
+    return text if text or pad <= 1 else read(raster(page, box, 1))
 
 
 def inspect(data, page, ocr=False, *, pad=2):

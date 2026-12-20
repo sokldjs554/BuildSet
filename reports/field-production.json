@@ -1,0 +1,76 @@
+{
+ "bom_groups": 41,
+ "placements": 157,
+ "quote_groups": 41,
+ "notes": 3,
+ "reasons": {
+  "check_package_drawing": 1,
+  "code_conflict_check_standard": 1,
+  "dimension_conflict": 1
+ },
+ "reviews": [
+  {
+   "ref": "D11",
+   "quote_line": 17,
+   "bom_lines": [
+    16
+   ],
+   "placement_lines": [
+    81
+   ],
+   "status": "review",
+   "reason": "check_package_drawing",
+   "mpn": "RB161QS-40T18R",
+   "original": "X2-DFN1006-2_L1.0-W0.6-P0.65-RD",
+   "proposed": "0402",
+   "check": [
+    "part_drawing",
+    "land_pattern",
+    "assembly_orientation",
+    "procurement_bom"
+   ]
+  },
+  {
+   "ref": "L1",
+   "quote_line": 20,
+   "bom_lines": [
+    19
+   ],
+   "placement_lines": [
+    141
+   ],
+   "status": "review",
+   "reason": "code_conflict_check_standard",
+   "mpn": "DFE201610E-R47M=P2",
+   "original": "L1008",
+   "proposed": "0806",
+   "check": [
+    "part_drawing",
+    "land_pattern",
+    "assembly_orientation",
+    "procurement_bom"
+   ]
+  },
+  {
+   "ref": "LED2",
+   "quote_line": 23,
+   "bom_lines": [
+    22
+   ],
+   "placement_lines": [
+    150
+   ],
+   "status": "review",
+   "reason": "dimension_conflict",
+   "mpn": "XL-1606UWC",
+   "original": "LED-SMD_L1.7-W0.6-RD",
+   "proposed": "SMD,1.7x1.1mm",
+   "check": [
+    "part_drawing",
+    "land_pattern",
+    "assembly_orientation",
+    "procurement_bom"
+   ]
+  }
+ ]
+}

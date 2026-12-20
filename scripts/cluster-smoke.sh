@@ -23,6 +23,7 @@ probe(){
   curl --retry 10 --retry-delay 1 --retry-connrefused -fsS http://localhost:17316/api/health | grep -F "$GITHUB_SHA"
   curl -fsS -H 'Content-Type: application/json' -d '{"state":{"supply":2.2}}' http://localhost:17316/api/check |
     python -c 'import sys,json; r=json.load(sys.stdin)["voltage_event"]; assert r["events"]==1 and len(r["conflicts"])==4; print(r)'
+  python3 -m scripts.field_check service --port 17316
   kill "$pid"
   wait "$pid" || true
 }

@@ -459,4 +459,43 @@ def multi_sheet(
         raise HTTPException(422, "invalid or incomplete KiCad project")
 
 
+class SupplierRow(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid", str_strip_whitespace=True, str_max_length=256
+    )
+    line: int = Field(gt=0)
+    mpn: str
+    package: str
+
+
+class SupplierBom(SupplierRow):
+    refs: list[str] = Field(min_length=1, max_length=200)
+
+
+class SupplierPlace(SupplierRow):
+    ref: str = Field(min_length=1)
+
+
+class SupplierQuery(SupplierPlace):
+    note: str = Field(max_length=2048)
+
+
+class SupplierBundle(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    # Caller declares the project/revision/variant of each input independently.
+    scopes: tuple[str, str, str]
+    bom: list[SupplierBom] = Field(min_length=1, max_length=2000)
+    placements: list[SupplierPlace] = Field(min_length=1, max_length=10000)
+    replies: list[SupplierQuery] = Field(min_length=1, max_length=2000)
+
+
+@app.post("/api/supplier")
+def supplier_disputes(bundle: SupplierBundle):
+    from .supplier import compare
+
+    if len(set(bundle.scopes)) != 1 or not 0 < len(bundle.scopes[0]) <= 160:
+        raise HTTPException(422, "incompatible or missing production scope")
+    return compare(**bundle.model_dump(exclude={"scopes"}))
+
+
 app.mount("/", StaticFiles(directory=WEB), name="workstation")

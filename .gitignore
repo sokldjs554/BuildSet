@@ -10,3 +10,6 @@ node_modules/
 .DS_Store
 
 .ruff_cache/
+/buildset-external-*.json
+/buildset-eks-*.json
+/buildset-service-*.json
