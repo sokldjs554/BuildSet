@@ -618,6 +618,10 @@ def run(public=False):
             button("#replayForm", "파일 재실행")
             page.wait_for_function("revision===1")
             assert page.evaluate("state.mount.R27==='off' && channel().join()==='R26'")
+        else:
+            # The static search ends here. Close it before navigating to another task.
+            click("#modal .modalTop button")
+        assert not page.locator("#modal").is_visible()
         for w, h in [(1366, 768), (1024, 768), (768, 1024), (390, 844), (320, 640)]:
             page.set_viewport_size({"width": w, "height": h})
             page.wait_for_timeout(180)
