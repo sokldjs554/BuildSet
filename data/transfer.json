@@ -1,0 +1,90 @@
+{
+  "f00.brd": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M0-Basic-Proto-PCB/1de541ff46165575234d826ae64be64a82e8bc93/Adafruit%20Feather%20M0%20Basic%20rev%20C.brd",
+    "sha256": "dcec880d3e86c0d378dcfde32f67c4659cf81c829ca3da358e38c7742cac8452"
+  },
+  "f00.sch": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M0-Basic-Proto-PCB/1de541ff46165575234d826ae64be64a82e8bc93/Adafruit%20Feather%20M0%20Basic%20rev%20C.sch",
+    "sha256": "321b6b6d35f7c0237ed51c712fc36ba67495380d394442085400454e71349c71"
+  },
+  "f01.brd": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Metro-M4-Express-PCB/4aafb2ac645c0d93eed7e4fd6cb71c8eef1a3ac6/Adafruit%20Metro%20M4%20Express.brd",
+    "sha256": "e25e2ece2b07b3a97d9f04ab1ecfb8a2522d5ed01d02eacc330d00470a85025b"
+  },
+  "f01.sch": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Metro-M4-Express-PCB/4aafb2ac645c0d93eed7e4fd6cb71c8eef1a3ac6/Adafruit%20Metro%20M4%20Express.sch",
+    "sha256": "24c5eb86948f7257f3ea1f92a2e8429037612df73c60cd5a1311ac0fdc866c83"
+  },
+  "f02.brd": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M4-Express-PCB/d98407a6071813bc35c39c6e88ca09c0c9ef6f18/Adafruit%20Feather%20M4%20Express.brd",
+    "sha256": "439104cb9a23a2df4e3204535889a891f12d246d3ba8bdcaf000b1193a6378a6"
+  },
+  "f02.sch": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M4-Express-PCB/d98407a6071813bc35c39c6e88ca09c0c9ef6f18/Adafruit%20Feather%20M4%20Express.sch",
+    "sha256": "e2a07108f2f4553755e68b12b92535663549eb680452f70034b84e04419e8c41"
+  },
+  "f04.brd": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-RP2040-PCB/ea88166891ee0a1697a3899a5d55ab3722a2f125/Adafruit%20Feather%20RP2040.brd",
+    "sha256": "8ed4623de172bab6f33e27ac1675b28ac32fe68f8a6caf89c444167db343dda2"
+  },
+  "f04.sch": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-RP2040-PCB/ea88166891ee0a1697a3899a5d55ab3722a2f125/Adafruit%20Feather%20RP2040.sch",
+    "sha256": "f0f409d60c232511f8440582bfaae19f9d25ad8712b831f56e33fa0dc3b9f75a"
+  },
+  "f05.brd": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Metro-M0-Express-PCB/6cdfd4d238f82ee87c0b3b3b91f90878fcc6a125/Adafruit%20Metro%20M0%20Express.brd",
+    "sha256": "5746b29051b8457f92396a12c4287c504589c502bf65d92afb5e98a6ab181736"
+  },
+  "f05.sch": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Metro-M0-Express-PCB/6cdfd4d238f82ee87c0b3b3b91f90878fcc6a125/Adafruit%20Metro%20M0%20Express.sch",
+    "sha256": "dd411473ce843f8d6bd7b28ba6fb17e1616e59b301f57fbd13fb0a43ee5b62e5"
+  },
+  "f06.brd": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-ESP32-S3-PCB/2c95ed51a500d929fd6d8f519b895f0c4daeb982/Adafruit%20ESP32-S3%208MB%20No%20PSRAM.brd",
+    "sha256": "5b06b9c6291545a2c9da0993a642e513a75c5901e26836a2ee559077147abcca"
+  },
+  "f06.sch": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-ESP32-S3-PCB/2c95ed51a500d929fd6d8f519b895f0c4daeb982/Adafruit%20ESP32-S3%208MB%20No%20PSRAM.sch",
+    "sha256": "b71cdf533f043c30c1b8ab87d476214c6a857b4f92245debe98694e88a69d398"
+  },
+  "f07.brd": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-32u4-Basic-Proto-PCB/42d06b39d8afeb23881364d3a9fabe1cc80b6dd5/Adafruit%20Feather%2032u4%20Basic%20rev%20B.brd",
+    "sha256": "ef83aadf8d0598e7b205a50def247c2fb806b8ce3fff1b2f74038c0fd24b4a4f"
+  },
+  "f07.sch": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-32u4-Basic-Proto-PCB/42d06b39d8afeb23881364d3a9fabe1cc80b6dd5/Adafruit%20Feather%2032u4%20Basic%20rev%20B.sch",
+    "sha256": "b0f602c45022798e6b5d2eab554ae40fe9290cf162ac9089e21ac9742a2789a1"
+  },
+  "f10.brd": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Circuit-Playground-Express-PCB/2962c0cb972e031d070303bbeda3ed95a2098951/Adafruit%20Circuit%20Playground%20Express.brd",
+    "sha256": "3f7d4965962adae25659f97c6f5be85897ae6740108ef3fd1e4eadd7742d9690"
+  },
+  "f10.sch": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Circuit-Playground-Express-PCB/2962c0cb972e031d070303bbeda3ed95a2098951/Adafruit%20Circuit%20Playground%20Express.sch",
+    "sha256": "7d3dadba8147bb3239c5a4c3401fd8a17fd65bc106498505477086b0ae4dd077"
+  },
+  "f11.brd": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Grand-Central-PCB/9e59fe3cd1ea37aa6caaf5780fa80956e6ccd74b/Adafruit%20Grand%20Central%20M4%20Express%20rev%20B.brd",
+    "sha256": "7adc8d39c08c1551c4308ce6b2b27081df919c07dbd8185815f4bc3adfd043f7"
+  },
+  "f11.sch": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Grand-Central-PCB/9e59fe3cd1ea37aa6caaf5780fa80956e6ccd74b/Adafruit%20Grand%20Central%20M4%20Express%20rev%20B.sch",
+    "sha256": "f7bd56b9925061a307c87d61cc0d8692397a725befe0adcf7ec06a2abdc82aff"
+  },
+  "f12.brd": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M0-Adalogger-PCB/0147a7204c11ae57fc42c5424d5c700bcca875b2/Adafruit%20Feather%20M0%20Adalogger.brd",
+    "sha256": "5a7e5ef0c3fbb30a26c26dc07ce8e597f83e9ceeb642c680bbcb72d97b1eec9b"
+  },
+  "f12.sch": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M0-Adalogger-PCB/0147a7204c11ae57fc42c5424d5c700bcca875b2/Adafruit%20Feather%20M0%20Adalogger.sch",
+    "sha256": "636dca48a4a5e4ad2ab30b6e26353d9c258b054cf2b92aaa5baa6466eee9b3c6"
+  },
+  "f14.brd": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-RP2040-SCORPIO-PCB/e724d4d8524af681a166bce0f3d29dee50b44cb1/Adafruit%20Feather%20RP2040%20Scorpio.brd",
+    "sha256": "617c60291b52d68289fdec293c0fbffe2869082d3e6b79ea75a315a8a19b0314"
+  },
+  "f14.sch": {
+    "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-RP2040-SCORPIO-PCB/e724d4d8524af681a166bce0f3d29dee50b44cb1/Adafruit%20Feather%20RP2040%20Scorpio.sch",
+    "sha256": "5f8bfd3041ad7e9927f938c484f03e87261db7c4ce5cfb211ed12671d03e8544"
+  }
+}
