@@ -86,7 +86,7 @@ const bench=(()=>{
   }else if(kind==='signal'){
    const b=d.boards[q.board],rows=r.rows
    title=rows?.length?'연결 저항 '+rows.length+'개':rows?'직접 연결 저항 없음':'문서 연결 보류'
-   warning=!rows||Object.values(r.channels).some(v=>!v)
+   warning=!rows||rows.some(([,value])=>!value.trim())||Object.values(r.channels).some(v=>!v)
    desc=q.signal+' · '+b.name
    body=(rows||[]).map(([ref,value,nets])=>{
     const pairs=r.channels[ref]
@@ -94,7 +94,7 @@ const bench=(()=>{
     const rest=nets.filter(n=>!opposite.has(n))
     const mapped=pairs?.map(p=>'<small>같은 채널의 반대편 신호</small><div class="row wrap">'+path([q.signal,ref+'.'+p.start,p.gate,ref+'.'+p.end])+jump(p.net,p.net)+'</div>'+
      '<div class="row wrap">'+source(b.sch,'입력 핀',p.line)+source(b.sch,'반대 핀',p.other_line)+'</div>').join('')||'<p>핀 대응 미확인 · 채널 추적 보류</p>'
-    return '<section class=netBlock><b>'+esc(ref)+' · '+esc(value)+'</b>'+mapped+
+    return '<section class=netBlock><b>'+esc(ref)+' · '+esc(value.trim()||'값 미확인 · 전기 판정 보류')+'</b>'+mapped+
      '<small>부품 전체의 다른 신호 '+nets.length+'개'+(nets.length>rest.length?' · 위 반대편 신호 포함':'')+'</small>'+
      (rest.length?'<div class="row wrap"><small>'+(rest.length<nets.length?'나머지 연결':'부품의 연결')+' '+rest.length+'개</small>'+rest.map(n=>jump(n,n)).join('')+'</div>':'')+'</section>'
    }).join('')+'<small>채널은 회로도 라이브러리의 핀과 PCB 패드를 대조했습니다. 실제 실장 여부와 전류는 별도 확인하세요.</small>'

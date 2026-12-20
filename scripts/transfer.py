@@ -34,7 +34,7 @@ def key(blob):
     }
 
 
-def read(name, fetch):
+def read(name, fetch, manifest=manifest, root=root):
     cfg = manifest[name]
     f = root / name
     if fetch and not f.exists():

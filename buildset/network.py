@@ -1,6 +1,7 @@
 """Extractive signal questions over paired, pinned EAGLE sources."""
 
 import re
+from functools import cached_property
 from collections import defaultdict
 from xml.etree import ElementTree as ET
 
@@ -36,14 +37,19 @@ class CircuitIndex:
         self.nets = nets
         self.parts = parts
         self.reverse = defaultdict(set)
-        self.docs = []
         for net, refs in nets.items():
-            self.docs.append(("net", net, [net, *refs]))
             for ref in refs:
                 self.reverse[ref].add(net)
-        for ref, value in parts.items():
-            self.docs.append(("part", ref, [ref, value]))
-        self.bm = BM25Okapi([row[2] for row in self.docs])
+
+    @cached_property
+    def docs(self):
+        return [("net", n, [n, *refs]) for n, refs in self.nets.items()] + [
+            ("part", r, [r, value]) for r, value in self.parts.items()
+        ]
+
+    @cached_property
+    def bm(self):
+        return BM25Okapi([row[2] for row in self.docs])
 
     def lookup(self, signal, mode):
         if signal not in self.nets:
@@ -76,6 +82,7 @@ class CircuitIndex:
             }
         else:
             raise ValueError("unknown retrieval mode")
-        if any(r not in found or not self.parts.get(r) for r in refs):
+        # A blank raw value still identifies a package. It supplies no resistance.
+        if any(r not in found or not isinstance(self.parts.get(r), str) for r in refs):
             return None
         return sorted([[r, self.parts[r], sorted(found[r] - {signal})] for r in refs])

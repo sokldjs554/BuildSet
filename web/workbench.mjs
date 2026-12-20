@@ -95,7 +95,7 @@ export function evaluate(d,q){
   const {nets,parts}=d.boards[q.board]
   if(!Object.hasOwn(nets,q.signal))return {rows:null,channels:{}}
   const refs=nets[q.signal].filter(r=>/^R\d+$/.test(r))
-  if(refs.some(r=>!parts[r]))return {rows:null,channels:{}}
+  if(refs.some(r=>typeof parts[r]!=='string'))return {rows:null,channels:{}}
   return {channels:Object.fromEntries(refs.map(r=>[r,channelPairs(d.boards[q.board],q.signal,r)])),rows:refs.map(r=>[r,parts[r],Object.keys(nets).filter(n=>n!==q.signal&&nets[n].includes(r)).sort()])}
  }
  if(q.kind==='fields')return {ohms:profileValue(q.notation),fitted:eligible(q.flags)}
