@@ -84,3 +84,37 @@ def test_reproduction_rejects_untrusted_and_missing_sources(tmp_path):
         materialize(tmp_path, "input", spec, True)
     assert (tmp_path / "input").read_text() == "local changes"
     assert stable({"rows": [{"exact": 3, "index_ms": 3}]}) == {"rows": [{"exact": 3}]}
+
+
+def test_check_replay_matches_version_and_metrics():
+    from scripts.audit_final import audit, read
+    from scripts.check_replay import validate
+
+    version = "f" * 40
+    report = dict(
+        commit=version,
+        tracked_changes=False,
+        full=False,
+        checked_files=48,
+        python="3.12",
+        arch="arm64",
+        system="Darwin",
+        dev=read("dev")["total"],
+        held=read("held")["total"],
+        saved_metrics=audit(),
+    )
+    report["dev"]["graph"]["total_ms"] = 100
+    assert validate(report, version) == "boards"
+    for key, value in [
+        ("tracked_changes", True),
+        ("full", True),
+        ("commit", "0" * 40),
+        ("checked_files", 47),
+        ("saved_metrics", {}),
+        ("held", {}),
+    ]:
+        with pytest.raises(ValueError):
+            validate(dict(report, **{key: value}), version)
+    report["held"]["graph"]["fp"] = False
+    with pytest.raises(ValueError):
+        validate(report, version)

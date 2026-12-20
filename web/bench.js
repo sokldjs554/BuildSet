@@ -88,21 +88,36 @@ const bench=(()=>{
   }else if(kind==='signal'){
    const b=d.boards[q.board],rows=r.rows
    title=rows?.length?'연결 저항 '+rows.length+'개':rows?'직접 연결 저항 없음':'문서 연결 보류'
-   warning=!rows||rows.some(([,value])=>!value.trim())||Object.values(r.channels).some(v=>!v)
+   const held=Object.values(r.audit).some(v=>v.status==='review')
+   warning=!rows||rows.some(([,value])=>!value.trim())||held
+   if(held)title=q.swap_ref?'교환 가정 · 채널 추적 보류':'핀 확인 필요 · 채널 추적 보류'
    desc=q.signal+' · '+b.name
    body=(rows||[]).map(([ref,value,nets])=>{
-    const pairs=r.channels[ref]
+    const pairs=r.channels[ref],audit=r.audit[ref]
     const opposite=new Set((pairs||[]).map(p=>p.net))
     const rest=nets.filter(n=>!opposite.has(n))
-    const mapped=pairs?.map(p=>'<small>같은 채널의 반대편 신호</small><div class="row wrap">'+path([q.signal,ref+'.'+p.start,p.gate,ref+'.'+p.end])+jump(p.net,p.net)+'</div>'+
-     '<div class="row wrap">'+source(b.sch,'입력 핀',p.line)+source(b.sch,'반대 핀',p.other_line)+'</div>').join('')||'<p>핀 대응 미확인 · 채널 추적 보류</p>'
-    return '<section class=netBlock><b>'+esc(ref)+' · '+esc(value.trim()||'값 미확인 · 전기 판정 보류')+'</b>'+mapped+
+    const reasons={conflict:'PCB와 회로도의 신호가 다릅니다.',mapping:'패드와 논리 핀의 대응이 유일하지 않습니다.',ambiguous:'한 핀에 여러 신호가 기록됐습니다.',missing:'PCB 또는 회로도의 연결 기록이 없습니다.'}
+    const conflicts=audit.evidence.filter(p=>p.pcb!==p.schematic)
+    const mapped=pairs===null?'<p>'+esc(reasons[audit.reason])+' 이 부품의 채널 추적을 보류합니다.</p>'+
+     conflicts.map(p=>meta(p.gate+' 핀 '+p.logical+' · 패드 '+p.pad,'회로도 '+p.schematic+' / PCB '+p.pcb)+
+      '<div class="row wrap">'+source(b.sch,'회로도 핀',p.pin_line)+source(b.pcb,'PCB 신호',b.netLines[p.pcb])+'</div>').join(''):
+     pairs.map(p=>'<small>같은 채널의 반대편 신호</small><div class="row wrap">'+path([q.signal,ref+'.'+p.start,p.gate,ref+'.'+p.end])+jump(p.net,p.net)+'</div>'+
+      '<div class="row wrap">'+source(b.sch,'입력 핀',p.line)+source(b.sch,'반대 핀',p.other_line)+'</div>').join('')
+    const loops=audit.same_net.map(p=>'<small>같은 신호로 돌아오는 경로 · 다른 신호 수에서 제외</small>'+
+     path([q.signal,ref+'.'+p.start,p.gate,ref+'.'+p.end,q.signal])).join('')
+    const test=audit.swap&&(!q.swap_ref||audit.simulated)?
+     '<div class="row wrap"><button class=flat data-swap="'+(audit.simulated?'':esc(ref))+'">'+
+     (audit.simulated?'원본으로 재검증':'핀 교환 실험 · '+esc(audit.swap.join(' ↔ ')))+'</button><small>가정만 변경하며 원본은 보존합니다.</small></div>':''
+    return '<section class=netBlock><b>'+esc(ref)+' · '+esc(value.trim()||'값 미확인 · 전기 판정 보류')+'</b>'+
+     (audit.simulated?'<p>실험 중 · 라이브러리 패드 '+esc(audit.swap.join(' ↔ '))+' 교환 가정</p>':'')+mapped+loops+
      '<small>부품 전체의 다른 신호 '+nets.length+'개'+(nets.length>rest.length?' · 위 반대편 신호 포함':'')+'</small>'+
-     (rest.length?'<div class="row wrap"><small>'+(rest.length<nets.length?'나머지 연결':'부품의 연결')+' '+rest.length+'개</small>'+rest.map(n=>jump(n,n)).join('')+'</div>':'')+'</section>'
-   }).join('')+'<small>채널은 회로도 라이브러리의 핀과 PCB 패드를 대조했습니다. 실제 실장 여부와 전류는 별도 확인하세요.</small>'
+     (rest.length?'<div class="row wrap"><small>'+(rest.length<nets.length?'나머지 연결':'부품의 연결')+' '+rest.length+'개</small>'+rest.map(n=>jump(n,n)).join('')+'</div>':'')+test+'</section>'
+   }).join('')+'<small>같은 설계의 라이브러리 매핑과 PCB 패드, 회로도 핀을 대조합니다. 실제 실장 여부와 전류는 별도 확인하세요.</small>'
    proof=source(b.pcb,'PCB · '+q.signal,b.netLines[q.signal])+
     (rows||[]).map(([ref])=>source(b.sch,'회로도 · '+ref,b.partLines[ref])+
-      '<div class=pinFacts><small>실제 패드별 신호</small><div class="row wrap">'+b.pads[ref].map(p=>source(b.pcb,ref+'.'+p.pin+' · '+p.net,b.netLines[p.net])).join('')+'</div>').join('')
+      '<div class=pinFacts><small>실제 패드별 신호</small><div class="row wrap">'+b.pads[ref].map(p=>source(b.pcb,ref+'.'+p.pin+' · '+p.net,b.netLines[p.net])).join('')+'</div></div>'+
+      '<details><summary>회로도 핀 대조 · '+esc(ref)+'</summary>'+r.audit[ref].evidence.map(p=>
+       '<div class="row wrap">'+source(b.sch,p.gate+' 핀 '+p.logical+' · '+p.schematic,p.pin_line)+source(b.sch,'원본 매핑',p.line)+source(b.pcb,'패드 '+p.pad+' · '+p.pcb,b.netLines[p.pcb])+'</div>').join('')+'</details>').join('')
   }else if(kind==='dc'){
    const spec=d.specs[q.index],row=spec.source
    warning=r.status!=='within'
@@ -169,6 +184,11 @@ const bench=(()=>{
    record={input:q,result:r,evidence:area.innerText,links:[...area.querySelectorAll('a')].map(a=>a.href)}
   }catch(e){if(id===runId)area.textContent=e.message||'입력을 확인하세요.'}
  }
+ let requested=null
+ function openSignal(board,signal){
+  requested={board,signal}
+  go('deep')
+ }
  async function render(){
   const id=++runId
   record=null
@@ -178,12 +198,29 @@ const bench=(()=>{
    ;[d,engine]=await loading
   }catch{loading=null;if(page==='deep')put('#other','<section>자료를 열지 못했습니다. <button onclick="bench.render()">다시 시도</button></section>');return}
   if(page!=='deep'||id!==runId)return
+  if(requested){
+   const {board,signal}=requested
+   requested=null
+   if(!Object.hasOwn(d.boards,board)||!Object.hasOwn(d.boards[board].nets,signal)){
+    put('#other','<section>해당 보드나 신호가 없습니다. <button onclick="bench.render()">검증 화면 열기</button></section>')
+    return
+   }
+   kind='signal'
+   stateByMode.signal={board,signal}
+  }
   put('#other','<section id=bench><div class="wideTitle spread wrap"><h1>설계 조건 검증</h1><div class="subtabs wrap">'+Object.entries(modes).map(([k,n])=>'<button data-mode="'+k+'" class="'+(kind===k?'on':'')+'">'+n+'</button>').join('')+'</div></div>'+
    '<div class=benchGrid><div class=stack><div class=box><div class=bar>입력 조건</div><form id=benchForm class="stack benchBody">'+controls()+'<button class=primary>다시 검증</button></form></div><div class="row wrap"><button onclick="openRatings()">PDF 대조</button><button onclick="openImpact()">KiCad 개정 비교</button><button onclick="revisionSeries()">연속 개정 추적</button></div></div>'+
    '<div class=box id=benchResult aria-live=polite></div></div></section>')
   $('#bench').onclick=e=>{
    const el=e.target.closest('button')
    if(!el)return
+   if(el.hasAttribute('data-swap')){
+    if(el.dataset.swap)stateByMode.signal.swap_ref=el.dataset.swap
+    else delete stateByMode.signal.swap_ref
+    calculate()
+    return
+   }
+   if(el.dataset.mode||el.dataset.net)delete stateByMode.signal.swap_ref
    if(el.dataset.mode){kind=el.dataset.mode;render()}
    if(el.dataset.net){
     if(kind==='channel')stateByMode.signal.board=d.channels[stateByMode.channel.index][0]
@@ -206,6 +243,7 @@ const bench=(()=>{
    }
    input.oninput=e=>{
     e.stopPropagation()
+    delete stateByMode.signal.swap_ref
     const term=input.value.trim(),lower=term.toLowerCase()
     const hits=nets.filter(n=>n.toLowerCase().includes(lower))
     const exact=hits.filter(n=>n.toLowerCase()===lower)
@@ -238,6 +276,7 @@ const bench=(()=>{
   }
   form.oninput=e=>{
    const {name,value}=e.target
+   if(kind==='signal')delete stateByMode.signal.swap_ref
    stateByMode[kind][name]=value
    if(name==='board')stateByMode.signal.signal=Object.keys(d.boards[value].nets).sort()[0]
    if(['board','index','variant'].includes(name)){render().then(()=>$('#benchForm [name='+name+']')?.focus({preventScroll:true}));return}
@@ -256,7 +295,7 @@ const bench=(()=>{
   // Only numeric or predefined options for the assigned engineering task.
   return page==='deep'&&record?.input.kind===task?{...record.input}:null
  }
- return {render,save,study,trialInput}
+ return {render,save,study,trialInput,openSignal}
 })()
 
 function revisionSeries(){

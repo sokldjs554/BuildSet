@@ -18,7 +18,7 @@
 
 ### 2:25–3:45　[심층 검증](https://buildset-workstation.ykh13571.chatgpt.site/#deep)
 
-- 신호 추적에서 Grand Central에서 신호명 검색에 D13을 입력한다. R2의 패드 8에서 G$1을 거쳐 패드 1의 N$1로 이어진다. 패키지에 연결된 나머지 여섯 신호는 같은 채널의 반대편으로 계산하지 않는다.
+- [Grand Central의 TXLED](https://buildset-workstation.ykh13571.chatgpt.site/#deep/signal/f11/TXLED)를 연다. R2 패키지에는 입력 외 신호 7개가 있지만 G$3의 상대 단자는 N$7 하나다. **핀 교환 실험**을 눌러 두 곳의 충돌과 보류를 확인한 뒤 **원본으로 재검증**한다. [핀 대조 절차](../reports/PIN_AUDIT.md)
 - 생산 판본에서 MicroDuck Full의 수정 BOM과 이전 배치를 섞는다. BOM 13행과 배치 22행을 확인한 뒤 배치도 수정 판본으로 맞춘다. 혼합 경고가 해소된다. 이 조합은 시험을 위해 만들었다.
 
 ### 3:45–5:00　[생산 대조](https://buildset-workstation.ykh13571.chatgpt.site/#change/production)와 [검토·인계](https://buildset-workstation.ykh13571.chatgpt.site/#review)

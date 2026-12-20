@@ -5,7 +5,7 @@ from pathlib import Path
 from xml.parsers.expat import ParserCreate
 
 from buildset.adapters import bom
-from buildset.gates import bindings
+from buildset.gates import bindings, pin_references
 from buildset.network import facts
 from buildset.supply import supply_range
 from scripts import transfer
@@ -50,6 +50,7 @@ def build():
                 )
         boards[key] = dict(
             binding=bindings(sch),
+            pinrefs=pin_references(sch),
             nets=net,
             parts=part,
             pads=pins,

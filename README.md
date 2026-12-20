@@ -11,6 +11,7 @@ Engineering Design Consistency & Change Intelligence
 |---|---|
 | 한 저항의 미실장이 다른 신호에 미치는 영향 | [R26 경로](https://buildset-workstation.ykh13571.chatgpt.site/#sch/R26.2/net) · [변경 전후](https://buildset-workstation.ykh13571.chatgpt.site/#change/variant) |
 | 전압 상한, 판독 충돌과 대체 보류 | [Artix 전압](https://buildset-workstation.ykh13571.chatgpt.site/#change/power) · [OCR 원문 비교](reports/FINAL.md) |
+| 라이브러리 핀을 바꿨을 때 채널 추적 보류 | [TXLED 교환 실험](https://buildset-workstation.ykh13571.chatgpt.site/#deep/signal/f11/TXLED) · [35쌍 재현과 한계](reports/PIN_AUDIT.md) |
 | 채널과 패키지 구분, BOM·배치 개정 혼합 | [심층 검증](https://buildset-workstation.ykh13571.chatgpt.site/#deep) · [입력과 조작](reports/WORKSTATION.md) |
 
 신규 SparkFun 평가 보드 13쌍에서 저항 연결 집합 177건이 일치했습니다. 음성 689건 중 오탐은 0건이었고 전수 대조도 같은 정확도였습니다. 공개판 OCR 회귀 검사에서는 17개 숫자 중 16개가 일치했습니다. SHT3x 상한의 소수점 누락은 원문 재확인 대상으로 남습니다.

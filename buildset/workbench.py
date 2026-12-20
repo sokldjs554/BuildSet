@@ -8,7 +8,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from .conditional import dc_margin, route
-from .gates import channels
+from .gates import inspect_channel
 from .import_fields import fitted, resistor_value
 from .network import CircuitIndex
 from .production import compare_pair
@@ -19,6 +19,7 @@ class Query(BaseModel):
     kind: Literal["channel", "dc", "signal", "release", "fields"]
     index: int = Field(default=0, ge=0)
     board: str = ""
+    swap_ref: str | None = Field(default=None, pattern=r"^R[0-9]+$", max_length=32)
     signal: str = Field(default="", max_length=256)
     enabled: bool | None = None
     mounted: bool | None = None
@@ -49,14 +50,19 @@ def network(key):
 
 def run(q):
     d = bundle()
+    if q.swap_ref and q.kind != "signal":
+        raise ValueError("pin swap requires a signal query")
     if q.kind == "signal":
         rows = network(q.board).lookup(q.signal, "graph")
-        return dict(
-            rows=rows,
-            channels={
-                r[0]: channels(d["boards"][q.board], q.signal, r[0]) for r in rows or []
-            },
-        )
+        refs = [r[0] for r in rows or []]
+        if q.swap_ref and q.swap_ref not in refs:
+            raise ValueError("unrelated reference")
+        paths, checks = {}, {}
+        for ref in refs:
+            paths[ref], checks[ref] = inspect_channel(
+                d["boards"][q.board], q.signal, ref, q.swap_ref == ref
+            )
+        return dict(rows=rows, channels=paths, audit=checks)
     if q.kind == "channel":
         board, a, b, ref, x, y, pull = d["channels"][q.index]
         pads = d["boards"][board]["pads"]

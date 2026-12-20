@@ -88,15 +88,63 @@ function channelPairs(board,signal,ref){
  return result.length?result:null
 }
 
+// Audit observed pinref nets separately from the channel prediction.
+export function inspectChannel(board,signal,ref,simulate=false){
+ const pads=board.pads[ref]||[],pins=board.pinrefs?.[ref]||[]
+ let rules=board.binding[ref]||[]
+ const starts=pads.filter(p=>p.net===signal).map(p=>p.pin)
+ const gates=new Set(rules.filter(r=>starts.includes(r.pad)).map(r=>r.gate))
+ const alt=rules.find(r=>!gates.has(r.gate)&&pads.some(p=>p.pin===r.pad&&p.net!==signal))
+ const swap=starts.length&&gates.size&&alt?[starts[0],alt.pad]:null
+ if(simulate){
+  if(!swap)throw Error('교환할 채널이 없습니다.')
+  const [a,b]=swap
+  rules=rules.map(r=>({...r,pad:r.pad===a?b:r.pad===b?a:r.pad}))
+  board={...board,binding:{[ref]:rules}}
+ }
+ const evidence=[],audit={status:'review',reason:'mapping',evidence,same_net:[],swap,simulated:simulate}
+ const review=reason=>[null,{...audit,reason}]
+ const key=p=>JSON.stringify([p.gate,p.logical])
+ const mapped=new Set(rules.map(key)),bound=new Set(rules.map(r=>r.pad))
+ if(!rules.length||mapped.size!==rules.length||bound.size!==rules.length||
+    pads.some(p=>!bound.has(p.pin))||pins.some(p=>!mapped.has(key(p))))return review('mapping')
+ for(const rule of rules){
+  const actual=new Set(pads.filter(p=>p.pin===rule.pad).map(p=>p.net))
+  const stated=new Map(pins.filter(p=>key(p)===key(rule)).map(p=>[p.net,p.line]))
+  if(!actual.size&&!stated.size)continue
+  if(actual.size!==1||stated.size!==1)return review(!actual.size||!stated.size?'missing':'ambiguous')
+  const [[schematic,pin_line]]=stated
+  evidence.push({...rule,pcb:[...actual][0],schematic,pin_line})
+ }
+ if(evidence.some(p=>p.pcb!==p.schematic))return review('conflict')
+ const pairs=channelPairs(board,signal,ref)
+ if(!pairs)return review('mapping')
+ const seen=new Set()
+ for(const p of pairs){
+  if(p.net===signal&&!seen.has(p.gate)){
+   seen.add(p.gate)
+   audit.same_net.push(p)
+  }
+ }
+ return [pairs.filter(p=>p.net!==signal),{...audit,status:'verified',reason:null}]
+}
+
 export function evaluate(d,q){
  if(q.kind==='channel')return channel(d,q)
  if(q.kind==='dc')return dc(d.specs[q.index],q)
  if(q.kind==='signal'){
   const {nets,parts}=d.boards[q.board]
-  if(!Object.hasOwn(nets,q.signal))return {rows:null,channels:{}}
+  if(!Object.hasOwn(nets,q.signal))return {rows:null,channels:{},audit:{}}
   const refs=nets[q.signal].filter(r=>/^R\d+$/.test(r))
-  if(refs.some(r=>typeof parts[r]!=='string'))return {rows:null,channels:{}}
-  return {channels:Object.fromEntries(refs.map(r=>[r,channelPairs(d.boards[q.board],q.signal,r)])),rows:refs.map(r=>[r,parts[r],Object.keys(nets).filter(n=>n!==q.signal&&nets[n].includes(r)).sort()])}
+  if(refs.some(r=>typeof parts[r]!=='string'))return {rows:null,channels:{},audit:{}}
+  const channels={},audit={}
+  if(q.swap_ref!=null&&!refs.includes(q.swap_ref))throw Error('현재 신호와 연결된 부품을 선택하세요.')
+  for(const r of refs){
+   const [pairs,check]=inspectChannel(d.boards[q.board],q.signal,r,q.swap_ref===r)
+   channels[r]=pairs
+   audit[r]=check
+  }
+  return {channels,audit,rows:refs.map(r=>[r,parts[r],Object.keys(nets).filter(n=>n!==q.signal&&nets[n].includes(r)).sort()])}
  }
  if(q.kind==='fields')return {ohms:profileValue(q.notation),fitted:eligible(q.flags)}
  if(q.kind!=='release')throw Error()
