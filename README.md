@@ -1,11 +1,21 @@
 # BuildSet
 Engineering Design Consistency & Change Intelligence
 
-[기술 포트폴리오](docs/PORTFOLIO.md) · [공개 Workstation](https://buildset-workstation.ykh13571.chatgpt.site) · [실습 11개](docs/LABS.md) · [실험 기록](reports/RESULTS.md) · [진행 상태](docs/STATUS.md)
+[공개 Workstation](https://buildset-workstation.ykh13571.chatgpt.site) · [5분 시연](docs/DEMO.md) · [기술 검증 보고서](reports/FINAL.md) · [SECA 공고 대응표](docs/SECA.md) · [구현 포트폴리오](docs/PORTFOLIO.md)
+
+**R27을 이번 생산에서 제외하면 바로 출하할 수 있을까요?** BuildSet은 회로도, PCB, BOM과 데이터시트를 연결해 사양 변경 후 사라진 경고와 남은 확인 사항을 보여 줍니다. 검토용 가정은 원본과 분리합니다. 실제 장착 상태와 출하 승인은 담당자가 확인해야 합니다.
 
 ![Workstation](docs/workstation.png)
 
-PCB의 한 실장 조건을 바꾸면 어느 전기 경고가 사라지고 어떤 증빙이 더 필요한지 확인하는 개발판입니다. 회로, 배선, BOM, 원문 위치를 연결합니다. 실제 생산 승인이나 장착값을 보장하지 않습니다.
+| 직접 확인할 내용 | 화면과 근거 |
+|---|---|
+| 한 저항의 미실장이 다른 신호에 미치는 영향 | [R26 경로](https://buildset-workstation.ykh13571.chatgpt.site/#sch/R26.2/net) · [변경 전후](https://buildset-workstation.ykh13571.chatgpt.site/#change/variant) |
+| 전압 상한, 판독 충돌과 대체 보류 | [Artix 전압](https://buildset-workstation.ykh13571.chatgpt.site/#change/power) · [OCR 원문 비교](reports/FINAL.md) |
+| 채널과 패키지 구분, BOM·배치 개정 혼합 | [심층 검증](https://buildset-workstation.ykh13571.chatgpt.site/#deep) · [입력과 조작](reports/WORKSTATION.md) |
+
+신규 SparkFun 평가 보드 13쌍에서 저항 연결 집합 177건이 일치했습니다. 음성 689건 중 오탐은 0건이었고 전수 대조도 같은 정확도였습니다. 공개판 OCR 회귀 검사에서는 17개 숫자 중 16개가 일치했습니다. SHT3x 상한의 소수점 누락은 원문 재확인 대상으로 남습니다.
+
+[직접 구현 과제 11개](docs/LABS.md) · [실험 14종](reports/RESULTS.md) · [운영 범위](docs/STATUS.md) · [CI](https://github.com/sokldjs554/BuildSet/actions)
 
 [상용 VLM과 OCR 비교](reports/PAIRED.md) · [심층 검증 6종](reports/DEEP.md) · [Workstation 통합과 홀드아웃](reports/WORKSTATION.md) · [실규모 기술 검증 보고서](reports/SCALE.md) · [원문 변경 행과 측정값](reports/scale.json)
 
@@ -99,13 +109,13 @@ curl -fsS http://127.0.0.1:7316/api/production \
 
 ### 새 기판과 데이터시트로 검토하기
 
-공개판은 브라우저에서 PCB 두 파일 합계 12 MiB, 텍스트 PDF 한 개 10 MiB까지 처리합니다. 로컬 기판 개정 비교 API는 두 기판을 차례로 읽으며 파일당 50 MiB까지 처리합니다. 다른 업로드는 요청당 합계 50 MiB입니다. 공개판의 PDF.js는 지정한 한 페이지의 수평 텍스트와 VCC 열 위치를 비교합니다. 스캔·회전·복합 머리글의 지원 범위는 제한적입니다. OCR·VLM 대조는 로컬판에서 실행하세요. 업로드한 기판은 변경 분석에만 쓰이며 기본 도면을 교체하지 않습니다.
+공개판은 브라우저에서 PCB 두 파일 합계 12 MiB, 텍스트 PDF 한 개 10 MiB까지 처리합니다. 로컬 기판 개정 비교 API는 두 기판을 차례로 읽으며 파일당 50 MiB까지 처리합니다. 다른 업로드는 요청당 합계 50 MiB입니다. 공개판의 PDF.js는 지정한 한 페이지의 수평 텍스트와 VCC 열 위치를 비교합니다. 스캔·회전·복합 머리글의 지원 범위는 제한적입니다. 브라우저의 Tesseract가 VCC 상한 또는 보조 전원 행의 두 경계값을 대조합니다. 별도 VLM 대조는 로컬판에서 선택하세요. 업로드한 기판은 변경 분석에만 쓰이며 기본 도면을 교체하지 않습니다.
 
 **변경 분석 → C26 기판 개정 → 기판 파일 두 개 비교**에서 같은 설계의 KiCad PCB 판본 두 개를 선택합니다. KiCad 5의 module과 최신 footprint 형식을 읽습니다. 공통 UUID 또는 tstamp와 심볼 경로가 맞아야 연결합니다. 경로 누락은 양쪽에서 제외하고 별도 표시합니다. ID 재발급은 추가·삭제 후보로 표시하므로 실물 변경과 구분하세요. 변경된 필드의 전후 값과 원문 행, 재계산·재사용·폐기한 검사를 표시합니다. 전체 실행과의 대조도 포함합니다. 이 기능은 BOM·실장·스텐실·전기 검사의 입력을 비교합니다. 실제 제조 파일 재발행이나 부품 적합성은 별도 확인해야 합니다.
 
 **변경 분석 → Artix 전압**에서 2.2 V와 공차 0%로 재검증한 후 **적용 근거 확인**에서 판정에 사용한 표를 확인합니다. **데이터시트 원문 보기**는 원문 PDF를 새 탭에서 엽니다. 별도 파일을 검증하려면 **새 PDF 불러와 대조**를 엽니다. [Winbond 원본](https://www.mouser.com/datasheet/2/949/w25q32jw_spi_revf_09042018-1489621.pdf)의 PDF 58쪽(인쇄 57쪽)을 지정합니다. 9.2절의 동작 상한 후보는 1.95 V이며 여유는 −0.25 V입니다. 원문 제목과 행 좌표를 확인하세요. 다른 PDF도 시험할 수 있습니다. 비교 결과는 대체 승인이나 현재 보드 규칙에 자동 반영되지 않습니다.
 
-로컬판의 **판독 대조**에서 PDF 텍스트와 Tesseract가 읽은 숫자, 셀 이미지와 좌표를 확인합니다. **로컬 VLM 추가 대조**를 선택하면 같은 이미지를 SmolVLM에 전달합니다. 결과가 다르거나 요청한 판독이 빠지면 전압 여유 계산을 보류합니다. 판독 일치는 숫자 문자열의 일치만 의미합니다. 단위는 원문 표에서 가져옵니다. 셀과 단위가 올바른지 원문에서 확인하세요.
+**판독 대조**에서 PDF 텍스트와 Tesseract가 읽은 숫자, 셀 이미지와 좌표를 확인합니다. 로컬판에서 **로컬 VLM 추가 대조**를 선택하면 같은 이미지를 SmolVLM에 전달합니다. 결과가 다르거나 요청한 판독이 빠지면 전압 여유 계산을 보류합니다. 판독 일치는 숫자 문자열의 일치만 의미합니다. 단위는 원문 표에서 가져옵니다. 셀과 단위가 올바른지 원문에서 확인하세요.
 
 기본 Docker 이미지에는 Tesseract가 포함됩니다. VLM을 사용하려면 아래 실험 환경에서 모델을 준비하고 `BUILDSET_VISION_DIR`을 설정한 터미널에서 로컬 API를 시작하세요. 기본 이미지에서 VLM을 요청하면 해당 판독이 실행 불가로 표시되며 검토 상태가 유지됩니다. 외부 추론 API로 전송하지 않습니다.
 

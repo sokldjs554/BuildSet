@@ -1,6 +1,6 @@
 # BuildSet · 설계 변경을 생산 검토 항목까지 추적하기
 
-[Workstation 열기](https://buildset-workstation.ykh13571.chatgpt.site) · [공고 대응표](SECA.md) · [실험 14개](../reports/RESULTS.md) · [테스트 기록](https://github.com/sokldjs554/BuildSet/actions)
+[Workstation 열기](https://buildset-workstation.ykh13571.chatgpt.site) · [5분 시연](DEMO.md) · [최종 비교와 재현](../reports/FINAL.md) · [공고 대응표](SECA.md) · [실험 14개](../reports/RESULTS.md) · [테스트 기록](https://github.com/sokldjs554/BuildSet/actions)
 
 **한 부품을 미실장으로 가정했을 때 사라지는 경고와 여전히 남는 위험을 구분할 수 있을까?** 공개 PCB 프로젝트 7개의 원본을 바탕으로 만든 검토 도구다. 원본, 조립 가정, 계산 결과를 분리한다. 작업자는 판정에 쓰인 핀과 원문으로 돌아가 근거를 확인할 수 있다.
 
@@ -38,7 +38,7 @@
 
 ## 적용 범위와 다음 검증
 
-인증과 고객별 격리가 없는 단일 사용자 개발판이다. 실제 양산 승인, 외부 사용자 평가, EKS 및 고객망 운영 경험은 포함하지 않는다. 다음 검증은 [사용자 평가](USER_STUDY.md)와 독립 설계 변경 사건 단위의 새 평가 세트다.
+인증과 고객별 격리가 없는 단일 사용자 개발판이다. 사용자별 기록은 공개하지 않는다. 양산 승인과 EKS 및 고객망 운영 경험은 포함하지 않는다. 후속 과제는 [사용자 평가](USER_STUDY.md)의 표본 확대와 독립 설계 변경 사건 단위의 새 평가 세트다.
 
 ## 비교 실험에서 발견한 누락
 
