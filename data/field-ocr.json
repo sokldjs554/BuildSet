@@ -1,0 +1,102 @@
+{
+  "tmp102": {
+    "split": "dev",
+    "url": "https://www.ti.com/lit/ds/symlink/tmp102.pdf",
+    "sha256": "c9da6620ef95f75ce94372f670a84d168e05922dd32cebfaa6517083f15ebfaf"
+  },
+  "ina226": {
+    "split": "dev",
+    "url": "https://www.ti.com/lit/ds/symlink/ina226.pdf",
+    "sha256": "d47ac326aebaaa45c5502c2a1000c8441e37808e8d3a0c961f8349827e705dcb"
+  },
+  "tca9548a": {
+    "split": "dev",
+    "url": "https://www.ti.com/lit/ds/symlink/tca9548a.pdf",
+    "sha256": "2137822fd7128945ea44e83f4e100a932b30964d763715eeffe217ee6080a2dc"
+  },
+  "sn74hc595": {
+    "split": "dev",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+    "sha256": "5a6a5aeecc79a2d4bf4e15aae681e0f99cb13b54d6524be253a6844c898eeb0d"
+  },
+  "txb0104": {
+    "split": "dev",
+    "url": "https://www.ti.com/lit/ds/symlink/txb0104.pdf",
+    "sha256": "9a852f7bcc4104df0676d7ee3e4918429c3db2cbd79a5338aca0a1d34471e400"
+  },
+  "dac80508": {
+    "split": "dev",
+    "url": "https://www.ti.com/lit/ds/symlink/dac80508.pdf",
+    "sha256": "a4a910a06ce5fec959f483a8688a248514f76b704d1a4a86e472bdf191ff6eb1"
+  },
+  "mcp3208": {
+    "split": "dev",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/21298e.pdf",
+    "sha256": "89bc1e17c35e2bb1c7b8fbf0b775b3729ce9fe4d27f7e9c052a774757afc0c20"
+  },
+  "lis2dw12": {
+    "split": "dev",
+    "url": "https://www.st.com/resource/en/datasheet/lis2dw12.pdf",
+    "sha256": "5208623aa91c63a33be0e930518c20f5210c4eb76932350f35369687ae1d0dd5"
+  },
+  "adxl362": {
+    "split": "dev",
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL362.pdf",
+    "sha256": "895468ab604df0a02c9f9c9cee31531eac764980f8ebc1812fbe61d9d6b1172b"
+  },
+  "bmi270": {
+    "split": "dev",
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.pdf",
+    "sha256": "0dab40659d3a8598af76a0b2da1fd8a216aeb87254541632c89145f974694af7"
+  },
+  "tmp112": {
+    "split": "hold",
+    "url": "https://www.ti.com/lit/ds/symlink/tmp112.pdf",
+    "sha256": "6c8170ee079f3fbfa9dbfa6ab2baa2c15f750ce32afa05768d41b206c8846b56"
+  },
+  "ina233": {
+    "split": "hold",
+    "url": "https://www.ti.com/lit/ds/symlink/ina233.pdf",
+    "sha256": "33ccbb5b59f20c2907a64c0a23881cd6baeac434c9482b2e16572b89a5ca0845"
+  },
+  "pca9306": {
+    "split": "hold",
+    "url": "https://www.ti.com/lit/ds/symlink/pca9306.pdf",
+    "sha256": "1cd97c734729f2bfca26ccaa93521c04c373568e4ebe6d892267dba2571e21e6"
+  },
+  "sn74ahct125": {
+    "split": "hold",
+    "url": "https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf",
+    "sha256": "70f4346e34d9215ebe850d31cd53efe0e8cfda986b90b8219a889a8965898dc6"
+  },
+  "txu0104": {
+    "split": "hold",
+    "url": "https://www.ti.com/lit/ds/symlink/txu0104.pdf",
+    "sha256": "f331ba62c302c5921ffdc98082083438ef1c9b6821fdedb5f9be41f23af81545"
+  },
+  "ads1220": {
+    "split": "hold",
+    "url": "https://www.ti.com/lit/ds/symlink/ads1220.pdf",
+    "sha256": "04750dca978c823b35872989a1d54cab2111eb0165a7b17cbf2e696ed5b18604"
+  },
+  "mcp6001": {
+    "split": "hold",
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20001733L.pdf",
+    "sha256": null
+  },
+  "lsm6dso": {
+    "split": "hold",
+    "url": "https://www.st.com/resource/en/datasheet/lsm6dso.pdf",
+    "sha256": "dd899e37f2fc33b8592fbf6b5b9d9caa94b47c455d4d2edc3512ba2a5c3f0055"
+  },
+  "adxl355": {
+    "split": "hold",
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/adxl354_adxl355.pdf",
+    "sha256": "d54235c1db7ffea74ee9c4a361294204eb8927c20657484aefb935eafb29e56c"
+  },
+  "bme680": {
+    "split": "hold",
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme680-ds001.pdf",
+    "sha256": "8e42b591a9cabd84ae3377f2ea11e794120e4140dc4f0e4f29a30be3d1f6c9f6"
+  }
+}
