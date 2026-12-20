@@ -53,3 +53,13 @@ test('assembly flags invalidate only dependent outputs on addition and removal',
   }
  }
 })
+
+import {reconcile} from '../web/cells.mjs'
+test('decimal loss, extra text, absent cells and worker errors require review',()=>{
+ const compare=(value,err)=>reconcile('1.95',value,[0,0,10,10],null,err)
+ assert.equal(compare('1.95').decision,'accept')
+ for(const value of ['195','1.950','1.95 V','1,95','','-1.95',null])
+  assert.equal(compare(value).decision,'review')
+ assert.equal(compare('1.95','timeout').decision,'review')
+ assert.equal(compare(null,'unavailable').errors.ocr,'unavailable')
+})

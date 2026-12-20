@@ -645,6 +645,21 @@ def run(public=False):
         exercise(page,public)
         assert page.evaluate("JSON.stringify(state)") == before
         if public:
+            # Exercise packaged OCR even on CI machines without the original PDFs.
+            import base64
+            crop = base64.b64encode(Path("data/paired/bosch-cell.png").read_bytes()).decode()
+            read = page.evaluate("""async crop=>{
+                const worker=new Worker('./cell-worker.js')
+                try{
+                  return await new Promise((resolve,reject)=>{
+                    const timeout=setTimeout(()=>reject(Error('OCR timeout')),20000)
+                    worker.onerror=reject
+                    worker.onmessage=e=>{clearTimeout(timeout);resolve(e.data)}
+                    worker.postMessage([Uint8Array.from(atob(crop),c=>c.charCodeAt(0)).buffer])
+                  })
+                }finally{worker.terminate()}
+            }""",crop)
+            assert read==["3.6"],read
             assert all(m == "GET" and not u.startswith("/api/") for m,u in requests)
             assert page.evaluate("!server")
         assert not errors, errors

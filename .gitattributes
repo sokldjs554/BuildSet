@@ -1,1 +1,2 @@
 web/three.mjs linguist-vendored -diff
+web/tesseract-core-lstm.wasm.js linguist-vendored -diff

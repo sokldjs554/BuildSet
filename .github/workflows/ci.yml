@@ -20,6 +20,7 @@ jobs:
       - run: python -m pytest -q
       - run: node --test tests/*.test.mjs
       - run: python scripts/verify_portable.py
+      - run: python -m scripts.audit_final
       - run: python -m playwright install --with-deps chromium
       - run: python tests/workstation.py
       - run: docker compose up -d --build --wait
@@ -56,6 +57,7 @@ jobs:
       - run: python -m pytest -q -rs
       - run: node --test tests/*.test.mjs
       - run: python scripts/verify_portable.py
+      - run: python -m scripts.audit_final
       - name: Check public voltage crops using native macOS trust without a Python CA bundle
         if: github.ref == 'refs/heads/experiment/paired-vision'
         timeout-minutes: 5

@@ -1,3 +1,4 @@
+import {checkCells} from './cells.mjs'
 import {margin} from './portable.mjs'
 
 // Only accept an unambiguous, horizontal VCC row with explicit MIN/MAX
@@ -43,7 +44,7 @@ export function extract(items,supply,tolerance){
    ambiguous=true;continue
   }
   const conditions=cells.filter(t=>t.x>vcc.x+vcc.width&&t.x<lo.x).map(t=>t.text).join(' ')
-  rows.push({...context,kind:'operating',low:Number(lo.text),high:Number(hi.text),conditions,max_box:box(hi)})
+  rows.push({...context,kind:'operating',low:Number(lo.text),high:Number(hi.text),conditions,max_box:box(hi),printed:hi.text})
  }
  const candidates=rows.filter(r=>r.kind==='operating')
  const row=candidates[0]
@@ -79,7 +80,23 @@ export async function readPDF(file,page,supply,tolerance){
    })
    if(items.filter(i=>/^Supply Voltage/i.test(i.text)).length>40)throw Error()
    const vcc_table=extract(items,supply,tolerance)
-   return {digest,observations:{page:Number(page),vcc_table,supply_candidate:!vcc_table.rows.length&&vcc_table.status!=='unbound_row'?supplyCandidates(items):null}}
+   const candidate=!vcc_table.rows.length&&vcc_table.status!=='unbound_row'?supplyCandidates(items):null
+   if(candidate?.status==='candidate'){
+    const [lo,hi]=await checkCells(pg,[[candidate.low,candidate.low_cell],[candidate.high,candidate.cell]])
+    candidate.low_readings=lo
+    candidate.readings=hi
+    if(lo.decision!=='accept'||hi.decision!=='accept')candidate.status='reading_review'
+   }else if(vcc_table.status==='candidate'){
+    const row=vcc_table.rows.find(r=>r.kind==='operating')
+    const [hi]=await checkCells(pg,[[row.printed,row.max_box]])
+    vcc_table.readings=hi
+    if(hi.decision!=='accept'){
+     vcc_table.status='reading_review'
+     delete vcc_table.comparison
+     delete vcc_table.operating_max_v
+    }
+   }
+   return {digest,observations:{page:Number(page),vcc_table,supply_candidate:candidate}}
   }
   return await Promise.race([read(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error()),20000)})])
  }finally{clearTimeout(timer);await task.destroy()}
@@ -119,7 +136,7 @@ export function supplyCandidates(items){
   if(cells.some(hit=>hit.length!==1))continue
   const [lo,hi,v]=cells.flat()
   if(v.text!=='V'||![lo,hi].every(i=>/^\d+(?:\.\d+)?$/.test(i.text))||!(+lo.text>0&&+lo.text<+hi.text))continue
-  rows.push({section,quote,low:lo.text,high:hi.text,cell:box(hi)})
+  rows.push({section,quote,low:lo.text,high:hi.text,low_cell:box(lo),cell:box(hi)})
  }
  return rows.length===1&&!/^V\+ Supply voltage,/i.test(rows[0].quote)?{status:'candidate',...rows[0]}:{status:'review',alternatives:rows}
 }

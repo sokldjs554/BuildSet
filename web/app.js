@@ -374,10 +374,21 @@ function readingPanel(a){
  const box=a.source.box.map(x=>x.toFixed(1)).join(', ')
  return `<section id=cellReview class="paper ${agree?'':'needsReview'}">
   <b>VCC · MAX　${agree?'판독 일치':'판독 보류 · 원문 재확인'}</b>
-  <div class=readerValues><img alt="PDF의 VCC MAX 원문 셀" src="data:image/png;base64,${a.preview}">${evidence}</div>
+  <div class=readerValues>${a.preview?'<img alt="PDF의 VCC MAX 원문 셀" src="data:image/png;base64,'+a.preview+'">':''}${evidence}</div>
   <small>원문 1건 · 숫자만 대조 · 표 단위 ${safe(a.source.unit)} · 좌상단 기준 [${box}] pt</small>
   ${agree?'':`<p>${a.errors.vlm?'로컬 VLM 설치와 설정을 확인하세요.':a.errors.ocr?'OCR 실행 환경을 확인하세요.':'소수점과 부호, 누락된 판독을 확인하세요.'} 전압 여유 계산을 보류했습니다.</p>`}
  </section>`
+}
+
+function boundPanel(label,a){
+ if(!a)return ''
+ const values=Object.entries(a.values).map(([k,v])=>{
+  const title={native:'PDF 텍스트',ocr:'OCR',vlm:'로컬 VLM'}[k]
+  const text=a.errors?.[k]==='timeout'?'시간 초과':a.errors?.[k]?'실행 불가':v||'판독 없음'
+  return '<div><small>'+title+'</small><strong>'+safe(text)+'</strong></div>'
+ }).join('')
+ const image=a.preview?'<img alt="'+label+' 원문 셀" src="data:image/png;base64,'+a.preview+'">':''
+ return '<section class="box compact"><b>'+label+' · '+(a.decision==='accept'?'일치':'원문 재확인')+'</b><div class=readerValues>'+image+values+'</div></section>'
 }
 
 function openRatings(){
@@ -386,7 +397,7 @@ function openRatings(){
   <p>현재 전압 ${supply} V ±${shiftDecimal(tolerance,2)}%와 대조합니다. 원본 설계와 기존 판정은 유지됩니다.</p>
   <label>텍스트 PDF · 최대 ${server?50:10} MiB　<input type=file name=pdf required accept=".pdf,application/pdf"></label>
   <label>PDF 페이지　<input name=page type=number min=1 required value="${data.voltage.source.page}"></label>
-  ${server?'<label class=row><input type=checkbox name=vlm>로컬 VLM 추가 대조 · 모델 설정 필요</label>':'<small>브라우저의 PDF 텍스트와 열 위치로 계산한 후보입니다. OCR·VLM 교차 확인은 로컬판에서 지원합니다. 파일은 전송되지 않습니다.</small>'}
+  ${server?'<label class=row><input type=checkbox name=vlm>로컬 VLM 추가 대조 · 모델 설정 필요</label>':'<small>브라우저에서 PDF 텍스트와 숫자 셀 OCR을 대조합니다. 첫 판독 때 약 7 MB를 받습니다. 파일은 전송되지 않습니다. VLM은 로컬판에서 선택할 수 있습니다.</small>'}
   <button class=primary>표와 동작 여유 확인</button></form><div id=ratingEvidence class=stack aria-live=polite></div>`)
  const form=$('#ratingsForm'),dest=$('#ratingEvidence')
  form.oninput=()=>{dest.textContent=''}
@@ -394,7 +405,7 @@ function openRatings(){
   e.preventDefault()
   const file=form.elements.pdf.files[0],page=form.elements.page.value
   if(file.size>(server?50:10)*1024*1024){dest.textContent='PDF 크기 한도를 초과했습니다.';return}
-  dest.textContent='표 제목과 열 위치를 확인하고 MAX 셀을 판독하고 있습니다.'
+  dest.textContent='표 제목과 적용 행을 찾고 숫자 셀을 대조하고 있습니다.'
   const fields=[...form.elements]
   fields.forEach(el=>el.disabled=true)
   try{
@@ -409,11 +420,10 @@ function openRatings(){
    const candidate=o.supply_candidate
    if(candidate?.quote||candidate?.alternatives?.length){
     const rows=candidate.alternatives||[candidate]
-    const warning=candidate.status==='reading_review'?'판독 충돌 · 원문 확인':rows.length>1?'적용 조건이 다른 행 · 검토 필요':'전원 범위 후보 · 적용 조건 확인'
+    const warning=candidate.status==='reading_review'?'판독 충돌 또는 누락 · 원문 확인':rows.length>1?'적용 조건이 다른 행 · 검토 필요':'전원 범위 후보 · 적용 조건 확인'
     dest.innerHTML='<div class=compact><b>'+warning+'</b><p>PDF p.'+o.page+' · SHA-256 '+digest.slice(0,12)+'</p></div>'+
      rows.map(r=>'<div class="box compact"><b>'+safe(r.section)+'</b><p>'+safe(r.quote)+'</p><p>'+safe(r.low)+' ~ '+safe(r.high)+' V</p><small>'+(r.low_cell?'MIN · '+r.low_cell.map(n=>n.toFixed(1)).join(', ')+' pt<br>':'')+'MAX · '+r.cell.map(n=>n.toFixed(1)).join(', ')+' pt</small></div>').join('')+
-     (candidate.low_readings?'<p>하한 판독 · '+safe(JSON.stringify(candidate.low_readings.values))+'</p>':'')+
-     (candidate.readings?'<p>상한 판독 · '+safe(JSON.stringify(candidate.readings.values))+'</p>':'')+
+     boundPanel('하한 판독',candidate.low_readings)+boundPanel('상한 판독',candidate.readings)+
      '<p>조건부 후보입니다. 자동 승인에 사용하지 않습니다.</p>'
     return
    }
