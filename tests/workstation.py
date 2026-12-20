@@ -339,6 +339,14 @@ def run(public=False):
                         page.fill("#ratingsForm [name=page]", "1")
                         button("#ratingsForm", "표와 동작 여유 확인")
                         page.wait_for_selector('#ratingEvidence:has-text("판정 보류")')
+                    if Path("raw/new/txs0102.pdf").exists():
+                        page.set_input_files("#ratingsForm [name=pdf]", "raw/new/txs0102.pdf")
+                        page.fill("#ratingsForm [name=page]", "5")
+                        button("#ratingsForm", "표와 동작 여유 확인")
+                        page.wait_for_selector('#ratingEvidence:has-text("전원별 동작 범위 후보")')
+                        text = page.inner_text("#ratingEvidence")
+                        assert "1.65 ~ 3.6 V" in text and "2.3 ~ 5.5 V" in text
+                        screen("rails")
                     page.keyboard.press("Escape")
                 assert page.evaluate("revision===3")
                 page.fill("[name=volts]", "1.8")
@@ -403,6 +411,17 @@ def run(public=False):
                                  buffer=(actual/key).read_bytes()))
                     button("#pcbPair", "영향 분석 실행")
                     page.wait_for_selector('#impactResult:has-text("재계산 34 / 276건")')
+                root = Path("raw/new/multichannel")
+                if not public and root.is_dir():
+                    click("#hierarchy summary")
+                    page.set_input_files("#multiSheet [name=files]", [dict(name=p.name, mimeType="application/octet-stream", buffer=p.read_bytes()) for p in root.glob("*.kicad_*")])
+                    page.fill("#multiSheet [name=query]", "R1")
+                    button("#multiSheet", "경로 대조")
+                    page.wait_for_selector('#sheetEvidence:has-text("연결 114 / 114곳")')
+                    with page.expect_download() as saved:
+                        button("#sheetEvidence","전체 근거 JSON 저장")
+                    assert json.loads(saved.value.path().read_text())["answer"]["anchor"]["ref"]=="R1"
+                    screen("hierarchy")
                 page.keyboard.press("Escape")
             if tab == "생산 대조":
                 assert page.get_by_text("원천 1건", exact=True).count() == 2

@@ -1,0 +1,122 @@
+{
+ "GateMateA1-EVB_Rev_B.kicad_pcb": [
+  "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.B/GateMateA1-EVB_Rev_B.kicad_pcb",
+  "d89c707a0cc88ad241254fb64f85be334286da523c8908e1a46c99f3ccbf8ebe"
+ ],
+ "GateMateA1-EVB_Rev_B.kicad_sch": [
+  "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.B/GateMateA1-EVB_Rev_B.kicad_sch",
+  "8f535df5b4f8bd64842bf0197e5eb85181d37904ca7e71c16bc3fd84d12a11aa"
+ ],
+ "ads1015.pdf": [
+  "https://www.ti.com/lit/ds/symlink/ads1015.pdf",
+  "4617aa3843b16d23264f5eff63b90b1afffefff7af97ae29f0eb8c5a153156d4"
+ ],
+ "ads1115.pdf": [
+  "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+  "eefff4d412ce2dcd7e659f47238edc9b2fa02e5971f2625af730502033701834"
+ ],
+ "cm5_minima/CM5.kicad_sch": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/cm5_minima/CM5.kicad_sch",
+  "adf319d48ed84d685e3660995650cf30a7998b05930c51655fb759c5945bce4f"
+ ],
+ "cm5_minima/CM5_MINIMA_3.kicad_pcb": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/cm5_minima/CM5_MINIMA_3.kicad_pcb",
+  "123e209e6245cbcc344c1c70b425dcb44a12cd0a2d05f00a39d3f2e7ff307ffa"
+ ],
+ "cm5_minima/CM5_MINIMA_3.kicad_sch": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/cm5_minima/CM5_MINIMA_3.kicad_sch",
+  "b40a486994138c07a45d20e08e6f42405e4b99a88e82a3d55f23704ca9ddc0e7"
+ ],
+ "cm5_minima/DSI_CSI.kicad_sch": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/cm5_minima/DSI_CSI.kicad_sch",
+  "87c70624b7ef5d5e920cf3fb961bcbdf84d7a9e209fbfbee7240251b7cd26cd6"
+ ],
+ "cm5_minima/Ethernet.kicad_sch": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/cm5_minima/Ethernet.kicad_sch",
+  "c9558c21e63bda58d6893943c54ebbe9372d37373449cfab5c546f20db19293c"
+ ],
+ "cm5_minima/HDMI.kicad_sch": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/cm5_minima/HDMI.kicad_sch",
+  "57adc114d891f568263b153a0b72bb0c3c99dcec0d1d40f7d2ca991038561afd"
+ ],
+ "cm5_minima/IO.kicad_sch": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/cm5_minima/IO.kicad_sch",
+  "745b39eb73b97ae3d655921ac36fd38a5622b1b62de9eee23f2a2f8720074e0e"
+ ],
+ "cm5_minima/PCIe-M2.kicad_sch": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/cm5_minima/PCIe-M2.kicad_sch",
+  "62c448d1135746caba304569459e0a39ab4851b29b1eeef57859e2315b816ca3"
+ ],
+ "cm5_minima/USB.kicad_sch": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/cm5_minima/USB.kicad_sch",
+  "16cacf7bd02b47c8247e5d62c855d8ba76d9e7f97bb58508118f57bfc50d199e"
+ ],
+ "ina219.pdf": [
+  "https://www.ti.com/lit/ds/symlink/ina219.pdf",
+  "58004eda854d07478e6fc6f4398c114f60a3bcf18d4877471c7c1a306d1fa1cb"
+ ],
+ "mcp.pdf": [
+  "https://ww1.microchip.com/downloads/en/DeviceDoc/21295d.pdf",
+  "e6c2231de727395ff42b094ed4ffd185db77b3958ac0b805f97330f4ad4b1122"
+ ],
+ "multichannel/channel_strip.kicad_sch": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/multichannel/channel_strip.kicad_sch",
+  "2c98b5d37f5b60c9187474017d7b754e8b4a1d45f4115dcbecf1a745ab175e0e"
+ ],
+ "multichannel/multichannel_mixer.kicad_pcb": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/multichannel/multichannel_mixer.kicad_pcb",
+  "44b7c119a0d05c98e9f294659879184038a5f6c30073c04d9536990429ca413e"
+ ],
+ "multichannel/multichannel_mixer.kicad_sch": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/multichannel/multichannel_mixer.kicad_sch",
+  "e47aecee9416d51fb5aed36d008a0442d3d6d68abfc5224bcdb5c5bb4a690fcf"
+ ],
+ "nxp.pdf": [
+  "https://www.nxp.com/docs/en/data-sheet/PCA9306.pdf",
+  "68146537d3a0f1ac116d8adfa54335dd724f605e8a5782fcb10b6aae665142bf"
+ ],
+ "openair-max/Battery-Holder.kicad_sch": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/openair-max/Battery-Holder.kicad_sch",
+  "434f095724ba741e3b15a1a1fedce93b8262ffdd1144a61ef4c0966791279f04"
+ ],
+ "openair-max/One-Air-Max.kicad_pcb": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/openair-max/One-Air-Max.kicad_pcb",
+  "a577ba5e2b337c9b827f3c30256161a1893da8303d278fb7db10dba4f02ea810"
+ ],
+ "openair-max/One-Air-Max.kicad_sch": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/openair-max/One-Air-Max.kicad_sch",
+  "dd5b65cdbfa1735d21bd6b6e00b61b386bb89b8f1c9a282f753ed63c20387f87"
+ ],
+ "openair-max/Solar-Module.kicad_sch": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/openair-max/Solar-Module.kicad_sch",
+  "ba1e342f29ba5b6150f6d71bdeefaea6e2c1874482ccc5ddec3293dfa314ca9d"
+ ],
+ "pic_programmer/pic_programmer.kicad_pcb": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/pic_programmer/pic_programmer.kicad_pcb",
+  "1ca70b620506818eb0227e2863bbd573d1fec1672072dc43d0dbe8475e69c8fb"
+ ],
+ "pic_programmer/pic_programmer.kicad_sch": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/pic_programmer/pic_programmer.kicad_sch",
+  "cf92bff8aebe19e45444f13b2ccd1c8ad578df6a226acd5381e2eff95e2fc08f"
+ ],
+ "pic_programmer/pic_sockets.kicad_sch": [
+  "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/57c10c0b43c24c84ede1d1258a4097f7511f9552/demos/pic_programmer/pic_sockets.kicad_sch",
+  "8cbf575b53b205280ca277df8affc6477cf20c5d06c63c267cd6fb19b6d771ae"
+ ],
+ "sn74lvc1g08.pdf": [
+  "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+  "627e4419b28215e00ddec21405c2cf1b0193d870ccae0f8768475da620bc1cf4"
+ ],
+ "sn74lvc1g32.pdf": [
+  "https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf",
+  "58f445df950a01435493e62963d07d8d80813180c6da5b8ca5c853df364ebf93"
+ ],
+ "txs0102.pdf": [
+  "https://www.ti.com/lit/ds/symlink/txs0102.pdf",
+  "75397ef71b07af6e47b81441a502a224c59b6ac359083d71516465f0c885eaf7"
+ ],
+ "txs0108e.pdf": [
+  "https://www.ti.com/lit/ds/symlink/txs0108e.pdf",
+  "509ad35bc8fe170756e16fde0b5dac2fd2fbffaa590a9fc228afcb20d8867b24"
+ ]
+}

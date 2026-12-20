@@ -75,11 +75,17 @@ def decimal_ohms(number):
     return format(Decimal(str(number)), "f") + " Ω"
 
 
-def assess(quote, raw):
-    text = notation(raw)
+def parsed_ohms(text):
+    """Parse a normalized observation without doing a production round-trip."""
     value = parse_quantity(dict(notation=text))
     if value is not None and value > 1e9:
         value = None
+    return value
+
+
+def assess(quote, raw):
+    text = notation(raw)
+    value = parsed_ohms(text)
     rule = rule_for(quote)
     meets = (
         parse_guard(dict(quote=quote.strip(), test=text))

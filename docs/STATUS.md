@@ -1,5 +1,8 @@
 # 개발 기록과 남은 검증
 
+**추가 검증**　[다중 시트, 전원 표, 검색과 도구별 함수 비교](../reports/V4.md) · [별도 PostgreSQL 서비스](OPERATIONS.md). 이하의 초기 평가 기록 이후에 사내망용 실습 서비스에서 조직·프로젝트별 권한, 검토 이력과 복구를 시험했다. 기본 Workstation은 단일 사용자이며 고객망과 EKS 운영 경험은 포함하지 않는다.
+
+
 [5분 시연](DEMO.md) · [최종 기술 검증](../reports/FINAL.md) · [실행 기록](https://github.com/sokldjs554/BuildSet/actions)
 
 ## 제출판의 범위

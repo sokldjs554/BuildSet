@@ -1,5 +1,8 @@
 # BuildSet · 설계 변경을 생산 검토 항목까지 추적하기
 
+**추가 검증**　[다중 시트, 전원 표, 검색과 도구별 함수 비교](../reports/V4.md) · [별도 PostgreSQL 서비스](OPERATIONS.md). 이하의 초기 평가 기록 이후에 사내망용 실습 서비스에서 조직·프로젝트별 권한, 검토 이력과 복구를 시험했다. 기본 Workstation은 단일 사용자이며 고객망과 EKS 운영 경험은 포함하지 않는다.
+
+
 [Workstation 열기](https://buildset-workstation.ykh13571.chatgpt.site) · [5분 시연](DEMO.md) · [최종 비교와 재현](../reports/FINAL.md) · [공고 대응표](SECA.md) · [실험 14개](../reports/RESULTS.md) · [테스트 기록](https://github.com/sokldjs554/BuildSet/actions)
 
 **한 부품을 미실장으로 가정했을 때 사라지는 경고와 여전히 남는 위험을 구분할 수 있을까?** 공개 PCB 프로젝트 7개의 원본을 바탕으로 만든 검토 도구다. 원본, 조립 가정, 계산 결과를 분리한다. 작업자는 판정에 쓰인 핀과 원문으로 돌아가 근거를 확인할 수 있다.

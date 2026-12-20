@@ -290,12 +290,61 @@ function readBoardPair(files){
   worker.postMessage([files.get('before'),files.get('after')])
  })
 }
+function hierarchyPanel(){
+ const form=$('#multiSheet')
+ if(!form)return
+ const target=$('#sheetEvidence')
+ form.oninput=()=>{target.textContent=''}
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const files=new FormData(form)
+  const inputs=[...form.elements]
+  const boards=files.getAll('files').filter(f=>f.name.endsWith('.kicad_pcb'))
+  if(boards.length!==1){target.textContent='기판 파일을 하나만 선택하세요.';return}
+  files.set('project',boards[0].name.replace(/\.kicad_pcb$/,''))
+  inputs.forEach(el=>el.disabled=true)
+  target.textContent='하위 시트의 인스턴스와 기판 경로를 확인하고 있습니다.'
+  try{
+   const res=await fetch('/api/hierarchy',{method:'POST',body:files})
+   if(!res.ok)throw Error()
+   const report=await res.json(),{sheets,parts,answer}=report
+   const count=parts.filter(p=>p.source).length
+   const lines=['시트 인스턴스 '+sheets+'개 · 연결 '+count+' / '+parts.length+'곳 · 보류 '+(parts.length-count)+'곳']
+   if(answer){
+    const a=answer.anchor
+    if(!a)lines.push('참조를 하나만 지정하고 기판 식별자를 확인하세요.')
+    else{
+     lines.push(a.ref+' · PCB '+a.pcb_line+'행 · '+(answer.decision==='review'?'문서 연결 보류':'문서 연결 확인'))
+     if(a.source)lines.push(a.source.file+' '+a.source.line+'행')
+     lines.push('공통 넷을 가진 PCB 부품 '+answer.board_observation.length+'개 · 전원과 접지 포함')
+     for(const x of answer.links)lines.push(x.net+' → '+x.ref+' · PCB '+x.line+'행 · '+(x.source?x.source.file+' '+x.source.line+'행':'회로도 보류'))
+    }
+   }
+   target.textContent=lines.join('\n')
+   const btn=document.createElement('button')
+   btn.type='button';btn.textContent='전체 근거 JSON 저장'
+   btn.onclick=()=>{
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([JSON.stringify({sheets,parts,answer,sources:report.sources,project:report.project},null,2)],{type:'application/json'}))
+    a.download='hierarchy.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+   }
+   target.append(document.createElement('br'),btn)
+  }catch{target.textContent='기판과 루트 시트 이름, 누락된 하위 파일, 크기 제한을 확인하세요.'}
+  finally{inputs.forEach(el=>el.disabled=false)}
+ }
+}
 function openImpact(){
  showBox('KiCad 기판 개정 비교',`<form id="pcbPair" class=stack>
  <p>같은 설계의 .kicad_pcb 파일 두 개를 선택하세요. UUID 또는 기존 tstamp와 심볼 경로로 연결합니다. ${server?'파일당 50 MiB':'두 파일 합계 12 MiB'}까지 지원합니다. ${server?'':'브라우저 안에서만 처리합니다.'} 심볼 경로 없는 항목은 보류합니다.</p>
  <label>이전 기판　<input type=file name=before accept=".kicad_pcb" required></label>
  <label>수정 기판　<input type=file name=after accept=".kicad_pcb" required></label>
- <button class=primary>영향 분석 실행</button></form><div id=impactResult aria-live=polite></div>`)
+ <button class=primary>영향 분석 실행</button></form><div id=impactResult aria-live=polite></div>
+ ${server?`<details class=compact id=hierarchy><summary>다중 시트 연결 확인</summary>
+ <form id=multiSheet class=stack><p>같은 폴더의 기판 하나와 전체 회로도 파일을 함께 선택하세요. 합계 50 MiB까지 지원합니다.</p>
+ <label>KiCad 원본　<input type=file name=files accept=".kicad_sch,.kicad_pcb" multiple required></label>
+ <label>연결 조회　<input name=query maxlength=180 placeholder="예시 R1"></label>
+ <button class=primary>경로 대조</button></form><div id=sheetEvidence style="white-space:pre-wrap;overflow-wrap:anywhere" aria-live=polite></div></details>`:''}`)
+ hierarchyPanel()
  const form=$('#pcbPair'),target=$('#impactResult')
  form.onchange=()=>{target.textContent='입력 변경 · 영향 분석을 다시 실행하세요.'}
  form.onsubmit=async e=>{
@@ -411,12 +460,18 @@ function openRatings(){
   try{
    let report
    if(server){
-    const qs=new URLSearchParams({page,supply,tolerance,vlm:form.elements.vlm.checked})
+    const qs=new URLSearchParams({page,supply,tolerance,vlm:form.elements.vlm.checked,rails:true})
     const resp=await fetch('/api/documents/pdf?'+qs,{method:'POST',body:file})
     if(!resp.ok)throw Error()
     report=await resp.json()
    }else report=await (await import('./ratings.mjs')).readPDF(file,page,supply,tolerance)
    const {digest,observations:o}=report
+   if(o.rail_evidence?.length && !o.vcc_table?.rows?.length && !o.supply_candidate?.quote && !o.supply_candidate?.alternatives?.length){
+    dest.innerHTML='<div class=compact><b>전원별 동작 범위 후보 · 판정 보류</b><p>PDF p.'+o.page+' · SHA-256 '+digest.slice(0,12)+'</p></div>'+
+     o.rail_evidence.map(r=>'<div class="box compact"><b>'+safe(r.section)+'</b><p>'+safe(r.quote)+'</p><p>'+safe(r.low)+' ~ '+safe(r.high)+' V · MAX 셀 OCR '+safe(r.ocr||'없음')+' · '+(r.reading==='match'?'판독 일치':'원문 재확인')+'</p><small>MAX · '+r.box.map(x=>x.toFixed(1)).join(', ')+' pt</small></div>').join('')+
+     '<p>전원 간 조건과 각주를 확인하세요. 대체 승인에 사용하지 않습니다.</p>'
+    return
+   }
    const candidate=o.supply_candidate
    if(candidate?.quote||candidate?.alternatives?.length){
     const rows=candidate.alternatives||[candidate]

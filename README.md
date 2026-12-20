@@ -22,6 +22,13 @@ Engineering Design Consistency & Change Intelligence
 
 Artix DC-SCM 두 판본에서 미실장·배치 제외 표시가 함께 변경된 29곳을 원문과 대조했습니다. LibreVNA와 rusEFI 생산 자료의 관찰 결과와 오류 주입 시험을 별도로 기록했습니다.
 
+## 추가 검증과 로컬 기능
+
+- [다중 시트·검색·표 원문·경쟁 도구 재검증](reports/V4.md) · [PostgreSQL 검토 서비스와 복구 실습](docs/OPERATIONS.md)
+- 로컬판 변경 분석 → C26 → 기판 파일 두 개 비교 → 다중 시트 연결 확인에서 같은 폴더의 .kicad_pcb 한 개와 루트 및 하위 .kicad_sch를 모두 선택한다. 기판 파일명이 프로젝트명과 일치해야 한다. 검색 예시는 R1이다. 경로가 모호한 부품은 보류하고 기판 연결 관측을 분리한다. 전체 근거를 JSON으로 저장한다.
+- POST /api/hierarchy에 project, 반복되는 files 필드와 선택 query를 전송한다. 파일 128개, 합계 50 MiB 한도다. 하위 폴더는 API에서 상대 파일명으로 지정한다. POST /api/documents/pdf?page=5&rails=true&ocr=true는 전원별 후보와 OCR을 반환한다. 전압 검사 창에서도 지원하는 표를 표시한다. 승인에는 사용하지 않는다.
+- 다중 시트 입력, 추가 전원 후보와 검토 서비스는 로컬 기능이다. 공개판은 파일을 서버로 전송하지 않는다.
+
 ## 3D 조립 검사
 
 [기판 전체](https://buildset-workstation.ykh13571.chatgpt.site/#3d) · [R26 확대](https://buildset-workstation.ykh13571.chatgpt.site/#3d/R26) · [U1 확대](https://buildset-workstation.ykh13571.chatgpt.site/#3d/U1)

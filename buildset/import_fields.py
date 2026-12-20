@@ -2,7 +2,7 @@
 
 import re
 
-from .resistors import assess
+from .resistors import parsed_ohms, notation
 
 
 def fitted(fields):
@@ -40,7 +40,7 @@ def fitted(fields):
     return not any(True in g for g in groups.values())
 
 
-def resistor_value(text):
+def field_text(text):
     """Conservative resistor-field import, not arbitrary symbol name mining."""
     if not isinstance(text, str) or len(text) > 128:
         return None
@@ -56,4 +56,8 @@ def resistor_value(text):
         text = text.replace(",", ".")
     if re.fullmatch(r"\d+[kKM]R", text):
         text = text[:-1]
-    return assess(None, text)["ohms"]
+    return text
+
+
+def resistor_value(text):
+    return parsed_ohms(notation(field_text(text)))

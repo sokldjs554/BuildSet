@@ -6,7 +6,7 @@ from typing import Literal
 from threading import Lock
 from collections import OrderedDict
 from .analysis import prepare, Binding, attach_busreach
-from fastapi import Form, UploadFile, FastAPI, HTTPException, Request, Query
+from fastapi import File, Form, UploadFile, FastAPI, HTTPException, Request, Query
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
@@ -225,8 +225,11 @@ def lineage(request: production.Lineage):
 
 @app.post("/api/production")
 def compare_production(
-    bom: UploadFile, placement: UploadFile, binding: str = Form(),
-    previous: UploadFile | None = None, pcb: UploadFile | None = None,
+    bom: UploadFile,
+    placement: UploadFile,
+    binding: str = Form(),
+    previous: UploadFile | None = None,
+    pcb: UploadFile | None = None,
 ):
     import csv
 
@@ -271,9 +274,15 @@ def pcb_impact(before: UploadFile, after: UploadFile, track_properties: bool = F
         for upload in files:
             blob = upload.file.read()
             digests.append(hashlib.sha256(blob).hexdigest())
-            boards.append(native(blob.decode("utf-8-sig"), "pcb", track_properties=track_properties)["objects"])
+            boards.append(
+                native(
+                    blob.decode("utf-8-sig"), "pcb", track_properties=track_properties
+                )["objects"]
+            )
             del blob
-        report = compare_uploads(*boards, reads=PROPERTY_READS if track_properties else READS)
+        report = compare_uploads(
+            *boards, reads=PROPERTY_READS if track_properties else READS
+        )
         report["sha256"] = digests
         return report
     except (ValueError, KeyError, TypeError, IndexError, OverflowError):
@@ -358,12 +367,13 @@ async def parse(
     page: int = Query(default=1, ge=1),
     ocr: bool = False,
     vlm: bool = False,
+    rails: bool = False,
     query: str = Query(default="", max_length=64),
     supply: float | None = Query(default=None, ge=0, le=30),
     tolerance: float = Query(default=0, ge=0, le=1),
 ):
-    if vlm and kind != "pdf":
-        raise HTTPException(422, "VLM requires a PDF")
+    if (vlm or rails) and kind != "pdf":
+        raise HTTPException(422, "VLM or rail extraction requires a PDF")
     if (supply is not None and kind != "pdf") or (tolerance and supply is None):
         raise HTTPException(422, "voltage comparison requires PDF and supply")
     payload = bytearray()
@@ -375,6 +385,12 @@ async def parse(
         response = await run_in_threadpool(
             ingest, bytes(payload), kind, page, ocr, query, supply is not None, vlm
         )
+        if rails:
+            from .rails import inspect
+
+            response["observations"]["rail_evidence"] = await run_in_threadpool(
+                inspect, bytes(payload), page, ocr or supply is not None
+            )
         if supply is not None:
             evidence = response["observations"]["vcc_table"]
             if evidence["status"] == "candidate":
@@ -412,6 +428,35 @@ def graph():
     from .graph import materialize
 
     return materialize(facts)
+
+
+@app.post("/api/hierarchy")
+def multi_sheet(
+    project: str = Form(max_length=120),
+    files: list[UploadFile] = File(...),
+    query: str = Form("", max_length=180),
+):
+    from .hierarchy import resolve, evidence
+
+    remaining = MAX_BYTES
+    blobs = {}
+    if not 1 <= len(files) <= 128:
+        raise HTTPException(422, "project requires 1-128 files")
+    for f in files:
+        if not f.filename or f.filename in blobs:
+            raise HTTPException(422, "duplicate filename")
+        data = f.file.read(remaining + 1)
+        remaining -= len(data)
+        if remaining < 0:
+            raise HTTPException(413, "project too large")
+        blobs[f.filename] = data
+    try:
+        result = resolve(project, blobs)
+        if query:
+            result["answer"] = evidence(result, query)
+        return result
+    except (KeyError, IndexError, ValueError, TypeError):
+        raise HTTPException(422, "invalid or incomplete KiCad project")
 
 
 app.mount("/", StaticFiles(directory=WEB), name="workstation")

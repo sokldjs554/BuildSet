@@ -1,5 +1,8 @@
 # SECA 채용 공고 대응표
 
+**추가 검증**　[다중 시트, 전원 표, 검색과 도구별 함수 비교](../reports/V4.md) · [별도 PostgreSQL 서비스](OPERATIONS.md). 이하의 초기 평가 기록 이후에 사내망용 실습 서비스에서 조직·프로젝트별 권한, 검토 이력과 복구를 시험했다. 기본 Workstation은 단일 사용자이며 고객망과 EKS 운영 경험은 포함하지 않는다.
+
+
 [원문](https://secalabs.com/kr/careers#job-fde)의 Forward Deployed AI Engineer 항목만 대상으로 한다. 직접 작성한 함수는 [실습 기록](LABS.md)에, 실행한 범위는 [기술 포트폴리오](PORTFOLIO.md)에 연결했다. 고객 실무와 개인 프로젝트를 구분한다.
 
 |공고 항목|연결할 직접 과제와 제출 증거|실행 근거와 남는 검증|
