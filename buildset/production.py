@@ -145,7 +145,7 @@ def _csv(content, *, placement):
     problems = []
     quantities = {}
     for row in reader:
-        if None in row or None in row.values() or not row[refs[0]].strip():
+        if None in row or None in row.values() or not re.search(r"[^,;\s]", row[refs[0]]):
             raise ValueError("invalid CSV row")
         if row.get("DNP", "") not in ("", "NO", "DNP") or (
             placement and row.get("DNP") == "DNP"
@@ -172,6 +172,20 @@ def _csv(content, *, placement):
         for item in parsed.values():
             item["qty"] = quantities[item["line"]]
     return parsed, problems
+
+
+def inspect_bom(content):
+    """Keep counts per original row, even when the caller has no placement file."""
+    try:
+        rows, issues = _csv(content, placement=False)
+    except csv.Error as exc:
+        raise ValueError("invalid BOM CSV") from exc
+    provided = "qty" in next(iter(rows.values()))
+    return rows, dict(
+        quantity_status="review" if issues else "match" if provided else "not_provided",
+        quantity_issues=issues,
+        basis="design_references_including_dnp",
+    )
 
 
 def compare_files(binding, files):

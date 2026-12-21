@@ -20,13 +20,15 @@ jobs:
       - run: python -m pytest -q
       - run: node --test tests/*.test.mjs
       - run: python scripts/verify_portable.py
-      - run: python -m scripts.audit_final
+      - run: python -m scripts.audit_release
       - run: python -m playwright install --with-deps chromium
       - run: python tests/workstation.py
       - run: docker compose up -d --build --wait
         env:
           BUILD_SHA: ${{ github.sha }}
       - run: curl -fsS http://127.0.0.1:7316/api/health | grep -F "${{ github.sha }}"
+      - name: Verify release SHA, supply, OCR and supplier scope inside Compose
+        run: python -m scripts.field_check service --port 7316
       - name: Trace a quantity discrepancy inside Compose
         run: |
           printf 'Qty,Ref,Value,Footprint,DNP\n2,R2,10k,0402,\n' > "$RUNNER_TEMP/qty.csv"
@@ -57,7 +59,7 @@ jobs:
       - run: python -m pytest -q -rs
       - run: node --test tests/*.test.mjs
       - run: python scripts/verify_portable.py
-      - run: python -m scripts.audit_final
+      - run: python -m scripts.audit_release
       - name: Check public voltage crops using native macOS trust without a Python CA bundle
         if: github.ref == 'refs/heads/experiment/paired-vision'
         timeout-minutes: 5

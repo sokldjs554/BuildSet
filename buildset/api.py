@@ -9,9 +9,9 @@ from .analysis import prepare, Binding, attach_busreach
 from fastapi import File, Form, UploadFile, FastAPI, HTTPException, Request, Query
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat
 from starlette.concurrency import run_in_threadpool
-from .adapters import native, bom, copper
+from .adapters import native, copper
 from .documents import candidates, page_region
 from .evidence import Index
 from .fusion import BoardSearch
@@ -37,7 +37,7 @@ class Inputs(BaseModel):
     mount: dict[str, Literal["on", "off", "unknown"]] = Field(
         default_factory=dict, max_length=50
     )
-    ohms: dict[str, float] = Field(default_factory=dict, max_length=50)
+    ohms: dict[str, StrictFloat] = Field(default_factory=dict, max_length=50)
     drive: Literal["open-drain", "push-pull", "unknown"] = "unknown"
     supply: float = Field(default=facts["voltage"]["nominal"], strict=True, ge=0, le=30)
     tolerance: float = Field(
@@ -312,6 +312,13 @@ def analyze(
             dict(state=Inputs(mount=mount).model_dump(), custom=custom, pulls=checks)
         )
         attach_busreach(custom, mount, report["records"])
+        # A correct electrical comparison does not resolve contradictory population data.
+        disputed = {issue["bom_line"] for issue in info["quantity_issues"]}
+        for row in report["records"]:
+            row["electrical_status"] = row["status"]
+            row["quantity_review"] = row["line"] in disputed
+            if row["quantity_review"] and row["status"] in ("within", "excluded"):
+                row["status"] = "unknown"
         return {**info, **report}
     except (ValueError, KeyError, RuntimeError, IndexError, TypeError):
         raise HTTPException(
@@ -336,6 +343,9 @@ def search(
 
 def ingest(payload, kind, page, ocr, query, verify=False, vlm=False):
     digest = hashlib.sha256(payload).hexdigest()
+    if kind == "bom":
+        rows, audit = production.inspect_bom(payload)
+        return dict(digest=digest, adapter=kind, observations=rows, **audit)
     if kind == "pdf":
         if not payload.startswith(b"%PDF-"):
             raise ValueError("wrong MIME")
@@ -349,12 +359,9 @@ def ingest(payload, kind, page, ocr, query, verify=False, vlm=False):
             readings.verify_max(payload, digest, obj, vlm=vlm)
     else:
         text = payload.decode("utf-8-sig")
-        if kind == "bom":
-            obj = bom(text)
-        else:
-            obj = native(text, kind)
-            if kind == "pcb":
-                obj["connections"] = copper(obj)
+        obj = native(text, kind)
+        if kind == "pcb":
+            obj["connections"] = copper(obj)
     if not obj or kind in ("pcb", "sch") and not obj.get("objects"):
         raise ValueError("no usable objects")
     return dict(digest=digest, adapter=kind, observations=obj)

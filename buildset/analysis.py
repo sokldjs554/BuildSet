@@ -3,7 +3,9 @@
 from pydantic import BaseModel, Field, ConfigDict
 from lab.identity import match_footprint
 from lab.paths import trace_path
-from .adapters import native, bom
+import re
+from .adapters import native
+from .production import inspect_bom
 from .documents import candidates, page_region
 from hashlib import sha256
 
@@ -14,7 +16,9 @@ class Binding(BaseModel):
     driver: str
     connector: str
     pulls: list[str] = Field(min_length=1, max_length=100)
-    device: str = Field(min_length=2)
+    device: str = Field(
+        min_length=2, max_length=128, pattern=r"^[A-Za-z0-9][A-Za-z0-9_.+/-]+$"
+    )
     rail: str = Field(min_length=1)
     stop: list[str] = Field(default_factory=list, max_length=100)
     page: int = Field(ge=1)
@@ -23,13 +27,15 @@ class Binding(BaseModel):
 def prepare(binding: Binding, documents):
     sch = native(documents["schematic"].decode(), "sch")
     pcb = native(documents["pcb"].decode(), "pcb")
-    rows = bom(documents["bom"].decode("utf-8-sig"))
+    rows, quantity = inspect_bom(documents["bom"])
     spec = page_region(documents["datasheet"], binding.page)
     rules = [x for x in candidates(spec["text"]) if x.get("unit") == "Ω"]
     if (
         len(rules) != 1
         or rules[0]["kind"] != "minimum"
-        or binding.device not in spec["text"]
+        or not re.search(
+            r"(?<![\w-])" + re.escape(binding.device) + r"(?![\w-])", spec["text"]
+        )
     ):
         raise ValueError("no unique device limit")
     spec = page_region(documents["datasheet"], binding.page, rules[0]["quote"])
@@ -76,6 +82,7 @@ def prepare(binding: Binding, documents):
         dict(scope=scope, parts=parts, bom=rows),
         mounts,
         dict(
+            **quantity,
             anchors=anchors,
             limits=rules,
             page=binding.page,

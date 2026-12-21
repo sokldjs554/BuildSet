@@ -62,6 +62,8 @@ def compare(bom, placements, replies):
         if (
             not ref.strip()
             or not note
+            or not note[2].strip()
+            or len(re.findall(r"Part Number\s*\[", reply["note"], re.I)) != 1
             or any(len(x) != 1 for x in (items, pos, findings))
         ):
             continue
