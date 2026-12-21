@@ -1,6 +1,6 @@
 # SECA 채용 공고 대응표
 
-**추가 검증**　[다중 시트, 전원 표, 검색과 도구별 함수 비교](../reports/V4.md) · [별도 PostgreSQL 서비스](OPERATIONS.md). 이하의 초기 평가 기록 이후에 사내망용 실습 서비스에서 조직·프로젝트별 권한, 검토 이력과 복구를 시험했다. 기본 Workstation은 단일 사용자이며 고객망과 EKS 운영 경험은 포함하지 않는다.
+[제출 전 기술 감사](../reports/AUDIT.md) · [시스템 구조](ARCHITECTURE.md) · [제조사 회신과 신규 OCR 평가](../reports/FIELD.md) · [별도 검토 서비스](OPERATIONS.md)
 
 
 [원문](https://secalabs.com/kr/careers#job-fde)의 Forward Deployed AI Engineer 항목만 대상으로 한다. 직접 작성한 함수는 [실습 기록](LABS.md)에, 실행한 범위는 [기술 포트폴리오](PORTFOLIO.md)에 연결했다. 고객 실무와 개인 프로젝트를 구분한다.
@@ -9,7 +9,7 @@
 |---|---|---|
 |업무 1 · 요구사항·데이터시트·도면·회로도·BOM의 텍스트·표·도형·기호|01·04, 공지·규격 표·CAD 객체의 공통 레코드와 원본 링크|지정 표본 우선. 범용 산업 도면은 이후|
 |업무 2 · VLM·OCR·레이아웃과 단위·조건·위치|01~03, 동일 영역별 추출과 원문 역변환|[Tesseract, SmolVLM, GPT와 Claude 비교](../reports/PAIRED.md) · [공개판 소수점 누락 분석](../reports/FINAL.md)|
-|업무 3 · 문서 유형별 평가와 변경 전후 비교|10, 유형별 분모·실패 카드와 모델 manifest|[신규 설계 13쌍 분리 평가](../reports/final/held.json) · PDF는 반복 회귀|
+|업무 3 · 문서 유형별 평가와 변경 전후 비교|10, 유형별 분모·실패 카드와 모델 manifest|[신규 설계 13쌍 분리 평가](../reports/final/held.json) · [추가 PDF 첫 평가와 재시험](../reports/FIELD.md)|
 |업무 4 · Ontology·Knowledge Graph 스키마|04~06, 실장·범위·증거 관계와 무결성 검사|실제 공개 데이터의 부분 그래프|
 |업무 5 · Retrieval·Reranking·Graph RAG|09, 동일 질문으로 검색과 근거 경로 비교|다단계·단일 질의를 분리한 소형 평가|
 |자격 1 · 아키텍처와 데이터 흐름 직접 설계|05·08, 한 사건을 원본부터 승인 근거까지 설명하는 설계 결정 기록|지원자가 대안과 버린 가정을 직접 기록|
@@ -25,4 +25,4 @@
 |우대 6 · Docker·Kubernetes·AWS/EKS·온프레미스|Compose 재현 기록과 환경별 배포 증빙 분리|[Compose와 임시 Kubernetes CI](../.github/workflows/ci.yml). 고객망과 AWS/EKS 실운영은 미검증|
 
 
-이 표는 승인한 목표를 보존합니다. 구현 및 확인 상태는 STATUS.md와 reports/RESULTS.md에서 구분합니다.
+지원 목표와 실제 검증 범위를 구분한다. [기능별 한계](../reports/AUDIT.md)와 [초기 실험 14종](../reports/RESULTS.md)에서 각 근거를 확인할 수 있다.

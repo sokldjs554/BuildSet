@@ -1,11 +1,14 @@
 # 개발 기록과 남은 검증
 
-**추가 검증**　[다중 시트, 전원 표, 검색과 도구별 함수 비교](../reports/V4.md) · [별도 PostgreSQL 서비스](OPERATIONS.md). 이하의 초기 평가 기록 이후에 사내망용 실습 서비스에서 조직·프로젝트별 권한, 검토 이력과 복구를 시험했다. 기본 Workstation은 단일 사용자이며 고객망과 EKS 운영 경험은 포함하지 않는다.
+[제출 전 기술 감사](../reports/AUDIT.md) · [시스템 구조](ARCHITECTURE.md) · [제조사 회신과 신규 OCR 평가](../reports/FIELD.md) · [별도 검토 서비스](OPERATIONS.md)
 
 
 [5분 시연](DEMO.md) · [최종 기술 검증](../reports/FINAL.md) · [실행 기록](https://github.com/sokldjs554/BuildSet/actions)
 
 ## 제출판의 범위
+
+- 2026년 12월 21일 감사에서 단독 BOM과 네 문서 분석에 공통 수량 검사를 적용했다. 모델명 부분 일치, 저항값 형식 오류, 복수 제조사 제안의 자동 선택을 수정했다. [재현 사례와 변경 내용](../reports/AUDIT.md)
+- 이전 태그 field-check-v5의 외부 Mac 회신에서 114/114개 연결과 회신 발췌 3개의 판정이 동일 버전 Linux 실행과 일치했다. 실제 AWS EKS·고객망은 미검증이다. [새 버전에서 확인하는 방법](REPRODUCE.md)
 
 - Workstation은 GitHub main의 정적 자산을 사용한다. [배포 메타데이터](https://buildset-workstation.ykh13571.chatgpt.site/version.json)와 Git SHA를 대조할 수 있다. 정적판과 Python 서버판은 각각 별도의 브라우저 시나리오를 실행한다.
 - [신규 보드 평가](../reports/final/PROTOCOL.md)와 [기존 보드 평가](../reports/WORKSTATION.md)의 자료와 분모는 서로 다르다. 별도 평가 보드가 기본 예제 목록에 추가된 것은 아니다.

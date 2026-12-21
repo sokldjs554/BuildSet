@@ -1,0 +1,139 @@
+{
+  "commit": "c8178e610ef3b9245ed47c5aae69ff35ccecb58e",
+  "tracked_changes": false,
+  "python": "3.12.14",
+  "system": "Linux",
+  "arch": "x86_64",
+  "full": true,
+  "checked_files": 138,
+  "saved_metrics": {
+    "dev": [
+      11,
+      146,
+      239,
+      146,
+      143
+    ],
+    "held": [
+      13,
+      177,
+      689,
+      177,
+      177
+    ],
+    "population": [
+      14,
+      12,
+      14
+    ],
+    "resistance": [
+      18,
+      14,
+      18
+    ],
+    "quantity": [
+      81,
+      81,
+      81
+    ],
+    "configs": 80,
+    "scale4": [
+      17,
+      15,
+      [
+        "micro",
+        "sht"
+      ]
+    ],
+    "scale6": [
+      17,
+      16,
+      [
+        "sht"
+      ]
+    ]
+  },
+  "dev": {
+    "positive": 146,
+    "negative": 239,
+    "two_pass": {
+      "exact": 143,
+      "withheld": 0,
+      "fp": 0,
+      "unknown": 0,
+      "index_ms": 1.55739,
+      "query_ms": 10.10381,
+      "total_ms": 11.88235
+    },
+    "exhaustive": {
+      "exact": 146,
+      "withheld": 0,
+      "fp": 0,
+      "unknown": 0,
+      "index_ms": 0.2061,
+      "query_ms": 1.31601,
+      "total_ms": 1.59394
+    },
+    "graph": {
+      "exact": 146,
+      "withheld": 0,
+      "fp": 0,
+      "unknown": 0,
+      "index_ms": 0.14712,
+      "query_ms": 0.79119,
+      "total_ms": 0.95141
+    },
+    "eager_graph": {
+      "exact": 146,
+      "withheld": 0,
+      "fp": 0,
+      "unknown": 0,
+      "index_ms": 1.5617,
+      "query_ms": 0.88953,
+      "total_ms": 2.57072
+    }
+  },
+  "held": {
+    "positive": 177,
+    "negative": 689,
+    "two_pass": {
+      "exact": 177,
+      "withheld": 0,
+      "fp": 0,
+      "unknown": 0,
+      "index_ms": 2.5972,
+      "query_ms": 15.09868,
+      "total_ms": 17.98236
+    },
+    "exhaustive": {
+      "exact": 177,
+      "withheld": 0,
+      "fp": 0,
+      "unknown": 0,
+      "index_ms": 0.32176,
+      "query_ms": 2.21952,
+      "total_ms": 2.66287
+    },
+    "graph": {
+      "exact": 177,
+      "withheld": 0,
+      "fp": 0,
+      "unknown": 0,
+      "index_ms": 0.22984,
+      "query_ms": 1.37656,
+      "total_ms": 1.64498
+    },
+    "eager_graph": {
+      "exact": 177,
+      "withheld": 0,
+      "fp": 0,
+      "unknown": 0,
+      "index_ms": 2.49972,
+      "query_ms": 1.43018,
+      "total_ms": 4.10322
+    }
+  },
+  "node": "v24.22.3",
+  "ocr": "tesseract 5.5.0",
+  "python_tests": "554 passed, 1 warning in 90.52s (0:01:30)"
+}

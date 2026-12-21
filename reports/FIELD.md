@@ -37,6 +37,7 @@
 전체 이력이 있는 복제본에서 requirements.txt, Tesseract 영어, Poppler의 pdftotext가 필요하다. 원문 URL이 바뀌어 해시가 다르면 중단한다.
 
 ```bash
+mkdir -p raw
 python -m pip install -r requirements-field.txt
 python -m scripts.field_supplier --fetch
 for part in dev hold confirm; do

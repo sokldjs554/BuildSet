@@ -64,3 +64,39 @@ python -m scripts.check_replay /path/to/replay-boards.json
 ```
 
 커밋 불일치, 추적 파일 수정, 입력 수 차이, 저장된 실험 집계와 보드별 그룹 합계 오류를 구분한다. 전체 실행 파일은 도구와 Python 검사 요약도 확인한다. 실행시간은 비교하지 않는다. 이 검사는 보고된 수치와 형식의 일치만 확인한다. 파일만으로 실행자의 신원이나 독립 실행 여부를 증명할 수 없다.
+
+## 실험별로 다시 검증하는 방법
+
+아래 명령은 저장소 최상위에서 실행한다. 기준판과 비교하려면 전체 이력을 복제해야 한다. `--depth 1`로 받은 참가자용 폴더에는 과거 판독기 소스가 없다. Python 최적화 플래그 없이 실행한다.
+
+|검사|명령|실제 확인 범위|
+|---|---|---|
+|저장된 결과 재집계|`python -m scripts.audit_release`|상대 링크 대상 파일, 공개 보드·비교 도구·브라우저 OCR 집계, 전원 표의 행 매칭과 누락, 제조사 발췌 샘플. 네트워크 불필요|
+|24개 보드 쌍 재계산|`python -m scripts.reproduce --fetch`|원본 48개를 검증한 뒤 각 예측과 집계를 저장본과 대조|
+|전체 회귀|`python -m scripts.reproduce --fetch --full`|기본 138개 경로와 Python·Node·Chromium. 아래의 추가 25개 PDF와 제조사 엑셀은 별도|
+|공개판과 서버판 공통 판정|`PYTHONPATH=. python scripts/verify_portable.py`|상태 30개, 전체와 선택 계산, 저항 48개. 화면 전체의 일치를 뜻하지 않음|
+|현재 버전의 외부 재현|`python3 -m scripts.field_check external`|공개 KiCad 예제 3개를 받아 계층 연결, 애매한 입력 보류, 회신 샘플을 검사|
+|실행 중인 Compose|`python3 -m scripts.field_check service --port 7316`|상태 API의 커밋, 전압·제조사·PDF 경로. [빌드 시 BUILD_SHA 지정](../README.md#docker로-실행) 필요|
+
+### 원문을 사용한 추가 감사
+
+개발 환경에 영어 Tesseract, Poppler의 pdftotext, XLS용 패키지가 필요하다. Linux에서 Tesseract 5.5.0, Poppler 25.03.0으로 대조했다. 도구·글꼴 차이가 있으면 원시 결과를 함께 비교한다. 최초 다운로드 명령은 공개 제조사와 GitHub만 사용한다. 모델 API를 호출하지 않는다.
+
+```bash
+set -e
+python -m pip install -r requirements-field.txt
+mkdir -p raw/audit
+python -m scripts.field_supplier --fetch > raw/audit/production.json
+for group in dev hold confirm; do
+  OMP_THREAD_LIMIT=1 python -m scripts.field_ocr "$group" --fetch > "raw/audit/$group.json"
+done
+OMP_THREAD_LIMIT=1 python -m scripts.audit_release --sources
+```
+
+마지막 명령은 로컬 원본에서 최종 규칙으로 표를 다시 추출하고 원본 엑셀 3개를 다시 읽는다. 각 행의 양쪽 숫자와 좌표를 [기준 기록](../reports/FIELD.md)과 대조한다. 최초 평가를 재현할 때는 당시 코드와 해당 집합을 함께 사용한다. 보류 첫 평가에는 `16d7703`과 `hold`, 추가 첫 평가에는 `c3f908a`와 `confirm`을 쓴다. 과거 표본의 정답이나 점수를 최신 수치로 덮어쓰지 않는다.
+
+### 외부 실행과 클러스터 검증
+
+- [Mac 검증 안내](FIELD_MAC.md)와 [EKS 절차](FIELD_EKS.md)는 `field-check-v5`로 고정되어 있다. 반환 파일은 그 태그의 복제본에서 확인한다. 최신 main의 결과와 섞지 않는다. 실행자 식별 정보와 원문 응답은 공개하지 않는다.
+- [GitHub Actions](../.github/workflows/ci.yml)는 원본 캐시가 없는 검사를 생략한다. Linux의 기본 UI 시험, Apple Silicon, ARM64 이미지, PostgreSQL 및 kind 리허설을 담당한다. 실제 EKS 리소스를 만들지 않는다.
+- [과거 유료 응답 분석](../reports/PAIRED.md)의 `scripts.audit_paired`만 오프라인 채점용이다. 원본 응답 파일은 저장소에서 제외했다. API 키를 사용하는 실험을 시작할 필요가 없다.
