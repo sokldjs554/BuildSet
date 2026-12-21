@@ -101,6 +101,26 @@
    "sha256": "5500a03ebf4832977be74ef794fca88d69a7e8bedaa1e14c3d984236efeade2a"
   }
  },
+ "device_rules": [
+  {
+   "manufacturer": "Texas Instruments",
+   "revision": "SCES643L",
+   "sha256": "8f8720b78129d8b4f2ba45ec53cfa16cb511185019ae24eb25253422cf650556",
+   "page": 17,
+   "device": "TXB0108",
+   "labels": [
+    "TXB0108",
+    "TXB0108PWR(TSSOP-20)"
+   ],
+   "footprints": [
+    "OLIMEX_IC-FP:TSSOP20_Pitch-0.65mm_6.6x4.5x1.2mm"
+   ],
+   "bom_packages": [
+    "OLIMEX_IC-FP:TSSOP20_Pitch-0.65mm_6.6x4.5x1.2mm",
+    "TSSOP20_Pitch-0.65mm_6.6x4.5x1.2mm"
+   ]
+  }
+ ],
  "root": "284a97db-b878-4d19-9282-298636eac808",
  "parts": {
   "U5": {

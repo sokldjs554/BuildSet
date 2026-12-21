@@ -1,10 +1,15 @@
 """Single-user local API. No external requests or paid inference."""
 
-import hashlib, json, os, subprocess, datetime
+import hashlib
+import json
+import os
+import subprocess
+import datetime
 from pathlib import Path
 from typing import Literal
 from threading import Lock
 from collections import OrderedDict
+from .applicability import resolve_device
 from .analysis import prepare, Binding, attach_busreach
 from fastapi import File, Form, UploadFile, FastAPI, HTTPException, Request, Query
 from fastapi.responses import HTMLResponse
@@ -143,7 +148,11 @@ def execute(request: Run):
             prior=cached[0] if cached else None,
             altLimit=margins,
             pulls=pull_checks(facts["scope"], facts["parts"], state.ohms),
-            pullSource=facts["scope"]["source"],
+            pullContext=dict(
+                scope=facts["scope"],
+                parts=facts["parts"],
+                applicability=resolve_device(facts),
+            ),
             production=production.pinned(facts),
         )
     )
@@ -307,9 +316,18 @@ def analyze(
             Binding.model_validate_json(binding),
             {k: v.file.read() for k, v in files.items()},
         )
+        custom["device_rules"] = facts["device_rules"]
+        applicability = resolve_device(custom)
+        if applicability["status"] != "matched":
+            info.update(limits=[], boxes=[])
         checks = pull_checks(custom["scope"], custom["parts"], {}, custom["bom"])
         report = node(
-            dict(state=Inputs(mount=mount).model_dump(), custom=custom, pulls=checks)
+            dict(
+                state=Inputs(mount=mount).model_dump(),
+                custom=custom,
+                pulls=checks,
+                applicability=applicability,
+            )
         )
         attach_busreach(custom, mount, report["records"])
         # A correct electrical comparison does not resolve contradictory population data.
@@ -319,7 +337,7 @@ def analyze(
             row["quantity_review"] = row["line"] in disputed
             if row["quantity_review"] and row["status"] in ("within", "excluded"):
                 row["status"] = "unknown"
-        return {**info, **report}
+        return {**info, **report, "applicability": applicability}
     except (ValueError, KeyError, RuntimeError, IndexError, TypeError):
         raise HTTPException(
             422,

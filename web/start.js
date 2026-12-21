@@ -76,6 +76,7 @@ function openReviewLink(){
   catch{return bench.openSignal('','')}
  }
  if(location.hash==='#deep'||location.hash==='#study'){go('deep');if(location.hash==='#study')bench.study();return}
+ if(location.hash==='#model')return modelReview()
  if(location.hash==='#review')return go('review')
  const match=/^#change\/(variant|power|production|lot|pcb)$/.exec(location.hash)
  if(match)go('change',match[1])

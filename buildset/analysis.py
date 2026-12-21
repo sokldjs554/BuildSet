@@ -63,7 +63,7 @@ def prepare(binding: Binding, documents):
         footprint_uuid = match_footprint(case)
         if footprint_uuid is None or footprint_uuid != f["uuid"]:
             raise ValueError("ambiguous or invalid footprint binding")
-        parts[ref] = {"board": f}
+        parts[ref] = {"board": f, "symbol": {"value": symbols[0]["value"]}}
         anchors[ref] = dict(
             symbol=symbols[0]["start"],
             pcb=f["atLine"],
@@ -77,9 +77,15 @@ def prepare(binding: Binding, documents):
         for r in binding.pulls
     }
     scope = binding.model_dump()
-    scope["source"] = dict(doc="datasheet", rows=rules)
+    scope["source"] = dict(doc="datasheet", rows=rules, page=binding.page)
+    hashes = {k: sha256(b).hexdigest() for k, b in documents.items()}
     return (
-        dict(scope=scope, parts=parts, bom=rows),
+        dict(
+            scope=scope,
+            parts=parts,
+            bom=rows,
+            sources={"datasheet": {"sha256": hashes["datasheet"]}},
+        ),
         mounts,
         dict(
             **quantity,
@@ -87,7 +93,7 @@ def prepare(binding: Binding, documents):
             limits=rules,
             page=binding.page,
             boxes=spec["boxes"],
-            sources={k: sha256(b).hexdigest() for k, b in documents.items()},
+            sources=hashes,
         ),
     )
 

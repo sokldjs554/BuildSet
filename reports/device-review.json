@@ -1,0 +1,146 @@
+{
+  "sha256": {
+    "before": "86c3c00f5b7d3236949c7e927f6cac850b9ba83341b1433c7a841f7245028d46",
+    "after": "3c11b4b147063af7dfb8fa822f510528917b3277499463c3614b025792dad96d"
+  },
+  "cases": 12,
+  "correct": {
+    "before": 8,
+    "after": 12,
+    "policy": 12
+  },
+  "results": [
+    {
+      "label": "TXB0108PWR(TSSOP-20)",
+      "expected": [
+        "R26",
+        "R27"
+      ],
+      "before": [
+        "R26",
+        "R27"
+      ],
+      "after": [
+        "R26",
+        "R27"
+      ],
+      "policy": "matched"
+    },
+    {
+      "label": "TXB0108",
+      "expected": [
+        "R26",
+        "R27"
+      ],
+      "before": [
+        "R26",
+        "R27"
+      ],
+      "after": [
+        "R26",
+        "R27"
+      ],
+      "policy": "matched"
+    },
+    {
+      "label": "",
+      "expected": [],
+      "before": [],
+      "after": [],
+      "policy": "review"
+    },
+    {
+      "label": "TXB01080",
+      "expected": [],
+      "before": [
+        "R26",
+        "R27"
+      ],
+      "after": [],
+      "policy": "review"
+    },
+    {
+      "label": "TXB0108PWR",
+      "expected": [],
+      "before": [
+        "R26",
+        "R27"
+      ],
+      "after": [],
+      "policy": "review"
+    },
+    {
+      "label": "TXB0108PWR(TSSOP-20)-X",
+      "expected": [],
+      "before": [
+        "R26",
+        "R27"
+      ],
+      "after": [],
+      "policy": "review"
+    },
+    {
+      "label": "TXB0108 PWR(TSSOP-20)",
+      "expected": [],
+      "before": [
+        "R26",
+        "R27"
+      ],
+      "after": [],
+      "policy": "review"
+    },
+    {
+      "label": "txb0108",
+      "expected": [],
+      "before": [],
+      "after": [],
+      "policy": "review"
+    },
+    {
+      "label": "  TXB0108\t",
+      "expected": [
+        "R26",
+        "R27"
+      ],
+      "before": [
+        "R26",
+        "R27"
+      ],
+      "after": [
+        "R26",
+        "R27"
+      ],
+      "policy": "matched"
+    },
+    {
+      "label": " TXB0108PWR(TSSOP-20) ",
+      "expected": [
+        "R26",
+        "R27"
+      ],
+      "before": [
+        "R26",
+        "R27"
+      ],
+      "after": [
+        "R26",
+        "R27"
+      ],
+      "policy": "matched"
+    },
+    {
+      "label": "  ",
+      "expected": [],
+      "before": [],
+      "after": [],
+      "policy": "review"
+    },
+    {
+      "label": null,
+      "expected": [],
+      "before": [],
+      "after": [],
+      "policy": "review"
+    }
+  ]
+}

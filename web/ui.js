@@ -142,7 +142,7 @@ function inspector(){
  const isBus=!['R5','U6'].includes(sel),off=verdict=='검사 제외',d=parts[sel]
  const ref=d.pin?sel:sub,branch=parts[ref]
  const todo=isBus?pending():[extra]
- const anchors=off?'미실장 가정 #'+revision+' · '+sourceRef(sel,true):sel=='R5'?src('gateAtxt','OLIMEX 생산 공지'):isBus?(off&&state.drive==='push-pull'?src('gateAkicad_sch','Rev A 실장 원본','L'+d.sch):src('g3','TI §7.3.5 · 17쪽','page=17')):sourceRef(sel,true)
+ const anchors=off?'미실장 가정 #'+revision+' · '+sourceRef(sel,true):sel=='R5'?src('gateAtxt','OLIMEX 생산 공지'):isBus&&!heldModel()?src('g3','TI §7.3.5 · 17쪽','page=17'):sourceRef(sel,true)
  put('#inspector',`<div class=inspectBody>${innerWidth>940?firstStep():''}<div class=spread><label>INSPECTOR　/　${sel}</label>${btn(ic('right'),"toggleSide('right')",'flat','판정 접기')}</div>
  <div class=group><div class=spread>${pill(verdict,verdict=='조건 충돌'?'':off?'quiet':'info')}<small>${d.pin?'NET '+d.n:sel=='R5'?'NET 192':d.net}</small></div><h2>${title}</h2><p class=muted>${detail}</p><div class=num>${value}</div>
  <p>${explain}</p><p>${anchors}</p></div>
@@ -205,7 +205,7 @@ function graphScreen(){
  else if(sel=='U6')g=`${node('U6','별도 검토 대상',"setView('source')",'live')}${line}${node('TXB0108PWR','같은 품번',"setView('source')")}${line}${node('U5','UEXT1 검토로 전환',"pick('U5')")}`
  else g=`${node('U5.'+d.pin,'TXB0108 · '+d.port,"pick('U5')",sel=='U5'?'live':'')}${line}${node(d.net,'Net '+d.n,"setView('pcb')",'live')}${line}${node('UEXT1.'+d.ext,'커넥터',"pick('UEXT1')",sel=='UEXT1'?'live':'')}
  <div class=down>↓ 제조사 규격</div>${empty}<div class=down>${absent?'× 미실장':'↑ 풀업'}</div>${empty}${empty}
- ${node('TI §7.3.5',(branch(id).operator==='>='?'≥ ':'> ')+fmt(branch(id).threshold),"setView('source')")}<div class="edge off"></div>${node(id,reading(id)[2]+' · '+reading(id)[0],`pick('${id}')`,off)}<div class="edge ${absent?'off':''}"></div>${node('+3V3','저항의 1번 패드',"setView('source')",absent?'disabled':'')}`
+ ${heldModel()?node('규격 인용 보류','모델명 대조','modelReview()'):node('TI §7.3.5',(branch(id).operator==='>='?'≥ ':'> ')+fmt(branch(id).threshold),"setView('source')")}<div class="edge off"></div>${node(id,reading(id)[2]+' · '+reading(id)[0],`pick('${id}')`,off)}<div class="edge ${absent?'off':''}"></div>${node('+3V3','저항의 1번 패드',"setView('source')",absent?'disabled':'')}`
  return `<div class="spread title"><div class=row><label>04</label><b>관계 그래프</b></div>${btn('도면으로 돌아가기',"setView('dual')",'flat blue')}</div>
  <div class="spread branch"><div class=row>${res.map(r=>pickButton(r,r+' · '+parts[r].kind,sel!='R5'&&sel!='U6'&&r==id?'on':'')).join('')}</div><span class=small>노드를 눌러 부품이나 근거로 이동</span></div>
  <div class=graph>${g}</div><div class="spread compact"><small>${sel=='R5'?'생산 공지의 해결값은 개별 보드의 측정값과 구분합니다.':sel=='U6'?'품번 관계만 표시합니다. 두 소자 사이의 전기 연결을 뜻하지 않습니다.':absent?'풀업 분기만 제외합니다. U5와 UEXT1 사이의 배선은 유지됩니다.':'위쪽 실선은 신호 배선입니다. 규격은 점선으로 연결했습니다.'}</small>${btn('원문 대조',"setView('source')",'flat blue')}</div>`
@@ -221,7 +221,7 @@ function reviewPage(){
  return `<section><div class="wideTitle spread"><div><label>REVIEW　/　UEXT1 · REV A</label><h1>조립 사양 검토 및 인계</h1></div>${pill('승인 보류')}</div>
  <div class=casegrid><div class=stack><div class=box><div class=bar>전기 조건 검토 <small>가정 #${revision}</small></div>
  <div class=compact>${pullSummary()}${res.map(id=>`<div class=task>${pill(reading(id)[0],isOff(id)?'quiet':'')}<div><strong>${id} · ${parts[id].net}</strong><small>${reading(id)[1]}</small></div>${btn('근거 확인',`pick('${id}');setView('source')`)}</div>`).join('')}
- <div class=task>${pill(driveText(),state.drive==='push-pull'?'quiet':'')}<div><strong>${mode()} 구동</strong><small>TI §7.3.5 · 구동 방식은 저항 검토와 독립적입니다.</small></div>${src('g3','TI 원문','page=17')}</div></div></div>
+ <div class=task>${pill(driveText(),state.drive==='push-pull'?'quiet':'')}<div><strong>${mode()} 구동</strong><small>구동 방식은 저항 검토와 독립적입니다.</small></div>${heldModel()?btn('모델명 대조','modelReview()'):src('g3','TI 원문','page=17')}</div></div></div>
  <div class=box><div class=bar>인계 점검 · ${tasks.length}개 <span class=small>확인한 항목도 증빙이 필요합니다.</span></div><div class=compact>
  ${tasks.map((t,i)=>`<div class=task><input type=checkbox id="task${i}" ${audit[i]?'checked':''} onchange="audit[${i}]=this.checked;countTasks()"><div><label for="task${i}" style="font:600 14px inherit;letter-spacing:0;color:#172a40;font-size:14px;cursor:pointer">${t}</label><small>${taskOwner(t)==='생산'?'생산 담당 · 작업 기록 필요':'설계 담당 · 별도 증빙 필요'}</small></div></div>`).join('')}
  <div class="spread call neutral"><b id=counter aria-live=polite></b>　승인 보류</div><div id=handoffGroups></div></div></div></div>

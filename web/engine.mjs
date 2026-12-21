@@ -8,7 +8,33 @@ export function resistance(value) {
 }
 const names=Object.keys
 const diff=(a,b)=>[...new Set([...names(a),...names(b)])].filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k]))
-export function validate(data,state,cache=new Map(),altLimit,pullChecks,production){
+// Mirror buildset/applicability.py for the browser-only Workstation.
+export function resolveDevice(data){
+ const {driver,device,source}=data.scope
+ const part=data.parts[driver],board=part.board
+ const sha256=data.sources[source.doc]?.sha256,page=source.page
+ const info={device,driver,sha256,page}
+ const hold=reason=>({...info,status:'review',reason})
+ const matches=(data.device_rules??[]).filter(r=>r.device===device&&r.sha256===sha256&&r.page===page)
+ if(!matches.length)return hold('unregistered_document')
+ if(matches.length!==1)return hold('ambiguous_document')
+ const rule=matches[0]
+ Object.assign(info,{manufacturer:rule.manufacturer,revision:rule.revision})
+ const labels={pcb:board.value,schematic:part.symbol.value}
+ if(data.bom&&Object.hasOwn(data.bom,driver))labels.bom=data.bom[driver].value
+ for(const [origin,label] of Object.entries(labels)){
+  // Python str.strip also covers NEL and the four ASCII separators, but not BOM.
+  if(typeof label!=='string'||!rule.labels.includes(label.replace(/^[\p{White_Space}\x1c-\x1f]+|[\p{White_Space}\x1c-\x1f]+$/gu,'')))
+   return hold('unregistered_'+origin+'_label')
+ }
+ const driverRow=data.bom?.[driver]
+ if(driverRow?.package&&!rule.bom_packages.includes(driverRow.package))return hold('unverified_bom_package')
+ if(driverRow?.dnp==='DNP')return hold('driver_not_fitted')
+ if(!rule.footprints.includes(board.package))return hold('unverified_footprint')
+ return {...info,status:'matched',reason:null}
+}
+export function validate(data,state,cache=new Map(),altLimit,pullChecks,production,applicability=resolveDevice(data)){
+ const verified=applicability.status==='matched'
  if(state.tolerance && !altLimit)throw Error('공차 검증에는 로컬 API가 필요합니다.')
  const {parts,scope:s,voltage:v,shipping,revision,identity,variants,outputs}=data
  const ran=[],results={},live=new Set()
@@ -22,22 +48,23 @@ export function validate(data,state,cache=new Map(),altLimit,pullChecks,producti
  }
  const device=parts[s.driver].board,connector=parts[s.connector].board
  const rules=s.source.rows.filter(r=>r.unit==='Ω')
- const rule=rules.length===1&&rules[0].kind==='minimum'&&['>','>='].includes(rules[0].op)?rules[0]:null
+ const rule=verified&&rules.length===1&&rules[0].kind==='minimum'&&['>','>='].includes(rules[0].op)?rules[0]:null
  for(const ref of s.pulls){
   const r=parts[ref].board
   const parsed=pullChecks?.[ref]
   const fitted=state.mount[ref]??'unknown',value=pullChecks?parsed?.ohms??null:state.ohms[ref]??resistance(r.value)
-  check('pull/'+ref,[r,device,connector,s,fitted,value,parsed],()=>{
+  check('pull/'+ref,[r,device,connector,s,fitted,value,parsed,applicability],()=>{
    const paths=r.pads.filter(p=>p.net!==s.rail).flatMap(pin=>
      device.pads.filter(a=>a.net===pin.net).flatMap(a=>
        connector.pads.filter(b=>b.net===a.net).map(b=>({net:a.net,driver:a,connector:b,resistor:pin}))))
-   const valid=paths.length===1&&r.pads.some(p=>p.net===s.rail)&&device.value.startsWith(s.device)&&!!rule
+   const valid=paths.length===1&&r.pads.some(p=>p.net===s.rail)&&!!rule
    const meets=pullChecks?parsed?.meets:rule?.op==='>='?value>=rule.limit:value>rule?.limit
    const status=fitted==='off'?'excluded':!valid||value===null||typeof meets!=='boolean'?'unknown':meets?'within':'conflict'
+   if(!verified)return {ref,status,value,fitted,paths,reason:applicability.reason}
    return {ref,status,value,fitted,paths,threshold:rule?.limit,operator:rule?.op,quote:rule?.quote,source:s.source.doc}
   })
  }
- check('mode',[state.drive,s,device.value],()=>({status:!device.value.startsWith(s.device)||state.drive==='unknown'?'unknown':state.drive==='open-drain'?'discouraged':'excluded'}))
+ check('mode',[state.drive,s,device.value,applicability],()=>({status:!verified||state.drive==='unknown'?'unknown':state.drive==='open-drain'?'discouraged':'excluded'}))
  for(const [id,component] of Object.entries(v.pins)){
   check('supply/'+id,[component,v.source,v.rail,v.mpn,state.supply,state.tolerance??0,altLimit],()=>{
    const pin=component.pads.find(p=>p.net===v.rail&&p.role==='VCC')
@@ -84,9 +111,10 @@ export function validate(data,state,cache=new Map(),altLimit,pullChecks,producti
   if(item.status==='review'||item.missing.length||item.extra.length)todo.push(k+' · 생산 자료와 원천 확인')
  }
  if(pulls.some(p=>p.fitted==='off'))todo.push('BOM · 실장 좌표 재발행 확인')
- if(pulls.some(p=>p.status==='unknown'))todo.push('신호 경로와 값 확인')
- if(results.mode.status!=='excluded')todo.push(state.drive==='unknown'?'구동 방식 확인':'오픈드레인 적합성 검토')
+ if(!verified)todo.push(s.driver+' · 모델명과 데이터시트 판본 확인')
+ else if(pulls.some(p=>p.status==='unknown'))todo.push('신호 경로와 값 확인')
+ if(verified&&results.mode.status!=='excluded')todo.push(state.drive==='unknown'?'구동 방식 확인':'오픈드레인 적합성 검토')
  todo.push('외부 풀업 조건 확인')
- return {results,ran,conflicts,todo}
+ return {results,ran,conflicts,todo,applicability}
 }
 

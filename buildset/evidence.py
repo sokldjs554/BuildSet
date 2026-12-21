@@ -1,6 +1,7 @@
 """Read-only evidence graph. BM25 + local low-rank vector baseline + bounded citation expansion."""
 
 from collections import defaultdict
+from .applicability import resolve_device
 import numpy as np
 from rank_bm25 import BM25Okapi
 import re
@@ -53,12 +54,14 @@ class Index(Corpus):
 
         s = f["scope"]
         spec = s["source"]
-        doc(
-            "pull-spec",
-            s["device"] + " pullup external 풀업 규격 " + spec["rows"][0]["quote"],
-            spec["doc"],
-            "page=" + str(spec["page"]),
-        )
+        applicable = resolve_device(f)["status"] == "matched"
+        if applicable:
+            doc(
+                "pull-spec",
+                s["device"] + " pullup external 풀업 규격 " + spec["rows"][0]["quote"],
+                spec["doc"],
+                "page=" + str(spec["page"]),
+            )
         for ref, o in f["parts"].items():
             p = o["board"]
             nets = [a["net"] for a in p["pads"]]
@@ -67,12 +70,14 @@ class Index(Corpus):
                 a["net"] in nets and a["net"] != s["rail"]
                 for a in f["parts"][s["driver"]]["board"]["pads"]
             ):
-                relations = [s["driver"], "pull-spec"]
+                relations = [s["driver"]]
+                if applicable:
+                    relations.append("pull-spec")
             if ref == s["filter"]:
                 relations = ["notice"]
             doc(
                 ref,
-                " ".join([ref, p["value"], *nets]),
+                " ".join([ref, str(p["value"] or ""), *nets]),
                 "gateAkicad_pcb",
                 "L" + str(p["start"]),
                 relations,

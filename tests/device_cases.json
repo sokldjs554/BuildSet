@@ -1,0 +1,50 @@
+[
+  {
+    "label": "TXB0108PWR(TSSOP-20)",
+    "allow": true
+  },
+  {
+    "label": "TXB0108",
+    "allow": true
+  },
+  {
+    "label": "",
+    "allow": false
+  },
+  {
+    "label": "TXB01080",
+    "allow": false
+  },
+  {
+    "label": "TXB0108PWR",
+    "allow": false
+  },
+  {
+    "label": "TXB0108PWR(TSSOP-20)-X",
+    "allow": false
+  },
+  {
+    "label": "TXB0108 PWR(TSSOP-20)",
+    "allow": false
+  },
+  {
+    "label": "txb0108",
+    "allow": false
+  },
+  {
+    "label": "  TXB0108\t",
+    "allow": true
+  },
+  {
+    "label": " TXB0108PWR(TSSOP-20) ",
+    "allow": true
+  },
+  {
+    "label": "  ",
+    "allow": false
+  },
+  {
+    "label": null,
+    "allow": false
+  }
+]

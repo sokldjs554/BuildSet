@@ -51,6 +51,7 @@ def digest(data):
 def basis(root: Path, facts):
     files = (
         "web/engine.mjs",
+        "buildset/applicability.py",
         "scripts/solve.mjs",
         "buildset/api.py",
         "buildset/reviews.py",

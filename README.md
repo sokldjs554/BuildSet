@@ -4,6 +4,8 @@
 
 [Workstation 열기](https://buildset-workstation.ykh13571.chatgpt.site) · [5분 시연](docs/DEMO.md) · [아키텍처](docs/ARCHITECTURE.md) · [기술 감사](reports/AUDIT.md) · [검증 재현](docs/REPRODUCE.md) · [CI](https://github.com/sokldjs554/BuildSet/actions/workflows/ci.yml)
 
+[AI 코드 검토 사례 · 모델명 한 글자가 바꾼 규격 인용 결과](docs/DEVICE_REVIEW.md) · [모델명 직접 바꿔 보기](https://buildset-workstation.ykh13571.chatgpt.site/#model)
+
 **R27을 이번 조립에서 빼면 출하할 수 있을까?** GateMate Rev A에서 R27을 미실장으로 가정하면 SDA의 해당 분기는 검사에서 제외됩니다. SCL의 R26은 그대로 남습니다. R26이 실장됐다면 2.2 kΩ은 데이터시트에서 가져온 50 kΩ 초과 조건을 충족하지 않습니다. 실제 실장 여부와 구동 방식은 별도로 확인해야 합니다.
 
 [![BuildSet Workstation에서 회로도, PCB, 부품과 검증 결과를 함께 확인하는 화면](docs/workstation.png)](https://buildset-workstation.ykh13571.chatgpt.site)

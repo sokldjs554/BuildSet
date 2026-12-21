@@ -142,6 +142,7 @@ def run():
     values = {k: bom(txt(k)) for k in origins}
     facts = dict(
         sources=manifest,
+        device_rules=json.loads(Path("data/device_rules.json").read_text()),
         root=s["root"],
         parts=parts,
         project="GateMateA1-EVB_Rev_A",

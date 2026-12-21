@@ -4,6 +4,7 @@ import re
 import numpy as np
 from lab import retrieval
 from lab.paths import trace_path
+from .applicability import resolve_device
 from .evidence import Corpus, tokenize
 
 
@@ -12,7 +13,7 @@ def pull_paths(facts):
     s = facts["scope"]
     driver, connector = s["driver"], s["connector"]
     parts = facts["parts"]
-    if not parts[driver]["board"]["value"].startswith(s["device"]):
+    if resolve_device(facts)["status"] != "matched":
         return {}
     pads = {
         key: parts[key]["board"]["pads"] for key in (driver, connector, *s["pulls"])
@@ -53,6 +54,8 @@ class BoardSearch(Corpus):
             and doc.get("project") == self.project
             and doc.get("id") == key
         }
+        if resolve_device(facts)["status"] != "matched":
+            docs.pop("pull-spec", None)
         if not docs:
             raise ValueError("no evidence for that scope")
         if not {facts["scope"]["driver"], facts["scope"]["connector"]} <= docs.keys():

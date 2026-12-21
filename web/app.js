@@ -7,7 +7,8 @@ const mountText=(id,s=state)=>({on:'실장',off:'미실장',unknown:'미상'}[s.
 const mode=(s=state)=>({'open-drain':'오픈드레인','push-pull':'푸시풀',unknown:'방식 미상'})[s.drive]
 const label=(s=state)=>res.map(id=>id+' '+mountText(id,s)).join(' · ')+' / '+mode(s)
 const branch=id=>result.results['pull/'+id]
-const driveText=()=>({discouraged:'오픈드레인 사용 비권장',unknown:'구동 방식이 확인되지 않았습니다.',excluded:'푸시풀 가정 · 오픈드레인 경고 제외'})[result.results.mode.status]
+const heldModel=()=>result.applicability?.status==='review'
+const driveText=()=>heldModel()?'모델명과 문서 판본을 확인하세요.':({discouraged:'오픈드레인 사용 비권장',unknown:'구동 방식이 확인되지 않았습니다.',excluded:'푸시풀 가정 · 오픈드레인 경고 제외'})[result.results.mode.status]
 const fmt=v=>v==null?'값 미상':v>=1000?v/1000+' kΩ':v+' Ω'
 const valueText=id=>fmt(branch(id).value)
 function reading(id=sel){
@@ -17,18 +18,52 @@ function reading(id=sel){
  const items=(res.includes(id)?[id]:res).map(branch)
  const bad=items.filter(r=>r.status==='conflict'),active=items.filter(r=>r.status!=='excluded')
  const r=bad[0]||active[0]||items[0],status=bad.length?'conflict':!active.length?'excluded':active.some(a=>a.status==='unknown')?'unknown':'within'
+ if(heldModel()&&active.length)return ['미확인','규격 인용 보류',valueText(r.ref),r.ref+' · '+parts[r.ref].net,'모델명·풋프린트·문서 판본 확인 필요',driveText()]
  const title={conflict:bad.map(x=>parts[x.ref].kind).join(' · ')+' 풀업이 허용 조건을 벗어납니다',excluded:(items.length>1?'두 저항':id)+' 미실장으로 검사를 제외했습니다',within:r.operator==='>='?'저항값이 하한 이상입니다':'저항값이 하한을 초과합니다',unknown:'연결 또는 값 확인 필요'}[status]
  const message=status==='excluded'?(channel().length?channel().join(' · ')+' 충돌은 남아 있습니다.':'외부 모듈의 풀업은 별도 확인합니다.'):'데이터시트 기준 '+fmt(r.threshold)+(r.operator==='>='?' 이상 · ':' 초과 · ')+(r.fitted==='unknown'?'실장 미확인':'입력 가정')
  return [statusText[status],title,status==='excluded'?'미실장':valueText(r.ref),r.ref+' · '+parts[r.ref].net+(state.ohms[r.ref]!==undefined?' 수정값':' 설계값'),message,driveText()]
 }
+function modelReview(){
+ const ref=data.scope.driver,design=data.parts[ref].board.value
+ showBox('모델명 대조 · '+ref,`<form id=modelForm class=stack>
+  <p>PCB 모델명만 바꿔 같은 규격을 인용할 수 있는지 확인합니다. 원본과 현재 조립 조건은 유지됩니다.</p>
+  <label>시험 모델명　<input name=model maxlength=128 autocomplete=off spellcheck=false></label>
+  <div class=row><button type=button id=modelExample>미등록 예시</button><button type=button id=modelRestore>원본 표기</button></div>
+  <button class=primary>인용 조건 확인</button></form>
+  <div class=paper id=modelResult aria-live=polite></div>
+  <small>표기 양끝의 공백만 무시합니다. 규격 인용 여부와 부품 사용 승인은 별도로 판단합니다.</small>`)
+ const form=$('#modelForm'),input=form.elements.model,out=$('#modelResult')
+ const compare=()=>{
+  const copy=structuredClone(data)
+  copy.parts[ref].board.value=input.value
+  const trial=engine.resolveDevice(copy)
+  const reasons={unregistered_pcb_label:'등록된 PCB 표기와 일치하지 않습니다.',unregistered_schematic_label:'회로도 표기를 확인하세요.',unregistered_document:'검토된 문서 판본과 페이지를 확인하세요.',ambiguous_document:'같은 문서에 적용 후보가 여러 개입니다.',unverified_footprint:'검토된 풋프린트와 일치하지 않습니다.'}
+  const matched=trial.status==='matched'
+  const title=document.createElement('h3'),msg=document.createElement('p')
+  title.textContent=matched?'등록 표기 일치':'규격 인용 보류'
+  msg.textContent=matched?[trial.manufacturer,trial.revision,trial.page+'쪽',trial.device].join(' · '):reasons[trial.reason]||'모델과 문서의 적용 범위를 확인하세요.'
+  out.replaceChildren(title,msg)
+  if(matched){
+   const p=document.createElement('small')
+   p.textContent='적용 전 신호 경로와 실장 여부를 확인하세요.'
+   out.append(p)
+  }
+ }
+ form.onsubmit=e=>{e.preventDefault();compare()}
+ input.oninput=()=>{out.textContent='입력 변경 · 다시 확인하세요.'}
+ $('#modelExample').onclick=()=>{input.value=data.scope.device+'0';compare()}
+ $('#modelRestore').onclick=()=>{input.value=design;compare()}
+ $('#modelRestore').click()
+}
 function sourceScreen(){
  const {symbol:s,board:b}=data.parts[sel]
- const r=branch(sel),detail=r?.paths[0],quote=r?.quote??data.scope.source.rows[0].quote
+ const r=branch(sel),detail=r?.paths[0],quote=r?.quote??data.scope.source.rows[0]?.quote
+ const checkModel=btn('모델명 대조','modelReview()')
  return `<div class="spread title"><b>원문 대조 · ${sel}</b>${btn('도면 복귀',"setView('dual')")}</div>
  <div class="split compact"><div class=paper><label>OLIMEX　 /　 REV A</label><h3>${sel} · ${b.value}</h3>
  ${info('표기 → 인스턴스',s.ref+' → '+sel)}${info('심볼 UUID',s.uuid.slice(0,12)+'…')}
  ${info('신호',detail?.net||parts[sel].net)}${detail?info('핀','U5.'+detail.driver.pin+' ↔ UEXT1.'+detail.connector.pin):''}
- <p>${sourceRef(sel,true)}　${sourceRef()}</p></div><div class=paper>${sel===data.scope.filter?`<label>OLIMEX / 생산 공지</label><h3>${data.shipping.before} 이전 출하분</h3><p>수정값 ${fmt(data.shipping.fix)}</p>${src('gateAtxt','공지 원문')}`:`<label>TI　/　SCES643L　·　P.17</label><h3>TXB0108 · §7.3.5</h3><p class=quote><mark>${quote}</mark></p><p>${reading()[1]} · ${reading()[2]}</p><p>${reading()[5]}</p>${src('g3','제조사 PDF · 17쪽','page=17')} ${r?btn('저항 조건 대조','openResistance()'):''}`}</div></div>`
+ <p>${sourceRef(sel,true)}　${sourceRef()}</p></div><div class=paper>${sel===data.scope.filter?`<label>OLIMEX / 생산 공지</label><h3>${data.shipping.before} 이전 출하분</h3><p>수정값 ${fmt(data.shipping.fix)}</p>${src('gateAtxt','공지 원문')}`:heldModel()?`<h3>규격 인용 보류</h3><p>모델 표기와 데이터시트 판본을 확인하세요.</p>${checkModel}`:`<label>TI　/　SCES643L　·　P.17</label><h3>TXB0108 · §7.3.5</h3><p class=quote><mark>${quote}</mark></p><p>${reading()[1]} · ${reading()[2]}</p><p>${reading()[5]}</p>${src('g3','제조사 PDF · 17쪽','page=17')} ${r?btn('저항 조건 대조','openResistance()'):''} ${sel===data.scope.sibling?'':checkModel}`}</div></div>`
 }
 async function compute(s,before){
  if(!server)return portable.evaluate(data,s,before===null?new Map():cache)
