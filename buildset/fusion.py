@@ -8,7 +8,13 @@ from .applicability import resolve_device
 from .evidence import Corpus, tokenize
 from lab.paths import trace_path
 from .applicability import resolve_device
-from .terminals import logical_terminals
+from .terminals import (
+    logical_terminals,
+    index_terminals_by_net,
+)
+
+
+
 
 
 
@@ -18,33 +24,52 @@ def pull_paths(facts):
     s = facts["scope"]
     driver, connector = s["driver"], s["connector"]
     parts = facts["parts"]
+
     if resolve_device(facts)["status"] != "matched":
         return {}
+
     pads = {
-        key: parts[key]["board"]["pads"] for key in (driver, connector, *s["pulls"])
+        key: parts[key]["board"]["pads"]
+        for key in (driver, connector, *s["pulls"])
     }
-    # 물리적 패드가 아니라 논리적 단자를 순회한다: 같은 핀의 중복 패드는 한 번만 탐색한다.
+
     driver_terminals = logical_terminals(pads[driver])
     connector_terminals = logical_terminals(pads[connector])
+
+    excluded_nets = {s["rail"]}
+
+    driver_index = index_terminals_by_net(
+        driver_terminals, excluded_nets
+    )
+    connector_index = index_terminals_by_net(
+        connector_terminals, excluded_nets
+    )
+
     paths = {}
-    for a_pin, a in driver_terminals.items():
-        for b_pin, b in connector_terminals.items():
-            if a["status"] != "ok" or b["status"] != "ok":
-                continue
-            if a["net"] != b["net"] or a["net"] == s["rail"]:
-                continue
-            path = trace_path(
-                dict(
-                    pads=pads,
-                    start=[driver, a_pin],
-                    target=[connector, b_pin],
-                    stop=[s["rail"]],
+
+    for net, driver_pins in driver_index.items():
+        connector_pins = connector_index.get(net, [])
+
+        for a_pin in driver_pins:
+            for b_pin in connector_pins:
+                path = trace_path(
+                    dict(
+                        pads=pads,
+                        start=[driver, a_pin],
+                        target=[connector, b_pin],
+                        stop=[s["rail"]],
+                    )
                 )
-            )
-            for ref in path["branches"]:
-                if ref in s["pulls"]:
-                    paths.setdefault(ref, []).append(path["path"])
-    return {ref: matches[0] for ref, matches in paths.items() if len(matches) == 1}
+
+                for ref in path["branches"]:
+                    if ref in s["pulls"]:
+                        paths.setdefault(ref, []).append(path["path"])
+
+    return {
+        ref: matches[0]
+        for ref, matches in paths.items()
+        if len(matches) == 1
+    }
 
 
 
