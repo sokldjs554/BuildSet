@@ -6,6 +6,11 @@ from lab import retrieval
 from lab.paths import trace_path
 from .applicability import resolve_device
 from .evidence import Corpus, tokenize
+from lab.paths import trace_path
+from .applicability import resolve_device
+from .terminals import logical_terminals
+
+
 
 
 def pull_paths(facts):
@@ -18,16 +23,21 @@ def pull_paths(facts):
     pads = {
         key: parts[key]["board"]["pads"] for key in (driver, connector, *s["pulls"])
     }
+    # 물리적 패드가 아니라 논리적 단자를 순회한다: 같은 핀의 중복 패드는 한 번만 탐색한다.
+    driver_terminals = logical_terminals(pads[driver])
+    connector_terminals = logical_terminals(pads[connector])
     paths = {}
-    for a in pads[driver]:
-        for b in pads[connector]:
-            if not a["net"] or a["net"] != b["net"] or a["net"] == s["rail"]:
+    for a_pin, a in driver_terminals.items():
+        for b_pin, b in connector_terminals.items():
+            if a["status"] != "ok" or b["status"] != "ok":
+                continue
+            if a["net"] != b["net"] or a["net"] == s["rail"]:
                 continue
             path = trace_path(
                 dict(
                     pads=pads,
-                    start=[driver, a["pin"]],
-                    target=[connector, b["pin"]],
+                    start=[driver, a_pin],
+                    target=[connector, b_pin],
                     stop=[s["rail"]],
                 )
             )
@@ -35,6 +45,28 @@ def pull_paths(facts):
                 if ref in s["pulls"]:
                     paths.setdefault(ref, []).append(path["path"])
     return {ref: matches[0] for ref, matches in paths.items() if len(matches) == 1}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 class BoardSearch(Corpus):
