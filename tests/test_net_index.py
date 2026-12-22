@@ -19,13 +19,14 @@ def test_multiple_pins_same_net():
     """동일 Net의 서로 다른 핀을 모두 보존한다."""
     terminals = logical_terminals(
         [
-            {"pin": "5", "net": "/UEXT_SCL"},
-            {"pin": "6", "net": "/UEXT_SDA"},
             {"pin": "999", "net": "/UEXT_SCL"},
+            {"pin": "6", "net": "/UEXT_SDA"},
+            {"pin": "5", "net": "/UEXT_SCL"},
         ]
     )
 
     index = index_terminals_by_net(terminals, set())
+
 
     # 핀은 단자가 처음 나온 순서대로, 하나도 빠지지 않고 남는다.
     assert index == {
