@@ -6,17 +6,10 @@ from lab import retrieval
 from lab.paths import trace_path
 from .applicability import resolve_device
 from .evidence import Corpus, tokenize
-from lab.paths import trace_path
-from .applicability import resolve_device
 from .terminals import (
     logical_terminals,
     index_terminals_by_net,
 )
-
-
-
-
-
 
 
 def pull_paths(facts):
@@ -70,28 +63,6 @@ def pull_paths(facts):
         for ref, matches in paths.items()
         if len(matches) == 1
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 class BoardSearch(Corpus):

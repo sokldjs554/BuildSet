@@ -116,6 +116,33 @@ def test_no_reference_or_net_name_dependency():
     )
     check(case, ["IC7.P", "INT", "J4.9"], ["R301"])
 
+
+@pytest.mark.parametrize("net", ["/UEXT_SCL", "+3V3"])
+def test_duplicate_copper_on_pull_resistor(net):
+    """풀업 저항의 같은 핀 패드가 중복되어도 분기로 인정한다."""
+    case = sample()
+    pad = next(p for p in case["pads"]["R26"] if p["net"] == net)
+    case["pads"]["R26"].append(deepcopy(pad))
+    check(case, ["U5.17", "/UEXT_SCL", "UEXT1.5"], ["R26"])
+
+
+@pytest.mark.parametrize("net", ["/UEXT_SDA", "", None])
+def test_pull_resistor_pin_net_is_ambiguous(net):
+    """저항의 한 핀이 서로 다른 Net을 주장하면 분기로 쓰지 않는다."""
+    case = sample()
+    pad = next(p for p in case["pads"]["R26"] if p["net"] == "/UEXT_SCL")
+    case["pads"]["R26"].append({**deepcopy(pad), "net": net})
+    check(case, ["U5.17", "/UEXT_SCL", "UEXT1.5"])
+
+
+def test_pull_resistor_with_one_pin_is_not_a_branch():
+    """두 패드가 같은 핀 번호이면 단자가 하나뿐이므로 분기가 아니다."""
+    case = sample()
+    for pad in case["pads"]["R26"]:
+        pad["pin"] = "1"
+    check(case, ["U5.17", "/UEXT_SCL", "UEXT1.5"])
+
+
 def test_three_terminals_with_two_nets():
     """세 단자가 두 Net을 공유해도 일반 풀업 저항으로 인정하지 않는다."""
     case = sample()

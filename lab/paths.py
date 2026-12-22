@@ -26,6 +26,16 @@ def trace_path(case: dict):
             return None
         return net
 
+    def terminal_nets(component_pads):
+        """핀 번호별 Net 집합. 같은 핀의 중복 패드는 하나의 단자로 센다."""
+        terminals = {}
+        for pad in component_pads:
+            pin = pad.get("pin")
+            if pin is None or not str(pin).strip():
+                continue
+            terminals.setdefault(str(pin), set()).add(pad.get("net"))
+        return terminals
+
     start = case["start"]
     target = case["target"]
     signal_net = pin_net(start)
@@ -47,10 +57,14 @@ def trace_path(case: dict):
         # 부품 종류가 없는 입력이므로 R + 숫자 Reference 규칙을 사용한다.
         if not (ref.startswith("R") and ref[1:].isdigit()):
             continue
-        if not mount.get(ref, True) or len(component_pads) != 2:
+        # 패드 레코드가 아니라 단자를 센다. 한 핀의 Net이 엇갈리면 분기로 쓰지 않는다.
+        terminals = terminal_nets(component_pads)
+        if not mount.get(ref, True) or len(terminals) != 2:
+            continue
+        if any(len(pin_nets) != 1 for pin_nets in terminals.values()):
             continue
 
-        nets = {pad.get("net") for pad in component_pads}
+        nets = {net for pin_nets in terminals.values() for net in pin_nets}
         if len(nets) == 2 and signal_net in nets and nets & supply_nets:
             branches.append(ref)
 
