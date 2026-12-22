@@ -56,3 +56,29 @@ def logical_terminals(pads: list[dict]) -> dict:
 
     # 6. 결과 반환
     return terminals
+
+def index_terminals_by_net(
+    terminals: dict,
+    excluded_nets: set[str],
+) -> dict[str, list[str]]:
+    """검증 가능한 논리적 단자를 Net별로 색인한다."""
+
+    # 1. 색인을 저장할 자료구조 생성
+    index = {}
+
+    # 2. 논리적 단자 순회
+    for pin, terminal in terminals.items():
+        # 3. 정상 상태가 아닌 단자 제외
+        if terminal["status"] != "ok":
+            continue
+
+        # 4. 제외 대상 Net 검사
+        net = terminal["net"]
+        if net in excluded_nets:
+            continue
+
+        # 5. 동일 Net에 속하는 핀 번호 누적
+        index.setdefault(net, []).append(pin)
+
+    # 6. 결과 반환
+    return index
