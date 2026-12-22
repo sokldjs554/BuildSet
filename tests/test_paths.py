@@ -115,3 +115,36 @@ def test_no_reference_or_net_name_dependency():
         },
     )
     check(case, ["IC7.P", "INT", "J4.9"], ["R301"])
+
+def test_three_terminals_with_two_nets():
+    """세 단자가 두 Net을 공유해도 일반 풀업 저항으로 인정하지 않는다."""
+    case = sample()
+    case["pads"]["R26"] = [
+        {"pin": "1", "net": "+3V3"},
+        {"pin": "2", "net": "/UEXT_SCL"},
+        {"pin": "3", "net": "/UEXT_SCL"},
+    ]
+
+    # 전제: 단자는 3개지만 Net은 2개뿐이라 Net 개수 검사로는 걸러지지 않는다.
+    assert len({pad["pin"] for pad in case["pads"]["R26"]}) == 3
+    assert {pad["net"] for pad in case["pads"]["R26"]} == {"+3V3", "/UEXT_SCL"}
+
+    check(case, ["U5.17", "/UEXT_SCL", "UEXT1.5"])
+
+
+def test_conflicting_pin_with_existing_supply():
+    """같은 핀이 신호와 전원을 동시에 주장하면 분기로 인정하지 않는다."""
+    case = sample()
+    case["pads"]["R26"] = [
+        {"pin": "1", "net": "+3V3"},
+        {"pin": "2", "net": "/UEXT_SCL"},
+        {"pin": "2", "net": "+3V3"},
+    ]
+
+    # 전제: 단자 2개, Net 2개라 단자 수와 Net 개수 검사는 모두 통과한다.
+    assert len({pad["pin"] for pad in case["pads"]["R26"]}) == 2
+    assert {pad["net"] for pad in case["pads"]["R26"]} == {"+3V3", "/UEXT_SCL"}
+    pin2 = {pad["net"] for pad in case["pads"]["R26"] if pad["pin"] == "2"}
+    assert pin2 == {"/UEXT_SCL", "+3V3"}
+
+    check(case, ["U5.17", "/UEXT_SCL", "UEXT1.5"])
