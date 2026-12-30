@@ -1,0 +1,3713 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-30T17:09:12+0900",
+    "kicad_version": "9.0.2",
+    "schematic_parity": [],
+    "source": "GateMateA1-EVB_Rev_A.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Track [VDD_CORE] on In2.Cu, length 1.6003 mm",
+                    "pos": {
+                        "x": 161.19987,
+                        "y": 95.2
+                    },
+                    "uuid": "4ad1fa85-7919-4f38-81ea-a8cc8b8c017c"
+                },
+                {
+                    "description": "Via [/SER_CLK_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 162.4,
+                        "y": 95.6
+                    },
+                    "uuid": "6f1c90b8-09c4-4647-9e83-f1d233ed37fd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Track [VDD_CORE] on In2.Cu, length 0.8000 mm",
+                    "pos": {
+                        "x": 162.0,
+                        "y": 95.2
+                    },
+                    "uuid": "582d526c-6a40-4e82-b1a7-4338c4cb0e5e"
+                },
+                {
+                    "description": "Via [/SER_CLK_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 162.4,
+                        "y": 95.6
+                    },
+                    "uuid": "6f1c90b8-09c4-4647-9e83-f1d233ed37fd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Via [/SER_CLK_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 162.4,
+                        "y": 95.6
+                    },
+                    "uuid": "6f1c90b8-09c4-4647-9e83-f1d233ed37fd"
+                },
+                {
+                    "description": "Track [VDD_CORE] on In2.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 162.8,
+                        "y": 96.8
+                    },
+                    "uuid": "8b84f52b-e0d3-40de-9b39-57e1c64324e6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "items": [
+                {
+                    "description": "Track [VDD_CORE] on In2.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 162.8,
+                        "y": 96.8
+                    },
+                    "uuid": "8b84f52b-e0d3-40de-9b39-57e1c64324e6"
+                },
+                {
+                    "description": "Via [/SER_CLK_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 163.2,
+                        "y": 95.6
+                    },
+                    "uuid": "b0401d1c-4d0d-4c99-bd7c-c22258bdf3fa"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "items": [
+                {
+                    "description": "Via [/SER_CLK_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 162.4,
+                        "y": 95.6
+                    },
+                    "uuid": "6f1c90b8-09c4-4647-9e83-f1d233ed37fd"
+                },
+                {
+                    "description": "Track [VDD_CORE] on In2.Cu, length 0.8003 mm",
+                    "pos": {
+                        "x": 161.99987,
+                        "y": 96.0
+                    },
+                    "uuid": "9e713312-0ccf-4b48-99a1-56f868fb9ff6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "items": [
+                {
+                    "description": "Via [/SER_CLK_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 162.4,
+                        "y": 95.6
+                    },
+                    "uuid": "6f1c90b8-09c4-4647-9e83-f1d233ed37fd"
+                },
+                {
+                    "description": "Track [/GPIO23\\CLK1] on B.Cu, length 0.4000 mm",
+                    "pos": {
+                        "x": 162.2,
+                        "y": 95.2
+                    },
+                    "uuid": "6f2f3f5d-20ef-4ed1-896f-983440312451"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Track [/CLK3] on B.Cu, length 0.4000 mm",
+                    "pos": {
+                        "x": 163.6,
+                        "y": 95.8
+                    },
+                    "uuid": "777b2f65-82cf-4d88-830e-673071d15d45"
+                },
+                {
+                    "description": "Via [/SER_CLK_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 163.2,
+                        "y": 95.6
+                    },
+                    "uuid": "b0401d1c-4d0d-4c99-bd7c-c22258bdf3fa"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Track [GND] on In1.Cu, length 13.6000 mm",
+                    "pos": {
+                        "x": 153.2,
+                        "y": 96.0
+                    },
+                    "uuid": "09ac34d2-87bd-4dcd-bdac-096a1973dfe2"
+                },
+                {
+                    "description": "Via [/SER_CLK_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 162.4,
+                        "y": 95.6
+                    },
+                    "uuid": "6f1c90b8-09c4-4647-9e83-f1d233ed37fd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "items": [
+                {
+                    "description": "Via [/SER_CLK_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 162.4,
+                        "y": 95.6
+                    },
+                    "uuid": "6f1c90b8-09c4-4647-9e83-f1d233ed37fd"
+                },
+                {
+                    "description": "Track [GND] on In1.Cu, length 4.8000 mm",
+                    "pos": {
+                        "x": 162.0,
+                        "y": 95.2
+                    },
+                    "uuid": "7b19d979-caad-42ea-9ee3-34bfc9b50520"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "items": [
+                {
+                    "description": "Via [/SER_CLK_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 162.4,
+                        "y": 95.6
+                    },
+                    "uuid": "6f1c90b8-09c4-4647-9e83-f1d233ed37fd"
+                },
+                {
+                    "description": "Track [GND] on In1.Cu, length 2.4000 mm",
+                    "pos": {
+                        "x": 162.0,
+                        "y": 96.8
+                    },
+                    "uuid": "8e3c97b4-b7ce-485d-9776-c905bfc50ef7"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Track [GND] on In1.Cu, length 13.6000 mm",
+                    "pos": {
+                        "x": 162.8,
+                        "y": 96.8
+                    },
+                    "uuid": "23643075-c80a-41ec-ba1d-c1d5bbc9d706"
+                },
+                {
+                    "description": "Via [/SER_CLK_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 162.4,
+                        "y": 95.6
+                    },
+                    "uuid": "6f1c90b8-09c4-4647-9e83-f1d233ed37fd"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "items": [
+                {
+                    "description": "Track [GND] on In1.Cu, length 13.6000 mm",
+                    "pos": {
+                        "x": 153.2,
+                        "y": 96.0
+                    },
+                    "uuid": "09ac34d2-87bd-4dcd-bdac-096a1973dfe2"
+                },
+                {
+                    "description": "Via [/SER_CLK_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 163.2,
+                        "y": 95.6
+                    },
+                    "uuid": "b0401d1c-4d0d-4c99-bd7c-c22258bdf3fa"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "items": [
+                {
+                    "description": "Track [GND] on In1.Cu, length 4.8000 mm",
+                    "pos": {
+                        "x": 162.0,
+                        "y": 95.2
+                    },
+                    "uuid": "7b19d979-caad-42ea-9ee3-34bfc9b50520"
+                },
+                {
+                    "description": "Via [/SER_CLK_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 163.2,
+                        "y": 95.6
+                    },
+                    "uuid": "b0401d1c-4d0d-4c99-bd7c-c22258bdf3fa"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "items": [
+                {
+                    "description": "Track [GND] on In1.Cu, length 13.6000 mm",
+                    "pos": {
+                        "x": 162.8,
+                        "y": 96.8
+                    },
+                    "uuid": "23643075-c80a-41ec-ba1d-c1d5bbc9d706"
+                },
+                {
+                    "description": "Via [/SER_CLK_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 163.2,
+                        "y": 95.6
+                    },
+                    "uuid": "b0401d1c-4d0d-4c99-bd7c-c22258bdf3fa"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Track [GND] on In1.Cu, length 13.6000 mm",
+                    "pos": {
+                        "x": 163.6,
+                        "y": 96.8
+                    },
+                    "uuid": "92dbf46e-a97c-4642-b685-bc87bf859bde"
+                },
+                {
+                    "description": "Via [/SER_CLK_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 163.2,
+                        "y": 95.6
+                    },
+                    "uuid": "b0401d1c-4d0d-4c99-bd7c-c22258bdf3fa"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Zdiff=100R' clearance 0.1270 mm; actual 0.1115 mm)",
+            "items": [
+                {
+                    "description": "Via [/SER_CLK_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 163.2,
+                        "y": 95.6
+                    },
+                    "uuid": "b0401d1c-4d0d-4c99-bd7c-c22258bdf3fa"
+                },
+                {
+                    "description": "Track [+2V5] on In2.Cu, length 0.8000 mm",
+                    "pos": {
+                        "x": 163.6,
+                        "y": 96.0
+                    },
+                    "uuid": "b2143116-52ca-4a7f-bbfb-70e0d1dc9fc7"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (pad clearance 1.8500 mm; actual 1.3855 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Pad Fid1 [unconnected-(FID4-FID*-PadFid1)] of FID4 on F.Cu",
+                    "pos": {
+                        "x": 218.5,
+                        "y": 128.5
+                    },
+                    "uuid": "45cb8428-83df-4155-9cb9-af33bba7f094"
+                },
+                {
+                    "description": "NPTH pad of MH4",
+                    "pos": {
+                        "x": 216.0,
+                        "y": 126.0
+                    },
+                    "uuid": "c7f10958-ba27-4f6a-b75a-80a433d994ae"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (pad clearance 1.8500 mm; actual 1.3855 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "NPTH pad of MH2",
+                    "pos": {
+                        "x": 104.0,
+                        "y": 54.0
+                    },
+                    "uuid": "2a646c9e-1419-4ac2-a266-bb3c33a9c11a"
+                },
+                {
+                    "description": "Pad Fid1 [unconnected-(FID6-FID*-PadFid1)] of FID6 on F.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 56.5
+                    },
+                    "uuid": "9f45f921-62e3-458c-a9cf-975c855fefc9"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (pad clearance 1.8500 mm; actual 1.3855 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "NPTH pad of MH2",
+                    "pos": {
+                        "x": 104.0,
+                        "y": 54.0
+                    },
+                    "uuid": "2a646c9e-1419-4ac2-a266-bb3c33a9c11a"
+                },
+                {
+                    "description": "Pad Fid1 [unconnected-(FID2-FID*-PadFid1)] of FID2 on F.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 51.5
+                    },
+                    "uuid": "9dab1b0e-0aa7-4086-808c-557a00a98126"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (pad clearance 1.8500 mm; actual 1.3855 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "NPTH pad of MH2",
+                    "pos": {
+                        "x": 104.0,
+                        "y": 54.0
+                    },
+                    "uuid": "2a646c9e-1419-4ac2-a266-bb3c33a9c11a"
+                },
+                {
+                    "description": "Pad Fid1 [unconnected-(FID12-FID*-PadFid1)] of FID12 on B.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 56.5
+                    },
+                    "uuid": "5a494c04-92fb-44c7-b7e8-59bc4ee27c0a"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (pad clearance 1.8500 mm; actual 1.3855 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "NPTH pad of MH2",
+                    "pos": {
+                        "x": 104.0,
+                        "y": 54.0
+                    },
+                    "uuid": "2a646c9e-1419-4ac2-a266-bb3c33a9c11a"
+                },
+                {
+                    "description": "Pad Fid1 [unconnected-(FID8-FID*-PadFid1)] of FID8 on B.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 51.5
+                    },
+                    "uuid": "683a67f1-3bed-4668-ae30-2b846d468b3d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (pad clearance 1.8500 mm; actual 1.3855 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Pad Fid1 [unconnected-(FID5-FID*-PadFid1)] of FID5 on F.Cu",
+                    "pos": {
+                        "x": 218.5,
+                        "y": 56.5
+                    },
+                    "uuid": "f0d478ed-ee1d-4d9c-89c4-0c20227717f2"
+                },
+                {
+                    "description": "NPTH pad of MH3",
+                    "pos": {
+                        "x": 216.0,
+                        "y": 54.0
+                    },
+                    "uuid": "9e0d2bb0-a77e-4d4a-bb81-6c5e0e2e72c3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (pad clearance 1.8500 mm; actual 1.3855 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "NPTH pad of MH4",
+                    "pos": {
+                        "x": 216.0,
+                        "y": 126.0
+                    },
+                    "uuid": "c7f10958-ba27-4f6a-b75a-80a433d994ae"
+                },
+                {
+                    "description": "Pad Fid1 [unconnected-(FID10-FID*-PadFid1)] of FID10 on B.Cu",
+                    "pos": {
+                        "x": 218.5,
+                        "y": 128.5
+                    },
+                    "uuid": "11f10067-af88-4eab-9583-a99cc9652ad3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (pad clearance 1.8500 mm; actual 1.3855 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "NPTH pad of MH1",
+                    "pos": {
+                        "x": 104.0,
+                        "y": 126.0
+                    },
+                    "uuid": "15526ed9-d2be-47ca-a4a5-0be201be3df7"
+                },
+                {
+                    "description": "Pad Fid1 [unconnected-(FID1-FID*-PadFid1)] of FID1 on F.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 128.5
+                    },
+                    "uuid": "a5a06f11-8e50-4cff-93d0-1d2c64b384dc"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (pad clearance 1.8500 mm; actual 1.3855 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "NPTH pad of MH1",
+                    "pos": {
+                        "x": 104.0,
+                        "y": 126.0
+                    },
+                    "uuid": "15526ed9-d2be-47ca-a4a5-0be201be3df7"
+                },
+                {
+                    "description": "Pad Fid1 [unconnected-(FID7-FID*-PadFid1)] of FID7 on B.Cu",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 128.5
+                    },
+                    "uuid": "97cbc04c-ef90-4a59-8a45-ec5aa1d4c11b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (pad clearance 1.8500 mm; actual 1.3855 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Pad Fid1 [unconnected-(FID3-FID*-PadFid1)] of FID3 on F.Cu",
+                    "pos": {
+                        "x": 218.5,
+                        "y": 51.5
+                    },
+                    "uuid": "49cc4bb9-76b0-46e9-893c-d0143b2c5741"
+                },
+                {
+                    "description": "NPTH pad of MH3",
+                    "pos": {
+                        "x": 216.0,
+                        "y": 54.0
+                    },
+                    "uuid": "9e0d2bb0-a77e-4d4a-bb81-6c5e0e2e72c3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (pad clearance 1.8500 mm; actual 1.3855 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "NPTH pad of MH3",
+                    "pos": {
+                        "x": 216.0,
+                        "y": 54.0
+                    },
+                    "uuid": "9e0d2bb0-a77e-4d4a-bb81-6c5e0e2e72c3"
+                },
+                {
+                    "description": "Pad Fid1 [unconnected-(FID9-FID*-PadFid1)] of FID9 on B.Cu",
+                    "pos": {
+                        "x": 218.5,
+                        "y": 51.5
+                    },
+                    "uuid": "9302f52c-4bfb-4371-b657-9548b2c132ca"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (pad clearance 1.8500 mm; actual 1.3855 mm)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "NPTH pad of MH3",
+                    "pos": {
+                        "x": 216.0,
+                        "y": 54.0
+                    },
+                    "uuid": "9e0d2bb0-a77e-4d4a-bb81-6c5e0e2e72c3"
+                },
+                {
+                    "description": "Pad Fid1 [unconnected-(FID11-FID*-PadFid1)] of FID11 on B.Cu",
+                    "pos": {
+                        "x": 218.5,
+                        "y": 56.5
+                    },
+                    "uuid": "7226f526-ea92-4a87-888d-82f9f2f44c55"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads (expected 'Through hole'; actual 'SMD')",
+            "items": [
+                {
+                    "description": "Footprint USB-C1",
+                    "pos": {
+                        "x": 103.5,
+                        "y": 114.0
+                    },
+                    "uuid": "119d23fd-80d7-468e-b5ca-8e81c688e2af"
+                }
+            ],
+            "severity": "error",
+            "type": "footprint_type_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads (expected 'Through hole'; actual 'SMD')",
+            "items": [
+                {
+                    "description": "Footprint U10",
+                    "pos": {
+                        "x": 124.3,
+                        "y": 107.9938
+                    },
+                    "uuid": "80e8b297-d787-4a33-9ac4-21c55141c331"
+                }
+            ],
+            "severity": "error",
+            "type": "footprint_type_mismatch"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Dummies-FP'.",
+            "items": [
+                {
+                    "description": "Footprint JUMP_CAP1",
+                    "pos": {
+                        "x": 129.668,
+                        "y": 25.0
+                    },
+                    "uuid": "0298960c-572d-4d2f-8cf4-5e22ac26b8b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C93",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 123.0
+                    },
+                    "uuid": "03792ef2-0286-4b74-a278-983a95b2e16f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R2",
+                    "pos": {
+                        "x": 176.592,
+                        "y": 95.5
+                    },
+                    "uuid": "04861790-9ef1-4264-9efa-4e219fa21942"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C98",
+                    "pos": {
+                        "x": 126.2,
+                        "y": 113.9
+                    },
+                    "uuid": "0b4ea795-252f-4ee5-8ed6-813ebcc387f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Connectors-FP'.",
+            "items": [
+                {
+                    "description": "Footprint VDD_NA_SEL1",
+                    "pos": {
+                        "x": 125.0,
+                        "y": 67.0
+                    },
+                    "uuid": "0df333b6-264c-47ad-a7dd-ac8e33829b54"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint L4",
+                    "pos": {
+                        "x": 192.6,
+                        "y": 106.0
+                    },
+                    "uuid": "0f63c8ff-c536-4352-a1e2-28d22fbf5735"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Dummies-FP'.",
+            "items": [
+                {
+                    "description": "Footprint JUMP_CAP3",
+                    "pos": {
+                        "x": 156.666,
+                        "y": 25.0
+                    },
+                    "uuid": "0f74ddbb-1542-4328-9d48-d5fc793b3f89"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Connectors-FP'.",
+            "items": [
+                {
+                    "description": "Footprint USB-C1",
+                    "pos": {
+                        "x": 103.5,
+                        "y": 114.0
+                    },
+                    "uuid": "119d23fd-80d7-468e-b5ca-8e81c688e2af"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Connectors-FP'.",
+            "items": [
+                {
+                    "description": "Footprint BANK_MISC1",
+                    "pos": {
+                        "x": 214.0,
+                        "y": 87.0
+                    },
+                    "uuid": "12d58a92-43b1-4e7c-9fe5-1ba007a14a62"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Connectors-FP'.",
+            "items": [
+                {
+                    "description": "Footprint BANK_NA1",
+                    "pos": {
+                        "x": 127.0,
+                        "y": 56.0
+                    },
+                    "uuid": "13d91475-2d9b-4182-8535-be28c33afc1d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint TRST1",
+                    "pos": {
+                        "x": 214.63,
+                        "y": 118.745
+                    },
+                    "uuid": "1493995b-8ffd-4dd5-9dab-70b3bdc2d619"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Connectors-FP'.",
+            "items": [
+                {
+                    "description": "Footprint BANK_EB1",
+                    "pos": {
+                        "x": 195.0,
+                        "y": 56.0
+                    },
+                    "uuid": "16461dd1-31eb-46f4-8368-f45dcb84a166"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_IC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint U8",
+                    "pos": {
+                        "x": 116.8,
+                        "y": 118.0
+                    },
+                    "uuid": "175aaf9a-993a-4b5b-aff0-2a50da95e2c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C95",
+                    "pos": {
+                        "x": 141.4,
+                        "y": 75.0
+                    },
+                    "uuid": "1798360c-4b1f-4a50-9543-b37f776f8707"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Buttons-FP'.",
+            "items": [
+                {
+                    "description": "Footprint CFG_SET1",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 123.0
+                    },
+                    "uuid": "17c12bf5-5235-4139-99e1-39970cdfe1bf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C82",
+                    "pos": {
+                        "x": 163.4,
+                        "y": 101.1
+                    },
+                    "uuid": "1b289c74-9776-4858-b703-b45babd27829"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Regulators-FP'.",
+            "items": [
+                {
+                    "description": "Footprint U12",
+                    "pos": {
+                        "x": 194.9,
+                        "y": 110.5
+                    },
+                    "uuid": "1b610e3c-6a5c-4bef-a1ca-988bac79745c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R8",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 119.0
+                    },
+                    "uuid": "1c21cda4-350f-4e2b-9696-bdb5ec5be84e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_IC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint U9",
+                    "pos": {
+                        "x": 136.0,
+                        "y": 77.0
+                    },
+                    "uuid": "1c61f4f9-1023-4c57-885f-7dfc32de3e1e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R35",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 86.0
+                    },
+                    "uuid": "1c6fb882-fdb6-41d7-9b29-f3b08205d415"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R72",
+                    "pos": {
+                        "x": 204.108,
+                        "y": 68.1
+                    },
+                    "uuid": "1e867e81-f1a4-4ef4-98af-11a4860464dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint +1V8",
+                    "pos": {
+                        "x": 217.17,
+                        "y": 113.665
+                    },
+                    "uuid": "1f1ec40f-28be-4c0e-8367-a1efb6624d80"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R19",
+                    "pos": {
+                        "x": 201.75,
+                        "y": 92.1
+                    },
+                    "uuid": "1f4b3c04-e55a-47e2-abb7-ca99fec7030b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R26",
+                    "pos": {
+                        "x": 186.8,
+                        "y": 117.0
+                    },
+                    "uuid": "1fe7fee0-4710-4d29-9188-13ef962655c3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C92",
+                    "pos": {
+                        "x": 160.300001,
+                        "y": 111.0
+                    },
+                    "uuid": "1ffc490f-3c96-41bb-908f-b3651ac6d534"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R1",
+                    "pos": {
+                        "x": 176.592,
+                        "y": 96.5
+                    },
+                    "uuid": "218b69e8-7c81-4dbc-90f6-0fb6efe555b6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C107",
+                    "pos": {
+                        "x": 115.4,
+                        "y": 106.2
+                    },
+                    "uuid": "22953263-24a6-4a9e-be7d-1f15f9256668"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C117",
+                    "pos": {
+                        "x": 191.4,
+                        "y": 110.0
+                    },
+                    "uuid": "22c72161-007f-4430-a6e2-97c935d9fa2c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R3",
+                    "pos": {
+                        "x": 170.5,
+                        "y": 99.2
+                    },
+                    "uuid": "233871c3-c1b7-48f2-a829-c1c30593228f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R24",
+                    "pos": {
+                        "x": 118.0,
+                        "y": 91.999999
+                    },
+                    "uuid": "2604f3ca-5cd1-4091-a78b-12d5358e58b4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C83",
+                    "pos": {
+                        "x": 199.75,
+                        "y": 92.100001
+                    },
+                    "uuid": "2617961c-ba66-48b5-ac7f-3469d486a977"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R56",
+                    "pos": {
+                        "x": 115.4,
+                        "y": 109.0
+                    },
+                    "uuid": "26daca31-6069-41e7-aae7-3d45c2d174c9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C40",
+                    "pos": {
+                        "x": 170.0,
+                        "y": 96.0
+                    },
+                    "uuid": "27e5eb79-189f-4956-9019-1541abf9c505"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C118",
+                    "pos": {
+                        "x": 123.489,
+                        "y": 82.7
+                    },
+                    "uuid": "280d0b8e-5648-41cc-aee7-90f37aae947c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint FID4",
+                    "pos": {
+                        "x": 218.5,
+                        "y": 128.5
+                    },
+                    "uuid": "2811da93-daf1-4cb7-bdbf-197cfa8990a4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Jumpers-FP'.",
+            "items": [
+                {
+                    "description": "Footprint VDD_CORE_E1",
+                    "pos": {
+                        "x": 175.4,
+                        "y": 105.0
+                    },
+                    "uuid": "28b9ea51-f26e-4f86-8941-fab66af7cdba"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R63",
+                    "pos": {
+                        "x": 191.4,
+                        "y": 113.0
+                    },
+                    "uuid": "2957596e-32bb-4cbf-a2b8-64f4c21c2fa6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R29",
+                    "pos": {
+                        "x": 115.4,
+                        "y": 96.0
+                    },
+                    "uuid": "2adb5b6e-c017-41a5-bb81-9ec4ecbfb242"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R27",
+                    "pos": {
+                        "x": 185.7,
+                        "y": 117.0
+                    },
+                    "uuid": "2aecc760-53dc-47e2-a157-d6e01ac6b536"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R67",
+                    "pos": {
+                        "x": 126.4,
+                        "y": 79.2
+                    },
+                    "uuid": "2cf0c910-834b-44f9-ba2a-8c6c0bbc8758"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C88",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 89.6
+                    },
+                    "uuid": "2dfdd5bb-0c59-4e64-b80c-0071811bf5a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C63",
+                    "pos": {
+                        "x": 171.5,
+                        "y": 91.5
+                    },
+                    "uuid": "2e4f62b0-36b1-4095-9543-b4dcf00e24dc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R76",
+                    "pos": {
+                        "x": 102.25,
+                        "y": 122.0
+                    },
+                    "uuid": "2f535040-89e5-4590-a725-5f1fffa52070"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R7",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 120.0
+                    },
+                    "uuid": "31e40363-1ac5-44a7-abf5-bfcfe7f547cd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Connectors-FP'.",
+            "items": [
+                {
+                    "description": "Footprint Pmod1",
+                    "pos": {
+                        "x": 204.5,
+                        "y": 118.5
+                    },
+                    "uuid": "32910f88-da66-4a46-86d6-6c15ce0db2c0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C125",
+                    "pos": {
+                        "x": 179.1,
+                        "y": 108.9
+                    },
+                    "uuid": "36dc3660-9336-4a43-8438-920e13f1d71f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R15",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 94.1
+                    },
+                    "uuid": "3752c4c3-2a88-4808-a6d8-e8adb337cd40"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Diodes-FP'.",
+            "items": [
+                {
+                    "description": "Footprint D1",
+                    "pos": {
+                        "x": 203.75,
+                        "y": 92.100001
+                    },
+                    "uuid": "380ced33-88af-488a-a8b0-9fb336497fda"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C89",
+                    "pos": {
+                        "x": 128.25,
+                        "y": 126.0
+                    },
+                    "uuid": "3a04ce0a-cdd7-43fa-bb0c-ef9b00614247"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C85",
+                    "pos": {
+                        "x": 137.25,
+                        "y": 126.0
+                    },
+                    "uuid": "3bbbc8cc-a8fa-4d22-9e58-f13bb2f65c33"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R25",
+                    "pos": {
+                        "x": 129.0,
+                        "y": 120.0
+                    },
+                    "uuid": "3d609b63-0647-4ded-9f0e-a6e38b6182b6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R38",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 74.8
+                    },
+                    "uuid": "3e429a40-5158-4c6c-8a0f-759899c700e2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint MH2",
+                    "pos": {
+                        "x": 104.0,
+                        "y": 54.0
+                    },
+                    "uuid": "403f9633-b0c3-487b-adfa-740395ef7724"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Diodes-FP'.",
+            "items": [
+                {
+                    "description": "Footprint TVS1",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 72.0
+                    },
+                    "uuid": "43d72eaa-bd96-4bce-89fc-3a798c5fcf19"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_LEDs-FP'.",
+            "items": [
+                {
+                    "description": "Footprint PWR_LED1",
+                    "pos": {
+                        "x": 105.5,
+                        "y": 122.0
+                    },
+                    "uuid": "473ff0e6-5a1a-4ed6-9b06-824fe19fe255"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R65",
+                    "pos": {
+                        "x": 197.3,
+                        "y": 113.0
+                    },
+                    "uuid": "48536767-d096-42ff-bd6f-deecd51f43ea"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C12",
+                    "pos": {
+                        "x": 178.3,
+                        "y": 96.0
+                    },
+                    "uuid": "49cf2815-8f0d-4656-812d-e978558d49cb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint FID5",
+                    "pos": {
+                        "x": 218.5,
+                        "y": 56.5
+                    },
+                    "uuid": "4adc8803-e959-4798-9d5e-dc7e05341c50"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Connectors-FP'.",
+            "items": [
+                {
+                    "description": "Footprint PS2_KBD1",
+                    "pos": {
+                        "x": 105.5,
+                        "y": 99.0
+                    },
+                    "uuid": "4b60cd83-3e48-46df-b976-e34af403189a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C109",
+                    "pos": {
+                        "x": 115.4,
+                        "y": 113.2
+                    },
+                    "uuid": "4bc7e323-28c8-4c1a-881d-a47e5dd5ee7b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_IC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint U7",
+                    "pos": {
+                        "x": 136.0,
+                        "y": 84.0
+                    },
+                    "uuid": "4c416f45-64e9-44c1-9e06-58b5f635695e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C111",
+                    "pos": {
+                        "x": 136.4,
+                        "y": 109.6
+                    },
+                    "uuid": "508af74e-26e9-4bea-af9e-5fe54786e9f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C124",
+                    "pos": {
+                        "x": 177.6,
+                        "y": 116.4
+                    },
+                    "uuid": "50d46f24-5358-4392-8268-e28a955f6f45"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R34",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 84.6
+                    },
+                    "uuid": "50f92f0b-b6d5-4b3b-ba5e-4d4acf639811"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint FID6",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 56.5
+                    },
+                    "uuid": "5174d334-59fa-41c8-aa78-b34af75ffee1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C110",
+                    "pos": {
+                        "x": 136.4,
+                        "y": 104.0
+                    },
+                    "uuid": "5228eed5-8042-4bf2-bbec-972c805e0d2b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Diodes-FP'.",
+            "items": [
+                {
+                    "description": "Footprint TVS2",
+                    "pos": {
+                        "x": 111.800001,
+                        "y": 76.2
+                    },
+                    "uuid": "52707119-2db7-44d0-97bb-78c4b6ae6a64"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R43",
+                    "pos": {
+                        "x": 111.800001,
+                        "y": 67.8
+                    },
+                    "uuid": "527cb3dd-d6fb-4cff-8581-9c58d623c1af"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_LEDs-FP'.",
+            "items": [
+                {
+                    "description": "Footprint FPGA_LED1",
+                    "pos": {
+                        "x": 132.0,
+                        "y": 120.0
+                    },
+                    "uuid": "574b8a1f-90c3-4991-89b2-2bb9bc510f42"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Signs-FP'.",
+            "items": [
+                {
+                    "description": "Footprint Sign_CE",
+                    "pos": {
+                        "x": 195.7,
+                        "y": 99.4
+                    },
+                    "uuid": "5961b397-539a-45a5-9fc5-ce52bca7ef0e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C91",
+                    "pos": {
+                        "x": 207.25,
+                        "y": 108.0
+                    },
+                    "uuid": "5a583352-6915-4ea8-bcb5-bf29ac9ffb26"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C115",
+                    "pos": {
+                        "x": 196.4,
+                        "y": 106.0
+                    },
+                    "uuid": "5b04b10c-3aeb-4caf-bead-4763b1ebbbea"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R10",
+                    "pos": {
+                        "x": 164.8,
+                        "y": 102.4
+                    },
+                    "uuid": "5b188790-6556-4f70-b600-00fece11022a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint FID2",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 51.5
+                    },
+                    "uuid": "5bbfb3b5-2e05-4660-9989-4fb00853877d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R12",
+                    "pos": {
+                        "x": 163.4,
+                        "y": 102.5
+                    },
+                    "uuid": "5fba8e04-6cdf-45da-85b0-69731919846d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C4",
+                    "pos": {
+                        "x": 172.2,
+                        "y": 99.7
+                    },
+                    "uuid": "60951a51-0629-411c-a8a6-247a7dd08b78"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R11",
+                    "pos": {
+                        "x": 163.4,
+                        "y": 103.9
+                    },
+                    "uuid": "60a91e81-a799-40c4-b01f-540be237f366"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R48",
+                    "pos": {
+                        "x": 136.4,
+                        "y": 102.6062
+                    },
+                    "uuid": "614b8f07-f4b4-4758-bfb0-e40c67944a0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Dummies-FP'.",
+            "items": [
+                {
+                    "description": "Footprint JUMP_CAP2",
+                    "pos": {
+                        "x": 142.5,
+                        "y": 25.0
+                    },
+                    "uuid": "618ab128-2d81-4dde-b700-0fb355235cad"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint MH4",
+                    "pos": {
+                        "x": 216.0,
+                        "y": 126.0
+                    },
+                    "uuid": "61dec25b-62ee-4c8c-9ca0-20b5edf1a35d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R17",
+                    "pos": {
+                        "x": 129.0,
+                        "y": 118.0
+                    },
+                    "uuid": "628d5540-696d-45bb-8804-6b3c2470ab86"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C114",
+                    "pos": {
+                        "x": 194.9,
+                        "y": 113.5
+                    },
+                    "uuid": "62f13457-68fa-4998-bd8c-286c9a0b5c9d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C122",
+                    "pos": {
+                        "x": 120.4,
+                        "y": 79.2
+                    },
+                    "uuid": "64922436-2512-4f7f-9ec6-1f8b2c6fb91f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R40",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 79.0
+                    },
+                    "uuid": "64932b63-8819-4fbf-8e69-9b0078152004"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Connectors-FP'.",
+            "items": [
+                {
+                    "description": "Footprint UEXT1",
+                    "pos": {
+                        "x": 186.0,
+                        "y": 124.0
+                    },
+                    "uuid": "64f4ec25-05bb-4633-bc8f-d3ae96b89ac9"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R73",
+                    "pos": {
+                        "x": 180.15,
+                        "y": 113.4
+                    },
+                    "uuid": "656b2ef9-a112-4d78-8024-1dc96bc51827"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C59",
+                    "pos": {
+                        "x": 161.0,
+                        "y": 77.8
+                    },
+                    "uuid": "65e4297e-496c-49a8-a102-ab70f6c40ee5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C97",
+                    "pos": {
+                        "x": 121.5,
+                        "y": 113.9
+                    },
+                    "uuid": "6753619d-58c3-4012-904a-417d9f277253"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R44",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 66.4
+                    },
+                    "uuid": "69b10da9-1e0d-4c75-acc8-d317ad740a5d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint RM1",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 98.9
+                    },
+                    "uuid": "69be05b6-c60a-410e-a33d-26f7a99da1dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint L5",
+                    "pos": {
+                        "x": 121.4,
+                        "y": 75.6
+                    },
+                    "uuid": "6baa9012-512c-4d04-b807-cbc949c2d703"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Buttons-FP'.",
+            "items": [
+                {
+                    "description": "Footprint FPGA_RST1",
+                    "pos": {
+                        "x": 141.0,
+                        "y": 126.0
+                    },
+                    "uuid": "6c1e4e9c-4f26-4a60-b556-efab25a5c931"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R51",
+                    "pos": {
+                        "x": 205.8,
+                        "y": 101.8
+                    },
+                    "uuid": "6cae7e86-28a4-42b1-96d9-ca833370d972"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Signs-FP'.",
+            "items": [
+                {
+                    "description": "Footprint Sign_RoHS_1",
+                    "pos": {
+                        "x": 156.0355,
+                        "y": 72.9735
+                    },
+                    "uuid": "6cb303ba-9cc0-484d-9e61-09dd9bbfe089"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Jumpers-FP'.",
+            "items": [
+                {
+                    "description": "Footprint CLK0_EN1",
+                    "pos": {
+                        "x": 163.5,
+                        "y": 117.0
+                    },
+                    "uuid": "6e10d2cd-1860-449e-8c11-3346800f7509"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R22",
+                    "pos": {
+                        "x": 158.8,
+                        "y": 100.7
+                    },
+                    "uuid": "6f9d4eb1-0c46-438c-8aed-aba282c05dcb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Dummies-FP'.",
+            "items": [
+                {
+                    "description": "Footprint JUMP_CAP5",
+                    "pos": {
+                        "x": 186.166,
+                        "y": 25.0
+                    },
+                    "uuid": "7060625e-5bae-4334-a1a9-b044af4f77b6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Buttons-FP'.",
+            "items": [
+                {
+                    "description": "Footprint FPGA_BUT1",
+                    "pos": {
+                        "x": 132.0,
+                        "y": 126.0
+                    },
+                    "uuid": "71f7699d-6cdd-4036-8868-87e87083b3f4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint RM3",
+                    "pos": {
+                        "x": 129.6,
+                        "y": 93.5
+                    },
+                    "uuid": "72f076db-b1be-4031-88c4-60c6e89aa4f8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C39",
+                    "pos": {
+                        "x": 171.2,
+                        "y": 96.0
+                    },
+                    "uuid": "74f19ead-638a-481a-a24b-14b05135a197"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C121",
+                    "pos": {
+                        "x": 197.1,
+                        "y": 69.4
+                    },
+                    "uuid": "761fc371-9b58-410c-95a5-01411df940bf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C86",
+                    "pos": {
+                        "x": 189.75,
+                        "y": 110.5
+                    },
+                    "uuid": "76ab99d7-2510-4dd6-9616-b32691e96c7b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R79",
+                    "pos": {
+                        "x": 169.6,
+                        "y": 111.0
+                    },
+                    "uuid": "77138502-f388-4291-a2a5-b27a1c246166"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R21",
+                    "pos": {
+                        "x": 156.2,
+                        "y": 113.8
+                    },
+                    "uuid": "7780c81b-d0f8-4bf2-8d1f-cadf4d80dfe5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R60",
+                    "pos": {
+                        "x": 126.4,
+                        "y": 93.8
+                    },
+                    "uuid": "79a74785-6af0-4ec8-a216-ab820eb264de"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R16",
+                    "pos": {
+                        "x": 142.0,
+                        "y": 95.3
+                    },
+                    "uuid": "79e38445-d32c-4b0b-a851-a80d41025e3a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C96",
+                    "pos": {
+                        "x": 133.4,
+                        "y": 105.4
+                    },
+                    "uuid": "79f04b1d-47cd-41c3-96cd-8eda68b65402"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint L2",
+                    "pos": {
+                        "x": 166.1,
+                        "y": 104.4
+                    },
+                    "uuid": "7a8ed792-df2b-4916-8b7c-6b6614454159"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint VDD_CORE1",
+                    "pos": {
+                        "x": 214.63,
+                        "y": 116.205
+                    },
+                    "uuid": "7abb7e51-5cba-4893-9f5f-3405719311b0"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint RM2",
+                    "pos": {
+                        "x": 150.0,
+                        "y": 115.81
+                    },
+                    "uuid": "7b356062-67f1-415b-8c6d-57f77ccc7865"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_IC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint U3",
+                    "pos": {
+                        "x": 136.0,
+                        "y": 93.5
+                    },
+                    "uuid": "7b404c2f-b293-4ea7-aac8-beaa00f6cc49"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C116",
+                    "pos": {
+                        "x": 120.4,
+                        "y": 93.8
+                    },
+                    "uuid": "7c74c86f-6f89-44f1-9694-56d48ae4775e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint L3",
+                    "pos": {
+                        "x": 121.4,
+                        "y": 90.2
+                    },
+                    "uuid": "7e07f38f-8eb3-4994-863a-14fca581c723"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R32",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 81.8
+                    },
+                    "uuid": "7f329630-5408-4931-a889-60231646127f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R50",
+                    "pos": {
+                        "x": 205.8,
+                        "y": 103.4
+                    },
+                    "uuid": "7f366e47-6dfb-4895-9879-38b4344913cb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R41",
+                    "pos": {
+                        "x": 111.800001,
+                        "y": 70.6
+                    },
+                    "uuid": "7f8a659e-6d01-4177-b08c-59088e4aafbd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint GND1",
+                    "pos": {
+                        "x": 214.63,
+                        "y": 121.285
+                    },
+                    "uuid": "7f9a78c3-90fa-42ca-89ff-54844a820f1c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C99",
+                    "pos": {
+                        "x": 133.4,
+                        "y": 108.2
+                    },
+                    "uuid": "7fa79836-0149-416e-aaff-89edebefd0e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_IC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint U10",
+                    "pos": {
+                        "x": 124.3,
+                        "y": 107.9938
+                    },
+                    "uuid": "80e8b297-d787-4a33-9ac4-21c55141c331"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C66",
+                    "pos": {
+                        "x": 161.1,
+                        "y": 104.1
+                    },
+                    "uuid": "822e6bb5-949a-4012-b883-2f8152a60d1a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Buttons-FP'.",
+            "items": [
+                {
+                    "description": "Footprint RP-BOOT1",
+                    "pos": {
+                        "x": 114.0,
+                        "y": 126.0
+                    },
+                    "uuid": "826c3eba-1350-4f09-af70-2a225935d143"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C67",
+                    "pos": {
+                        "x": 161.1,
+                        "y": 102.5
+                    },
+                    "uuid": "84b2968f-5a78-4573-9fce-9f5ecc94609f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R57",
+                    "pos": {
+                        "x": 130.8,
+                        "y": 82.1
+                    },
+                    "uuid": "86acc260-cb4c-4540-adbe-33fe897d2800"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Regulators-FP'.",
+            "items": [
+                {
+                    "description": "Footprint U13",
+                    "pos": {
+                        "x": 123.5,
+                        "y": 79.9
+                    },
+                    "uuid": "87a9547d-b781-41a2-8ffc-1938f0e722f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R46",
+                    "pos": {
+                        "x": 114.2,
+                        "y": 123.0
+                    },
+                    "uuid": "87fadede-3595-4594-aa72-a9a5d7eb87b8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R36",
+                    "pos": {
+                        "x": 166.899999,
+                        "y": 111.0
+                    },
+                    "uuid": "89d7f4ef-7548-4371-8a86-bd5beee545f4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Dummies-FP'.",
+            "items": [
+                {
+                    "description": "Footprint JUMP_CAP6",
+                    "pos": {
+                        "x": 200.0,
+                        "y": 25.0
+                    },
+                    "uuid": "89e3809a-0717-4ab9-8154-0443c77aa50d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Regulators-FP'.",
+            "items": [
+                {
+                    "description": "Footprint U14",
+                    "pos": {
+                        "x": 201.608,
+                        "y": 70.8
+                    },
+                    "uuid": "8a96c3e1-09df-4eb5-86bc-0b6cc3b06788"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint MH1",
+                    "pos": {
+                        "x": 104.0,
+                        "y": 126.0
+                    },
+                    "uuid": "8aeafecc-6ff6-42d5-b8a0-82b9e91ef0f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R61",
+                    "pos": {
+                        "x": 197.3,
+                        "y": 110.0
+                    },
+                    "uuid": "8c1306f5-99f5-4fec-bd62-20b2a085f4dd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_IC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint U1",
+                    "pos": {
+                        "x": 160.0,
+                        "y": 90.0
+                    },
+                    "uuid": "8c8ae6e6-bc77-439c-8725-32dc967f02df"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R74",
+                    "pos": {
+                        "x": 111.2,
+                        "y": 116.8
+                    },
+                    "uuid": "8d7e5fe2-ab58-4037-a723-d23e3b0fcfbb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Diodes-FP'.",
+            "items": [
+                {
+                    "description": "Footprint TVS5",
+                    "pos": {
+                        "x": 111.800001,
+                        "y": 65.0
+                    },
+                    "uuid": "8e6f64c3-f0e6-4d46-a288-047c5b873d5a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Connectors-FP'.",
+            "items": [
+                {
+                    "description": "Footprint BANK_NB1",
+                    "pos": {
+                        "x": 161.0,
+                        "y": 56.0
+                    },
+                    "uuid": "9380bae1-5251-45f7-af2e-9bcae8e21cc2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R71",
+                    "pos": {
+                        "x": 126.4,
+                        "y": 82.4
+                    },
+                    "uuid": "95984632-af8b-4d24-acbe-c53f799a36eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_IC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint U5",
+                    "pos": {
+                        "x": 185.5,
+                        "y": 109.5
+                    },
+                    "uuid": "97535146-301f-40f7-a324-07e90f325ff2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_LEDs-FP'.",
+            "items": [
+                {
+                    "description": "Footprint CFG_DONE_LED1",
+                    "pos": {
+                        "x": 141.0,
+                        "y": 118.0
+                    },
+                    "uuid": "9979a5b7-f86e-4f39-8f1b-7c25f0a19e99"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R69",
+                    "pos": {
+                        "x": 120.4,
+                        "y": 82.4
+                    },
+                    "uuid": "99bd249a-a3fd-4877-b6fe-e6d57dee2f68"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Jumpers-FP'.",
+            "items": [
+                {
+                    "description": "Footprint POR_EN1",
+                    "pos": {
+                        "x": 157.5,
+                        "y": 117.0
+                    },
+                    "uuid": "9af064fc-264a-4b56-b9d4-7f10173a077c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R6",
+                    "pos": {
+                        "x": 164.8,
+                        "y": 100.6
+                    },
+                    "uuid": "9af5943a-fb7d-4b4f-9c18-dae3861f2de5"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint +3V3",
+                    "pos": {
+                        "x": 217.17,
+                        "y": 118.745
+                    },
+                    "uuid": "9b6f2ce2-2d83-44c1-bb7d-3c06afad92ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Regulators-FP'.",
+            "items": [
+                {
+                    "description": "Footprint U15",
+                    "pos": {
+                        "x": 177.6,
+                        "y": 113.4
+                    },
+                    "uuid": "9bcd768e-86ae-4d6a-bbfe-101ce0b5fd03"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C46",
+                    "pos": {
+                        "x": 167.6,
+                        "y": 105.3
+                    },
+                    "uuid": "9bf940fc-2040-4091-892e-efa333b8a810"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Diodes-FP'.",
+            "items": [
+                {
+                    "description": "Footprint TVS4",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 63.6
+                    },
+                    "uuid": "9c3dc6fd-7cde-4763-b3e3-9c79037cd247"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Signs-FP'.",
+            "items": [
+                {
+                    "description": "Footprint Sign_OSHW_8x8",
+                    "pos": {
+                        "x": 148.1,
+                        "y": 106.1
+                    },
+                    "uuid": "9cb245a4-19c1-411c-a9f5-6d4a9e4fa9c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C75",
+                    "pos": {
+                        "x": 148.9,
+                        "y": 88.5
+                    },
+                    "uuid": "9e378ccf-cb68-4d33-85c0-0a773f9487e2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R52",
+                    "pos": {
+                        "x": 123.0,
+                        "y": 123.0
+                    },
+                    "uuid": "9f8453b7-f8cb-4141-849d-f206114bc655"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Crystal-FP'.",
+            "items": [
+                {
+                    "description": "Footprint Q1",
+                    "pos": {
+                        "x": 136.4,
+                        "y": 106.8
+                    },
+                    "uuid": "9fae2fbf-c350-4a2d-8568-a14c7a973ae2"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R59",
+                    "pos": {
+                        "x": 133.4,
+                        "y": 109.6
+                    },
+                    "uuid": "a3074050-a91c-4881-a751-8f1f30fbb81b"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Signs-FP'.",
+            "items": [
+                {
+                    "description": "Footprint Sign_Antistatic",
+                    "pos": {
+                        "x": 181.2055,
+                        "y": 102.1445
+                    },
+                    "uuid": "a49fc809-e617-4844-84a5-4950bfbc659d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Signs-FP'.",
+            "items": [
+                {
+                    "description": "Footprint Sign_PB-Free",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 67.5
+                    },
+                    "uuid": "a4eecdf8-2c09-4101-a3eb-d3010e8679eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R14",
+                    "pos": {
+                        "x": 129.6,
+                        "y": 90.7
+                    },
+                    "uuid": "a61fbb7d-c5b9-4104-9ea5-58b30031ad81"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Jumpers-FP'.",
+            "items": [
+                {
+                    "description": "Footprint VDD_CORE_SET1",
+                    "pos": {
+                        "x": 171.0,
+                        "y": 117.0
+                    },
+                    "uuid": "a674848a-fde3-4524-87b9-7599e686093c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R75",
+                    "pos": {
+                        "x": 111.2,
+                        "y": 111.2
+                    },
+                    "uuid": "a75e5950-1f4a-42bf-adaf-a8b2ce35e3b4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Transistors-FP'.",
+            "items": [
+                {
+                    "description": "Footprint FET2",
+                    "pos": {
+                        "x": 115.4,
+                        "y": 98.6
+                    },
+                    "uuid": "a8c6d519-aee1-412f-8f10-cf2a76c0c03d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_LEDs-FP'.",
+            "items": [
+                {
+                    "description": "Footprint CFG_FAILED_LED1",
+                    "pos": {
+                        "x": 132.0,
+                        "y": 118.0
+                    },
+                    "uuid": "a9ad2cb4-c47f-4bb9-934f-5073b12f564d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint +1V2",
+                    "pos": {
+                        "x": 214.63,
+                        "y": 113.665
+                    },
+                    "uuid": "aabd4653-eedd-4b0b-87f6-eca0fbed1eaf"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C42",
+                    "pos": {
+                        "x": 171.1,
+                        "y": 104.2
+                    },
+                    "uuid": "ab417d6a-c610-4920-a1d2-2b12f9587496"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R70",
+                    "pos": {
+                        "x": 204.1,
+                        "y": 74.2
+                    },
+                    "uuid": "ab8b5000-fe8e-4871-8bfc-e3ce28f7142d"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint +5V_USB1",
+                    "pos": {
+                        "x": 217.17,
+                        "y": 121.285
+                    },
+                    "uuid": "ad69ae0d-b854-4194-b870-c767c03a4c50"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C58",
+                    "pos": {
+                        "x": 161.0,
+                        "y": 76.7
+                    },
+                    "uuid": "ae20e1b1-8f6a-4d75-b06c-8aa866b60b24"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C106",
+                    "pos": {
+                        "x": 115.4,
+                        "y": 104.8
+                    },
+                    "uuid": "afdca30c-1e1b-421a-bbdd-ff45db5d4ca6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R18",
+                    "pos": {
+                        "x": 138.0,
+                        "y": 118.0
+                    },
+                    "uuid": "b0e72cf5-099f-49db-8820-cf77d1d522b6"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C120",
+                    "pos": {
+                        "x": 204.608,
+                        "y": 70.8
+                    },
+                    "uuid": "b2035d71-e5c5-4f8a-80f1-e223983b7c85"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C100",
+                    "pos": {
+                        "x": 141.4,
+                        "y": 82.1
+                    },
+                    "uuid": "b27fe0f9-0023-440c-b794-8a84ad99e2af"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R39",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 77.6
+                    },
+                    "uuid": "b2a6a8f8-a48d-4444-a5ad-f73f15b28434"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C119",
+                    "pos": {
+                        "x": 125.0,
+                        "y": 75.6
+                    },
+                    "uuid": "b2dd5cf8-ab04-4958-bede-118a9977dfa1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R42",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 69.2
+                    },
+                    "uuid": "b50467e1-271b-471a-8a60-ecb2abfb86d1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint FID3",
+                    "pos": {
+                        "x": 218.5,
+                        "y": 51.5
+                    },
+                    "uuid": "b5beb000-fc8a-46a1-afa8-76e360777718"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Connectors-FP'.",
+            "items": [
+                {
+                    "description": "Footprint VDD_NB_SEL1",
+                    "pos": {
+                        "x": 149.0,
+                        "y": 67.0
+                    },
+                    "uuid": "b64def5a-b637-40d3-b67b-28b828b3cbc1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R78",
+                    "pos": {
+                        "x": 180.15,
+                        "y": 116.4
+                    },
+                    "uuid": "b783d54b-964c-47cb-bedb-19f235ec78c4"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Signs-FP'.",
+            "items": [
+                {
+                    "description": "Footprint Sign_RecycleBin_1",
+                    "pos": {
+                        "x": 130.5,
+                        "y": 70.5
+                    },
+                    "uuid": "baab1712-3f5d-4aa7-b551-e87e3d35731c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R68",
+                    "pos": {
+                        "x": 200.608,
+                        "y": 68.1
+                    },
+                    "uuid": "bc5f1362-b0ca-453e-a130-6e7274d75a46"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint MH3",
+                    "pos": {
+                        "x": 216.0,
+                        "y": 54.0
+                    },
+                    "uuid": "bdbab40b-366b-4b04-8bd5-fb80d9074ccd"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R23",
+                    "pos": {
+                        "x": 115.4,
+                        "y": 89.6
+                    },
+                    "uuid": "c0b28db1-086d-4a9f-b053-178af128b6fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R49",
+                    "pos": {
+                        "x": 133.4,
+                        "y": 104.0
+                    },
+                    "uuid": "c5b2448c-4979-4a92-8b58-fb781801aa2f"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C90",
+                    "pos": {
+                        "x": 207.25,
+                        "y": 110.5
+                    },
+                    "uuid": "c6ef70d9-298b-4b10-935a-fc98726ecfee"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Transistors-FP'.",
+            "items": [
+                {
+                    "description": "Footprint FET1",
+                    "pos": {
+                        "x": 115.4,
+                        "y": 92.0
+                    },
+                    "uuid": "c7fafe8a-4023-41fb-b4ee-7ed538ccd631"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R58",
+                    "pos": {
+                        "x": 142.7,
+                        "y": 77.8
+                    },
+                    "uuid": "c7febbb3-889b-4c5a-9142-b41ff6dfcbc3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C108",
+                    "pos": {
+                        "x": 133.4,
+                        "y": 106.8
+                    },
+                    "uuid": "c9641c83-bcc4-4893-9ac6-be26346c3253"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Diodes-FP'.",
+            "items": [
+                {
+                    "description": "Footprint TVS3",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 80.4
+                    },
+                    "uuid": "cc4ad130-2acf-4b10-bc81-5eeca335d8d8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R33",
+                    "pos": {
+                        "x": 111.8,
+                        "y": 83.2
+                    },
+                    "uuid": "cc53d2c5-abe6-4927-8156-799c847a1a48"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R45",
+                    "pos": {
+                        "x": 118.8,
+                        "y": 121.5
+                    },
+                    "uuid": "ccdeb5f9-2f17-4262-8cd7-42eabb354cbe"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C104",
+                    "pos": {
+                        "x": 115.4,
+                        "y": 110.4
+                    },
+                    "uuid": "ce960c33-db69-4703-8362-2c82c5b3a5a8"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R62",
+                    "pos": {
+                        "x": 120.4,
+                        "y": 97.028
+                    },
+                    "uuid": "d0a631c5-cd73-492d-88d8-9524a6020f7a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Other-FP'.",
+            "items": [
+                {
+                    "description": "Footprint +2V5",
+                    "pos": {
+                        "x": 217.17,
+                        "y": 116.205
+                    },
+                    "uuid": "d0f40cfd-2381-4d29-a055-1fb8443ff66a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R5",
+                    "pos": {
+                        "x": 172.9,
+                        "y": 95.5
+                    },
+                    "uuid": "d14f16bb-8898-4315-a9db-bf3c4406f804"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R31",
+                    "pos": {
+                        "x": 133.0,
+                        "y": 123.0
+                    },
+                    "uuid": "d1e97720-e07e-4397-b6a0-972c3d1357ee"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R9",
+                    "pos": {
+                        "x": 167.6,
+                        "y": 103.4
+                    },
+                    "uuid": "d5089c4f-eac7-4627-b655-9b4b6694add3"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Connectors-FP'.",
+            "items": [
+                {
+                    "description": "Footprint VGA1",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 73.0
+                    },
+                    "uuid": "d524411e-c839-48c2-b5f0-ee7f4cb88005"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R55",
+                    "pos": {
+                        "x": 115.4,
+                        "y": 107.6
+                    },
+                    "uuid": "d81e1445-e7fd-4c85-a3cf-c494b1d28574"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R20",
+                    "pos": {
+                        "x": 127.8,
+                        "y": 100.4
+                    },
+                    "uuid": "dbc5db64-43db-4ae2-9225-3d1d20a2e28e"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R28",
+                    "pos": {
+                        "x": 131.0,
+                        "y": 123.0
+                    },
+                    "uuid": "dd614f95-0fe3-425f-9440-187325753b02"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_IC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint U2",
+                    "pos": {
+                        "x": 196.75,
+                        "y": 92.100001
+                    },
+                    "uuid": "ddb3236b-a063-4028-81d1-5aed5596b77c"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_Buttons-FP'.",
+            "items": [
+                {
+                    "description": "Footprint RP-RST1",
+                    "pos": {
+                        "x": 123.0,
+                        "y": 126.0
+                    },
+                    "uuid": "ddeff52c-0fa0-4ad7-b0eb-2c0a30a7159a"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C112",
+                    "pos": {
+                        "x": 123.5,
+                        "y": 97.3
+                    },
+                    "uuid": "ddf7bfc4-5490-41f9-a1ec-a8293e4f3857"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint R66",
+                    "pos": {
+                        "x": 108.0,
+                        "y": 127.75
+                    },
+                    "uuid": "de263d6b-3422-44fe-8f00-e7ae83acab63"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C105",
+                    "pos": {
+                        "x": 115.4,
+                        "y": 103.4
+                    },
+                    "uuid": "de27b37f-e1e5-4be2-b153-856d64f1c527"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "The current configuration does not include the footprint library 'OLIMEX_RLC-FP'.",
+            "items": [
+                {
+                    "description": "Footprint C103",
+                    "pos": {
+                        "x": 115.4,
+                        "y": 111.8
+                    },
+                    "uuid": "de73f27d-38ac-42f9-b3b3-65eca56028d1"
+                }
+            ],
+            "severity": "warning",
+            "type": "lib_footprint_issues"
+        },
+        {
+            "description": "Thermal relief connection to zone incomplete (layer F.Cu; zone min spoke count 2; actual 1)",
+            "excluded": true,
+            "items": [
+                {
+                    "description": "Zone [GND] on F.Cu, B.Cu and In1.Cu",
+                    "pos": {
+                        "x": 90.0,
+                        "y": 40.0
+                    },
+                    "uuid": "e3cd72e3-561a-415a-873d-458f12dd2797"
+                },
+                {
+                    "description": "PTH pad 11 [GND] of Pmod1",
+                    "pos": {
+                        "x": 200.69,
+                        "y": 119.77
+                    },
+                    "uuid": "fa354ecf-64d5-48c1-83dc-e3d70bd583d3"
+                }
+            ],
+            "severity": "error",
+            "type": "starved_thermal"
+        }
+    ]
+}

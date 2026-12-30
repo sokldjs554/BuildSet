@@ -1,0 +1,11 @@
+**
+!requirements-team.txt
+!team/
+!team/app.py
+!team/__init__.py
+!team/organization.py
+!team/vault.py
+!team/catalog.json
+!team/index.html
+!team/team.js
+!team/team.css

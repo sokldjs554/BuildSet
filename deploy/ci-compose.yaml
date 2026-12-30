@@ -1,0 +1,34 @@
+# Disposable CI services, isolated from any deployed instance.
+services:
+  workstation:
+    image: buildset-workstation:${BUILD_SHA}
+    environment:
+      BUILDSET_LLM: http://inference:18761
+  inference:
+    image: buildset-qwen:ci
+    read_only: true
+    cap_drop: [ALL]
+    networks: [default]
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${PG_TEST_ADMIN:?}
+    volumes:
+      - pg-test:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  team:
+    image: buildset-team:${BUILD_SHA}
+    read_only: true
+    cap_drop: [ALL]
+    tmpfs: [/tmp]
+    environment:
+      TEAM_LOCAL: "1"
+      TEAM_OWNER_HASH: ${TEST_OWNER_HASH:?}
+      TEAM_DSN: postgresql://team_web:${PG_TEST_PASS:?}@db/postgres
+    ports: ["127.0.0.1:17318:3000"]
+volumes:
+  pg-test: {}

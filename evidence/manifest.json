@@ -1,0 +1,23 @@
+{
+  "base": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.A/",
+  "originals": {
+    "GateMateA1-EVB_Rev_A.kicad_pcb": "79feb3c5916ac97b1dcf257f249fd78ac277d7b08f50caf9388cf4b7393bce2d",
+    "GateMateA1-EVB_Rev_A.kicad_sch": "c34ad051dc8b465271584b1298de8dc7a4bb5311a3adba4e9b325945253fd73c",
+    "GateMateA1-EVB_Rev_A.kicad_pro": "206dca7a84d2315ea9dea0f9421d319a355dad81075a89ac8a321c3cb9019579",
+    "IMPORTANT-NOTE.txt": "5cfaaa458df4b0e83bed3120dc564d9ab6406154bbd4aecbc3dc82634d93f7b4"
+  },
+  "kicad": "9.0.2",
+  "modified_pcb_sha256": "dbaa51eb9f912832b842824aac65c7cdc1f33e4351553b2635c85098d4b8614e",
+  "artifacts": {
+    "board.json": "4c97a1c471894566f9d2719896c2e5d75b9cd3bae7e4caf27d37f5cc5b37eb2e",
+    "settings.json": "f9db712a04a3304ab142410a5f881e7931f9b7b2430471822492a9e80c90354d",
+    "native.json": "acfc39aa06ba30142e39fff6e2893488c6bce31fadaf20294f34ac5446cccaf3",
+    "net.xml": "ee26ea0861a6bbbb5e8a5e086c47392070dad7986163f1185c7929bc5a2756aa",
+    "erc.json": "0f0c1a891619c55dc8a5aab8cd21de5fe8931144f5126f152264de77779c3b22",
+    "default.json": "60c4c38492fea5ba8928b2b4104290b8d398f828b9f13d2da53300b75a91bebe",
+    "drc.json": "64937dcba1113fe6c4283212c55eb33326ea60efd86e480c062f182898cb990d",
+    "fault.json": "26f56f3eb8c577475d249b377d30974d4e3f1e3eaa3098c1eaf5fd9a75822780",
+    "fault-pad.json": "3b4098790ba543da51a810f31feea42e6dc9137a9824280a16887a1acf804c7d",
+    "xy.json": "8d683ae64e92c084ef138a7d3d4088166e1147ff3c350cd9e02b53f41b6d28c4"
+  }
+}

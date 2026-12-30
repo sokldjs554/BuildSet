@@ -1,0 +1,47 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildSet · 전체 PCB 검증</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#162f3f;font:14px/1.6 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+header{background:#102f40;color:white}main,header div{max-width:1250px;margin:auto;padding:20px 26px}header div,.row{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}header b{font-size:18px}a{color:#066959;text-decoration:underline;text-underline-offset:3px}header a{color:#c7f4e5}h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:-1px}h2{font-size:17px;margin-bottom:11px}h3{font-size:14px;margin:12px 0 4px}aside,article{min-width:0}section,.metric{background:white;border:1px solid #d9e2e6;border-radius:12px;padding:18px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:312px 1fr;gap:16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:15px}.metric{padding:12px 18px}.metric b{display:block;font-size:25px;letter-spacing:-.7px}.minor,label,small{font-size:13px;color:#496074}button,input,select,.btn{border-radius:7px;border:1px solid #bccdd6;padding:8px;background:white;color:#163246;font:inherit;max-width:100%;min-width:0}button,.btn{cursor:pointer;text-decoration:none;font-weight:600}button:hover,.btn:hover{background:#eff7f5}button:disabled{opacity:.45;cursor:wait}button.go{background:#056f64;color:white;border-color:#056f64}label{display:block;margin:8px 0}input,select{display:block;width:100%;margin-top:3px}input[type=file]{font-size:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair label{min-width:0;margin:3px 0}summary{cursor:pointer;font-weight:600}details{margin:12px 0}button.full{width:100%;margin-top:6px}#state,.warning,.ok{background:#fff0d8;color:#803f00;border-radius:7px;padding:6px 10px;font-weight:650}.ok{background:#dff4ef;color:#006354}.scroll{overflow:auto;max-height:365px}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:13px}td,th{padding:8px;border-bottom:1px solid #e1e9ed}th{background:#f3f7f8;color:#3c5665}.flow{padding:14px;background:#102f40;color:#e4f6f8;border-radius:9px;font-size:16px;font-weight:600;margin:10px 0}.flow span{color:#7de0c0}.strip{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.bar{background:#ecf1f3;height:7px;overflow:hidden;border-radius:6px}.bar b{height:100%;background:#138878;display:block}.muted{color:#718491}#notice{margin:10px 0 14px;color:#274f63;min-height:22px;overflow-wrap:anywhere}.warn{color:#9a4605}#diff,.wrap{overflow-wrap:anywhere}#diff{background:#f4f7f8;border-radius:8px;padding:12px;margin-top:12px;white-space:pre-wrap}#diff:empty{display:none}footer{padding-bottom:28px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:6px}.metric{margin:0;padding:10px}.metric b{font-size:20px}main,header div{padding:14px}h1{font-size:23px}section{padding:13px}.flow{font-size:14px}header b{font-size:15px}#state{font-size:12px}}
+</style>
+<header><div><b>BuildSet　/　설계 검증</b><a href="/">워크스테이션으로</a></div></header>
+<main>
+<div class="row"><div><small>GateMateA1-EVB 　/　 Rev A</small><h1>전체 PCB 검증</h1></div><span id="state">검증 준비</span></div>
+<div id="stats" class="stats"></div><p id="notice" role="status"></p>
+<div class="grid"><aside>
+<section><h2>검증 입력</h2>
+<label>설계 조건<select id="scenario"><option value="original">Rev A 원본</option><option value="r5_22">가정 · R5만 22 Ω으로 변경</option><option value="dual_fault">가정 · U5.17 연결 동시 오기</option></select></label>
+<div class="pair"><label>PLL 모드<select id="mode"><option value="economy">1.0 V</option><option value="low">0.9 V</option><option value="speed">1.1 V</option></select></label><label>부하 전류 · mA<input id="load_ma" type="number" min="0" max="100" placeholder="미확인" step="any"></label></div>
+<div class="pair"><label>리플 · mVpp<input id="ripple_mvpp" type="number" min="0" max="200" value="20" step="any"></label><label>주파수 · Hz<input id="frequency_hz" type="number" min="1" max="10000000" value="100000" step="any"></label></div>
+<details><summary>추가 조건과 원본 파일</summary>
+<div class="pair"><label>전압 편차 · mV<input id="offset_mv" type="number" min="-100" max="100" step="any" value="0"></label><label>용량 배율<input id="cap_factor" type="number" value="1" min=".1" max="2" step="any"></label></div>
+<p class="minor">비워 두면 저장된 Rev A 원본을 사용한다. 교체 파일은 Rev A 전용이다. PCB와 넷리스트를 올릴 때는 원본 조건을 선택한다.</p>
+<label>KiCad 7 PCB<input type="file" id="pcb" accept=".kicad_pcb"></label>
+<label>Eeschema XML 넷리스트<input type="file" id="xml" accept=".xml"></label>
+<label>Rev A BOM · 부품당 한 행<input id="bom" type="file" accept=".csv"></label>
+<a href="/api/knowledge/bom">설계 BOM 예시 내려받기</a></details>
+<button id="evaluate" class="go full">전체 검증 실행</button><button id="reset" class="full">원본과 기본 조건으로 복귀</button></section>
+<section><h2>검토 기록 저장</h2><label>검토 이름<input id="label" maxlength="80" value="Rev A 기본 검토"></label>
+<button class="full" id="save">현재 입력 검증 후 저장</button>
+<p class="minor">업로드한 파일도 로컬 DB에 저장된다. 검토 기록 선택은 제조 승인과 별개다.</p>
+<details><summary>다른 저장본 가져오기</summary><label>전체 기록 JSON<input id="file" type="file" accept=".json"></label><button class="full" id="restore">원본·판정 재검증 후 복원</button></details></section></aside>
+<article>
+<section><div class="row"><h2>원본 대조</h2><span class="minor" id="origin"></span></div><div id="coverage"></div>
+<div id="findings"></div></section>
+<section><div class="row"><h2>PLL 전원 필터</h2><span id="tag" class="minor"></span></div>
+<div class="flow">VDD_CORE　→　<span>R5</span>　→　/VDD_PLL　→　U1.P16</div>
+<div id="filter"></div><details><summary>근거와 적용 한계</summary>
+<p id="links"></p>
+<p>정현파 입력과 정전류 부하를 가정한 이상 RC 모델이다. 리플 크기와 부하 전류는 시험 조건이다. 실제 PLL 잠금과 전압은 실장값, 온도, 부하 변화 및 실측으로 확인한다.</p>
+<div class="strip"><a href="https://www.colognechip.com/docs/ds1001-gatemate1-datasheet-latest.pdf#page=168">DS1001 표 4.7</a><a href="https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.A/IMPORTANT-NOTE.txt">OLIMEX 수정 공지</a></div></details></section>
+<section><h2>신호와 풀업 경로</h2><div id="electrical"></div></section>
+<section><div class="row"><h2>판본 이력</h2><button id="refresh">새로고침</button></div><p id="active" class="minor wrap"></p>
+<div class="pair"><label>비교 기준<select id="from"></select></label><label>조회·비교 대상<select id="to"></select></label></div>
+<div class="strip"><button id="read">재검증·보기</button><button id="compare">차이 보기</button><button id="activate">활성 판본 지정</button><button id="withdraw">지정 해제</button></div>
+<div id="downloads" class="strip"></div><div id="diff"></div>
+<details><summary>저장·선택 이력</summary><div id="events"></div></details>
+</section></article></div>
+<footer class="minor">PCB 패드 대조에는 고정된 Rev A 원본을 사용한다. 설계 BOM은 같은 회로도에서 추출했다. 단자·패드 연결 일치는 부품 실장이나 제조 적합성을 보장하지 않는다.</footer></main>
+<script src="/knowledge.js"></script></html>

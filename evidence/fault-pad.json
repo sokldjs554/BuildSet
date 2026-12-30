@@ -1,0 +1,19 @@
+{
+  "pin": "17",
+  "order": 16,
+  "at": [
+    -0.975,
+    -2.9,
+    180.0
+  ],
+  "uuid": "e92b3c2b-e9fe-4673-972e-da4deb1f8577",
+  "role": "B3",
+  "pad_type": "smd",
+  "layers": [
+    "F.Cu",
+    "F.Paste",
+    "F.Mask"
+  ],
+  "net": "/UEXT_SDA",
+  "line": 11432
+}

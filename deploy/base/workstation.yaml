@@ -4,6 +4,7 @@ metadata:
   name: buildset
 spec:
   replicas: 1
+  strategy: {type: Recreate}
   selector:
     matchLabels: {app: buildset}
   template:
@@ -14,6 +15,7 @@ spec:
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
+        fsGroup: 10001
         seccompProfile: {type: RuntimeDefault}
       containers:
       - name: workstation
@@ -28,6 +30,7 @@ spec:
           readOnlyRootFilesystem: true
           capabilities: {drop: [ALL]}
         volumeMounts:
+        - {mountPath: /app/state, name: reviews}
         - {mountPath: /tmp, name: scratch}
         readinessProbe:
           httpGet: {path: /api/health, port: 3000}
@@ -35,6 +38,8 @@ spec:
           httpGet: {path: /api/health, port: 3000}
           periodSeconds: 30
       volumes:
+      - name: reviews
+        persistentVolumeClaim: {claimName: buildset-review}
       - name: scratch
         emptyDir: {sizeLimit: 256Mi}
 ---
@@ -54,3 +59,11 @@ spec:
     matchLabels: {app: buildset}
   policyTypes: [Egress]
   egress: []
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: buildset-review}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests: {storage: 2Gi}

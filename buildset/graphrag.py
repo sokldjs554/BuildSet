@@ -1,0 +1,147 @@
+"""Bounded, local generation over the public GateMate A evidence graph.
+
+No upload, API key or network search. Model output is an untrusted draft.
+Only sentences matching complete, signed-off claim forms can be displayed.
+"""
+import json
+import os
+import re
+import threading
+import urllib.request
+from dataclasses import dataclass
+from http.client import HTTPException
+
+from .pull_inputs import parse_ohms
+
+_slot = threading.BoundedSemaphore(1)
+
+
+@dataclass(frozen=True)
+class Claim:
+    subject: str
+    value: str
+    source: str
+
+    def variants(self):
+        # Only the Korean particles and copula may vary. No substring matching.
+        particle = "은" if (ord(self.subject[-1]) - 0xAC00) % 28 else "는"
+        return tuple(f"{self.subject}{p} {self.value}{end} [{self.source}]"
+                     for p in ("", particle) for end in ("입니다.", "이다.", ""))
+
+
+def valid(draft, claims):
+    lines = [re.sub(r"\]\.$", "]", s.strip()) for s in draft.splitlines() if s.strip()]
+    return bool(claims) and len(lines) == len(claims) and all(
+        line in c.variants() for line, c in zip(lines, claims, strict=True)
+    )
+
+
+def complete(question, claims, *, grammar=False):
+    # Explicitly configured local llama.cpp endpoint only, never supplied by a client.
+    base = os.environ.get("BUILDSET_LLM", "")
+    if not re.fullmatch(r"http://(?:127\.0\.0\.1|localhost|inference):[0-9]{1,5}", base):
+        raise ConnectionError("local inference disabled")
+    rows = "\n".join(f"{c.subject} | {c.value} | [{c.source}]" for c in claims)
+    prompt = ("한국어로 각 행을 한 문장으로 답하세요. 순서대로 주어와 값을 그대로 쓰고 "
+              "조사 은/는과 입니다. 를 붙이세요. 행 끝에 [출처]를 표시하세요. "
+              "다른 설명은 생략하세요. 예시\nR1 공칭값은 10 kΩ입니다. [R1]\n/no_think")
+    data = dict(model="local", temperature=0, seed=17, max_tokens=192, messages=[
+        dict(role="system", content=prompt),
+        dict(role="user", content=f"질문 {question}\n입력\n{rows}\n위의 {len(claims)}개 행 모두 각각 한 문장으로 변환하세요. 빠짐없이 출처를 붙이세요."),
+    ])
+    if grammar:
+        literal = lambda x: json.dumps(x, ensure_ascii=False)
+        data["grammar"] = 'root ::= ' + ' "\\n" '.join(
+            '(' + ' | '.join(map(literal, c.variants())) + ')' for c in claims)
+    req = urllib.request.Request(base + "/v1/chat/completions", json.dumps(data).encode(),
+                                 {"Content-Type": "application/json"})
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args):
+            return None
+    client = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+    with client.open(req, timeout=30) as response:
+        result = json.loads(response.read(65536))
+    choice = result["choices"][0]
+    text = choice["message"]["content"]
+    if choice["finish_reason"] != "stop" or not isinstance(text, str):
+        raise ValueError("incomplete draft")
+    return text
+
+
+def collect(facts, search, question, scope):
+    s = facts["scope"]
+    # Closed scope. Avoid treating fabrication, unsupported measurements,
+    # conflicting signals or unknown part names as an ordinary design query.
+    q = question.strip()
+    if scope not in (None, search.project, "Rev A"):
+        return None
+    q = re.sub(r"^(?:GateMate(?:A1-EVB)?\s+)?Rev\.?\s*A\s+", "", q, flags=re.I)
+    refs = re.findall(r"(?<![A-Za-z0-9])R[0-9]+(?![a-zA-Z0-9])", q.upper())
+    if len(refs) != 1 or refs[0] not in {*s["pulls"], s["filter"]}:
+        return None
+    ref = refs[0]
+    other = re.sub(ref, "", q, flags=re.I)
+    pull = ref in s["pulls"]
+    terms = r"저항값|회로도|기판|설계|공칭값|공칭|표기|저항|값|근거|출처|확인|설명|알려|얼마|어떻게|되나요|인가요|인가|주세요|해줘|줘|요|해|은|는|이|가|의|을|를|와|과|도|좀|PCB|value|resistance"
+    terms += (r"|외부|권장값|권장|조건|신호|경로|풀업|규격|기준|연결|pull[- ]?up|signal" if pull
+              else r"|출하|공지|수정|변경|권고|날짜|notice")
+    if re.sub(r"(?:" + terms + r"|[\s?.,])","",other,flags=re.I):
+        return None
+    # Space separates Hangul postpositions from the electrical designator.
+    query = ref + " " + other.strip()
+    result = search.search(query, graph=True, scope=scope)
+    support = "pull-spec" if pull else "notice"
+    if result["reason"] or [x["id"] for x in result["hits"]] != [ref, support]:
+        return None
+    part = facts["parts"][ref]["board"]
+    r = parse_ohms(part["value"])
+    if r is None:
+        return None
+    value = f"{float(r)/1000:g} kΩ" if r >= 1000 else f"{float(r):g} Ω"
+    claims = [Claim(ref+" 공칭값", value, ref)]
+    hits = list(result["hits"])
+    path = result["path"]
+    if pull:
+        spec = s["source"]["rows"][0]
+        if (len(path) != 3 or {p["net"] for p in part["pads"]} != {path[1], s["rail"]}
+                or spec["op"] != ">" or spec["unit"] != "Ω"):
+            return None
+        claims.extend([Claim(ref+" 신호",path[1], ref),
+                       Claim(s["device"]+" 외부 풀업 권장값",f'{spec["limit"]/1000:g} kΩ 초과',support)])
+        hits += [search.docs[s["driver"]], search.docs[s["connector"]]]
+    else:
+        note = facts["shipping"]
+        if note["target"] != ref:
+            return None
+        claims.append(Claim(f'{note["before"]} 이전 출하분의 {ref} 공지 수정값',
+                            f'{note["fix"]:g} Ω', support))
+    citations = [dict(id=h["id"], source=h["doc"], anchor=h["anchor"],
+                      excerpt=h["text"], **facts["sources"][h["doc"]]) for h in hits]
+    return claims, citations, path, result["fusion"]["ranked"]
+
+
+def answer(facts, search, question, scope=None, generate=complete):
+    evidence = collect(facts, search, question, scope)
+    if evidence is None:
+        return dict(status="abstained", reason="insufficient_evidence", answer="이 범위에서 근거를 확인할 수 없습니다.",
+                    citations=[], path=[], generated=False)
+    claims, citations, path, ranked = evidence
+    status = "unavailable"
+    if _slot.acquire(False):
+        try:
+            for constrained in (False, True):
+                draft = generate(question, claims, grammar=constrained)
+                if valid(draft, claims):
+                    status = "constrained" if constrained else "free"
+                    break
+                status = "rejected"
+        except (OSError, ValueError, HTTPException, TypeError, KeyError, IndexError):
+            status = "unavailable"
+        finally:
+            _slot.release()
+    else:
+        status = "busy"
+    ok = status in ("free","constrained")
+    return dict(status=status, generated=ok, scope=search.project, path=path, ranked=ranked,
+                answer=draft.strip() if ok else "\n".join(c.variants()[0] for c in claims),
+                citations=citations)

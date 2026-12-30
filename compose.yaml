@@ -6,7 +6,11 @@ services:
         BUILD_SHA: ${BUILD_SHA:-local}
     ports: ["127.0.0.1:${BUILDSET_PORT:-7316}:3000"]
     read_only: true
+    volumes: [review-state:/app/state]
     tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     mem_limit: 2g
+
+volumes:
+  review-state: {}

@@ -1,0 +1,62 @@
+{
+  "ads1015": {
+    "url": "https://www.ti.com/lit/ds/symlink/ads1015.pdf",
+    "sha256": "4617aa3843b16d23264f5eff63b90b1afffefff7af97ae29f0eb8c5a153156d4"
+  },
+  "adxl362": {
+    "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL362.pdf",
+    "sha256": "895468ab604df0a02c9f9c9cee31531eac764980f8ebc1812fbe61d9d6b1172b"
+  },
+  "ap2": {
+    "url": "https://cdn-shop.adafruit.com/product-files/2471/AP2112.pdf",
+    "sha256": "21598dc13f91a235ab6f49a24aa4235c31f0c487d6068bb733f5f026f42b35b6"
+  },
+  "bosch": {
+    "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf",
+    "sha256": "a2ccdb449fec94380742fe8eec851a11d9bd4142252d332b34682b4deecd7d89"
+  },
+  "bss2": {
+    "url": "https://cdn-shop.adafruit.com/datasheets/BSS138.pdf",
+    "sha256": "f7359512158956f42f3d90464ae87f7ec45abf2a9fa1630e046ab61076a1e8d0"
+  },
+  "espmini": {
+    "url": "https://documentation.espressif.com/esp32-pico-mini-02_datasheet_en.pdf",
+    "sha256": "96087eb3e6c491a38c7ff3dee5206397fc9aa5795c46eaebeff24f7089d8f1b6"
+  },
+  "fpga": {
+    "url": "https://www.colognechip.com/docs/ds1001-gatemate1-datasheet-latest.pdf",
+    "sha256": "0a5559bf8a96983d48ff1cd7f3cd2501c4bae5dda5e869ea2257715dc9db18bb"
+  },
+  "i2c": {
+    "url": "https://www.ti.com/lit/an/slva689/slva689.pdf",
+    "sha256": "84da7d3745364e881a72914ca609e93132c356dcc0a0461de483fa27a8669e7b"
+  },
+  "led": {
+    "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113ID.pdf",
+    "sha256": "b5bb33f69c13fd92ab6d47a8fd71168b6e7ee685139c8f381957aeea9286c9da"
+  },
+  "micro": {
+    "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/25095A.pdf",
+    "sha256": "9578bb72de18d76830ce34f256ef36b400542a3e7bbb9c6d0b74f0a72577ee11"
+  },
+  "sn74lvc1g32": {
+    "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf",
+    "sha256": "58f445df950a01435493e62963d07d8d80813180c6da5b8ca5c853df364ebf93"
+  },
+  "st": {
+    "url": "https://www.st.com/resource/en/datasheet/lis3dh.pdf",
+    "sha256": "852bfcf1a993f04cc147f26a26612a22fdc307c234f3e53d2c24c850ad421533"
+  },
+  "stm": {
+    "url": "https://www.st.com/resource/en/datasheet/stm32f405rg.pdf",
+    "sha256": "1f41b4fa49a9960215ebb76cd0a75f20241db82eed60d308345a80463caeed22"
+  },
+  "tps": {
+    "url": "https://www.ti.com/lit/ds/symlink/tps62065.pdf",
+    "sha256": "2d4b9c1f7ef236bd2d36408f967373b5893d72cdec9d0580cca73941259478c5"
+  },
+  "txb": {
+    "url": "https://www.ti.com/lit/ds/symlink/txb0108.pdf",
+    "sha256": "8f8720b78129d8b4f2ba45ec53cfa16cb511185019ae24eb25253422cf650556"
+  }
+}

@@ -16,6 +16,8 @@ kubectl create namespace buildset
 image="buildset-workstation:$GITHUB_SHA"
 docker build --provenance=false --build-arg "BUILD_SHA=$GITHUB_SHA" -t "$image" .
 "$work/kind" load docker-image --name "$cluster" "$image"
+source scripts/e18_ci.sh
+deploy_e18
 probe(){
   kubectl -n buildset rollout status deployment/buildset --timeout=100s
   kubectl -n buildset port-forward service/buildset 17316:80 >"$work/forward" 2>&1 &
@@ -31,6 +33,7 @@ rollout(json.loads(capture(*kube,"get","deployment/buildset","-o","json")),sys.a
 with tunnel(kube) as port:
     subprocess.run([sys.executable,"-m","scripts.field_check","service","--port",str(port)],check=True)
 PYPROBE
+  python3 scripts/e18_probe.py workstation 17316 "$work/kube-w"
   kill "$pid"
   wait "$pid" || true
 }
@@ -39,6 +42,7 @@ for profile in onprem eks; do
   kubectl kustomize "deploy/$profile" | sed "s|registry.invalid/$profile/buildset:replace-with-commit|$image|" >"$work/$profile.yaml"
   grep -F "image: $image" "$work/$profile.yaml"
   kubectl apply -f "$work/$profile.yaml"
+  k patch deployment/buildset --patch-file=deploy/ci-sidecar.yaml
   probe
   kubectl -n buildset rollout restart deployment/buildset
   probe

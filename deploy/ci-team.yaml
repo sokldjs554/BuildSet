@@ -1,0 +1,63 @@
+# Isolated integration fixture. No public endpoints and no permanent credentials.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: pg-state}
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: pg}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: pg}}
+  template:
+    metadata: {labels: {app: pg}}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: postgres
+        image: postgres:16-alpine
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: POSTGRES_PASSWORD
+          valueFrom: {secretKeyRef: {name: pg-test, key: POSTGRES_PASSWORD}}
+        - {name: PGDATA, value: /var/lib/postgresql/data/db}
+        readinessProbe:
+          exec: {command: ["pg_isready", "-U", "postgres"]}
+          periodSeconds: 3
+        volumeMounts: [{name: db, mountPath: /var/lib/postgresql/data}]
+      volumes:
+      - name: db
+        persistentVolumeClaim: {claimName: pg-state}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: pg}
+spec:
+  selector: {app: pg}
+  ports: [{port: 5432, targetPort: 5432}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: team}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: team}}
+  template:
+    metadata: {labels: {app: team}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {runAsUser: 10001, runAsNonRoot: true, seccompProfile: {type: RuntimeDefault}}
+      containers:
+      - name: team
+        image: buildset-team:ci
+        imagePullPolicy: Never
+        securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
+        envFrom: [{secretRef: {name: team-test}}]
+        readinessProbe: {httpGet: {path: /ready, port: 3000}, periodSeconds: 3}
+        volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes:
+      - {name: tmp, emptyDir: {}}

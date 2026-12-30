@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BuildSet · 다중 PCB 검증</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f6;color:#142a39;font:14px/1.62 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,header div{width:min(1280px,95%);margin:auto}header{background:#102d3e;color:white}header div,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header div{padding:17px 0}header strong{font-size:20px;letter-spacing:-.6px}header span{color:#9bd7ce;font-size:13px;margin-left:15px}a{color:#126559}header a{color:#d3f2ee}
+h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:21px;line-height:1.4}h3{font-size:15px;margin-bottom:9px}small,.hint{color:#526779;font-size:13px}
+main{padding:28px 0 70px}button,input,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #ccd7de;border-radius:7px;padding:8px 12px;max-width:100%}button,summary,select{cursor:pointer}button:hover{background:#eff6f6}button.primary{background:#086558;border-color:#086558;color:white;padding:10px 17px}button:disabled{opacity:.5}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}section,aside,article,.metric,details{border:1px solid #d8e1e6;border-radius:12px;background:white;min-width:0;padding:18px}.metric b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.metric{padding:13px 17px}.metric:first-child{border-left:4px solid #087b67}
+.layout{display:grid;grid-template-columns:minmax(250px,26%) minmax(0,1fr);align-items:start;gap:18px}aside{padding:12px}.board{width:100%;text-align:left;border:0;border-radius:6px;margin-top:4px;font-weight:600}.board small{display:block;font-weight:400}.board.active{background:#deefeb;color:#085c50}#list{max-height:680px;overflow:auto}#search,#filter{width:100%;margin-bottom:8px}article{padding:23px}article section,article details{margin-top:14px;border-radius:8px;padding:14px}summary{font-weight:650}.warn{background:#fff4dd;color:#7a4a10;padding:10px 13px;border-radius:7px;margin-top:12px}.good{color:#006557}.fail{color:#a44127}.unknown{color:#845405}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:360px;overflow:auto}#source a{margin-right:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 7px;border-bottom:1px solid #e5ebee;vertical-align:top}th{color:#4f6473;background:#f5f8fa;font-weight:550}td:first-child,td:last-child{min-width:50px}.t{overflow:auto}td .hint{font-size:12px;display:block}#upload{margin:14px 0}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}label{font-weight:500;display:block;min-width:0}label input,label select,textarea{display:block;width:100%;margin-top:4px}input[type=checkbox]{display:inline;width:auto}#msg{margin:6px 0;color:#a44127}.pill{color:#006557;font-size:12px;background:#e7f3f0;padding:4px 8px;border-radius:5px}.sub{margin:12px 0 0;color:#49606e}
+@media(max-width:760px){#metrics,.fields{grid-template-columns:1fr 1fr;gap:8px}.layout{grid-template-columns:1fr}#list{max-height:145px}article{padding:12px}article section{padding:10px}h1{font-size:24px}.metric b{font-size:21px}.metric{padding:9px}td,th{padding:7px 4px}header span{margin-left:6px}main{padding-top:15px}.fields{grid-template-columns:1fr}}
+</style></head>
+<body><header><div><strong>BuildSet<span>설계 검증 연구실</span></strong><a id="home" href="/">워크스테이션으로</a></div></header>
+<main>
+<div class="line"><div><h1>여러 PCB의 검증 결과</h1><p class="hint">공개 설계 판본을 기준으로 연결·전기 조건·생산자료를 따로 대조합니다.</p></div><button id="open" class="primary">새 PCB 검사</button></div>
+<section id="upload" hidden><h2>로컬 설계 검사</h2><p>파일은 현재 서버에서 처리합니다. 신뢰하는 자료만 사용하세요. KiCad는 회로도에서 내보낸 XML 넷리스트를 사용합니다.</p>
+<form id="form"><div class="fields">
+<label>프로젝트<input id="project" required></label><label>PCB 판본<input id="revision" required></label><label>생산자료 판본<input id="assembly_revision" placeholder="BOM을 선택할 때 필수"></label>
+<label>PCB · KiCad 또는 EAGLE<input type="file" id="pcb" required></label><label>회로도 · XML 또는 EAGLE .sch<input type="file" id="schematic"></label><label>구형 KiCad .sch 전용 캐시 .lib<input type="file" id="library"></label>
+<label>BOM · CSV<input type="file" id="bom"></label><label>실장 배치표 · CSV<input type="file" id="placement"></label><label>좌표 기준<select id="frame"><option value="unspecified">미지정 · 좌표 대조 보류</option><option value="kicad_aux">KiCad 보조 원점 · Y 반전</option><option value="absolute">PCB와 동일한 좌표계</option></select></label></div>
+<label><input id="smt" type="checkbox"> 배치표에 표면실장 부품만 포함</label>
+<label>동작 조건 · JSON<textarea id="conditions" rows="2" placeholder='{"rails":{"+3V3":[3.15,3.45]}}'></textarea></label>
+<p id="msg" role="status"></p><button id="submit" class="primary">그래프 생성 및 대조</button></form></section>
+<div id="metrics"></div>
+<div class="layout"><aside><input type="search" id="search" aria-label="설계 검색" placeholder="설계명 또는 부품 검색"><select id="filter" aria-label="검사 범위"><option value="all">모든 설계</option><option value="elec">전기 규칙 적용</option><option value="assembly">생산자료 대조</option><option value="edges">연결 차이 발견</option></select><div id="list"></div></aside>
+<article id="detail" aria-live="polite"></article></div>
+<p class="sub">상단 숫자는 공개 원본의 합계입니다. 제조 승인에는 실장 기록·부하·구동 조건과 현장 검토가 필요합니다. 보드별 자료 출처는 세부 항목에서 확인하세요.</p>
+</main>
+<script id="board-data" type="application/json"></script>
+<script>
+const $=id=>document.getElementById(id),esc=x=>String(x??'—').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
+const nums=x=>x.toLocaleString('ko-KR'), pretty=x=>'<pre>'+esc(JSON.stringify(x,null,2))+'</pre>';
+const offline=!!$('board-data').textContent.trim();
+const names={supply:'전원 전압',external_pull_recommendation:'외부 저항 권장값',rail_order:'전원 간 전압 조건',pll_supply:'PLL 전압',feedback_nominal:'피드백 공칭값',avin_pvin_tie:'입력 전원 연결',gate_drive_characterized:'게이트 구동 시험점',ldo_headroom:'LDO 전압 여유',output_capacitor_present:'출력 커패시터 연결',shared_supply_capacitors:'전원 커패시터 연결',vds_limit:'드레인 전압',vgs_limit:'게이트 전압',i2c_strap:'I²C 주소 설정',pull_rc:'풀업 RC',address_collision:'주소 충돌',led_dc_limit:'LED 전류',rotation_deg:'회전각 (°)',schematic_bom_mpn:'회로도 ↔ BOM 부품번호',missing_bom:'BOM 미등재',dnp_placed:'미실장 표기와 배치표 중복',not_in_placement:'배치표 미등재',pcb_dnp_bom_populated:'미실장 표기 차이',missing_connection:'PCB 연결 미확인'};
+let data, selected='rail',custom;
+const label=r=>r.project.replaceAll('_',' ')+' · '+r.revision.slice(0,9);
+function table(columns,rows){return '<div class="t"><table><thead><tr>'+columns.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function choose(k){selected=k;draw();detail()}
+function draw(){
+ const term=$('search').value.toLowerCase(),f=$('filter').value;
+ const root=$('list'); root.replaceChildren();
+ const entries=Object.entries(data.reports).sort(([a],[b])=>priority(a)-priority(b));
+ if(custom)entries.unshift(['mine',custom]);
+ for(const [id,r] of entries){
+ const e=r.electrical,c=r.connections;
+ if(![label(r),id,...Object.values(e.applied),...e.unmapped_candidates.map(x=>x.value)].join(' ').toLowerCase().includes(term))continue;
+ if((f==='elec'&&!e.checks.length)||(f==='assembly'&&!r.assembly)||(f==='edges'&&!((c?.issues.length||0)+(c?.extra.length||0))))continue;
+ const b=document.createElement('button');b.className='board'+(id===selected?' active':'');b.innerHTML=esc(label(r))+'<small>'+nums(r.stats.nodes.Pad)+' 패드 · 전기 검사 '+e.checks.length+'건'+(r.assembly?' · BOM':'')+'</small>';b.onclick=()=>choose(id);root.appendChild(b)}
+ if(!root.children.length)root.textContent='일치하는 설계가 없습니다.'
+}
+function priority(k){const x=['rail','gma','gmb','stm','esp','rp','n14','ada','n24','vna'].indexOf(k);return x===-1?99:x}
+function detail(){
+ const r=selected==='mine'?custom:data.reports[selected],c=r.connections,a=r.assembly,e=r.electrical,n=r.stats.nodes;
+ const trials=data.trials.filter(x=>x.board===selected);
+ let h='<div class="line"><h2>'+esc(label(r))+'</h2><button id="save">결과 JSON ↓</button></div><p class="sub">부품 위치 '+nums(n.Footprint)+' · 패드 '+nums(n.Pad)+' · 단자 '+nums(n.Terminal||0)+' · 신호 '+nums(n.Net||0)+'</p>';
+ const note={rail:'R12의 제조사 부품번호가 회로도와 BOM에서 다릅니다. U1·Y2의 회전 기준과 J3.12의 단독 신호도 확인하세요.',gma:'설계 기준 R5는 1.3 Ω입니다. 이 판본의 생산 BOM과 실장값은 확인되지 않았습니다.',gmb:'공개 BOM의 R5는 4.7 Ω입니다. Rev A 실장값의 근거로 사용할 수 없습니다.',vna:'PCB와 2024년 3월 배치표의 동일 생산 판본이 입증되지 않았습니다. 이 결과는 자료 간 차이를 보여 줍니다.',n24:'J1.4에 PCB의 5V 연결만 있습니다. 회로도의 전원 핀 자동 연결 여부를 확인하세요.',n14:'680 kΩ과 120 kΩ에서 계산한 공칭 출력은 4.0 V입니다. 목표 전압이 없어 판정은 보류합니다.'};
+ if(note[selected])h+='<p class="warn">'+note[selected]+'</p>';
+ if(a){
+ h+='<section><h3>생산자료 대조</h3><p>BOM '+a.bom_refs+'개 · 배치표 '+(a.placed??'미제공')+' · 확인 항목 '+a.issues.length+'건</p>';
+ if(a.coverage.coordinates)h+='<p class="hint">좌표 대조 '+a.coverage.coordinates+'개 · 관통형 제외 '+(a.coverage.outside_smt||0)+'개</p>';
+ if(a.issues.length)h+=table(['부품','차이','기준','대조값'],a.issues.slice(0,8).map(i=>[esc(i.ref),esc(names[i.reason]||i.reason)+'<small class="hint">'+[['회로도',i.schematic_line],['BOM',i.bom_line],['배치표',i.placement_line]].filter(v=>v[1]).map(v=>v.join(' ')+'행').join(' · ')+'</small>',esc(i.expected),esc(i.actual)]));
+ h+='<details><summary>전체 항목과 대조 범위</summary>'+pretty(a)+'</details></section>'}
+ h+='<section><h3>회로도와 PCB 연결</h3>';
+ if(c){h+='<p>이름 일치 '+nums(c.exact)+' · 표기 차이 후보 '+c.alias_candidates+' · 연결·이름 차이 '+c.issues.length+' · PCB에만 있는 연결 '+c.extra.length+'</p>';
+ if(r.native)h+='<p class="hint">KiCad 별도 판독 '+nums(r.native.total)+'개 패드 · 차이 '+(r.native.missing+r.native.extra)+'개</p>';
+ for(const i of c.issues.slice(0,4))h+='<p class="fail">'+esc(i.ref+'.'+i.pin+'　'+i.expected+' → '+(i.actual||'미연결'))+'</p>';
+ h+='<details><summary>연결 차이와 별칭 근거</summary>'+pretty(c)+'</details>'}else h+='<p>회로도 미제공</p>';h+='</section>';
+ h+='<section><h3>전기 조건 대조</h3>';
+ if(e.checks.length){
+ h+='<p class="hint">공칭값 또는 입력 조건에 대한 결과입니다. 권장값 이탈 시 적용 조건을 확인하세요.</p>';
+ h+=table(['부품','검사와 근거','결과'],e.checks.map(x=>{
+ const desc=x.ohms?x.resistor+' · '+x.ohms+' Ω / 기준 > '+x.strict_min+' Ω':x.volts?x.volts.join(' ~ ')+' V':x.predicted_v?x.predicted_v+' V':x.net||'';
+ const url=r.sources[x.source]?.url;
+ return [esc(x.ref)+'<small class="hint">'+esc(x.model)+'</small>',esc(names[x.rule]||x.rule)+'　'+(url?'<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'#page='+x.pages[0]+'">'+x.pages.join(', ')+'쪽</a>':'')+'<small class="hint">'+esc(desc)+'</small>', '<b class="'+(x.status==='pass'?'good':x.status)+'">'+({pass:'충족',fail:'이탈',unknown:'보류'}[x.status])+'</b>']}))
+ }else h+='<p>적용한 부품 규칙이 없습니다. 전기적 적합성은 미확인입니다.</p>';
+ h+='<details><summary>계산 근거 및 규칙 미적용 후보</summary>'+pretty(e)+'</details></section>';
+ if(trials.length)h+='<details><summary>복사본 변경 시험 · '+trials.length+'건</summary><p>원본과 분리해 실행한 시나리오입니다.</p>'+pretty(trials)+'</details>';
+ const files=data.manifest[selected]?.files||{};
+ h+='<details id="source"><summary>원본 파일과 검증 해시</summary>'+Object.entries(files).map(([name,v])=>'<a href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>').join(' ')+pretty({revision:r.revision,graph:r.graph_sha256,inputs:r.input_sha256,pdf:r.sources})+'</details>';
+ $('detail').innerHTML=h;
+ $('save').onclick=()=>{const el=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'}));el.href=url;el.download='BuildSet-'+selected+'.json';el.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+}
+$('search').oninput=draw;$('filter').onchange=draw;
+$('form').onsubmit=async ev=>{
+ ev.preventDefault();$('submit').disabled=true;$('msg').textContent='입력을 확인하는 중입니다.';
+ try{
+ const body={project:$('project').value,revision:$('revision').value,frame:$('frame').value,conditions:JSON.parse($('conditions').value||'{}'),smt_only:$('smt').checked,include_graph:true};
+ for(const k of ['pcb','schematic','library','bom','placement'])if($(k).files[0])body[k]=await $(k).files[0].text();
+ if(body.bom)body.assembly_revision=$('assembly_revision').value;
+ const response=await fetch('/api/boards/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!response.ok)throw Error('파일 형식과 부품 참조번호, 판본, 조건을 확인하세요. HTTP '+response.status);
+ custom=await response.json();$('search').value='';$('filter').value='all';choose('mine');$('msg').textContent='';$('upload').hidden=true;$('detail').scrollIntoView()
+ }catch(e){$('msg').textContent=e instanceof SyntaxError?'조건 JSON의 형식을 확인하세요.':e.message}finally{$('submit').disabled=false}
+};
+$('open').onclick=()=>{$('upload').hidden=!$('upload').hidden};
+async function init(){
+ if(offline){$('open').hidden=true;$('home').hidden=true}
+ data=offline?JSON.parse($('board-data').textContent):await (await fetch('/board-results.json')).json();
+ const rows=Object.values(data.reports),sum=fn=>rows.reduce((n,r)=>n+fn(r),0);
+ const metrics=[['공개 설계 판본',rows.length],['회로도 핀 대조',sum(r=>r.connections.checked)],['전기 규칙 적용 판본',sum(r=>Number(!!r.electrical.checks.length))],['변경 시험 기대 일치',data.trials.filter(x=>x.detected).length+' / '+data.trials.length]];
+ $('metrics').innerHTML=metrics.map(([k,v])=>'<div class="metric"><small>'+k+'</small><b>'+nums(v)+'</b></div>').join('');choose('rail')
+}
+init().catch(()=>{$('detail').textContent='검증 결과 파일을 읽을 수 없습니다.'})
+</script></body></html>

@@ -9,6 +9,8 @@ from pathlib import Path
 from typing import Literal
 from threading import Lock
 from collections import OrderedDict
+from .review_api import router as knowledge_router
+from .board_review import router as boards_router
 from .applicability import resolve_device
 from .analysis import prepare, Binding, attach_busreach
 from fastapi import File, Form, UploadFile, FastAPI, HTTPException, Request, Query
@@ -20,6 +22,7 @@ from .adapters import native, copper
 from .documents import candidates, page_region
 from .evidence import Index
 from .fusion import BoardSearch
+from .graphrag import answer as graph_answer
 from .revisions import compare, compare_uploads, READS, PROPERTY_READS
 from .supply import supply_range
 from . import reviews, readings, production, workbench
@@ -345,6 +348,17 @@ def analyze(
         )
 
 
+class GraphQuestion(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    question: str = Field(min_length=1, max_length=180)
+    scope: str | None = Field(default=None, max_length=120)
+
+
+@app.post("/api/graphrag")
+def ask(request: GraphQuestion):
+    return graph_answer(facts, board_search, request.question, request.scope)
+
+
 @app.get("/api/search")
 def search(
     q: str = Query(min_length=1, max_length=180),
@@ -444,6 +458,7 @@ def home():
     return HTMLResponse(
         (WEB / "index.html")
         .read_text()
+        .replace('<button id="guide"', '<button onclick="location.href=&quot;/knowledge&quot;">전체 PCB 검증</button><button onclick="location.href=&quot;/boards.html&quot;">여러 보드 검증</button><button onclick="location.href=&quot;/rag.html&quot;">근거 질의</button><button id="guide"')
         .replace("<head>", '<head><meta name="buildset-api" content="1">')
     )
 
@@ -521,6 +536,15 @@ def supplier_disputes(bundle: SupplierBundle):
     if len(set(bundle.scopes)) != 1 or not 0 < len(bundle.scopes[0]) <= 160:
         raise HTTPException(422, "incompatible or missing production scope")
     return compare(**bundle.model_dump(exclude={"scopes"}))
+
+
+app.include_router(knowledge_router)
+app.include_router(boards_router)
+
+
+@app.get("/knowledge")
+def knowledge_review():
+    return HTMLResponse((WEB / "knowledge.html").read_text(encoding="utf-8"))
 
 
 app.mount("/", StaticFiles(directory=WEB), name="workstation")
