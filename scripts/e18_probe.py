@@ -75,7 +75,45 @@ def questions(call, prior):
     return prior
 
 
+def dc_check(call, use_model):
+    check(len(call("/api/dc/circuits")) == 5, "DC catalog")
+    endpoint = "/api/dc/diagnose"
+    for values, key in [
+        ((93, 1023, 0), "normal"),
+        ((0, 0, 0), "supply_open"),
+        ((1023, 1023, 1023), "ground_open"),
+        ((0, 1023, 0), "R1_open"),
+        ((1023, 1023, 0), "R2_open"),
+        ((930, 1023, 0), "swap"),
+    ]:
+        # Only one workstation example needs the slower Qwen generation per rollout.
+        if use_model and key != "R1_open":
+            continue
+        r = call(
+            endpoint, {"readings": {f"A{i}": [v] * 6 for i, v in enumerate(values)}}
+        )
+        check(
+            r["candidates"] == [key] and key in r["rag"]["citations"]["DC"],
+            "DC evidence",
+        )
+        check(r["rag"]["generated"] == use_model, "DC generation mode")
+    if not use_model:
+        for value, probe in [(0, "A1"), (1023, "A2")]:
+            r = call(endpoint, {"readings": {"A0": [value] * 6}})
+            check(
+                r["status"] == "ambiguous" and r["next_probe"]["node"] == probe,
+                "DC ambiguity",
+            )
+        call(endpoint, {"readings": {"A0": [0] * 6}, "truth": "normal"}, 422)
+    print(
+        "PASS · DC Qwen, R1 evidence"
+        if use_model
+        else "PASS · authenticated DC 6 states, 2 ambiguities, rejects labels"
+    )
+
+
 def workstation(call, prior):
+    dc_check(call, True)
     check(call("/api/health")["commit"] == os.environ["BUILD_SHA"], "release")
     for scenario, mode in [
         ("original", "within"),
@@ -147,6 +185,9 @@ def workstation(call, prior):
 def team(call, prior):
     call("/ready")
     call("/catalog", status=401)
+    for path in ["/dc.html", "/dc.js", "/dc.css", "/api/dc/circuits"]:
+        call(path, status=401)
+    call("/api/dc/diagnose", {"readings": {"A0": [0] * 6}}, 401)
     if prior is None:
         login = {
             "org": "buildset",
@@ -165,6 +206,7 @@ def team(call, prior):
         call(p + "/runs/" + row["id"] + "/decision", {"outcome": "reviewed"}, 403)
     else:
         call("/login", prior["login"])
+    dc_check(call, False)
     check(len(call("/catalog")) == 47, "catalog size")
     p = prior["project"]
     check(len(call(p + "/runs")) == 4, "team runs")

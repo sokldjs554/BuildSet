@@ -10,6 +10,7 @@ from typing import Literal
 from threading import Lock
 from collections import OrderedDict
 from .review_api import router as knowledge_router
+from .dc_review import router as dc_router
 from .board_review import router as boards_router
 from .applicability import resolve_device
 from .analysis import prepare, Binding, attach_busreach
@@ -462,6 +463,7 @@ def home():
             '<button popovertarget="analysis-menu">분석 ▴</button>'
             '<div id="analysis-menu" popover style="margin:auto 10px 32px auto;'
             'padding:18px;background:white;line-height:2.7;border:1px solid #9bb1c1;border-radius:8px">'
+            '<a href="/dc.html">DC 회로 진단</a><br>'
             '<a href="/rag.html">근거 질의 · Graph RAG</a><br>'
             '<a href="/knowledge">전체 PCB 검증</a><br>'
             '<a href="/boards.html">여러 보드 검증</a></div><button id="guide"'
@@ -546,6 +548,7 @@ def supplier_disputes(bundle: SupplierBundle):
 
 
 app.include_router(knowledge_router)
+app.include_router(dc_router)
 app.include_router(boards_router)
 
 

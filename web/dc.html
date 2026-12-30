@@ -1,0 +1,25 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BuildSet · DC 진단</title>
+<link rel="stylesheet" href="/dc.css"></head><body><main>
+<header><span>BuildSet　 /　 DC LAB</span><a href="/">처음으로</a><span id="mode">회로 진단</span></header>
+<h1>측정값에서 결함 후보까지</h1>
+<p id="intro">회로별 계산 범위와 측정값을 대조합니다. 여러 원인이 남으면 다음에 측정할 지점을 찾습니다.</p>
+
+<div class="grid"><article>
+<div id="inputs"><label for="board">회로 선택</label><select id="board"><option value="uno">UNO 분압기</option><option value="parallel">병렬 분기</option><option value="ladder">직렬 저항망</option><option value="bridge">브리지</option><option value="loaded">부하 분압기</option></select>
+<label for="serial">측정값 6~300줄</label>
+<textarea id="serial" spellcheck="false" placeholder="A0=90.06 A1=1023.00 A2=0.00"></textarea>
+<small>한 줄에 ADC 숫자 하나 또는 A0=… A1=… 형식으로 입력합니다. 채널 구성은 같아야 합니다.</small>
+<label><input type="checkbox" id="expand"> 저항값 0.5배·2배 후보 추가</label>
+<select aria-label="설명 선택" id="focus"><option value="diagnosis">원인 후보</option><option value="next_probe">다음 측정</option><option value="connection">연결 경로</option></select>
+<button id="demo" type="button">UNO 예시 입력</button> <button class="primary" id="go">진단 실행</button><p id="error" role="alert"></p></div>
+<h2>회로 그래프</h2><div id="path"></div><small>5 V 기준 · A1 전원 측 / A2 접지 측<br>저항 ±5% 가정 · ADC 여유 4카운트<br>입력은 계산에만 사용하고 서버에 저장하지 않습니다.</small></article>
+<article><div class="line"><h2>진단 결과</h2><span id="kind"></span></div><div id="flag">측정 대기</div>
+<p id="values"></p><div id="answer" aria-live="polite">측정값을 입력하고 진단을 실행하세요.</div><p id="help"></p><div id="explain"></div>
+<small>단일 결함 모델 안에서 해석합니다. 입력선 이탈이나 단락 등 모델에 없는 원인도 같은 값을 만들 수 있습니다.</small></article></div>
+<section id="matrix" hidden><div class="line"><h2>결함별 DC 해석</h2><button id="save">결과 JSON</button></div>
+<small>각 지점의 예상 ADC 공칭값입니다. 초록색은 모든 측정값이 계산 범위에 포함된 후보입니다. RMS는 공칭값과 평균 관측값 차이의 제곱평균제곱근입니다.</small>
+<table><thead id="columns"></thead><tbody id="rows"></tbody></table></section>
+<details hidden id="trace"><summary>측정 근거와 그래프 경로 보기</summary><pre id="proof"></pre></details>
+<div id="notes"></div>
+</main><script src="/dc.js"></script></body></html>

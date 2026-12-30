@@ -85,6 +85,25 @@ def test_no_public_details(site):
     assert r.status_code == 422 and "sensitive" not in r.text
 
 
+def test_dc_session_and_payload(site):
+    sample = {"readings": {"A0": [0] * 300, "A1": [1023] * 300, "A2": [0] * 300}}
+    c = site["client"]()
+    for path in ["/dc.html", "/dc.css", "/dc.js", "/api/dc/circuits"]:
+        assert c.get(path).status_code == 401
+        assert site["reader"].get(path).status_code == 200
+    url = "/api/dc/diagnose"
+    assert c.post(url, json=sample).status_code == 401
+    assert (
+        site["reader"]
+        .post(url, json=sample, headers={"sec-fetch-site": "cross-site"})
+        .status_code
+        == 403
+    )
+    response = site["reader"].post(url, json=sample)
+    assert response.json()["candidates"] == ["R1_open"]
+    assert response.headers["cache-control"] == "no-store"
+
+
 def test_session(site):
     c = site["client"]()
     user = site["creds"]

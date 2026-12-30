@@ -35,6 +35,8 @@ class Claim:
 
 
 def valid(draft, claims):
+    if not isinstance(draft, str):
+        return False
     lines = [re.sub(r"\]\.$", "]", s.strip()) for s in draft.splitlines() if s.strip()]
     return (
         bool(claims)
@@ -238,6 +240,29 @@ def answer(facts, search, question, scope=None, generate=complete):
             "generated": False,
         }
     claims, citations, path, ranked, assessment = evidence
+    status, ok, rendered = render_claims(question, claims, generate)
+    return {
+        "status": status,
+        "generated": ok,
+        "assessment": assessment,
+        "revision_note": (
+            {
+                "message": "22 Ω은 Rev A의 과거 출하 공지에 나온 값입니다. 후속 답변에서는 22 Ω도 적절하지 않다고 밝혔습니다. Rev B 설계값은 4.7 Ω입니다. 실물의 판본과 실장값은 별도 확인이 필요합니다.",
+                "url": "https://github.com/OLIMEX/GateMateA1-EVB/issues/4#issuecomment-2540864084",
+            }
+            if assessment is None
+            else None
+        ),
+        "scope": search.project,
+        "path": path,
+        "ranked": ranked,
+        "answer": rendered,
+        "citations": citations,
+    }
+
+
+def render_claims(question, claims, generate=complete):
+    """Render only prevalidated evidence and reject altered claims."""
     status = "unavailable"
     if _slot.acquire(False):
         try:
@@ -254,21 +279,4 @@ def answer(facts, search, question, scope=None, generate=complete):
     else:
         status = "busy"
     ok = status in ("free", "constrained")
-    return {
-        "status": status,
-        "generated": ok,
-        "assessment": assessment,
-        "revision_note": (
-            {
-                "message": "22 Ω은 Rev A의 과거 출하 공지에 나온 값입니다. 후속 답변에서는 22 Ω도 적절하지 않다고 밝혔습니다. Rev B 설계값은 4.7 Ω입니다. 실물의 판본과 실장값은 별도 확인이 필요합니다.",
-                "url": "https://github.com/OLIMEX/GateMateA1-EVB/issues/4#issuecomment-2540864084",
-            }
-            if assessment is None
-            else None
-        ),
-        "scope": search.project,
-        "path": path,
-        "ranked": ranked,
-        "answer": draft.strip() if ok else "\n".join(c.variants()[0] for c in claims),
-        "citations": citations,
-    }
+    return status, ok, draft.strip() if ok else "\n".join(c.variants()[0] for c in claims)
