@@ -1,0 +1,974 @@
+{
+  "n00": {
+    "project": "32U4_Breakout_Board",
+    "revision": "981e78306afbdc00b0573c7a48853ce2c6ddbdee",
+    "files": {
+      "32U4_Breakout.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/32U4_Breakout_Board/981e78306afbdc00b0573c7a48853ce2c6ddbdee/Hardware/32U4_Breakout.brd",
+        "sha256": "d5cdeafe1ef344313b5fb3844ee12c65c701c4d61a6357d1b8dce64f5e0c0f37"
+      },
+      "32U4_Breakout.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/32U4_Breakout_Board/981e78306afbdc00b0573c7a48853ce2c6ddbdee/Hardware/32U4_Breakout.sch",
+        "sha256": "719f82ce928f7ddd6e5886396cdeb057b303cf1915b43eaa98846d92f5bcc2d4"
+      }
+    },
+    "paths": {
+      "pcb": "32U4_Breakout.brd",
+      "schematic": "32U4_Breakout.sch"
+    },
+    "kind": "eagle"
+  },
+  "n01": {
+    "project": "OpenSegment",
+    "revision": "ad36ec250b4b8f2ed147187e00e6092aab4048ca",
+    "files": {
+      "OpenSegment.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/OpenSegment/ad36ec250b4b8f2ed147187e00e6092aab4048ca/Hardware/OpenSegment.brd",
+        "sha256": "8659973b2f3ed9aca290aee2b616bc22171c1e62352eaa50b9ec9cfd315f136e"
+      },
+      "OpenSegment.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/OpenSegment/ad36ec250b4b8f2ed147187e00e6092aab4048ca/Hardware/OpenSegment.sch",
+        "sha256": "b51482eedf615b3dde82439b7941c733eff5eeab16f18960253a4e3d070d9136"
+      }
+    },
+    "paths": {
+      "pcb": "OpenSegment.brd",
+      "schematic": "OpenSegment.sch"
+    },
+    "kind": "eagle"
+  },
+  "n03": {
+    "project": "SX1509_IO-Expander",
+    "revision": "cc235c16a1f2104c928b55bb81e4c9e06d7613f7",
+    "files": {
+      "SparkFun-SX1509-Breakout.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/SX1509_IO-Expander/cc235c16a1f2104c928b55bb81e4c9e06d7613f7/Hardware/SparkFun-SX1509-Breakout.brd",
+        "sha256": "25e7d43b3c777ecea034e4f0a6e56997984e6cf947d41190173f128ed45fae57"
+      },
+      "SparkFun-SX1509-Breakout.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/SX1509_IO-Expander/cc235c16a1f2104c928b55bb81e4c9e06d7613f7/Hardware/SparkFun-SX1509-Breakout.sch",
+        "sha256": "e9b932104b18db885c025564964a1ddf989a51249524480fe15517330035067c"
+      }
+    },
+    "paths": {
+      "pcb": "SparkFun-SX1509-Breakout.brd",
+      "schematic": "SparkFun-SX1509-Breakout.sch"
+    },
+    "kind": "eagle"
+  },
+  "n04": {
+    "project": "Wake_on_shake",
+    "revision": "9c799010b82c0b1b83de27bc0d8b451f91ff98d4",
+    "files": {
+      "ADXL362WakeOnShake.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Wake_on_shake/9c799010b82c0b1b83de27bc0d8b451f91ff98d4/Hardware/ADXL362WakeOnShake.brd",
+        "sha256": "c4afd0938d0f84ccb5b51b06c4b4a721c9c1cd623c63a9c20d578314c07a6d47"
+      },
+      "ADXL362WakeOnShake.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Wake_on_shake/9c799010b82c0b1b83de27bc0d8b451f91ff98d4/Hardware/ADXL362WakeOnShake.sch",
+        "sha256": "feafa7d3054a5df8f01f46005c0b0846be8d9731fb45ea2ea9712ead7059e8cb"
+      }
+    },
+    "paths": {
+      "pcb": "ADXL362WakeOnShake.brd",
+      "schematic": "ADXL362WakeOnShake.sch"
+    },
+    "kind": "eagle"
+  },
+  "n05": {
+    "project": "LilyPad_Arduino_USB",
+    "revision": "ab40ec3970fc62972de5cc36dda570109d56ed40",
+    "files": {
+      "Lilypad_Arduino_USB.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/LilyPad_Arduino_USB/ab40ec3970fc62972de5cc36dda570109d56ed40/Hardware/Lilypad_Arduino_USB.brd",
+        "sha256": "97fe466395ff4456f4b2497d1ec31cffd92f8673294b8a35fce9bea0dfcd8e96"
+      },
+      "Lilypad_Arduino_USB.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/LilyPad_Arduino_USB/ab40ec3970fc62972de5cc36dda570109d56ed40/Hardware/Lilypad_Arduino_USB.sch",
+        "sha256": "cdc40272f31e6c76e8b5c1474482a8f0b950c393ba28054d1c530a9092bc56f4"
+      }
+    },
+    "paths": {
+      "pcb": "Lilypad_Arduino_USB.brd",
+      "schematic": "Lilypad_Arduino_USB.sch"
+    },
+    "kind": "eagle"
+  },
+  "n06": {
+    "project": "GraphicLCD_Serial_Backpack",
+    "revision": "f41e4db7f4e8a4f3f234828f05c8eb336d4986d7",
+    "files": {
+      "Graphic LCD Backpack.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/GraphicLCD_Serial_Backpack/f41e4db7f4e8a4f3f234828f05c8eb336d4986d7/Hardware/Graphic%20LCD%20Backpack.brd",
+        "sha256": "d313c948faf1c68393d5d52c04c20b74adc777292e2e250ebc513dd99d85dec8"
+      },
+      "Graphic LCD Backpack.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/GraphicLCD_Serial_Backpack/f41e4db7f4e8a4f3f234828f05c8eb336d4986d7/Hardware/Graphic%20LCD%20Backpack.sch",
+        "sha256": "fe1bc88105adb59d39f7652a8c566ddf9ba4d5de7d34a1cb149ad8f7573e02a4"
+      }
+    },
+    "paths": {
+      "pcb": "Graphic LCD Backpack.brd",
+      "schematic": "Graphic LCD Backpack.sch"
+    },
+    "kind": "eagle"
+  },
+  "n07": {
+    "project": "FT231X_Breakout",
+    "revision": "d2e1c4d47918c22910eefd6794f0705f62567c08",
+    "files": {
+      "ft231x-breakout.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/FT231X_Breakout/d2e1c4d47918c22910eefd6794f0705f62567c08/hardware/ft231x-breakout.brd",
+        "sha256": "a8063ec9f59ba611bcd13b87be75ab35540a87692c0efb51767d5a75a6515ce5"
+      },
+      "ft231x-breakout.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/FT231X_Breakout/d2e1c4d47918c22910eefd6794f0705f62567c08/hardware/ft231x-breakout.sch",
+        "sha256": "e6e54fe6948afbe3ac15ea59def583ffbda3234a9fb7884da9362dd565640cd1"
+      }
+    },
+    "paths": {
+      "pcb": "ft231x-breakout.brd",
+      "schematic": "ft231x-breakout.sch"
+    },
+    "kind": "eagle"
+  },
+  "n08": {
+    "project": "XBee_Explorer_USB",
+    "revision": "1c268163f47bea2f6d020cf3382618237049e284",
+    "files": {
+      "XBee-Explorer.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/XBee_Explorer_USB/1c268163f47bea2f6d020cf3382618237049e284/Hardware/XBee-Explorer.brd",
+        "sha256": "539c232b151f170fb9ea7d2d71211ba955a54b6648c09764ce57cadfeb4b46a1"
+      },
+      "XBee-Explorer.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/XBee_Explorer_USB/1c268163f47bea2f6d020cf3382618237049e284/Hardware/XBee-Explorer.sch",
+        "sha256": "a20c2e5ff41f2497cb6f51d79124d4889c32ee72395c0697f8689470c8e3820a"
+      }
+    },
+    "paths": {
+      "pcb": "XBee-Explorer.brd",
+      "schematic": "XBee-Explorer.sch"
+    },
+    "kind": "eagle"
+  },
+  "n10": {
+    "project": "Edison_PWM_Block",
+    "revision": "944a0e9369a9f3e0a617156ac0c0905018b991e0",
+    "files": {
+      "PWM_Block.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_PWM_Block/944a0e9369a9f3e0a617156ac0c0905018b991e0/Hardware/PWM_Block.brd",
+        "sha256": "b051372e6d21444fb27552197fa53b534c31bce657f3675f684d412e02b37796"
+      },
+      "PWM_Block.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_PWM_Block/944a0e9369a9f3e0a617156ac0c0905018b991e0/Hardware/PWM_Block.sch",
+        "sha256": "79900bdc65f2f727cdc3c8a4c7c35c87e149825a648594cda4c511253a33d0d6"
+      }
+    },
+    "paths": {
+      "pcb": "PWM_Block.brd",
+      "schematic": "PWM_Block.sch"
+    },
+    "kind": "eagle"
+  },
+  "n11": {
+    "project": "Edison_ADC_Block",
+    "revision": "2ff2ae361431d845ffb789b75f7db6487891174c",
+    "files": {
+      "ADC_Block.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_ADC_Block/2ff2ae361431d845ffb789b75f7db6487891174c/Hardware/ADC_Block.brd",
+        "sha256": "1be8cad70a8f9bb6971d077ce3c7e89257f1427b6535fd8352b66e846e805cc0"
+      },
+      "ADC_Block.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_ADC_Block/2ff2ae361431d845ffb789b75f7db6487891174c/Hardware/ADC_Block.sch",
+        "sha256": "4126409a178fba6bd0d4f689927b63eac9b6654a95e95279a1743f5bac4b5de3"
+      }
+    },
+    "paths": {
+      "pcb": "ADC_Block.brd",
+      "schematic": "ADC_Block.sch"
+    },
+    "kind": "eagle"
+  },
+  "n12": {
+    "project": "Edison_9DOF_Block",
+    "revision": "b90f8ad45691ceff9fc1e30a1689f87de48f6d63",
+    "files": {
+      "9dof_block.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_9DOF_Block/b90f8ad45691ceff9fc1e30a1689f87de48f6d63/Hardware/9dof_block.brd",
+        "sha256": "e010a45cc0412a3d5c9613eda39fb8643b06107d4c27c6940c3a5fade198f1f5"
+      },
+      "9dof_block.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_9DOF_Block/b90f8ad45691ceff9fc1e30a1689f87de48f6d63/Hardware/9dof_block.sch",
+        "sha256": "767dc4eb69e11b6bceca9841028369664235a42a0c7ef22d9fa86f6b76f1d064"
+      }
+    },
+    "paths": {
+      "pcb": "9dof_block.brd",
+      "schematic": "9dof_block.sch"
+    },
+    "kind": "eagle"
+  },
+  "n13": {
+    "project": "Edison_OLED_Block",
+    "revision": "5491d5a190750d4ebae4b6f5b79faff9a4ab0354",
+    "files": {
+      "oled_block.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_OLED_Block/5491d5a190750d4ebae4b6f5b79faff9a4ab0354/Hardware/oled_block.brd",
+        "sha256": "eff8def75f22fc4ccc4b65aabf8639c64c7768648a8a17c80a93b8a7f5a3ba7b"
+      },
+      "oled_block.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_OLED_Block/5491d5a190750d4ebae4b6f5b79faff9a4ab0354/Hardware/oled_block.sch",
+        "sha256": "d201e3a43fef9e0ecc3f69533a6e2b378e9e1b51ca5df281066da634145c1571"
+      }
+    },
+    "paths": {
+      "pcb": "oled_block.brd",
+      "schematic": "oled_block.sch"
+    },
+    "kind": "eagle"
+  },
+  "n14": {
+    "project": "Edison_UART_Block",
+    "revision": "1ccd50c0ecbe2c3ab83c7970174aadbecdbcbe8d",
+    "files": {
+      "UART_Block.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_UART_Block/1ccd50c0ecbe2c3ab83c7970174aadbecdbcbe8d/Hardware/UART_Block.brd",
+        "sha256": "96075d21510f6bbaef70190725b825e53bf01b5ce534fbf6f96670cba467cdf1"
+      },
+      "UART_Block.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_UART_Block/1ccd50c0ecbe2c3ab83c7970174aadbecdbcbe8d/Hardware/UART_Block.sch",
+        "sha256": "f5482b87f3fa147ff2c2d597951ef676734371b672d16579ba3ce06b66b2476d"
+      }
+    },
+    "paths": {
+      "pcb": "UART_Block.brd",
+      "schematic": "UART_Block.sch"
+    },
+    "kind": "eagle"
+  },
+  "n15": {
+    "project": "Edison_Battery_Block",
+    "revision": "7f123c3883c4510620ad29da9a627db0399efa7c",
+    "files": {
+      "Battery_Block.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_Battery_Block/7f123c3883c4510620ad29da9a627db0399efa7c/Hardware/Battery_Block.brd",
+        "sha256": "5a934e49b0dd38940bb925fb4ccf176c6ad57db1f5f6646e1241e6bbed11a498"
+      },
+      "Battery_Block.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_Battery_Block/7f123c3883c4510620ad29da9a627db0399efa7c/Hardware/Battery_Block.sch",
+        "sha256": "bd1c3e9ba7152ab75afc40df530f2526dbd0700c2becbb75f3f9eabf3d45b470"
+      }
+    },
+    "paths": {
+      "pcb": "Battery_Block.brd",
+      "schematic": "Battery_Block.sch"
+    },
+    "kind": "eagle"
+  },
+  "n16": {
+    "project": "Edison_GPIO_Block",
+    "revision": "9227b280c031cd8f25467adebc820bf22b5fd24c",
+    "files": {
+      "GPIO_Block.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_GPIO_Block/9227b280c031cd8f25467adebc820bf22b5fd24c/Hardware/GPIO_Block.brd",
+        "sha256": "6eaeb5134dd1c095b7f0a8885c6c09ebf9300d84de4e8c2569b0ba112f210ddd"
+      },
+      "GPIO_Block.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_GPIO_Block/9227b280c031cd8f25467adebc820bf22b5fd24c/Hardware/GPIO_Block.sch",
+        "sha256": "276b1a671e49c5c8a606919b73d5dd2b8420a86127dc6f832b36fabad948ab18"
+      }
+    },
+    "paths": {
+      "pcb": "GPIO_Block.brd",
+      "schematic": "GPIO_Block.sch"
+    },
+    "kind": "eagle"
+  },
+  "n17": {
+    "project": "Edison_Arduino_Block",
+    "revision": "267f42c4b2452155ca24f66a2d3da049321a3a5b",
+    "files": {
+      "arduino_block.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_Arduino_Block/267f42c4b2452155ca24f66a2d3da049321a3a5b/Hardware/arduino_block.brd",
+        "sha256": "6c9c27146af514603deb95e3d6925fcab1755a987bd804994d234dfebb1ca37b"
+      },
+      "arduino_block.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Edison_Arduino_Block/267f42c4b2452155ca24f66a2d3da049321a3a5b/Hardware/arduino_block.sch",
+        "sha256": "2a0a98c2e27e1eb8e83614ce16e384ea1810683ae834b50b8c4e34114b99c4de"
+      }
+    },
+    "paths": {
+      "pcb": "arduino_block.brd",
+      "schematic": "arduino_block.sch"
+    },
+    "kind": "eagle"
+  },
+  "n18": {
+    "project": "ESP8266_Thing",
+    "revision": "9f412e78a48587f9689b4d6eafaf941f308822ea",
+    "files": {
+      "SparkFun_ESP8266_Thing_V10a.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/ESP8266_Thing/9f412e78a48587f9689b4d6eafaf941f308822ea/Hardware/SparkFun_ESP8266_Thing_V10a.brd",
+        "sha256": "0bbf25ec0e94daa6e877b7f298fea8531a975b89b33758a0267e498c3bff70ee"
+      },
+      "SparkFun_ESP8266_Thing_V10a.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/ESP8266_Thing/9f412e78a48587f9689b4d6eafaf941f308822ea/Hardware/SparkFun_ESP8266_Thing_V10a.sch",
+        "sha256": "740a8aa63ecfd4e98f27d33b6d914493ed61aeb6f3f9fed316bcb719a2c77a1e"
+      }
+    },
+    "paths": {
+      "pcb": "SparkFun_ESP8266_Thing_V10a.brd",
+      "schematic": "SparkFun_ESP8266_Thing_V10a.sch"
+    },
+    "kind": "eagle"
+  },
+  "n19": {
+    "project": "Qwiic_Spectral_Sensor_AS726X",
+    "revision": "4a5ba39e5a32962e019a8dc454d0946af5c83de7",
+    "files": {
+      "Qwiic_Spectral_Sensor-AS726x.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_Spectral_Sensor_AS726X/4a5ba39e5a32962e019a8dc454d0946af5c83de7/Hardware/Qwiic_Spectral_Sensor-AS726x.brd",
+        "sha256": "79532581816523d002253a8a430ca3d5a56e1a4dd77a368ae01511feb737a086"
+      },
+      "Qwiic_Spectral_Sensor-AS726x.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Qwiic_Spectral_Sensor_AS726X/4a5ba39e5a32962e019a8dc454d0946af5c83de7/Hardware/Qwiic_Spectral_Sensor-AS726x.sch",
+        "sha256": "375c6e1d2e246c9328b6afd6083170efa6fb880ca77074373310dc00be06e65d"
+      }
+    },
+    "paths": {
+      "pcb": "Qwiic_Spectral_Sensor-AS726x.brd",
+      "schematic": "Qwiic_Spectral_Sensor-AS726x.sch"
+    },
+    "kind": "eagle"
+  },
+  "n20": {
+    "project": "Digital_Load",
+    "revision": "087005447889529a44c1487b79c4d8498423ca34",
+    "files": {
+      "SparkFun_FreeSoC2_load.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Digital_Load/087005447889529a44c1487b79c4d8498423ca34/Hardware/SparkFun_FreeSoC2_load.brd",
+        "sha256": "4e704e0c06ebccadc6da1e3dcd2cfbfe39cd799229712c28736ee47524821efc"
+      },
+      "SparkFun_FreeSoC2_load.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Digital_Load/087005447889529a44c1487b79c4d8498423ca34/Hardware/SparkFun_FreeSoC2_load.sch",
+        "sha256": "e20f4b8fa1cd7c82003f471ffdfb45b93f9a5dfcdf16e31bb1d5c2af499bdc73"
+      }
+    },
+    "paths": {
+      "pcb": "SparkFun_FreeSoC2_load.brd",
+      "schematic": "SparkFun_FreeSoC2_load.sch"
+    },
+    "kind": "eagle"
+  },
+  "n21": {
+    "project": "Variable_Load",
+    "revision": "71ae9ecd46493cfdd94b00d553651951da92e3f5",
+    "files": {
+      "Variable_Load.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Variable_Load/71ae9ecd46493cfdd94b00d553651951da92e3f5/Hardware/Variable_Load.brd",
+        "sha256": "4c6347a6aea0aa8bdda6d7901b657f5f7f4730e1bb174e6329b874cf6271d372"
+      },
+      "Variable_Load.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Variable_Load/71ae9ecd46493cfdd94b00d553651951da92e3f5/Hardware/Variable_Load.sch",
+        "sha256": "2357936a5dd1e771e0766ffcb1f0e2e84e1ebc32f1fa456857cd1126905eda7f"
+      }
+    },
+    "paths": {
+      "pcb": "Variable_Load.brd",
+      "schematic": "Variable_Load.sch"
+    },
+    "kind": "eagle"
+  },
+  "n22": {
+    "project": "RedBoard_Edge",
+    "revision": "186dc531b1e939833299b7234856fb3991a4389b",
+    "files": {
+      "RedBoard.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/RedBoard_Edge/186dc531b1e939833299b7234856fb3991a4389b/Hardware/modified_eagle_files/RedBoard.brd",
+        "sha256": "6a4e4ac3a6eadd06d20819d8ca5e5ad12be7beac114aab99d20c05ef8f7e76f8"
+      },
+      "RedBoard.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/RedBoard_Edge/186dc531b1e939833299b7234856fb3991a4389b/Hardware/modified_eagle_files/RedBoard.sch",
+        "sha256": "33290094b7301885ca5f0dcc026ff7164edf68a084b53e9183b8b7a52fcc23cf"
+      }
+    },
+    "paths": {
+      "pcb": "RedBoard.brd",
+      "schematic": "RedBoard.sch"
+    },
+    "kind": "eagle"
+  },
+  "n23": {
+    "project": "LilyPad_ProtoSnap_Plus",
+    "revision": "ff39a1d13a5c4cbcdf37a7034ed86c8452ca2286",
+    "files": {
+      "LilyPad_ProtoSnap_Plus.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/LilyPad_ProtoSnap_Plus/ff39a1d13a5c4cbcdf37a7034ed86c8452ca2286/Hardware/LilyPad_ProtoSnap_Plus.brd",
+        "sha256": "fb6e6537b2c57d4c6886ee79bea30a94647ece5239b5c9fe23db96f5e16d16fd"
+      },
+      "LilyPad_ProtoSnap_Plus.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/LilyPad_ProtoSnap_Plus/ff39a1d13a5c4cbcdf37a7034ed86c8452ca2286/Hardware/LilyPad_ProtoSnap_Plus.sch",
+        "sha256": "e0f02da55ab25a4bff5860026b20bd179ef89addea64a78db9786259bb8dbb80"
+      }
+    },
+    "paths": {
+      "pcb": "LilyPad_ProtoSnap_Plus.brd",
+      "schematic": "LilyPad_ProtoSnap_Plus.sch"
+    },
+    "kind": "eagle"
+  },
+  "n24": {
+    "project": "Pi_Servo_Hat",
+    "revision": "612f2398355650d2f3a6270dcfd83d8760738eac",
+    "files": {
+      "Pi_Servo_pHAT.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Pi_Servo_Hat/612f2398355650d2f3a6270dcfd83d8760738eac/Hardware/Pi_Servo_pHAT.brd",
+        "sha256": "19dc77af098f7101589fdabebba4297c469361aa8a92f9046d82645906e3e981"
+      },
+      "Pi_Servo_pHAT.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Pi_Servo_Hat/612f2398355650d2f3a6270dcfd83d8760738eac/Hardware/Pi_Servo_pHAT.sch",
+        "sha256": "ffdf340c4ee99e87f4066a5eaa1ffc475870afabdd6b66aee2108b624e84340f"
+      }
+    },
+    "paths": {
+      "pcb": "Pi_Servo_pHAT.brd",
+      "schematic": "Pi_Servo_pHAT.sch"
+    },
+    "kind": "eagle"
+  },
+  "n25": {
+    "project": "Micro_Bit_Moto_Bit",
+    "revision": "f14cd3a1d9eeb3a06cc89ea6326e031a7a247cff",
+    "files": {
+      "SparkFun_Micro_Bit_Moto_Bit.brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Micro_Bit_Moto_Bit/f14cd3a1d9eeb3a06cc89ea6326e031a7a247cff/Hardware/SparkFun_Micro_Bit_Moto_Bit.brd",
+        "sha256": "103353428144e667ba6fb359416b0e19efdf2bd631c20fe26c6195fc8dfdcb9c"
+      },
+      "SparkFun_Micro_Bit_Moto_Bit.sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Micro_Bit_Moto_Bit/f14cd3a1d9eeb3a06cc89ea6326e031a7a247cff/Hardware/SparkFun_Micro_Bit_Moto_Bit.sch",
+        "sha256": "e81fceeaeb6d11f1e01b5a027b9364cc60f6a5fb8ad58223fff2d2db7d6b5c46"
+      }
+    },
+    "paths": {
+      "pcb": "SparkFun_Micro_Bit_Moto_Bit.brd",
+      "schematic": "SparkFun_Micro_Bit_Moto_Bit.sch"
+    },
+    "kind": "eagle"
+  },
+  "f00": {
+    "project": "Adafruit-Feather-M0-Basic-Proto-PCB",
+    "revision": "1de541ff46165575234d826ae64be64a82e8bc93",
+    "files": {
+      "Adafruit Feather M0 Basic rev C.brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M0-Basic-Proto-PCB/1de541ff46165575234d826ae64be64a82e8bc93/Adafruit%20Feather%20M0%20Basic%20rev%20C.brd",
+        "sha256": "dcec880d3e86c0d378dcfde32f67c4659cf81c829ca3da358e38c7742cac8452"
+      },
+      "Adafruit Feather M0 Basic rev C.sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M0-Basic-Proto-PCB/1de541ff46165575234d826ae64be64a82e8bc93/Adafruit%20Feather%20M0%20Basic%20rev%20C.sch",
+        "sha256": "321b6b6d35f7c0237ed51c712fc36ba67495380d394442085400454e71349c71"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit Feather M0 Basic rev C.brd",
+      "schematic": "Adafruit Feather M0 Basic rev C.sch"
+    },
+    "kind": "eagle"
+  },
+  "f01": {
+    "project": "Adafruit-Metro-M4-Express-PCB",
+    "revision": "4aafb2ac645c0d93eed7e4fd6cb71c8eef1a3ac6",
+    "files": {
+      "Adafruit Metro M4 Express.brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Metro-M4-Express-PCB/4aafb2ac645c0d93eed7e4fd6cb71c8eef1a3ac6/Adafruit%20Metro%20M4%20Express.brd",
+        "sha256": "e25e2ece2b07b3a97d9f04ab1ecfb8a2522d5ed01d02eacc330d00470a85025b"
+      },
+      "Adafruit Metro M4 Express.sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Metro-M4-Express-PCB/4aafb2ac645c0d93eed7e4fd6cb71c8eef1a3ac6/Adafruit%20Metro%20M4%20Express.sch",
+        "sha256": "24c5eb86948f7257f3ea1f92a2e8429037612df73c60cd5a1311ac0fdc866c83"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit Metro M4 Express.brd",
+      "schematic": "Adafruit Metro M4 Express.sch"
+    },
+    "kind": "eagle"
+  },
+  "f02": {
+    "project": "Adafruit-Feather-M4-Express-PCB",
+    "revision": "d98407a6071813bc35c39c6e88ca09c0c9ef6f18",
+    "files": {
+      "Adafruit Feather M4 Express.brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M4-Express-PCB/d98407a6071813bc35c39c6e88ca09c0c9ef6f18/Adafruit%20Feather%20M4%20Express.brd",
+        "sha256": "439104cb9a23a2df4e3204535889a891f12d246d3ba8bdcaf000b1193a6378a6"
+      },
+      "Adafruit Feather M4 Express.sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M4-Express-PCB/d98407a6071813bc35c39c6e88ca09c0c9ef6f18/Adafruit%20Feather%20M4%20Express.sch",
+        "sha256": "e2a07108f2f4553755e68b12b92535663549eb680452f70034b84e04419e8c41"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit Feather M4 Express.brd",
+      "schematic": "Adafruit Feather M4 Express.sch"
+    },
+    "kind": "eagle"
+  },
+  "f04": {
+    "project": "Adafruit-Feather-RP2040-PCB",
+    "revision": "ea88166891ee0a1697a3899a5d55ab3722a2f125",
+    "files": {
+      "Adafruit Feather RP2040.brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-RP2040-PCB/ea88166891ee0a1697a3899a5d55ab3722a2f125/Adafruit%20Feather%20RP2040.brd",
+        "sha256": "8ed4623de172bab6f33e27ac1675b28ac32fe68f8a6caf89c444167db343dda2"
+      },
+      "Adafruit Feather RP2040.sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-RP2040-PCB/ea88166891ee0a1697a3899a5d55ab3722a2f125/Adafruit%20Feather%20RP2040.sch",
+        "sha256": "f0f409d60c232511f8440582bfaae19f9d25ad8712b831f56e33fa0dc3b9f75a"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit Feather RP2040.brd",
+      "schematic": "Adafruit Feather RP2040.sch"
+    },
+    "kind": "eagle"
+  },
+  "f05": {
+    "project": "Adafruit-Metro-M0-Express-PCB",
+    "revision": "6cdfd4d238f82ee87c0b3b3b91f90878fcc6a125",
+    "files": {
+      "Adafruit Metro M0 Express.brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Metro-M0-Express-PCB/6cdfd4d238f82ee87c0b3b3b91f90878fcc6a125/Adafruit%20Metro%20M0%20Express.brd",
+        "sha256": "5746b29051b8457f92396a12c4287c504589c502bf65d92afb5e98a6ab181736"
+      },
+      "Adafruit Metro M0 Express.sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Metro-M0-Express-PCB/6cdfd4d238f82ee87c0b3b3b91f90878fcc6a125/Adafruit%20Metro%20M0%20Express.sch",
+        "sha256": "dd411473ce843f8d6bd7b28ba6fb17e1616e59b301f57fbd13fb0a43ee5b62e5"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit Metro M0 Express.brd",
+      "schematic": "Adafruit Metro M0 Express.sch"
+    },
+    "kind": "eagle"
+  },
+  "f06": {
+    "project": "Adafruit-Feather-ESP32-S3-PCB",
+    "revision": "2c95ed51a500d929fd6d8f519b895f0c4daeb982",
+    "files": {
+      "Adafruit ESP32-S3 8MB No PSRAM.brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-ESP32-S3-PCB/2c95ed51a500d929fd6d8f519b895f0c4daeb982/Adafruit%20ESP32-S3%208MB%20No%20PSRAM.brd",
+        "sha256": "5b06b9c6291545a2c9da0993a642e513a75c5901e26836a2ee559077147abcca"
+      },
+      "Adafruit ESP32-S3 8MB No PSRAM.sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-ESP32-S3-PCB/2c95ed51a500d929fd6d8f519b895f0c4daeb982/Adafruit%20ESP32-S3%208MB%20No%20PSRAM.sch",
+        "sha256": "b71cdf533f043c30c1b8ab87d476214c6a857b4f92245debe98694e88a69d398"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit ESP32-S3 8MB No PSRAM.brd",
+      "schematic": "Adafruit ESP32-S3 8MB No PSRAM.sch"
+    },
+    "kind": "eagle"
+  },
+  "f07": {
+    "project": "Adafruit-Feather-32u4-Basic-Proto-PCB",
+    "revision": "42d06b39d8afeb23881364d3a9fabe1cc80b6dd5",
+    "files": {
+      "Adafruit Feather 32u4 Basic rev B.brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-32u4-Basic-Proto-PCB/42d06b39d8afeb23881364d3a9fabe1cc80b6dd5/Adafruit%20Feather%2032u4%20Basic%20rev%20B.brd",
+        "sha256": "ef83aadf8d0598e7b205a50def247c2fb806b8ce3fff1b2f74038c0fd24b4a4f"
+      },
+      "Adafruit Feather 32u4 Basic rev B.sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-32u4-Basic-Proto-PCB/42d06b39d8afeb23881364d3a9fabe1cc80b6dd5/Adafruit%20Feather%2032u4%20Basic%20rev%20B.sch",
+        "sha256": "b0f602c45022798e6b5d2eab554ae40fe9290cf162ac9089e21ac9742a2789a1"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit Feather 32u4 Basic rev B.brd",
+      "schematic": "Adafruit Feather 32u4 Basic rev B.sch"
+    },
+    "kind": "eagle"
+  },
+  "f10": {
+    "project": "Adafruit-Circuit-Playground-Express-PCB",
+    "revision": "2962c0cb972e031d070303bbeda3ed95a2098951",
+    "files": {
+      "Adafruit Circuit Playground Express.brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Circuit-Playground-Express-PCB/2962c0cb972e031d070303bbeda3ed95a2098951/Adafruit%20Circuit%20Playground%20Express.brd",
+        "sha256": "3f7d4965962adae25659f97c6f5be85897ae6740108ef3fd1e4eadd7742d9690"
+      },
+      "Adafruit Circuit Playground Express.sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Circuit-Playground-Express-PCB/2962c0cb972e031d070303bbeda3ed95a2098951/Adafruit%20Circuit%20Playground%20Express.sch",
+        "sha256": "7d3dadba8147bb3239c5a4c3401fd8a17fd65bc106498505477086b0ae4dd077"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit Circuit Playground Express.brd",
+      "schematic": "Adafruit Circuit Playground Express.sch"
+    },
+    "kind": "eagle"
+  },
+  "f11": {
+    "project": "Adafruit-Grand-Central-PCB",
+    "revision": "9e59fe3cd1ea37aa6caaf5780fa80956e6ccd74b",
+    "files": {
+      "Adafruit Grand Central M4 Express rev B.brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Grand-Central-PCB/9e59fe3cd1ea37aa6caaf5780fa80956e6ccd74b/Adafruit%20Grand%20Central%20M4%20Express%20rev%20B.brd",
+        "sha256": "7adc8d39c08c1551c4308ce6b2b27081df919c07dbd8185815f4bc3adfd043f7"
+      },
+      "Adafruit Grand Central M4 Express rev B.sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Grand-Central-PCB/9e59fe3cd1ea37aa6caaf5780fa80956e6ccd74b/Adafruit%20Grand%20Central%20M4%20Express%20rev%20B.sch",
+        "sha256": "f7bd56b9925061a307c87d61cc0d8692397a725befe0adcf7ec06a2abdc82aff"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit Grand Central M4 Express rev B.brd",
+      "schematic": "Adafruit Grand Central M4 Express rev B.sch"
+    },
+    "kind": "eagle"
+  },
+  "f12": {
+    "project": "Adafruit-Feather-M0-Adalogger-PCB",
+    "revision": "0147a7204c11ae57fc42c5424d5c700bcca875b2",
+    "files": {
+      "Adafruit Feather M0 Adalogger.brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M0-Adalogger-PCB/0147a7204c11ae57fc42c5424d5c700bcca875b2/Adafruit%20Feather%20M0%20Adalogger.brd",
+        "sha256": "5a7e5ef0c3fbb30a26c26dc07ce8e597f83e9ceeb642c680bbcb72d97b1eec9b"
+      },
+      "Adafruit Feather M0 Adalogger.sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M0-Adalogger-PCB/0147a7204c11ae57fc42c5424d5c700bcca875b2/Adafruit%20Feather%20M0%20Adalogger.sch",
+        "sha256": "636dca48a4a5e4ad2ab30b6e26353d9c258b054cf2b92aaa5baa6466eee9b3c6"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit Feather M0 Adalogger.brd",
+      "schematic": "Adafruit Feather M0 Adalogger.sch"
+    },
+    "kind": "eagle"
+  },
+  "f14": {
+    "project": "Adafruit-Feather-RP2040-SCORPIO-PCB",
+    "revision": "e724d4d8524af681a166bce0f3d29dee50b44cb1",
+    "files": {
+      "Adafruit Feather RP2040 Scorpio.brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-RP2040-SCORPIO-PCB/e724d4d8524af681a166bce0f3d29dee50b44cb1/Adafruit%20Feather%20RP2040%20Scorpio.brd",
+        "sha256": "617c60291b52d68289fdec293c0fbffe2869082d3e6b79ea75a315a8a19b0314"
+      },
+      "Adafruit Feather RP2040 Scorpio.sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-RP2040-SCORPIO-PCB/e724d4d8524af681a166bce0f3d29dee50b44cb1/Adafruit%20Feather%20RP2040%20Scorpio.sch",
+        "sha256": "5f8bfd3041ad7e9927f938c484f03e87261db7c4ce5cfb211ed12671d03e8544"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit Feather RP2040 Scorpio.brd",
+      "schematic": "Adafruit Feather RP2040 Scorpio.sch"
+    },
+    "kind": "eagle"
+  },
+  "acc": {
+    "project": "Adafruit-LIS3DH-Breakout-PCB",
+    "revision": "f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861",
+    "files": {
+      "Adafruit LIS3DH.brd": {
+        "sha256": "03ae0f643a10cde2a20468fbc716cbca3c4fd3d74e87913ea638f4fb324686e3",
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861/Adafruit%20LIS3DH.brd"
+      },
+      "Adafruit LIS3DH.sch": {
+        "sha256": "fdee8a7a1cd28bd324830d8cdf851ab6ca27c0557e228aad0a3c4603d373e27d",
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861/Adafruit%20LIS3DH.sch"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit LIS3DH.brd",
+      "schematic": "Adafruit LIS3DH.sch"
+    },
+    "kind": "eagle"
+  },
+  "ada": {
+    "project": "Adafruit-BME280-Breakout-PCB",
+    "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+    "files": {
+      "Adafruit BME280.brd": {
+        "sha256": "63b1e8a9b0b54b5bc9d352977e5ebe291e6f45c6409181c8db318636447edf64",
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-BME280-Breakout-PCB/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd"
+      },
+      "Adafruit BME280.sch": {
+        "sha256": "76af03eeb6b1b9805baa656ed900d6f3a7d160bdcb2f5bcc7aab9898859148fa",
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-BME280-Breakout-PCB/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.sch"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit BME280.brd",
+      "schematic": "Adafruit BME280.sch"
+    },
+    "kind": "eagle"
+  },
+  "oled": {
+    "project": "SparkFun_Qwiic_OLED_1.3in",
+    "revision": "fe1cef157c993c8265288fbccf211043df3708be",
+    "files": {
+      "Qwiic_OLED_1.3in.brd": {
+        "sha256": "2b544b4274e4b7049abdd823f1da822f5be284a95bf99d95a5b649739f2ac72f",
+        "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_OLED_1.3in/fe1cef157c993c8265288fbccf211043df3708be/Hardware/Qwiic_OLED_1.3in.brd"
+      },
+      "Qwiic_OLED_1.3in.sch": {
+        "sha256": "cc99dd3fe23c88a3bf097a21e986d807953843935962e729da82e7bc1351fbc5",
+        "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_Qwiic_OLED_1.3in/fe1cef157c993c8265288fbccf211043df3708be/Hardware/Qwiic_OLED_1.3in.sch"
+      }
+    },
+    "paths": {
+      "pcb": "Qwiic_OLED_1.3in.brd",
+      "schematic": "Qwiic_OLED_1.3in.sch"
+    },
+    "kind": "eagle"
+  },
+  "spark": {
+    "project": "SparkFun_BME280_Breakout_Board",
+    "revision": "91f0c754a30c304afdd3717e64423aaae459d84a",
+    "files": {
+      "SparkFun_BME280_Breakout.brd": {
+        "sha256": "40ec150503438dc1be8200f557fa0d89ff1842bc98d29d757f7d38e0d931b3c1",
+        "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_BME280_Breakout_Board/91f0c754a30c304afdd3717e64423aaae459d84a/Hardware/SparkFun_BME280_Breakout.brd"
+      },
+      "SparkFun_BME280_Breakout.sch": {
+        "sha256": "7af5da495178987d748538128477fc1e250d6957fccd4c63435be700c9d7dfab",
+        "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_BME280_Breakout_Board/91f0c754a30c304afdd3717e64423aaae459d84a/Hardware/SparkFun_BME280_Breakout.sch"
+      }
+    },
+    "paths": {
+      "pcb": "SparkFun_BME280_Breakout.brd",
+      "schematic": "SparkFun_BME280_Breakout.sch"
+    },
+    "kind": "eagle"
+  },
+  "temp": {
+    "project": "Adafruit-MCP9808-Breakout-PCB",
+    "revision": "5a46deacf915eeeb5fcafd82e214ce162bf4a464",
+    "files": {
+      "Adafruit MCP9808 STEMMA QT.brd": {
+        "sha256": "9f8553805cb39c8c9b6dbe70a0551db0d1cac0e65b0e644b2a50c74dcee2f524",
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-MCP9808-Breakout-PCB/5a46deacf915eeeb5fcafd82e214ce162bf4a464/Adafruit%20MCP9808%20STEMMA%20QT.brd"
+      },
+      "Adafruit MCP9808 STEMMA QT.sch": {
+        "sha256": "bd72035fd65c13b701682ff9983401fd11122d6ce32499222683a0d3f0de3cb7",
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-MCP9808-Breakout-PCB/5a46deacf915eeeb5fcafd82e214ce162bf4a464/Adafruit%20MCP9808%20STEMMA%20QT.sch"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit MCP9808 STEMMA QT.brd",
+      "schematic": "Adafruit MCP9808 STEMMA QT.sch"
+    },
+    "kind": "eagle"
+  },
+  "esp": {
+    "project": "Adafruit-ESP32-Feather-V2-PCB",
+    "revision": "cbde2c6658acb3c788616ceb13423b5d36305ef0",
+    "files": {
+      "Adafruit ESP32 Feather V2.brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-ESP32-Feather-V2-PCB/cbde2c6658acb3c788616ceb13423b5d36305ef0/Adafruit%20ESP32%20Feather%20V2.brd",
+        "sha256": "77fdb1f97d934c0ddbc536d5503b9c867a7815a944ac8c8f061de8632e5150fe"
+      },
+      "Adafruit ESP32 Feather V2.sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-ESP32-Feather-V2-PCB/cbde2c6658acb3c788616ceb13423b5d36305ef0/Adafruit%20ESP32%20Feather%20V2.sch",
+        "sha256": "b36bab9fe7b53f3cd1ee77af42140027ae02b607c040076431ed3cbf386dc42b"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit ESP32 Feather V2.brd",
+      "schematic": "Adafruit ESP32 Feather V2.sch"
+    },
+    "kind": "eagle"
+  },
+  "rp": {
+    "project": "Adafruit-Feather-RP2040-PCB",
+    "revision": "rev B @ ea88166891ee0a1697a3899a5d55ab3722a2f125",
+    "files": {
+      "Adafruit Feather RP2040 rev B.brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-RP2040-PCB/ea88166891ee0a1697a3899a5d55ab3722a2f125/Adafruit%20Feather%20RP2040%20rev%20B.brd",
+        "sha256": "865cb25ea525635adc16c8729de98b208f8de4e0a5dc83341e6157f052828d02"
+      },
+      "Adafruit Feather RP2040 rev B.sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-RP2040-PCB/ea88166891ee0a1697a3899a5d55ab3722a2f125/Adafruit%20Feather%20RP2040%20rev%20B.sch",
+        "sha256": "267d036f97b97adf4b8889ab960081856535e5f557d6cf815f5b18453c603bdf"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit Feather RP2040 rev B.brd",
+      "schematic": "Adafruit Feather RP2040 rev B.sch"
+    },
+    "kind": "eagle"
+  },
+  "stm": {
+    "project": "Adafruit-Feather-STM32F405-Express-PCB",
+    "revision": "f10cfb45e79fb9163b55f375cafa664dbac05268",
+    "files": {
+      "Adafruit Feather STM32F405 Express.brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB/f10cfb45e79fb9163b55f375cafa664dbac05268/Adafruit%20Feather%20STM32F405%20Express.brd",
+        "sha256": "9357dc1dddde01fd5e93a1eebd5ae37742d1e55f0dd7190d0b39456d39b1df5b"
+      },
+      "Adafruit Feather STM32F405 Express.sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB/f10cfb45e79fb9163b55f375cafa664dbac05268/Adafruit%20Feather%20STM32F405%20Express.sch",
+        "sha256": "86155950b655b85709ad5cf6ca3ddfc733ff493e32279fcc43ebccff73704aa9"
+      }
+    },
+    "paths": {
+      "pcb": "Adafruit Feather STM32F405 Express.brd",
+      "schematic": "Adafruit Feather STM32F405 Express.sch"
+    },
+    "kind": "eagle"
+  },
+  "gma": {
+    "project": "GateMateA1-EVB",
+    "revision": "A",
+    "files": {
+      "GateMateA1-EVB_Rev_A.kicad_pcb": {
+        "url": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.A/GateMateA1-EVB_Rev_A.kicad_pcb",
+        "sha256": "79feb3c5916ac97b1dcf257f249fd78ac277d7b08f50caf9388cf4b7393bce2d"
+      },
+      "GateMateA1-EVB_Rev_A.kicad_sch": {
+        "url": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.A/GateMateA1-EVB_Rev_A.kicad_sch",
+        "sha256": "c34ad051dc8b465271584b1298de8dc7a4bb5311a3adba4e9b325945253fd73c"
+      }
+    },
+    "paths": {
+      "pcb": "GateMateA1-EVB_Rev_A.kicad_pcb",
+      "sheet": "GateMateA1-EVB_Rev_A.kicad_sch"
+    },
+    "kind": "kicad"
+  },
+  "gmb": {
+    "project": "GateMateA1-EVB",
+    "revision": "B",
+    "files": {
+      "GateMateA1-EVB_Rev_B.kicad_pcb": {
+        "url": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.B/GateMateA1-EVB_Rev_B.kicad_pcb",
+        "sha256": "d89c707a0cc88ad241254fb64f85be334286da523c8908e1a46c99f3ccbf8ebe"
+      },
+      "GateMateA1-EVB_Rev_B.kicad_sch": {
+        "url": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.B/GateMateA1-EVB_Rev_B.kicad_sch",
+        "sha256": "8f535df5b4f8bd64842bf0197e5eb85181d37904ca7e71c16bc3fd84d12a11aa"
+      },
+      "GateMateA1-EVB_Rev_B_BOM.csv": {
+        "url": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.B/GateMateA1-EVB_Rev_B_BOM.csv",
+        "sha256": "71cd1c1f27243528326992317ead484566c519df69888bc3f33f6d0fa2321401"
+      }
+    },
+    "paths": {
+      "pcb": "GateMateA1-EVB_Rev_B.kicad_pcb",
+      "sheet": "GateMateA1-EVB_Rev_B.kicad_sch",
+      "bom": "GateMateA1-EVB_Rev_B_BOM.csv"
+    },
+    "kind": "kicad",
+    "assembly_revision": "B"
+  },
+  "rail": {
+    "project": "rusEFI Common Rail MC33816",
+    "revision": "R0.3.2",
+    "files": {
+      "Common_Rail_MC33816.kicad_pcb": {
+        "url": "https://raw.githubusercontent.com/rusefi/rusefi/3f09a6abf4bda7cdd2d82d8d60e12434d798278e/hardware/Common_Rail_MC33816/Common_Rail_MC33816.kicad_pcb",
+        "sha256": "f89f14e4c2ce0bb6e9cc84729b3ade5fbfe769a1ec29e3e46a4ce6db97eefe90"
+      },
+      "Common_Rail_MC33816.sch": {
+        "url": "https://raw.githubusercontent.com/rusefi/rusefi/3f09a6abf4bda7cdd2d82d8d60e12434d798278e/hardware/Common_Rail_MC33816/Common_Rail_MC33816.sch",
+        "sha256": "d38acddffb52ead877bfb0a330e703b3cfad3f8ba3b3f56c023140494ae47947"
+      },
+      "Common_Rail_MC33816-cache.lib": {
+        "url": "https://raw.githubusercontent.com/rusefi/rusefi/3f09a6abf4bda7cdd2d82d8d60e12434d798278e/hardware/Common_Rail_MC33816/Common_Rail_MC33816-cache.lib",
+        "sha256": "f31cfe353e9712b782df72c19d6b440bde8fb6f1455c0591fff5ddbd5f7f56fd"
+      },
+      "Common_Rail_MC33816_R0.3.2_JLC_BOM.csv": {
+        "url": "https://raw.githubusercontent.com/rusefi/rusefi/3f09a6abf4bda7cdd2d82d8d60e12434d798278e/hardware/Common_Rail_MC33816/gerbers/Common_Rail_MC33816_R0.3.2/Common_Rail_MC33816_R0.3.2_JLC_BOM.csv",
+        "sha256": "d3a38bc59207a04c4352605e836ece98b36d635a34a708f3dcad363a41e8a22c"
+      },
+      "Common_Rail_MC33816_R0.3.2_JLC_CPL.csv": {
+        "url": "https://raw.githubusercontent.com/rusefi/rusefi/3f09a6abf4bda7cdd2d82d8d60e12434d798278e/hardware/Common_Rail_MC33816/gerbers/Common_Rail_MC33816_R0.3.2/Common_Rail_MC33816_R0.3.2_JLC_CPL.csv",
+        "sha256": "1c1dc85a561bb6bb4aa1c3e575608da81835dbe2d1b43c1451ee580f3cfe0724"
+      }
+    },
+    "paths": {
+      "pcb": "Common_Rail_MC33816.kicad_pcb",
+      "schematic": "Common_Rail_MC33816.sch",
+      "library": "Common_Rail_MC33816-cache.lib",
+      "bom": "Common_Rail_MC33816_R0.3.2_JLC_BOM.csv",
+      "placement": "Common_Rail_MC33816_R0.3.2_JLC_CPL.csv"
+    },
+    "kind": "legacy",
+    "assembly_revision": "R0.3.2",
+    "frame": "kicad_aux",
+    "smt_only": true
+  },
+  "vna": {
+    "project": "LibreVNA",
+    "revision": "b282c4cd4013e26d8566828a3c194f533ce7b878",
+    "files": {
+      "AttenuatorSwitches.kicad_sch": {
+        "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/AttenuatorSwitches.kicad_sch",
+        "sha256": "6c37ea1854b30eb46dbdd17985269c612d083013143ba6ec470e1484076e403c"
+      },
+      "FPGAConnections.kicad_sch": {
+        "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/FPGAConnections.kicad_sch",
+        "sha256": "d29647f0024e00386c581d75b26fd93b87c1ae856431eb2e95596ddcc6c112ce"
+      },
+      "FPGAMicrocontroller.kicad_sch": {
+        "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/FPGAMicrocontroller.kicad_sch",
+        "sha256": "2e7f2ac3148cf1f9f34e085cadc7b69de8be368f08a5cff6169a3500d82243cb"
+      },
+      "HighFreqSource.kicad_sch": {
+        "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/HighFreqSource.kicad_sch",
+        "sha256": "c59c3a55bdbaae7da57410f7563baff1ff8276bef2840b6756808da2a42db181"
+      },
+      "LocalOsc1.kicad_sch": {
+        "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/LocalOsc1.kicad_sch",
+        "sha256": "786410fe647dedd2132ec005f8830877ef1973b9f257c11e4ddd7c39d544ea91"
+      },
+      "LocalOsc2_RefClock.kicad_sch": {
+        "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/LocalOsc2_RefClock.kicad_sch",
+        "sha256": "6c4972257eab4cb450e95b461c9fccd3576518ff9b2f46ec41ccd824bf57f406"
+      },
+      "Port1.kicad_sch": {
+        "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/Port1.kicad_sch",
+        "sha256": "28febcee9931209df4a7aac2603a16abdb99313e8c685b56e39aadee4cc40ffc"
+      },
+      "Port2.kicad_sch": {
+        "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/Port2.kicad_sch",
+        "sha256": "0a8bd3a23b2d74f4e21bdf03700cc685b6111b1133847015869357e155d13d21"
+      },
+      "PowerSupply.kicad_sch": {
+        "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/PowerSupply.kicad_sch",
+        "sha256": "d9a9ed9cfbcb0c87c074942992bdca195ff11879f35b8e924194fc66a48e279a"
+      },
+      "ReferenceSignal.kicad_sch": {
+        "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/ReferenceSignal.kicad_sch",
+        "sha256": "bd431a33f3f8c99e1bf02ad9cbf3f28ddf6efeff3e375860196d73bfd54a6e29"
+      },
+      "VNA.kicad_pcb": {
+        "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/VNA.kicad_pcb",
+        "sha256": "c615ce83fc1cb99bcdc7fefaaae2b71f3d7b29a76b7a0451d4e8ff365677df48"
+      },
+      "VNA.kicad_sch": {
+        "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/VNA.kicad_sch",
+        "sha256": "b7d080c818354d2d5805d0b75b0f8b80cf4bd63e0135a73681ffbfd96d561813"
+      },
+      "LibreVNA Kicad PCB.csv": {
+        "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/bom/LibreVNA%20Kicad%20PCB.csv",
+        "sha256": "df7f380c3d3dced913c8bedb9c6da0d0d63be8cba3208d3f06f2ab0cb801a49c"
+      },
+      "VNA-top-pos.csv": {
+        "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/Production/Mar2024Production/VNA-top-pos.csv",
+        "sha256": "a5cdf611225a01ef21ddfa5cd1bb12a6a169716e5cb62fdadc38238ff2ba65aa"
+      },
+      "VNA-bottom-pos.csv": {
+        "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/Production/Mar2024Production/VNA-bottom-pos.csv",
+        "sha256": "7565b037b9375e5a5070ba77a93488768c56409db7c519ace55cc83bb2f74819"
+      }
+    },
+    "paths": {
+      "pcb": "VNA.kicad_pcb",
+      "sheet": "VNA.kicad_sch",
+      "bom": "LibreVNA Kicad PCB.csv",
+      "placement": "VNA-top-pos.csv"
+    },
+    "kind": "kicad",
+    "assembly_revision": "b282c4cd4013e26d8566828a3c194f533ce7b878"
+  }
+}

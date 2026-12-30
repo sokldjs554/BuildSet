@@ -2,13 +2,6 @@
 services:
   workstation:
     image: buildset-workstation:${BUILD_SHA}
-    environment:
-      BUILDSET_LLM: http://inference:18761
-  inference:
-    image: buildset-qwen:ci
-    read_only: true
-    cap_drop: [ALL]
-    networks: [default]
   db:
     image: postgres:16-alpine
     environment:
