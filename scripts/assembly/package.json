@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "esbuild": "^0.25.8",
-    "three": "^0.175.0"
-  }
-}

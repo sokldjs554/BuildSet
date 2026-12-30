@@ -1,0 +1,30 @@
+databases:
+  - name: buildset-ops-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+    ipAllowList: []
+services:
+  - type: web
+    name: buildset-review
+    runtime: python
+    branch: deploy/buildset-team-e18
+    plan: free
+    region: singapore
+    autoDeployTrigger: "off"
+    buildCommand: pip install -r requirements-team.txt
+    startCommand: python -m team.init && python -m uvicorn team.host:app --host 0.0.0.0 --port $PORT --no-access-log --limit-concurrency 16
+    healthCheckPath: /ready
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.12
+      - key: TEAM_DSN
+        fromDatabase:
+          name: buildset-ops-db
+          property: connectionString
+      - key: TEAM_OWNER_HASH
+        sync: false
+      - key: TEAM_ARCHIVE_PUBLIC
+        sync: false
+      - key: TEAM_PULL_HASH
+        sync: false
