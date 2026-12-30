@@ -1,0 +1,10 @@
+services:
+  workstation:
+    environment:
+      BUILDSET_LLM: http://inference:18761
+  inference:
+    image: buildset-qwen:ci
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 2g

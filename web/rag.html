@@ -1,0 +1,49 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BuildSet · 설계 근거 질의</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f6f9;color:#162e40;margin:0;font:15px/1.65 system-ui,sans-serif;word-break:keep-all}
+main,nav{width:min(890px,92vw);margin:auto}header{background:#102c41;color:#fff}nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+nav a{color:white;text-decoration:none}nav b{font-size:20px;letter-spacing:-.05em}small{color:#466474;font-size:13px}h1{line-height:1.35;letter-spacing:-.04em;margin:5px 0}main{padding:36px 0}
+form,article{background:white;border:1px solid #ccdbe3;border-radius:12px;margin:22px 0;padding:22px}
+input,button{border:1px solid #acbdc9;border-radius:6px;padding:11px;color:inherit;font:inherit;background:white}
+button{cursor:pointer}button:disabled{opacity:.5}button:hover{border-color:#087267}form div{display:flex;gap:7px;flex-wrap:wrap}input{flex:1;min-width:140px}
+button[type=submit]{background:#076b65;color:white;padding:10px 20px;border:none}
+#examples{margin-top:14px}#examples button{padding:6px 10px;color:#155980;font-size:13px}
+h2{font-size:18px;margin:6px 0}#answer{white-space:pre-line;font-size:18px;line-height:1.85}#answer,#path,li{overflow-wrap:anywhere}
+#path{background:#16334a;color:#dcfff5;border-radius:6px;padding:13px}#path:empty{display:none}
+li{border-top:1px solid #d4dfe6;padding:12px 0;list-style:none}ul{padding:0;margin:10px 0}a{color:#006c66}#mode{color:#006a5d;font-weight:bold}#verdict{font-weight:600;color:#9a4817}
+@media(max-width:550px){input{width:100%;flex-basis:100%}form,article{padding:15px}nav{font-size:12px}#answer{font-size:15px}}
+</style>
+<header><nav><a href="/"><b>BuildSet</b>　 /　 워크스테이션</a><span>GateMate A1-EVB　·　Rev A</span></nav></header>
+<main><small>설계 검토　 /　 Graph RAG</small><h1>회로와 규격을 함께 확인하세요</h1>
+<p>공개 설계의 R26·R27 풀업 경로와 R5 출하 공지를 조회합니다. 저장한 변경 시나리오와 실물 측정값은 사용하지 않습니다.</p>
+<form><div><input aria-label="설계 질문" placeholder="예시　U5.17 풀업 조건" maxlength="180" required><button type="submit">근거 찾기</button></div>
+<div id="examples"></div></form>
+<section aria-live="polite"><span id="progress"></span><article hidden>
+<div id="mode"></div><p id="answer"></p><div id="path"></div><p id="verdict"></p>
+<h2 id="heading">인용 원문과 경로 근거</h2><ul></ul></article></section>
+<small>Qwen3 0.6B · 로컬 추론　/　모델 연결이 없거나 검증에 실패하면 자료에서 추출한 값만 표시합니다.</small></main>
+<script>
+const $=q=>document.querySelector(q);
+for(const q of ['R26 풀업 조건','/UEXT_SDA 신호','R5 출하 공지','Rev B R26']){
+ const b=document.createElement('button'); b.textContent=q; b.type='button'; b.onclick=()=>{$('input').value=q;$('form').requestSubmit()};$('#examples').append(b)}
+$('form').onsubmit=async e=>{
+ e.preventDefault(); if($('input').disabled)return;
+ const question=$('input').value;
+ document.querySelectorAll('button,input').forEach(x=>x.disabled=true);$('article').hidden=true;
+ $('#progress').textContent='경로와 인용을 확인하고 있습니다…';
+ try{
+ const r=await fetch('/api/graphrag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});
+ if(!r.ok)throw Error();const x=await r.json();
+ $('#mode').textContent=({free:'모델 초안 검증 통과',constrained:'출처와 값을 제한해 재생성',abstained:'판정 보류',unavailable:'모델 미연결 · 원문 추출',busy:'모델 사용 중 · 원문 추출',rejected:'모델 답변 제외 · 원문 추출'})[x.status];
+ $('#answer').textContent=x.answer;
+ const a=x.assessment;
+ $('#path').textContent=a?x.path.join('  —  ')+'　 /　 '+x.path[1]+' → '+a.branch+' → '+a.rail:'';
+ $('#verdict').textContent=a?(a.result==='above'?'공칭값이 권장 하한을 초과합니다.':'공칭값이 권장 조건을 벗어납니다.')+' 실장 여부와 핀 동작 조건을 확인하세요. ['+a.citations.join('] [')+']':'';
+ $('ul').replaceChildren();$('#heading').hidden=!x.citations.length;
+ for(const c of x.citations){const l=document.createElement('li'),link=document.createElement('a'),p=document.createElement('div');link.href=c.url+(c.anchor.startsWith('page=')?'#'+c.anchor:'');link.target='_blank';link.rel='noopener noreferrer';link.textContent='['+c.id+'] '+c.source+' · '+c.anchor+' ↗';p.textContent=c.excerpt;l.append(link,p);$('ul').append(l)}
+ $('article').hidden=false;$('#progress').textContent='';
+ }catch{$('#progress').textContent='조회하지 못했습니다. 질문과 서버 상태를 확인하세요.'}
+ finally{document.querySelectorAll('button,input').forEach(x=>x.disabled=false)}
+};
+</script></html>

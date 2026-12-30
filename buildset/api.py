@@ -458,7 +458,14 @@ def home():
     return HTMLResponse(
         (WEB / "index.html")
         .read_text()
-        .replace('<button id="guide"', '<button onclick="location.href=&quot;/knowledge&quot;">전체 PCB 검증</button><button onclick="location.href=&quot;/boards.html&quot;">여러 보드 검증</button><button onclick="location.href=&quot;/rag.html&quot;">근거 질의</button><button id="guide"')
+        .replace('<button id="guide"', (
+            '<button popovertarget="analysis-menu">분석 ▴</button>'
+            '<div id="analysis-menu" popover style="margin:auto 10px 32px auto;'
+            'padding:18px;background:white;line-height:2.7;border:1px solid #9bb1c1;border-radius:8px">'
+            '<a href="/rag.html">근거 질의 · Graph RAG</a><br>'
+            '<a href="/knowledge">전체 PCB 검증</a><br>'
+            '<a href="/boards.html">여러 보드 검증</a></div><button id="guide"'
+        ))
         .replace("<head>", '<head><meta name="buildset-api" content="1">')
     )
 

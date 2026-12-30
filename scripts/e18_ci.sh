@@ -11,8 +11,8 @@ dbinit(){
 k(){ kubectl -n buildset "$@"; }
 deploy_e18(){
   bash scripts/prepare_llm.sh "$work/model"
-  docker build -f deploy/Dockerfile.inference -t buildset-qwen:ci "$work/model"
-  docker build -f deploy/Dockerfile.team --build-arg WORKSTATION="$image" -t "buildset-team:$BUILD_SHA" .
+  docker build --provenance=false -f deploy/Dockerfile.inference -t buildset-qwen:ci "$work/model"
+  docker build --provenance=false -f deploy/Dockerfile.team --build-arg WORKSTATION="$image" -t "buildset-team:$BUILD_SHA" .
   "${stack[@]}" up --no-build -d --wait db workstation inference
   dbinit | "${stack[@]}" exec -T db psql -q1 -U postgres -v ON_ERROR_STOP=1
   "${stack[@]}" up --no-build -d --wait team
@@ -24,9 +24,20 @@ deploy_e18(){
     python3 scripts/e18_probe.py workstation 17317 "$work/docker-w"
     python3 scripts/e18_probe.py team 17318 "$work/docker-t"
   done
+  for db in bs_tests bs_restore; do
+    "${stack[@]}" exec -T db createdb -U postgres "$db"
+    cat team/schema.sql team/grant.sql | "${stack[@]}" exec -T db psql -q1 -U postgres -d "$db" -v ON_ERROR_STOP=1
+  done
+  export TEAM_TEST_DSN="postgresql://team_web:$PG_TEST_PASS@db/bs_tests"
+  export TEAM_RESTORE_DSN="postgresql://postgres:$PG_TEST_ADMIN@db/bs_restore"
+  "${stack[@]}" run --rm --no-deps -T -e TEAM_TEST_DSN -e TEAM_RESTORE_DSN -v "$PWD/team/check_pg.py:/app/team/check_pg.py:ro" team sh -ec '
+    python -m pip install --no-cache-dir -t /tmp/testdeps pytest==8.4.2 httpx==0.28.1 >/dev/null
+    PYTHONPATH=/tmp/testdeps python -m pytest -p no:cacheprovider -q team/check_pg.py'
   "${stack[@]}" down --volumes
-  "$work/kind" load docker-image --name "$cluster" buildset-qwen:ci "buildset-team:$BUILD_SHA" postgres:16-alpine
-  printf %s "$PG_TEST_ADMIN" | k create secret generic pg-test --from-file=POSTGRES_PASSWORD=/dev/stdin
+  "$work/kind" load docker-image --name "$cluster" buildset-qwen:ci "buildset-team:$BUILD_SHA"
+  umask 077
+  printf %s "$PG_TEST_ADMIN" > "$work/pg.pass"
+  k create secret generic pg-test --from-file=POSTGRES_PASSWORD="$work/pg.pass"
   printf 'TEAM_LOCAL=1\nTEAM_DSN=postgresql://team_web:%s@pg/postgres\nTEAM_OWNER_HASH=%s\n' "$PG_TEST_PASS" "$TEST_OWNER_HASH" > "$work/team.env"
   k create secret generic team-test --from-env-file="$work/team.env"
   sed "s|buildset-team:ci|buildset-team:$BUILD_SHA|" deploy/ci-team.yaml | k apply -f -

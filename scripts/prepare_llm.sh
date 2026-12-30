@@ -6,7 +6,7 @@ mkdir -p "$dst/runner"
 cd "$dst"
 fetch() {
   local file=$1 url=$2 sha=$3
-  if ! echo "$sha  $file" | sha256sum -c --status; then
+  if [[ ! -f $file ]] || ! echo "$sha  $file" | sha256sum -c --status; then
     curl --retry 3 -fsSL "$url" -o "$file.part"
     echo "$sha  $file.part" | sha256sum -c -
     mv "$file.part" "$file"
