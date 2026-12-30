@@ -23,6 +23,7 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr
 
 from buildset.board_review import Case, review
 from buildset.graph_io import canonical
+from buildset.dc_review import router as dc_router, DCRequest, review as dc_review
 from whole.review import Inputs, evaluate
 
 ROOT = Path(__file__).parent
@@ -57,7 +58,14 @@ async def guard(request: Request, call_next):
         if (
             not size.isdecimal()
             or len(size) > 9
-            or int(size) > (18000000 if request.url.path.endswith("/runs") else 4096)
+            or int(size)
+            > (
+                18000000
+                if request.url.path.endswith("/runs")
+                else 49152
+                if request.url.path == "/api/dc/diagnose"
+                else 4096
+            )
         ):
             return Response(status_code=413)
     resp = await call_next(request)
@@ -99,7 +107,11 @@ def css():
 
 @app.get("/health")
 def health():
-    return {"live": True}
+    return {
+        "live": True,
+        "dc": DC_CHECK,
+        "commit": os.getenv("RENDER_GIT_COMMIT") or os.getenv("BUILD_SHA", "local"),
+    }
 
 
 @contextmanager
@@ -243,6 +255,45 @@ def auth(request: Request):
         if not who:
             stop(401)
         yield c, who
+
+
+# Stateless diagnosis uses the current session and never writes samples to a project.
+app.include_router(dc_router, dependencies=[Depends(auth, scope="function")])
+
+
+@app.get("/dc.html")
+def dc_page(pair=Depends(auth, scope="function")):
+    return FileResponse(ROOT.parent / "web/dc.html")
+
+
+@app.get("/dc.js")
+def dc_script(pair=Depends(auth, scope="function")):
+    return FileResponse(ROOT.parent / "web/dc.js", media_type="text/javascript")
+
+
+@app.get("/dc.css")
+def dc_style(pair=Depends(auth, scope="function")):
+    return FileResponse(ROOT.parent / "web/dc.css", media_type="text/css")
+
+
+def dc_self_test():
+    """Check the running application with synthetic input, without external calls."""
+    for values, key in [
+        ((93, 1023, 0), "normal"),
+        ((0, 0, 0), "supply_open"),
+        ((1023, 1023, 1023), "ground_open"),
+        ((0, 1023, 0), "R1_open"),
+        ((1023, 1023, 0), "R2_open"),
+        ((930, 1023, 0), "swap"),
+    ]:
+        sample = DCRequest(readings={f"A{i}": [v] * 6 for i, v in enumerate(values)})
+        result = dc_review(sample, generate=lambda *a, **kw: "")
+        if result["candidates"] != [key] or key not in result["rag"]["citations"]["DC"]:
+            raise RuntimeError("DC start-up check failed")
+    return "6/6"
+
+
+DC_CHECK = dc_self_test()
 
 
 @app.post("/logout")
