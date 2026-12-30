@@ -62,3 +62,4 @@ el('run').onsubmit=task(async()=>{
 el('manage').onsubmit=task(async()=>{const x=Object.fromEntries(new FormData(el('manage')));el('ticket').textContent='';if(x.handle){await api(base+'/access',x);el('ticket').textContent='권한을 변경했습니다.'}else{const d=await api(base+'/invite',{access:x.access});el('ticket').textContent='24시간 유효 · 한 번만 사용 '+d.ticket}});
 el('audit').onclick=task(async()=>{el('events').textContent=(await api(base+'/audit')).map(e=>e.made.slice(0,19)+' '+e.actor+' '+e.action).join('\n')});
 init().catch(()=>{el('entry').hidden=false});
+el('rotate').onsubmit=task(async()=>{await api('/password',Object.fromEntries(new FormData(el('rotate'))));location.reload()});

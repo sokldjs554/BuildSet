@@ -206,7 +206,8 @@ def login(x: Login, resp: Response):
             audit(c, actor, "enrolled", None if owner else ticket["project"])
         else:
             record = c.execute(
-                "select salt,verifier from accounts where org=%s and handle=%s", name
+                "select salt,verifier from accounts where org=%s and handle=%s for share",
+                name,
             ).fetchone()
             verifier = derive(x.password, record["salt"] if record else bytes(16))
             if not record or not hmac.compare_digest(verifier, record["verifier"]):
@@ -478,3 +479,30 @@ def catalog(pair=Depends(auth, scope="function")):
         k: r["project"] + " · " + r["revision"]
         for k, r in json.loads((ROOT / "catalog.json").read_bytes()).items()
     }
+
+
+class PasswordChange(Strict):
+    old: SecretStr = Field(min_length=12, max_length=128)
+    new: SecretStr = Field(min_length=12, max_length=128)
+
+
+@app.post("/password")
+def rotate(x: PasswordChange, resp: Response, pair=Depends(auth, scope="function")):
+    c, u = pair
+    limit(u["org"], "rotate:" + u["handle"])
+    row = c.execute(
+        "select salt,verifier from accounts where handle=%s for update", (u["handle"],)
+    ).fetchone()
+    if not hmac.compare_digest(derive(x.old, row["salt"]), row["verifier"]):
+        stop(403)
+    if x.old == x.new:
+        stop(422)
+    salt = secrets.token_bytes(16)
+    c.execute(
+        "update accounts set salt=%s,verifier=%s where handle=%s",
+        (salt, derive(x.new, salt), u["handle"]),
+    )
+    c.execute("delete from sessions where handle=%s", (u["handle"],))
+    audit(c, u, "password_changed")
+    resp.delete_cookie(COOKIE, secure=not LOCAL, httponly=True, samesite="strict")
+    return {"ok": True}
