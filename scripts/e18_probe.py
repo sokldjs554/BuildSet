@@ -38,6 +38,43 @@ def api(port):
     return call
 
 
+def questions(call, prior):
+    """Replay every evaluation request through the actual Docker API."""
+    saved = json.loads(Path("reports/e18-rag.json").read_bytes())
+    counts = {"free": 0, "constrained": 0}
+    check(len(saved["rows"]) == 15 and len(saved["abstentions"]) == 12, "case counts")
+    for row in saved["rows"]:
+        r = call("/api/graphrag", {"question": row["q"]})
+        check(r["generated"] and r["status"] in counts, "expected model answer")
+        counts[r["status"]] += 1
+        check(
+            [[c["id"], c["anchor"]] for c in r["citations"]] == row["anchors"],
+            "source anchors",
+        )
+        required = (
+            ["1.3 Ω", "22 Ω", "2024-03-01 이전", "[notice]"]
+            if row["ref"] == "R5"
+            else [
+                "2.2 kΩ",
+                "50 kΩ 초과",
+                "[pull-spec]",
+                "/UEXT_SCL" if row["ref"] == "R26" else "/UEXT_SDA",
+            ]
+        )
+        check(
+            all(token in r["answer"] for token in [*required, "[" + row["ref"] + "]"]),
+            "claims",
+        )
+    for q in saved["abstentions"]:
+        r = call("/api/graphrag", {"question": q})
+        check(
+            r["status"] == "abstained" and not r["generated"] and not r["citations"],
+            "unexpected answer",
+        )
+    print("PASS · live service 15 generated, 12 abstained", counts)
+    return prior
+
+
 def workstation(call, prior):
     check(call("/api/health")["commit"] == os.environ["BUILD_SHA"], "release")
     for scenario, mode in [
@@ -152,7 +189,9 @@ if __name__ == "__main__":
     _, target, port, file = sys.argv
     state = Path(file)
     prior = json.loads(state.read_text()) if state.exists() else None
-    data = {"team": team, "workstation": workstation}[target](api(int(port)), prior)
+    data = {"team": team, "workstation": workstation, "questions": questions}[target](
+        api(int(port)), prior
+    )
     if prior is None:
         state.touch(mode=0o600, exist_ok=False)
         state.write_text(json.dumps(data))

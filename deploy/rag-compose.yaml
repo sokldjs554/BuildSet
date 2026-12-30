@@ -1,5 +1,8 @@
 services:
   workstation:
+    depends_on:
+      inference:
+        condition: service_healthy
     environment:
       BUILDSET_LLM: http://inference:18761
   inference:

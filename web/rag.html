@@ -21,7 +21,7 @@ li{border-top:1px solid #d4dfe6;padding:12px 0;list-style:none}ul{padding:0;marg
 <div id="examples"></div></form>
 <section aria-live="polite"><span id="progress"></span><article hidden>
 <div id="mode"></div><p id="answer"></p><div id="path"></div><p id="verdict"></p>
-<h2 id="heading">인용 원문과 경로 근거</h2><ul></ul></article></section>
+<h2 id="heading">출처와 회로 근거 요약</h2><ul></ul></article></section>
 <small>Qwen3 0.6B · 로컬 추론　/　모델 연결이 없거나 검증에 실패하면 자료에서 추출한 값만 표시합니다.</small></main>
 <script>
 const $=q=>document.querySelector(q);
@@ -35,13 +35,13 @@ $('form').onsubmit=async e=>{
  try{
  const r=await fetch('/api/graphrag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});
  if(!r.ok)throw Error();const x=await r.json();
- $('#mode').textContent=({free:'모델 초안 검증 통과',constrained:'출처와 값을 제한해 재생성',abstained:'판정 보류',unavailable:'모델 미연결 · 원문 추출',busy:'모델 사용 중 · 원문 추출',rejected:'모델 답변 제외 · 원문 추출'})[x.status];
+ $('#mode').textContent=({free:'모델 초안 검증 통과',constrained:'출처와 값을 제한해 재생성',abstained:'판정 보류',unavailable:'모델 미연결 · 근거 추출',busy:'모델 사용 중 · 근거 추출',rejected:'모델 답변 제외 · 근거 추출'})[x.status];
  $('#answer').textContent=x.answer;
  const a=x.assessment;
  $('#path').textContent=a?x.path.join('  —  ')+'　 /　 '+x.path[1]+' → '+a.branch+' → '+a.rail:'';
- $('#verdict').textContent=a?(a.result==='above'?'공칭값이 권장 하한을 초과합니다.':'공칭값이 권장 조건을 벗어납니다.')+' 실장 여부와 핀 동작 조건을 확인하세요. ['+a.citations.join('] [')+']':'';
+ $('#verdict').textContent=a?(a.result==='above'?'공칭값이 권장 하한을 초과합니다.':'공칭값이 권장 조건을 벗어납니다.')+' 실장 여부와 핀 동작 조건을 확인하세요. ['+a.citations.join('] [')+']':(x.citations.some(c=>c.id==='notice')?'날짜는 출하분 구분 기준입니다. 실제 실장값은 확인되지 않았습니다.':'');
  $('ul').replaceChildren();$('#heading').hidden=!x.citations.length;
- for(const c of x.citations){const l=document.createElement('li'),link=document.createElement('a'),p=document.createElement('div');link.href=c.url+(c.anchor.startsWith('page=')?'#'+c.anchor:'');link.target='_blank';link.rel='noopener noreferrer';link.textContent='['+c.id+'] '+c.source+' · '+c.anchor+' ↗';p.textContent=c.excerpt;l.append(link,p);$('ul').append(l)}
+ for(const c of x.citations){const l=document.createElement('li'),link=document.createElement('a'),p=document.createElement('div');link.href=c.url+(c.anchor.startsWith('page=')?'#'+c.anchor:'');link.target='_blank';link.rel='noopener noreferrer';link.textContent='['+c.id+'] '+({gateAkicad_pcb:'GateMate Rev A PCB',g3:'TI TXB0108 데이터시트',gateAtxt:'제조사 출하 공지'})[c.source]+' · '+c.anchor+' ↗';p.textContent=c.excerpt;l.append(link,p);$('ul').append(l)}
  $('article').hidden=false;$('#progress').textContent='';
  }catch{$('#progress').textContent='조회하지 못했습니다. 질문과 서버 상태를 확인하세요.'}
  finally{document.querySelectorAll('button,input').forEach(x=>x.disabled=false)}

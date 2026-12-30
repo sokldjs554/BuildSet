@@ -24,6 +24,7 @@ deploy_e18(){
     python3 scripts/e18_probe.py workstation 17317 "$work/docker-w"
     python3 scripts/e18_probe.py team 17318 "$work/docker-t"
   done
+  python3 scripts/e18_probe.py questions 17317 "$work/docker-w"
   # Recompute the E18 aggregate from public reference outputs in the running team image.
   "${stack[@]}" run --rm --no-deps -T \
     -v "$PWD/scripts/board_suite.py:/app/scripts/board_suite.py:ro" \

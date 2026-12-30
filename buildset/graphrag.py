@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from http.client import HTTPException
 
 from .pull_inputs import parse_ohms
+from .rag_sources import confirmed
 
 _slot = threading.BoundedSemaphore(1)
 
@@ -109,7 +110,9 @@ def collect(facts, search, question, scope):
     q = question.strip()
     if scope not in (None, search.project, "Rev A"):
         return None
-    q = re.sub(r"^(?:GateMate(?:A1-EVB)?\s+)?Rev\.?\s*A\s+", "", q, flags=re.IGNORECASE)
+    q = re.sub(
+        r"^(?:GateMate(?:\s*A1-EVB)?\s+)?Rev\.?\s*A\s+", "", q, flags=re.IGNORECASE
+    )
     # Resolve only unique graph paths. For example U5.17 and /UEXT_SCL
     # must both resolve to R26 if the question supplies both identifiers.
     matched = set()
@@ -143,9 +146,9 @@ def collect(facts, search, question, scope):
     pull = ref in s["pulls"]
     terms = r"저항값|회로도|기판|설계|공칭값|공칭|표기|저항|값|근거|출처|확인|설명|알려|얼마|어떻게|되나요|인가요|인가|주세요|해줘|줘|요|해|은|는|이|가|의|을|를|와|과|도|좀|PCB|value|resistance"
     terms += (
-        r"|핀|풀업저항|충족|하나요|비교|만족|하나|규정|적합|한가요|어떤|에서|에|초과|외부|권장값|권장|조건|신호|경로|풀업|규격|기준|연결|pull[- ]?up|signal"
+        r"|데이터시트|왜|문제|되는가|맞나요|연결된|핀|풀업저항|충족|하나요|비교|만족|하나|규정|적합|한가요|어떤|에서|에|초과|외부|권장값|권장|조건|신호|경로|풀업|규격|기준|연결|pull[- ]?up|signal"
         if pull
-        else r"|출하|공지|수정|변경|권고|날짜|notice"
+        else r"|출하|공지|수정|변경|권고|notice"
     )
     if re.sub(r"(?:" + terms + r"|[\s?.,])", "", other, flags=re.IGNORECASE):
         return None
@@ -159,7 +162,9 @@ def collect(facts, search, question, scope):
     r = parse_ohms(part["value"])
     if r is None or r <= 0:
         return None
-    value = f"{float(r) / 1000:g} kΩ" if r >= 1000 else f"{float(r):g} Ω"
+    scaled = r / 1000 if r >= 1000 else r
+    label = str(float(scaled)).removesuffix(".0")
+    value = label + (" kΩ" if r >= 1000 else " Ω")
     claims = [Claim(ref + " 공칭값", value, ref)]
     assessment = None
     hits = list(result["hits"])
@@ -219,8 +224,11 @@ def collect(facts, search, question, scope):
 
 
 def answer(facts, search, question, scope=None, generate=complete):
-    evidence = collect(facts, search, question, scope)
-    if evidence is None:
+    try:
+        evidence = collect(facts, search, question, scope)
+    except (KeyError, IndexError, OverflowError):
+        evidence = None
+    if evidence is None or not confirmed(facts, search, evidence):
         return {
             "status": "abstained",
             "reason": "insufficient_evidence",

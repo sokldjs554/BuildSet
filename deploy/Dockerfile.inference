@@ -1,7 +1,8 @@
 FROM debian:bookworm-slim
-RUN apt-get update && apt-get install -y --no-install-recommends libcurl4 libgomp1 && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends curl libgomp1 && rm -rf /var/lib/apt/lists/*
 WORKDIR /model
 COPY --chown=10001:10001 runner/ runner/
 COPY --chown=10001:10001 q.gguf .
 USER 10001
+HEALTHCHECK --interval=5s --timeout=3s --start-period=30s --retries=10 CMD ["curl","-fsS","http://127.0.0.1:18761/health"]
 CMD ["runner/llama-server","-m","q.gguf","--host","0.0.0.0","--port","18761","-c","2048","-np","1","-t","2","--no-webui","--jinja","--reasoning-budget","0"]

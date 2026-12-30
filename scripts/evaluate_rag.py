@@ -56,14 +56,22 @@ GOLD = {
 
 def score(text, ref):
     # Literal evidence coverage only, not a semantic entailment score.
-    compact = lambda x: re.sub(r"\s+", "", x)
     required = (
-        ["1.3Ω", "22Ω", "2024-03-01"]
+        [
+            r"(?<![0-9.,])1[.]3\s*Ω",
+            r"(?<![0-9.,])22\s*Ω",
+            r"(?<![0-9])2024-03-01(?![0-9])",
+        ]
         if ref == "R5"
-        else ["2.2kΩ", GOLD[ref][1][0], "50kΩ", "초과"]
+        else [
+            r"(?<![0-9.,])2[.]2\s*kΩ",
+            re.escape(GOLD[ref][1][0]) + r"(?![a-zA-Z0-9_])",
+            r"(?<![0-9.,])50\s*kΩ",
+            "초과",
+        ]
     )
     return {
-        "required_tokens": all(word in compact(text) for word in required),
+        "required_tokens": all(re.search(pattern, text) for pattern in required),
         "citation_ids": set(re.findall(r"\[([^\]]+)\]", text))
         == {k for _, k in GOLD[ref]},
     }

@@ -9,4 +9,10 @@ spec:
         image: buildset-qwen:ci
         imagePullPolicy: Never
         securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
-        readinessProbe: {httpGet: {path: /health, port: 18761}, periodSeconds: 3}
+        command: ["/model/runner/llama-server","-m","q.gguf","--host","127.0.0.1","--port","18761","-c","2048","-np","1","-t","2","--no-webui","--jinja","--reasoning-budget","0"]
+        resources:
+          requests: {cpu: "250m", memory: 512Mi}
+          limits: {cpu: "2", memory: 2Gi}
+        readinessProbe:
+          exec: {command: ["curl","-fsS","http://127.0.0.1:18761/health"]}
+          periodSeconds: 3
