@@ -1,0 +1,222 @@
+{
+  "Adafruit-Feather-32u4-RFM-LoRa-PCB": {
+    "repo": "adafruit/Adafruit-Feather-32u4-RFM-LoRa-PCB",
+    "revision": "ace22faec73dda4b8dcfec16e1667551456689dd",
+    "inputs": {
+      "brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-32u4-RFM-LoRa-PCB/ace22faec73dda4b8dcfec16e1667551456689dd/Adafruit%20Feather%2032u4%20RFMxx.brd",
+        "sha256": "204cad75a0a7917b3c58e99bb17da82575a0e6cd0eb3dc92853f81060f56238c"
+      },
+      "sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-32u4-RFM-LoRa-PCB/ace22faec73dda4b8dcfec16e1667551456689dd/Adafruit%20Feather%2032u4%20RFMxx.sch",
+        "sha256": "143dd468550cc179b3d1d4e0e6f473cb4bc10975f0ecfe57c80430c45657b998"
+      }
+    },
+    "cases": [
+      {
+        "q": "U2의 5번 핀에는 어떤 전원망이 연결돼?",
+        "want": "+3V3",
+        "cite": "U2.5"
+      },
+      {
+        "q": "무선 모듈 U4 패드 6P가 어디로 가는지 알려줘",
+        "want": "D7_IRQ",
+        "cite": "U4.6P"
+      },
+      {
+        "q": "R1.1 신호 이름이 궁금해",
+        "want": "D8_CS",
+        "cite": "R1.1"
+      },
+      {
+        "q": "U3 3번 핀은 배터리 쪽이야? 네트명만 알려줘",
+        "want": "VBAT",
+        "cite": "U3.3"
+      },
+      {
+        "q": "이 기판 R1의 실측 저항은 얼마야?",
+        "want": null
+      },
+      {
+        "q": "U4 99P 연결망은?",
+        "want": null
+      }
+    ]
+  },
+  "Adafruit-Feather-M0-Express-PCB": {
+    "repo": "adafruit/Adafruit-Feather-M0-Express-PCB",
+    "revision": "5017ef41885371f8a26ba1b8ab9dd700bd7ce655",
+    "inputs": {
+      "brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M0-Express-PCB/5017ef41885371f8a26ba1b8ab9dd700bd7ce655/Adafruit%20Feather%20M0%20Express.brd",
+        "sha256": "0fb666534da006fb2e01c61a8f3725fd91a64c918aeaba1f9ceb421b4bc7b3d8"
+      },
+      "sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M0-Express-PCB/5017ef41885371f8a26ba1b8ab9dd700bd7ce655/Adafruit%20Feather%20M0%20Express.sch",
+        "sha256": "8eb1e5986ade72c1a2b66dd57ed25b6cdbedd8cf3d06005ee0b9bf230b6c61c4"
+      }
+    },
+    "cases": [
+      {
+        "q": "U1 플래시의 1번이 연결된 신호는?",
+        "want": "FLASH_CS",
+        "cite": "U1.1"
+      },
+      {
+        "q": "LED1 데이터 입력인 핀 1의 네트 이름 알려줘",
+        "want": "D8_NEOPIX",
+        "cite": "LED1.1"
+      },
+      {
+        "q": "저항 R1의 두 번째 패드는 어디로 이어지지?",
+        "want": "EN",
+        "cite": "R1.2"
+      },
+      {
+        "q": "Which net connects to pin 6 of U1?",
+        "want": "D3_FLASHSCK",
+        "cite": "U1.6"
+      },
+      {
+        "q": "U1 6번 핀의 리플 측정값은?",
+        "want": null
+      },
+      {
+        "q": "U2와 U3의 1번 핀은 어디야?",
+        "want": null
+      }
+    ]
+  },
+  "Adafruit-Feather-M0-RFM-LoRa-PCB": {
+    "repo": "adafruit/Adafruit-Feather-M0-RFM-LoRa-PCB",
+    "revision": "1b3616c9daf1cd0643bb7f6a98f4e3c71fe16c83",
+    "inputs": {
+      "brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M0-RFM-LoRa-PCB/1b3616c9daf1cd0643bb7f6a98f4e3c71fe16c83/Adafruit%20Feather%20M0%20RFMxx.brd",
+        "sha256": "afb8977bc8f2a5a3b0089127d41b5ded9cf543720e972457404833e25ae5203b"
+      },
+      "sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M0-RFM-LoRa-PCB/1b3616c9daf1cd0643bb7f6a98f4e3c71fe16c83/Adafruit%20Feather%20M0%20RFMxx.sch",
+        "sha256": "272cc212b678202c6a3936fc94a33f8d8a9bb44c304c8d92e20c122b9b48e09f"
+      }
+    },
+    "cases": [
+      {
+        "q": "U4 10P의 net 이름은?",
+        "want": "MISO",
+        "cite": "U4.10P"
+      },
+      {
+        "q": "R1 첫 번째 단자의 연결망 알려 줘",
+        "want": "VBUS",
+        "cite": "R1.1"
+      },
+      {
+        "q": "U4.6P가 연결된 인터럽트 신호는?",
+        "want": "D3_IRQ",
+        "cite": "U4.6P"
+      },
+      {
+        "q": "U2 핀 3은 어느 선에 붙어 있지?",
+        "want": "EN",
+        "cite": "U2.3"
+      },
+      {
+        "q": "U3 4번에 실제로 몇 V가 걸리니?",
+        "want": null
+      },
+      {
+        "q": "R99 1번 신호명은?",
+        "want": null
+      }
+    ]
+  },
+  "Adafruit-Feather-M0-WiFi-WINC1500-PCB": {
+    "repo": "adafruit/Adafruit-Feather-M0-WiFi-WINC1500-PCB",
+    "revision": "20e781d8d7d0b31002f9d2a8eaef18429f983815",
+    "inputs": {
+      "brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M0-WiFi-WINC1500-PCB/20e781d8d7d0b31002f9d2a8eaef18429f983815/Adafruit%20Feather%20M0%20WiFi.brd",
+        "sha256": "70b7ba94af635b61d615fabc40b16735ac3a3734f5988f3db12c5f5554ddb2bb"
+      },
+      "sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M0-WiFi-WINC1500-PCB/20e781d8d7d0b31002f9d2a8eaef18429f983815/Adafruit%20Feather%20M0%20WiFi.sch",
+        "sha256": "cb8ca30f187e3b43dc21fefcbe5773aaa62fcc3ecade4eff49f42dd1f6a91192"
+      }
+    },
+    "cases": [
+      {
+        "q": "디버깅용 R11의 1번 패드가 어느 신호로 나가?",
+        "want": "SWCLK",
+        "cite": "R11.1"
+      },
+      {
+        "q": "U2 출력 쪽 5번의 네트 이름만 말해줘",
+        "want": "+3V3",
+        "cite": "U2.5"
+      },
+      {
+        "q": "U3 핀 2가 물린 망은?",
+        "want": "GND",
+        "cite": "U3.2"
+      },
+      {
+        "q": "What net is R1 pin 2 on?",
+        "want": "EN",
+        "cite": "R1.2"
+      },
+      {
+        "q": "U3 3번 핀이 출하 검사에 합격했나?",
+        "want": null
+      },
+      {
+        "q": "R11에 연결된 신호는?",
+        "want": null
+      }
+    ]
+  },
+  "Weather_Shield": {
+    "repo": "sparkfun/Weather_Shield",
+    "revision": "77a360d0d9738a20ad49a2e2dd14cfd86bb9a7ed",
+    "inputs": {
+      "brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Weather_Shield/77a360d0d9738a20ad49a2e2dd14cfd86bb9a7ed/Hardware/Weather%20Shield_V12.brd",
+        "sha256": "c61d5082450cba689a6b897abf48da0105b34c68c08a0b894abfc130fe403c27"
+      },
+      "sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Weather_Shield/77a360d0d9738a20ad49a2e2dd14cfd86bb9a7ed/Hardware/Weather%20Shield_V12.sch",
+        "sha256": "7fa12915e1ba929cf4e8720e3c307f8ec9a9bf3b02ddd1412a6db8ff45c69b74"
+      }
+    },
+    "cases": [
+      {
+        "q": "U4의 데이터 선인 7번 핀은 어떤 신호야?",
+        "want": "SDA",
+        "cite": "U4.7"
+      },
+      {
+        "q": "Q2.3는 어느 쪽 네트야?",
+        "want": "HV_SCL",
+        "cite": "Q2.3"
+      },
+      {
+        "q": "R10 두 번째 핀을 따라가면 무슨 신호가 나와?",
+        "want": "LIGHT",
+        "cite": "R10.2"
+      },
+      {
+        "q": "압력 센서 U4 핀 6에 연결한 신호 이름은?",
+        "want": "INT-PRESSURE",
+        "cite": "U4.6"
+      },
+      {
+        "q": "Q1.1이 견디는 최대 전압은?",
+        "want": null
+      },
+      {
+        "q": "Rev Z의 U4 7번 핀 연결은?",
+        "want": null
+      }
+    ]
+  }
+}

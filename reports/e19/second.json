@@ -1,0 +1,212 @@
+[
+  {
+    "board": "acc",
+    "question": "Adafruit-LIS3DH-Breakout-PCB의 U1 14번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "U1.14 전원망은 3.3V입니다. [acc]  \nLIS3DH 허용 전압은 1.71~3.6 V입니다. [st]",
+    "accepted": true
+  },
+  {
+    "board": "acc",
+    "question": "Adafruit-LIS3DH-Breakout-PCB의 U1 1번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "U1.1 전원망은 3.3 V입니다. [acc]  \nLIS3DH 허용 전압은 1.71~3.7 V입니다. [st]",
+    "accepted": false
+  },
+  {
+    "board": "acc",
+    "question": "Adafruit-LIS3DH-Breakout-PCB의 U2 1번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Adafruit-LIS3DH-Breakout-PCB의 U2 1번 핀의 전원망은 VCC입니다. [acc]  \nAP2112K-3.3 허용 전압은 2.5~6 V입니다. [ap2]",
+    "accepted": false
+  },
+  {
+    "board": "ada",
+    "question": "Adafruit-BME280-Breakout-PCB의 U1 8번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Adafruit-BME280-Breakout-PCB의 U1 8번 핀의 전원망은 3.3V입니다. [ada]  \nBME280 허용 전압은 1.71~3.6 V입니다. [bosch]",
+    "accepted": false
+  },
+  {
+    "board": "ada",
+    "question": "Adafruit-BME280-Breakout-PCB의 U1 6번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Adafruit-BME280-Breakout-PCB의 U1 6번 핀의 전원망은 3.3V입니다. [ada]  \nBME280 허용 전압은 1.2~3.6 V입니다. [bosch]",
+    "accepted": false
+  },
+  {
+    "board": "esp",
+    "question": "Adafruit-ESP32-Feather-V2-PCB의 U1 1번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Adafruit-ESP32-Feather-V2-PCB의 U1 1번 핀의 전원망은 VHI입니다. [esp]  \nAP2112K-3.3 허용 전압은 2.5~6 V입니다. [ap2]",
+    "accepted": false
+  },
+  {
+    "board": "esp",
+    "question": "Adafruit-ESP32-Feather-V2-PCB의 U2 1번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Adafruit-ESP32-Feather-V2-PCB의 U2 1번 핀의 전원망은 VHI입니다. [esp]  \nAP2112K-3.3 허용 전압은 2.5~6 V입니다. [ap2]",
+    "accepted": false
+  },
+  {
+    "board": "esp",
+    "question": "Adafruit-ESP32-Feather-V2-PCB의 X3 3번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Adafruit-ESP32-Feather-V2-PCB의 X3 3번 핀의 전원망은 3.3V입니다. [esp]  \nESP32-PICO-MINI-02 허용 전압은 3~3.6 V입니다. [espmini]",
+    "accepted": false
+  },
+  {
+    "board": "f02",
+    "question": "Adafruit-Feather-M4-Express-PCB의 U2 1번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Adafruit-Feather-M4-Express-PCB의 U2 1번 핀의 전원망은 VHI입니다. [f02]  \nAP2112K-3.3 허용 전압은 2.5~6 V입니다. [ap2]",
+    "accepted": false
+  },
+  {
+    "board": "f06",
+    "question": "Adafruit-Feather-ESP32-S3-PCB의 U4 8번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Adafruit-Feather-ESP32-S3-PCB의 U4 8번 핀의 전원망은 VSENSOR입니다. [f06]  \nBME280 허용 전압은 1.71~3.6 V입니다. [bosch]",
+    "accepted": false
+  },
+  {
+    "board": "f06",
+    "question": "Adafruit-Feather-ESP32-S3-PCB의 U4 6번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "U4.6 전원망은 VSENSOR입니다. [f06]  \nBME280 허용 전압은 1.2~3.6 V입니다. [bosch]",
+    "accepted": true
+  },
+  {
+    "board": "f10",
+    "question": "Adafruit-Circuit-Playground-Express-PCB의 IC4 14번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "IC4.14 전원망은 3.3V입니다. [f10]  \nLIS3DH 허용 전압은 1.71~3.6 V입니다. [st]",
+    "accepted": true
+  },
+  {
+    "board": "f10",
+    "question": "Adafruit-Circuit-Playground-Express-PCB의 IC4 1번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "IC4.1 전원망은 3.3V입니다. [f10]  \nLIS3DH 허용 전압은 1.71~3.7 V입니다. [st]",
+    "accepted": true
+  },
+  {
+    "board": "f10",
+    "question": "Adafruit-Circuit-Playground-Express-PCB의 U3 1번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "U3.1 전원망은 VCC입니다. [f10]  \nAP2112K-3.3 허용 전압은 2.5~6 V입니다. [ap2]",
+    "accepted": true
+  },
+  {
+    "board": "f14",
+    "question": "Adafruit-Feather-RP2040-SCORPIO-PCB의 U2 1번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Adafruit-Feather-RP2040-SCORPIO-PCB의 U2 1번 핀의 전원망은 VHI입니다. [f14]  \nAP2112K-3.3 허용 전압은 2.5~6 V입니다. [ap2]",
+    "accepted": false
+  },
+  {
+    "board": "n04",
+    "question": "Wake_on_shake의 U1 14번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "U1.14 전원망은 3.3V입니다. [n04]  \nADXL362 허용 전압은 1.6~3.5 V입니다. [adxl362]",
+    "accepted": true
+  },
+  {
+    "board": "n04",
+    "question": "Wake_on_shake의 U1 1번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "U1.1 전원망은 3.3V입니다. [n04]  \nADXL362 허용 전압은 1.6~3.5 V입니다. [adxl362]",
+    "accepted": true
+  },
+  {
+    "board": "n11",
+    "question": "Edison_ADC_Block의 U1 8번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "U1.8 전원망의 VSYS 범위는 [n11]입니다.  \nADS1015 허용 전압은 2~5.5 V입니다. [ads1015]",
+    "accepted": false
+  },
+  {
+    "board": "n14",
+    "question": "Edison_UART_Block의 U4 7번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Edison_UART_Block의 U4 7번 핀의 전원망은 VCC입니다. [n14]  \nTPS62065 허용 전압은 2.9~6 V입니다. [tps]",
+    "accepted": false
+  },
+  {
+    "board": "n14",
+    "question": "Edison_UART_Block의 U4 8번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Edison_UART_Block의 U4 8번 핀의 전원망은 VCC입니다. [n14]  \nTPS62065 허용 전압은 2.9~6 V입니다. [tps]",
+    "accepted": false
+  },
+  {
+    "board": "n16",
+    "question": "Edison_GPIO_Block의 U1 5번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "U1.5 전원망은 1.8V입니다. [n16]  \nTXB0108 허용 전압은 1.2~3.6 V입니다. [txb]",
+    "accepted": true
+  },
+  {
+    "board": "n16",
+    "question": "Edison_GPIO_Block의 U1 16번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "U1.16 전원망의 GPIO_REFERENCE_SELECT 핀은 1.65~5.5 V 범위입니다. [n16]",
+    "accepted": false
+  },
+  {
+    "board": "n16",
+    "question": "Edison_GPIO_Block의 U4 5번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Edison_GPIO_Block의 U4 5번 핀의 전원망은 1.8V입니다. [n16]  \nTXB0108 허용 전압은 1.2~3.6 V입니다. [txb]",
+    "accepted": false
+  },
+  {
+    "board": "n16",
+    "question": "Edison_GPIO_Block의 U4 16번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Edison_GPIO_Block의 U4 16번 핀의 전원망은 GPIO_REFERENCE_SELECT입니다. [n16]  \nTXB0108 허용 전압은 1.65~5.5 V입니다. [txb]",
+    "accepted": false
+  },
+  {
+    "board": "n18",
+    "question": "ESP8266_Thing의 U4 1번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "ESP8266_Thing의 U4 1번 핀의 전원망은 VIN입니다. [n18]  \nAP2112K-3.3 허용 전압은 2.5~6 V입니다. [ap2]",
+    "accepted": false
+  },
+  {
+    "board": "n24",
+    "question": "Pi_Servo_Hat의 U2 5번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "U2.5 전원망은 PI-5V입니다. [n24]  \nSN74LVC1G32 허용 전압은 1.65~5.5 V입니다. [sn74lvc1g32]",
+    "accepted": true
+  },
+  {
+    "board": "spark",
+    "question": "SparkFun_BME280_Breakout_Board의 U1 8번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "SparkFun_BME280_Breakout_Board의 U1 8번 핀의 전원망은 3.3 V입니다. [spark]  \nBME280 허용 전압은 1.71~3.6 V입니다. [bosch]",
+    "accepted": false
+  },
+  {
+    "board": "spark",
+    "question": "SparkFun_BME280_Breakout_Board의 U1 6번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "SparkFun_BME280_Breakout_Board의 U1 6번 핀의 전원망은 3.3V입니다. [spark]  \nBME280 허용 전압은 1.2~3.6 V입니다. [bosch]",
+    "accepted": false
+  },
+  {
+    "board": "stm",
+    "question": "Adafruit-Feather-STM32F405-Express-PCB의 U$3 19번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Adafruit-Feather-STM32F405-Express-PCB의 U$3.19 핀의 전원망은 +3V3입니다. [stm]  \nSTM32F405 허용 전압은 1.8~3.6 V입니다. [stm]",
+    "accepted": false
+  },
+  {
+    "board": "stm",
+    "question": "Adafruit-Feather-STM32F405-Express-PCB의 U$3 32번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Adafruit-Feather-STM32F405-Express-PCB의 U$3.32 핀의 전원망은 +3V3입니다. [stm]  \nSTM32F405 허용 전압은 1.8~3.6 V입니다. [stm]",
+    "accepted": false
+  },
+  {
+    "board": "stm",
+    "question": "Adafruit-Feather-STM32F405-Express-PCB의 U$3 48번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Adafruit-Feather-STM32F405-Express-PCB의 U$3.48 핀의 전원망은 +3V3입니다. [stm]  \nSTM32F405 허용 전압은 1.8~3.6 V입니다. [stm]",
+    "accepted": false
+  },
+  {
+    "board": "stm",
+    "question": "Adafruit-Feather-STM32F405-Express-PCB의 U$3 64번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Adafruit-Feather-STM32F405-Express-PCB의 U$3.64 핀의 전원망은 +3V3입니다. [stm]  \nSTM32F405 허용 전압은 1.8~3.6 V입니다. [stm]",
+    "accepted": false
+  },
+  {
+    "board": "stm",
+    "question": "Adafruit-Feather-STM32F405-Express-PCB의 U$3 13번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Adafruit-Feather-STM32F405-Express-PCB의 U$3.13 핀의 전원망은 AVCC입니다. [stm]  \nSTM32F405 허용 전압은 1.8~3.6 V입니다. [stm]",
+    "accepted": false
+  },
+  {
+    "board": "stm",
+    "question": "Adafruit-Feather-STM32F405-Express-PCB의 U2 1번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "Adafruit-Feather-STM32F405-Express-PCB의 U2 1번 핀의 전원망은 VHI입니다. [stm]  \nAP2112K-3.3 허용 전압은 2.5~6 V입니다. [ap2]",
+    "accepted": false
+  },
+  {
+    "board": "temp",
+    "question": "Adafruit-MCP9808-Breakout-PCB의 IC1 8번 핀의 전원망과 데이터시트 전압 범위는?",
+    "text": "IC1.8 전원망은 VCC입니다. [temp]  \nMCP9808 허용 전압은 2.7~5.5 V입니다. [micro]",
+    "accepted": true
+  }
+]

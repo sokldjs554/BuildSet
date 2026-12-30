@@ -1,0 +1,52 @@
+{
+  "document": "https://www.ti.com/lit/ug/slvu364/slvu364.pdf",
+  "sha256": "97dbacdac547a484c529dff865bfdfa9963cb9fb2b43030c54aac7915777e399",
+  "board": "TPS62065-67EVM-347",
+  "source": "TI published scope screenshots, p.10. U10 BOM p.18",
+  "rows": [
+    {
+      "figure": 8,
+      "load_mA": 20,
+      "us_per_div": 4,
+      "plot_width_px": 1109,
+      "transition_px": [
+        90.0,
+        206.0,
+        321.0,
+        438.0,
+        554.0,
+        672.0,
+        789.0,
+        906.0,
+        1022.0
+      ],
+      "period_us": [
+        4.1839495040577095,
+        4.147880973850316,
+        4.220018034265104,
+        4.1839495040577095,
+        4.256086564472498,
+        4.220018034265104,
+        4.220018034265104,
+        4.1839495040577095
+      ],
+      "estimated_kHz": 237.98283261802575
+    },
+    {
+      "figure": 9,
+      "load_mA": 500,
+      "us_per_div": 0.1,
+      "plot_width_px": 1109,
+      "transition_px": [
+        176.0,
+        554.0,
+        932.0
+      ],
+      "period_us": [
+        0.3408476104598738,
+        0.3408476104598738
+      ],
+      "estimated_kHz": 2933.8624338624336
+    }
+  ]
+}

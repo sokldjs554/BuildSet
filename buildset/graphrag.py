@@ -258,6 +258,14 @@ def answer(facts, search, question, scope=None, generate=complete):
         "status": status,
         "generated": ok,
         "assessment": assessment,
+        "revision_note": (
+            {
+                "message": "22 Ω은 Rev A의 과거 출하 공지에 나온 값입니다. 후속 답변에서는 22 Ω도 적절하지 않다고 밝혔습니다. Rev B 설계값은 4.7 Ω입니다. 실물의 판본과 실장값은 별도 확인이 필요합니다.",
+                "url": "https://github.com/OLIMEX/GateMateA1-EVB/issues/4#issuecomment-2540864084",
+            }
+            if assessment is None
+            else None
+        ),
         "scope": search.project,
         "path": path,
         "ranked": ranked,

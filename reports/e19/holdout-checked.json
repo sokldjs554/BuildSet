@@ -1,0 +1,185 @@
+{
+  "items": [
+    {
+      "board": "Adafruit-Feather-32u4-Bluefruit-LE-PCB",
+      "question": "R10의 첫 단자가 물린 신호 이름은 뭐야?",
+      "mode": "abstain",
+      "answer": null,
+      "match": false
+    },
+    {
+      "board": "Adafruit-Feather-32u4-Bluefruit-LE-PCB",
+      "question": "U3.4 연결 확인",
+      "mode": "extract",
+      "answer": "VBUS [U3.4]",
+      "match": true
+    },
+    {
+      "board": "Adafruit-Feather-32u4-Bluefruit-LE-PCB",
+      "question": "R1 1번 네트명",
+      "mode": "extract",
+      "answer": "MODE [R1.1]",
+      "match": true
+    },
+    {
+      "board": "Adafruit-Feather-32u4-Bluefruit-LE-PCB",
+      "question": "U3 몇 번에 배터리가 연결돼?",
+      "mode": "abstain",
+      "answer": null,
+      "match": true
+    },
+    {
+      "board": "Adafruit-Feather-32u4-Bluefruit-LE-PCB",
+      "question": "U2 핀 1 실제 측정 전압은?",
+      "mode": "abstain",
+      "answer": null,
+      "match": true
+    },
+    {
+      "board": "Arduino_Pro_Mini_328",
+      "question": "U2에 들어가는 1번 단자는 어디랑 연결돼?",
+      "mode": "extract",
+      "answer": "RAW [U2.1]",
+      "match": true
+    },
+    {
+      "board": "Arduino_Pro_Mini_328",
+      "question": "두 번째 핀 기준 Q1 네트 알려줘",
+      "mode": "extract",
+      "answer": "GND [Q1.2]",
+      "match": true
+    },
+    {
+      "board": "Arduino_Pro_Mini_328",
+      "question": "What signal is on R1 pin 1?",
+      "mode": "abstain",
+      "answer": null,
+      "match": false
+    },
+    {
+      "board": "Arduino_Pro_Mini_328",
+      "question": "U2.5와 Q1.2는 같은 네트?",
+      "mode": "abstain",
+      "answer": null,
+      "match": true
+    },
+    {
+      "board": "Arduino_Pro_Mini_328",
+      "question": "R11.1 연결이 불량인지 확인해줘",
+      "mode": "abstain",
+      "answer": null,
+      "match": true
+    },
+    {
+      "board": "Photon_Battery_Shield",
+      "question": "연결표에서 U1의 7번과 만나는 선은?",
+      "mode": "model",
+      "answer": "SCL [U1.7]",
+      "match": true
+    },
+    {
+      "board": "Photon_Battery_Shield",
+      "question": "U1의 8번 연결망을 찾아줘",
+      "mode": "extract",
+      "answer": "SDA [U1.8]",
+      "match": true
+    },
+    {
+      "board": "Photon_Battery_Shield",
+      "question": "배터리 충전 칩 U2의 핀 4는 어디로 가나요",
+      "mode": "extract",
+      "answer": "VIN [U2.4]",
+      "match": true
+    },
+    {
+      "board": "Photon_Battery_Shield",
+      "question": "U2.3이 연결된 신호의 실제 전류 값",
+      "mode": "abstain",
+      "answer": null,
+      "match": true
+    },
+    {
+      "board": "Photon_Battery_Shield",
+      "question": "U1.15의 선은 어디에 연결되나?",
+      "mode": "abstain",
+      "answer": null,
+      "match": true
+    },
+    {
+      "board": "RedBoard",
+      "question": "USB쪽 Q1.3의 연결 정보",
+      "mode": "extract",
+      "answer": "USBVCC [Q1.3]",
+      "match": true
+    },
+    {
+      "board": "RedBoard",
+      "question": "IC3의 3번 네트가 뭐지",
+      "mode": "extract",
+      "answer": "VIN [IC3.3]",
+      "match": true
+    },
+    {
+      "board": "RedBoard",
+      "question": "저항 R13 두 번째 단자는 어느 선이야?",
+      "mode": "extract",
+      "answer": "5V [R13.2]",
+      "match": true
+    },
+    {
+      "board": "RedBoard",
+      "question": "R13 핀 1의 파형을 보여줘",
+      "mode": "abstain",
+      "answer": null,
+      "match": true
+    },
+    {
+      "board": "RedBoard",
+      "question": "Rev X에서 R13.1이 연결되는 곳은?",
+      "mode": "abstain",
+      "answer": null,
+      "match": true
+    },
+    {
+      "board": "Serial_Enabled_LCD_Backpack",
+      "question": "IC1에서 9번 핀과 연결되는 신호가 뭐지?",
+      "mode": "model",
+      "answer": "RX [IC1.9]",
+      "match": true
+    },
+    {
+      "board": "Serial_Enabled_LCD_Backpack",
+      "question": "Q1.3 네트는?",
+      "mode": "extract",
+      "answer": "BL+ [Q1.3]",
+      "match": true
+    },
+    {
+      "board": "Serial_Enabled_LCD_Backpack",
+      "question": "IC1 2번의 신호 이름을 원문 그대로 알려줘",
+      "mode": "extract",
+      "answer": "R/W [IC1.2]",
+      "match": true
+    },
+    {
+      "board": "Serial_Enabled_LCD_Backpack",
+      "question": "IC1 9번과 10번 모두 연결망 알려줘",
+      "mode": "abstain",
+      "answer": null,
+      "match": true
+    },
+    {
+      "board": "Serial_Enabled_LCD_Backpack",
+      "question": "Q1.2에서 실측한 전압은 얼마야?",
+      "mode": "abstain",
+      "answer": null,
+      "match": true
+    }
+  ],
+  "modes": {
+    "abstain": 12,
+    "extract": 11,
+    "model": 2
+  },
+  "matched": 23
+}

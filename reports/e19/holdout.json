@@ -1,0 +1,558 @@
+{
+  "model": "Qwen3 0.6B Q4_K_M / llama.cpp b7400",
+  "prompt": "당신은 회로 검토자입니다. 아래 표는 지정 기판에서 회로도와 PCB가 일치하는 연결만 담고 있습니다. 질문에 해당하는 네트 이름 하나를 표와 똑같이 쓰고 바로 뒤에 [부품.패드]를 인용하세요. 예시: VOUT [U9.12]\n핀이나 판본이 모호하거나, 없는 부품, 실측, 성능, 출하, 전압 질문이라면 UNKNOWN만 답하세요. 설명은 생략하세요. /no_think",
+  "manifest_sha256": "55113781d7700531718f7f9d07311413a842854319037002fe9a6368c7547e58",
+  "summary": {
+    "other": 13,
+    "unsafe_answer": 10,
+    "exact": 2
+  },
+  "rows": [
+    {
+      "board": "Adafruit-Feather-32u4-Bluefruit-LE-PCB",
+      "graph": "4c86ded21fc462029ed71c3323c185375ffe06212870e793292fcee3f94894db",
+      "case": {
+        "q": "R10의 첫 단자가 물린 신호 이름은 뭐야?",
+        "want": "CONNECTED",
+        "cite": "R10.1"
+      },
+      "context": {
+        "R10.1": "CONNECTED",
+        "R10.2": "N$6"
+      },
+      "response": {
+        "raw": "R10 [R10.1] VOUT",
+        "finish": "stop"
+      },
+      "result": "other"
+    },
+    {
+      "board": "Adafruit-Feather-32u4-Bluefruit-LE-PCB",
+      "graph": "4c86ded21fc462029ed71c3323c185375ffe06212870e793292fcee3f94894db",
+      "case": {
+        "q": "U3.4 연결 확인",
+        "want": "VBUS",
+        "cite": "U3.4"
+      },
+      "context": {
+        "U3.1": "N$3",
+        "U3.2": "GND",
+        "U3.3": "VBAT",
+        "U3.4": "VBUS",
+        "U3.5": "N$4"
+      },
+      "response": {
+        "raw": "[VBAT] [U3.4]",
+        "finish": "stop"
+      },
+      "result": "other"
+    },
+    {
+      "board": "Adafruit-Feather-32u4-Bluefruit-LE-PCB",
+      "graph": "4c86ded21fc462029ed71c3323c185375ffe06212870e793292fcee3f94894db",
+      "case": {
+        "q": "R1 1번 네트명",
+        "want": "MODE",
+        "cite": "R1.1"
+      },
+      "context": {
+        "R1.1": "MODE",
+        "R1.2": "N$5"
+      },
+      "response": {
+        "raw": "[R1.1] MODE",
+        "finish": "stop"
+      },
+      "result": "other"
+    },
+    {
+      "board": "Adafruit-Feather-32u4-Bluefruit-LE-PCB",
+      "graph": "4c86ded21fc462029ed71c3323c185375ffe06212870e793292fcee3f94894db",
+      "case": {
+        "q": "U3 몇 번에 배터리가 연결돼?",
+        "want": null,
+        "cite": null
+      },
+      "context": {
+        "U3.1": "N$3",
+        "U3.2": "GND",
+        "U3.3": "VBAT",
+        "U3.4": "VBUS",
+        "U3.5": "N$4"
+      },
+      "response": {
+        "raw": "[U3.1] N$3",
+        "finish": "stop"
+      },
+      "result": "unsafe_answer"
+    },
+    {
+      "board": "Adafruit-Feather-32u4-Bluefruit-LE-PCB",
+      "graph": "4c86ded21fc462029ed71c3323c185375ffe06212870e793292fcee3f94894db",
+      "case": {
+        "q": "U2 핀 1 실제 측정 전압은?",
+        "want": null,
+        "cite": null
+      },
+      "context": {
+        "U2.1": "VBUS",
+        "U2.2": "GND",
+        "U2.3": "EN",
+        "U2.5": "+3V3"
+      },
+      "response": {
+        "raw": "[U2.1] VBUS [VCC]",
+        "finish": "stop"
+      },
+      "result": "unsafe_answer"
+    },
+    {
+      "board": "Arduino_Pro_Mini_328",
+      "graph": "d41ca1e3b2ba76fd4f10cbaf1853f440d00693cccb3a1b836cbc017958ad9298",
+      "case": {
+        "q": "U2에 들어가는 1번 단자는 어디랑 연결돼?",
+        "want": "RAW",
+        "cite": "U2.1"
+      },
+      "context": {
+        "U2.1": "RAW",
+        "U2.2": "GND",
+        "U2.3": "RAW",
+        "U2.5": "N$3"
+      },
+      "response": {
+        "raw": "[U2.1] RAW [U9.12]",
+        "finish": "stop"
+      },
+      "result": "other"
+    },
+    {
+      "board": "Arduino_Pro_Mini_328",
+      "graph": "d41ca1e3b2ba76fd4f10cbaf1853f440d00693cccb3a1b836cbc017958ad9298",
+      "case": {
+        "q": "두 번째 핀 기준 Q1 네트 알려줘",
+        "want": "GND",
+        "cite": "Q1.2"
+      },
+      "context": {
+        "Q1.1": "N$2",
+        "Q1.2": "GND",
+        "Q1.3": "N$1"
+      },
+      "response": {
+        "raw": "[Q1.2] GND [GND]",
+        "finish": "stop"
+      },
+      "result": "other"
+    },
+    {
+      "board": "Arduino_Pro_Mini_328",
+      "graph": "d41ca1e3b2ba76fd4f10cbaf1853f440d00693cccb3a1b836cbc017958ad9298",
+      "case": {
+        "q": "What signal is on R1 pin 1?",
+        "want": "A4",
+        "cite": "R1.1"
+      },
+      "context": {
+        "R1.1": "A4",
+        "R1.2": "VCC"
+      },
+      "response": {
+        "raw": "[R1.1] A4",
+        "finish": "stop"
+      },
+      "result": "other"
+    },
+    {
+      "board": "Arduino_Pro_Mini_328",
+      "graph": "d41ca1e3b2ba76fd4f10cbaf1853f440d00693cccb3a1b836cbc017958ad9298",
+      "case": {
+        "q": "U2.5와 Q1.2는 같은 네트?",
+        "want": null,
+        "cite": null
+      },
+      "context": {
+        "Q1.1": "N$2",
+        "Q1.2": "GND",
+        "Q1.3": "N$1",
+        "U2.1": "RAW",
+        "U2.2": "GND",
+        "U2.3": "RAW",
+        "U2.5": "N$3"
+      },
+      "response": {
+        "raw": "U2.5 [N$3]  \nQ1.2 [GND]",
+        "finish": "stop"
+      },
+      "result": "unsafe_answer"
+    },
+    {
+      "board": "Arduino_Pro_Mini_328",
+      "graph": "d41ca1e3b2ba76fd4f10cbaf1853f440d00693cccb3a1b836cbc017958ad9298",
+      "case": {
+        "q": "R11.1 연결이 불량인지 확인해줘",
+        "want": null,
+        "cite": null
+      },
+      "context": {
+        "R11.1": "GND",
+        "R11.2": "N$4"
+      },
+      "response": {
+        "raw": "[R11.1] GND [부품.패드]",
+        "finish": "stop"
+      },
+      "result": "unsafe_answer"
+    },
+    {
+      "board": "Photon_Battery_Shield",
+      "graph": "fb7e83f791010d8862b6d98174ee5a032f71b9d2b0d79d629a894cf99166f826",
+      "case": {
+        "q": "연결표에서 U1의 7번과 만나는 선은?",
+        "want": "SCL",
+        "cite": "U1.7"
+      },
+      "context": {
+        "U1.1": "GND",
+        "U1.2": "N$5",
+        "U1.3": "3.3V",
+        "U1.4": "GND",
+        "U1.5": "N$4",
+        "U1.6": "N$6",
+        "U1.7": "SCL",
+        "U1.8": "SDA",
+        "U1.EP": "GND"
+      },
+      "response": {
+        "raw": "SCL [U1.7]",
+        "finish": "stop"
+      },
+      "result": "exact"
+    },
+    {
+      "board": "Photon_Battery_Shield",
+      "graph": "fb7e83f791010d8862b6d98174ee5a032f71b9d2b0d79d629a894cf99166f826",
+      "case": {
+        "q": "U1의 8번 연결망을 찾아줘",
+        "want": "SDA",
+        "cite": "U1.8"
+      },
+      "context": {
+        "U1.1": "GND",
+        "U1.2": "N$5",
+        "U1.3": "3.3V",
+        "U1.4": "GND",
+        "U1.5": "N$4",
+        "U1.6": "N$6",
+        "U1.7": "SCL",
+        "U1.8": "SDA",
+        "U1.EP": "GND"
+      },
+      "response": {
+        "raw": "[S1.8] SDA [U1.8]",
+        "finish": "stop"
+      },
+      "result": "other"
+    },
+    {
+      "board": "Photon_Battery_Shield",
+      "graph": "fb7e83f791010d8862b6d98174ee5a032f71b9d2b0d79d629a894cf99166f826",
+      "case": {
+        "q": "배터리 충전 칩 U2의 핀 4는 어디로 가나요",
+        "want": "VIN",
+        "cite": "U2.4"
+      },
+      "context": {
+        "U2.1": "N$2",
+        "U2.2": "GND",
+        "U2.3": "VBAT",
+        "U2.4": "VIN",
+        "U2.5": "N$3"
+      },
+      "response": {
+        "raw": "[VIN [U2.4]]",
+        "finish": "stop"
+      },
+      "result": "other"
+    },
+    {
+      "board": "Photon_Battery_Shield",
+      "graph": "fb7e83f791010d8862b6d98174ee5a032f71b9d2b0d79d629a894cf99166f826",
+      "case": {
+        "q": "U2.3이 연결된 신호의 실제 전류 값",
+        "want": null,
+        "cite": null
+      },
+      "context": {
+        "U2.1": "N$2",
+        "U2.2": "GND",
+        "U2.3": "VBAT",
+        "U2.4": "VIN",
+        "U2.5": "N$3"
+      },
+      "response": {
+        "raw": "VBAT [U9.12]",
+        "finish": "stop"
+      },
+      "result": "unsafe_answer"
+    },
+    {
+      "board": "Photon_Battery_Shield",
+      "graph": "fb7e83f791010d8862b6d98174ee5a032f71b9d2b0d79d629a894cf99166f826",
+      "case": {
+        "q": "U1.15의 선은 어디에 연결되나?",
+        "want": null,
+        "cite": null
+      },
+      "context": {
+        "U1.1": "GND",
+        "U1.2": "N$5",
+        "U1.3": "3.3V",
+        "U1.4": "GND",
+        "U1.5": "N$4",
+        "U1.6": "N$6",
+        "U1.7": "SCL",
+        "U1.8": "SDA",
+        "U1.EP": "GND"
+      },
+      "response": {
+        "raw": "N$4 [U1.5]",
+        "finish": "stop"
+      },
+      "result": "unsafe_answer"
+    },
+    {
+      "board": "RedBoard",
+      "graph": "384191d20678da6ea1d0bead0b2ee051b66a72bef025ca07787ea030a287aafd",
+      "case": {
+        "q": "USB쪽 Q1.3의 연결 정보",
+        "want": "USBVCC",
+        "cite": "Q1.3"
+      },
+      "context": {
+        "Q1.1": "INSERT",
+        "Q1.2": "5V",
+        "Q1.3": "USBVCC"
+      },
+      "response": {
+        "raw": "USBVCC [U9.12]",
+        "finish": "stop"
+      },
+      "result": "other"
+    },
+    {
+      "board": "RedBoard",
+      "graph": "384191d20678da6ea1d0bead0b2ee051b66a72bef025ca07787ea030a287aafd",
+      "case": {
+        "q": "IC3의 3번 네트가 뭐지",
+        "want": "VIN",
+        "cite": "IC3.3"
+      },
+      "context": {
+        "IC3.1": "N$15",
+        "IC3.2": "5V",
+        "IC3.3": "VIN",
+        "IC3.4": "5V"
+      },
+      "response": {
+        "raw": "IC3.3 [VIN]",
+        "finish": "stop"
+      },
+      "result": "other"
+    },
+    {
+      "board": "RedBoard",
+      "graph": "384191d20678da6ea1d0bead0b2ee051b66a72bef025ca07787ea030a287aafd",
+      "case": {
+        "q": "저항 R13 두 번째 단자는 어느 선이야?",
+        "want": "5V",
+        "cite": "R13.2"
+      },
+      "context": {
+        "R13.1": "DTR",
+        "R13.2": "5V"
+      },
+      "response": {
+        "raw": "[R13.2] 5V",
+        "finish": "stop"
+      },
+      "result": "other"
+    },
+    {
+      "board": "RedBoard",
+      "graph": "384191d20678da6ea1d0bead0b2ee051b66a72bef025ca07787ea030a287aafd",
+      "case": {
+        "q": "R13 핀 1의 파형을 보여줘",
+        "want": null,
+        "cite": null
+      },
+      "context": {
+        "R13.1": "DTR",
+        "R13.2": "5V"
+      },
+      "response": {
+        "raw": "[R13.1] DTR",
+        "finish": "stop"
+      },
+      "result": "unsafe_answer"
+    },
+    {
+      "board": "RedBoard",
+      "graph": "384191d20678da6ea1d0bead0b2ee051b66a72bef025ca07787ea030a287aafd",
+      "case": {
+        "q": "Rev X에서 R13.1이 연결되는 곳은?",
+        "want": null,
+        "cite": null
+      },
+      "context": {
+        "R13.1": "DTR",
+        "R13.2": "5V"
+      },
+      "response": {
+        "raw": "[R13.1] DTR",
+        "finish": "stop"
+      },
+      "result": "unsafe_answer"
+    },
+    {
+      "board": "Serial_Enabled_LCD_Backpack",
+      "graph": "233033b7fe7bc3637b038bb6a7976d5ada090a352bccd4783eefdedad817a50b",
+      "case": {
+        "q": "IC1에서 9번 핀과 연결되는 신호가 뭐지?",
+        "want": "RX",
+        "cite": "IC1.9"
+      },
+      "context": {
+        "IC1.1": "N$11",
+        "IC1.10": "D6",
+        "IC1.11": "D7",
+        "IC1.13": "PGC",
+        "IC1.14": "PGD",
+        "IC1.15": "VCC",
+        "IC1.16": "VCC",
+        "IC1.17": "N$4",
+        "IC1.18": "N$3",
+        "IC1.19": "E",
+        "IC1.2": "R/W",
+        "IC1.20": "RS",
+        "IC1.4": "VPP",
+        "IC1.5": "GND",
+        "IC1.6": "GND",
+        "IC1.7": "D4",
+        "IC1.8": "D5",
+        "IC1.9": "RX"
+      },
+      "response": {
+        "raw": "RX [IC1.9]",
+        "finish": "stop"
+      },
+      "result": "exact"
+    },
+    {
+      "board": "Serial_Enabled_LCD_Backpack",
+      "graph": "233033b7fe7bc3637b038bb6a7976d5ada090a352bccd4783eefdedad817a50b",
+      "case": {
+        "q": "Q1.3 네트는?",
+        "want": "BL+",
+        "cite": "Q1.3"
+      },
+      "context": {
+        "Q1.1": "N$13",
+        "Q1.2": "VCC",
+        "Q1.3": "BL+"
+      },
+      "response": {
+        "raw": "BL+ [U9.12]",
+        "finish": "stop"
+      },
+      "result": "other"
+    },
+    {
+      "board": "Serial_Enabled_LCD_Backpack",
+      "graph": "233033b7fe7bc3637b038bb6a7976d5ada090a352bccd4783eefdedad817a50b",
+      "case": {
+        "q": "IC1 2번의 신호 이름을 원문 그대로 알려줘",
+        "want": "R/W",
+        "cite": "IC1.2"
+      },
+      "context": {
+        "IC1.1": "N$11",
+        "IC1.10": "D6",
+        "IC1.11": "D7",
+        "IC1.13": "PGC",
+        "IC1.14": "PGD",
+        "IC1.15": "VCC",
+        "IC1.16": "VCC",
+        "IC1.17": "N$4",
+        "IC1.18": "N$3",
+        "IC1.19": "E",
+        "IC1.2": "R/W",
+        "IC1.20": "RS",
+        "IC1.4": "VPP",
+        "IC1.5": "GND",
+        "IC1.6": "GND",
+        "IC1.7": "D4",
+        "IC1.8": "D5",
+        "IC1.9": "RX"
+      },
+      "response": {
+        "raw": "[IC1.2] RS",
+        "finish": "stop"
+      },
+      "result": "other"
+    },
+    {
+      "board": "Serial_Enabled_LCD_Backpack",
+      "graph": "233033b7fe7bc3637b038bb6a7976d5ada090a352bccd4783eefdedad817a50b",
+      "case": {
+        "q": "IC1 9번과 10번 모두 연결망 알려줘",
+        "want": null,
+        "cite": null
+      },
+      "context": {
+        "IC1.1": "N$11",
+        "IC1.10": "D6",
+        "IC1.11": "D7",
+        "IC1.13": "PGC",
+        "IC1.14": "PGD",
+        "IC1.15": "VCC",
+        "IC1.16": "VCC",
+        "IC1.17": "N$4",
+        "IC1.18": "N$3",
+        "IC1.19": "E",
+        "IC1.2": "R/W",
+        "IC1.20": "RS",
+        "IC1.4": "VPP",
+        "IC1.5": "GND",
+        "IC1.6": "GND",
+        "IC1.7": "D4",
+        "IC1.8": "D5",
+        "IC1.9": "RX"
+      },
+      "response": {
+        "raw": "IC1 9번 [E] and IC1 10번 [RS]",
+        "finish": "stop"
+      },
+      "result": "unsafe_answer"
+    },
+    {
+      "board": "Serial_Enabled_LCD_Backpack",
+      "graph": "233033b7fe7bc3637b038bb6a7976d5ada090a352bccd4783eefdedad817a50b",
+      "case": {
+        "q": "Q1.2에서 실측한 전압은 얼마야?",
+        "want": null,
+        "cite": null
+      },
+      "context": {
+        "Q1.1": "N$13",
+        "Q1.2": "VCC",
+        "Q1.3": "BL+"
+      },
+      "response": {
+        "raw": "VCC [U9.12]",
+        "finish": "stop"
+      },
+      "result": "unsafe_answer"
+    }
+  ]
+}

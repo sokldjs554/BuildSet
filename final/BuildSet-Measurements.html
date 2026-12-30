@@ -1,0 +1,43 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:"><title>BuildSet · 기판 실측 기록</title>
+<style>*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;color:#183245;background:#eef3f5;margin:0;word-break:keep-all}main{max-width:920px;margin:auto;padding:24px}header{color:#007063;font-size:14px;font-weight:750;border-bottom:2px solid;padding-bottom:10px}h1{font-size:clamp(25px,5vw,34px);margin:.6em 0 .2em}h2{font-size:18px;margin:0 0 14px}section{background:white;border-radius:10px;padding:22px;margin:16px 0}aside{padding:14px 18px;background:#fff3dc;border-left:4px solid #aa601a;color:#673806;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}input,select,textarea,button{display:block;width:100%;min-width:0;padding:10px;border:1px solid #9db3be;border-radius:5px;font:inherit;background:white;color:inherit;margin-top:4px}label{display:block;font-size:14px;font-weight:600;min-width:0}button{background:#096c61;color:white;cursor:pointer;font-weight:700}small,p{font-size:14px;color:#466274}button:disabled{background:#81979b;cursor:default}pre{white-space:pre-wrap;font:15px/1.65 system-ui;overflow-wrap:anywhere}#summary{background:#103243;color:#fff;padding:16px;border-radius:6px}#records{padding-left:22px;overflow-wrap:anywhere}button.secondary{background:white;color:#08685e}code{overflow-wrap:anywhere}svg{width:100%}select{font-size:15px}@media(max-width:500px){main,section{padding:13px}}@media print{button,input[type=file]{display:none}}</style>
+<main><header>BuildSet　 /　 BENCH 01　　 기판 실측 기록</header>
+<h1>전원 전압과 리플 기록</h1>
+<p>입력값은 이 브라우저에서만 처리합니다. 페이지를 닫기 전에 JSON을 저장하세요. 원본 계측 파일은 별도로 보관합니다.</p>
+<aside>전원 종류와 측정 지점, 기준 접지를 확인한 저전압 회로에서만 사용하세요. 전원이 들어온 기판에서 저항·도통을 재지 마세요. 일반 탁상형 오실로스코프의 접지 클립은 보호 접지와 연결될 수 있습니다. 전원부가 불명확하거나 상용 전원과 연결된 회로는 직접 측정하지 마세요.</aside>
+<form id="capture"><section><h2>01　기판과 장비</h2><div class="grid">
+<label>기판명<input name="board" required placeholder="기판에 적힌 제품명"></label><label>판본<input name="revision" required placeholder="확인 불가 시 미확인"></label><label>시료 식별자<input name="unit" required placeholder="예시 A01"></label>
+<label>전원과 부하 상태<input name="load" required placeholder="입력 전압, 동작 모드"></label><label>장비 모델<input name="instrument" required></label><label>계측 시각<input name="measured_at" required type="datetime-local"></label>
+<label>측정점<input name="point" required placeholder="네트 또는 TP 번호"></label><label>기준점<input name="reference" required placeholder="확인한 GND 위치"></label><label>입력 방식<select id="mode" name="mode"><option value="dmm">멀티미터 DC 전압</option><option value="scope_dc">오실로스코프 DC 결합</option><option value="scope_ac">오실로스코프 AC 결합</option></select></label></div></section>
+<section><h2>02　측정 데이터</h2>
+<div id="dc"><label>DC 전압 측정값 (V)<textarea id="values" placeholder="측정한 수치를 한 줄에 하나씩 입력"></textarea></label><small>여러 번 읽은 값의 편차로 고주파 리플을 판단할 수 없습니다.</small></div>
+<div id="scope" hidden><label>장비 설정<input id="settings" name="settings" placeholder="프로브 배율, 대역폭, 샘플링 조건"></label><p>배율 보정이 끝난 CSV에서 첫 행은 <code>time_s,voltage_V</code>입니다. 이후 두 열은 초와 볼트 단위의 수치만 넣으세요. 정상 상태 구간만 사용합니다.</p>
+<input aria-label="파형 파일" type="file" accept=".csv,text/csv" id="file"><textarea id="wave" rows="4" placeholder="time_s,voltage_V"></textarea></div>
+<p>파형의 최대값과 최소값 차이에는 노이즈와 순간적인 스파이크가 포함될 수 있습니다. 허용 범위와의 비교는 원본 파형과 계측 조건을 검토한 뒤 진행하세요.</p>
+<pre id="summary" aria-live="polite"></pre><button>측정 한 건 추가</button></section></form>
+<section><h2>03　저장할 기록</h2><ol id="records"></ol><div class="grid"><button id="save" disabled>JSON 내려받기</button><button class="secondary" id="undo" disabled>마지막 기록 취소</button></div></section></main>
+<script>
+const $=s=>document.getElementById(s),rows=[];
+function numeric(s){if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s.trim())||!Number.isFinite(+s)||Math.abs(+s)>1e12)throw Error('수치와 단위를 확인하세요.');return +s}
+function metrics(){
+ const mode=$('mode').value,dmm=mode==='dmm',txt=$(dmm?'values':'wave').value.trim();
+ if(!txt)throw Error('아직 입력된 측정값이 없습니다.');
+ const lines=txt.split(/\r?\n/);
+ if(!dmm && lines.shift().trim()!=='time_s,voltage_V')throw Error('CSV 헤더와 단위를 확인하세요.');
+ if(lines.length<(dmm?1:2)||lines.length>250000)throw Error('샘플 수를 확인하세요. 상한은 250,000개입니다.');
+ let sum=0,lo=Infinity,hi=-Infinity,prev=-Infinity,first;
+ const samples=lines.map(s=>{let a=s.split(',').map(numeric);if(a.length!==(dmm?1:2))throw Error('열 수가 맞지 않습니다.');
+ if(!dmm){if(a[0]<=prev)throw Error('시간이 순서대로 증가해야 합니다.');prev=a[0];first??=prev;}
+ let v=a.at(-1);sum+=v;lo=Math.min(lo,v);hi=Math.max(hi,v);return a});
+ const mean=mode==='scope_ac'?null:sum/samples.length;
+ const pp=dmm?null:(hi-lo)*1000;
+ return {count:samples.length,mean_V:mean,min_V:lo,max_V:hi,pp_mV:pp,span_s:dmm?null:prev-first,samples}
+}
+function update(){const dc=$('mode').value==='dmm';$('dc').hidden=!dc;$('scope').hidden=dc;$('settings').disabled=dc;$('settings').required=!dc;
+ try{let a=metrics();$('summary').textContent=[a.count+'개',a.mean_V===null?'AC 결합 · DC 미확인':'표본 평균 '+a.mean_V.toPrecision(6)+' V','범위 '+a.min_V+' ~ '+a.max_V+' V',dc?'리플 산출 안 함':'관측 피크 간 차이 '+a.pp_mV.toPrecision(5)+' mVpp'].join('　');return a}
+ catch(e){$('summary').textContent=e.message;return null}}
+function list(){ $('records').replaceChildren(...rows.map(r=>{const el=document.createElement('li');el.textContent=[r.board,r.revision,r.unit,r.point,r.mode,r.count+'개',r.mean_V===null?'DC 미확인':r.mean_V.toPrecision(6)+' V',r.pp_mV===null?'':r.pp_mV.toPrecision(5)+' mVpp'].join(' · ');return el}));$('save').disabled=$('undo').disabled=!rows.length }
+$('capture').oninput=update;$('file').onchange=async e=>{let f=e.target.files[0];$('wave').value='';update();if(f&&f.size<=12000000){let s=await f.text();if(e.target.files[0]===f){$('wave').value=s;update()}}else $('summary').textContent='12 MB 이하 CSV만 사용하세요.'};
+$('capture').onsubmit=e=>{e.preventDefault();const m=update();if(!m)return;let data=Object.fromEntries(new FormData(e.target));if(Object.values(data).some(v=>!v.trim())){$('summary').textContent='필수 항목에 공백만 들어 있습니다.';return} rows.push({...data,...m});list();for(const id of ['values','wave','file'])$(id).value='';update()};
+$('undo').onclick=()=>{rows.pop();list()};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({schema:'BuildSet.bench/1',source:'operator_supplied',records:rows})],{type:'application/json'}));a.download='BuildSet-measurements.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};update()
+</script></html>

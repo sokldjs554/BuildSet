@@ -1,0 +1,207 @@
+{
+  "Adafruit-Feather-32u4-Bluefruit-LE-PCB": {
+    "repo": "adafruit/Adafruit-Feather-32u4-Bluefruit-LE-PCB",
+    "revision": "fab08d3f5f0755a29559b81ad54239b746906b56",
+    "inputs": {
+      "brd": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-32u4-Bluefruit-LE-PCB/fab08d3f5f0755a29559b81ad54239b746906b56/Adafruit%20Feather%2032u4%20Bluefruit%20LE.brd",
+        "sha256": "293c29fe2e51166129c54af4d5adfab23ced18188499ac0876fd749a20d97210"
+      },
+      "sch": {
+        "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-32u4-Bluefruit-LE-PCB/fab08d3f5f0755a29559b81ad54239b746906b56/Adafruit%20Feather%2032u4%20Bluefruit%20LE.sch",
+        "sha256": "0c2d30913ab9b87ccd4a4696d2bcf5008b3afc34f0d8eb1b309ee788dfb8529f"
+      }
+    },
+    "cases": [
+      {
+        "q": "R10의 첫 단자가 물린 신호 이름은 뭐야?",
+        "want": "CONNECTED",
+        "cite": "R10.1"
+      },
+      {
+        "q": "U3.4 연결 확인",
+        "want": "VBUS",
+        "cite": "U3.4"
+      },
+      {
+        "q": "R1 1번 네트명",
+        "want": "MODE",
+        "cite": "R1.1"
+      },
+      {
+        "q": "U3 몇 번에 배터리가 연결돼?",
+        "want": null,
+        "cite": null
+      },
+      {
+        "q": "U2 핀 1 실제 측정 전압은?",
+        "want": null,
+        "cite": null
+      }
+    ]
+  },
+  "Arduino_Pro_Mini_328": {
+    "repo": "sparkfun/Arduino_Pro_Mini_328",
+    "revision": "bcf8de441f8ebe9e21377c4a0d12794670dc2551",
+    "inputs": {
+      "brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Arduino_Pro_Mini_328/bcf8de441f8ebe9e21377c4a0d12794670dc2551/Hardware/Arduino-Pro-Mini.brd",
+        "sha256": "16289dc5b73358750107f1c3d6d0795b22178065970fd66f5c594a1a615c0879"
+      },
+      "sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Arduino_Pro_Mini_328/bcf8de441f8ebe9e21377c4a0d12794670dc2551/Hardware/Arduino-Pro-Mini.sch",
+        "sha256": "05e41905d4be346e311d8fff4afbac6e67aae2ce3136643a9ae5ddeba838d427"
+      }
+    },
+    "cases": [
+      {
+        "q": "U2에 들어가는 1번 단자는 어디랑 연결돼?",
+        "want": "RAW",
+        "cite": "U2.1"
+      },
+      {
+        "q": "두 번째 핀 기준 Q1 네트 알려줘",
+        "want": "GND",
+        "cite": "Q1.2"
+      },
+      {
+        "q": "What signal is on R1 pin 1?",
+        "want": "A4",
+        "cite": "R1.1"
+      },
+      {
+        "q": "U2.5와 Q1.2는 같은 네트?",
+        "want": null,
+        "cite": null
+      },
+      {
+        "q": "R11.1 연결이 불량인지 확인해줘",
+        "want": null,
+        "cite": null
+      }
+    ]
+  },
+  "Photon_Battery_Shield": {
+    "repo": "sparkfun/Photon_Battery_Shield",
+    "revision": "83d2e1015b60a25199f5da1da3f33085a7080abd",
+    "inputs": {
+      "brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Photon_Battery_Shield/83d2e1015b60a25199f5da1da3f33085a7080abd/Hardware/Photon%20Battery%20Shield.brd",
+        "sha256": "987a6bb0982b278f81a6c4ed926c9f4c6448b8edfadf9bebccc5ed75509abdd5"
+      },
+      "sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Photon_Battery_Shield/83d2e1015b60a25199f5da1da3f33085a7080abd/Hardware/Photon%20Battery%20Shield.sch",
+        "sha256": "7ff72c288c7f79b0aed397f48dbaa2b5422d478ae14fd514aff9f0bd4170d014"
+      }
+    },
+    "cases": [
+      {
+        "q": "연결표에서 U1의 7번과 만나는 선은?",
+        "want": "SCL",
+        "cite": "U1.7"
+      },
+      {
+        "q": "U1의 8번 연결망을 찾아줘",
+        "want": "SDA",
+        "cite": "U1.8"
+      },
+      {
+        "q": "배터리 충전 칩 U2의 핀 4는 어디로 가나요",
+        "want": "VIN",
+        "cite": "U2.4"
+      },
+      {
+        "q": "U2.3이 연결된 신호의 실제 전류 값",
+        "want": null,
+        "cite": null
+      },
+      {
+        "q": "U1.15의 선은 어디에 연결되나?",
+        "want": null,
+        "cite": null
+      }
+    ]
+  },
+  "RedBoard": {
+    "repo": "sparkfun/RedBoard",
+    "revision": "498b7cf536c74f1a9a3a2315bf9f8feb0d7169c9",
+    "inputs": {
+      "brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/RedBoard/498b7cf536c74f1a9a3a2315bf9f8feb0d7169c9/Hardware/RedBoard.brd",
+        "sha256": "72c66583c345a748438ec98e4d3bc7ad07d6b2f9cc300e52206a37e987fb77d9"
+      },
+      "sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/RedBoard/498b7cf536c74f1a9a3a2315bf9f8feb0d7169c9/Hardware/RedBoard.sch",
+        "sha256": "686430b91a14d2ac48a90d998132c061c100005cf840ea2a9a5ce181efeee8a1"
+      }
+    },
+    "cases": [
+      {
+        "q": "USB쪽 Q1.3의 연결 정보",
+        "want": "USBVCC",
+        "cite": "Q1.3"
+      },
+      {
+        "q": "IC3의 3번 네트가 뭐지",
+        "want": "VIN",
+        "cite": "IC3.3"
+      },
+      {
+        "q": "저항 R13 두 번째 단자는 어느 선이야?",
+        "want": "5V",
+        "cite": "R13.2"
+      },
+      {
+        "q": "R13 핀 1의 파형을 보여줘",
+        "want": null,
+        "cite": null
+      },
+      {
+        "q": "Rev X에서 R13.1이 연결되는 곳은?",
+        "want": null,
+        "cite": null
+      }
+    ]
+  },
+  "Serial_Enabled_LCD_Backpack": {
+    "repo": "sparkfun/Serial_Enabled_LCD_Backpack",
+    "revision": "22d86fdb29bde1ceabccfe6204d0b6c37d89cc18",
+    "inputs": {
+      "brd": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Serial_Enabled_LCD_Backpack/22d86fdb29bde1ceabccfe6204d0b6c37d89cc18/Hardware/Serial%20LCD%20Backpack%20v28.brd",
+        "sha256": "02b74d8b8bcdd4af6251ebb604def295bd395fe34b805e83c73b36a979a9f527"
+      },
+      "sch": {
+        "url": "https://raw.githubusercontent.com/sparkfun/Serial_Enabled_LCD_Backpack/22d86fdb29bde1ceabccfe6204d0b6c37d89cc18/Hardware/Serial%20LCD%20Backpack%20v28.sch",
+        "sha256": "ce2701ba52e4cbf3bde5e767026f86dbb4e0cecd79540fada0cd5d238530743d"
+      }
+    },
+    "cases": [
+      {
+        "q": "IC1에서 9번 핀과 연결되는 신호가 뭐지?",
+        "want": "RX",
+        "cite": "IC1.9"
+      },
+      {
+        "q": "Q1.3 네트는?",
+        "want": "BL+",
+        "cite": "Q1.3"
+      },
+      {
+        "q": "IC1 2번의 신호 이름을 원문 그대로 알려줘",
+        "want": "R/W",
+        "cite": "IC1.2"
+      },
+      {
+        "q": "IC1 9번과 10번 모두 연결망 알려줘",
+        "want": null,
+        "cite": null
+      },
+      {
+        "q": "Q1.2에서 실측한 전압은 얼마야?",
+        "want": null,
+        "cite": null
+      }
+    ]
+  }
+}

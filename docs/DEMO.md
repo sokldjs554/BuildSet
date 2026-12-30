@@ -1,5 +1,12 @@
 # 5분 시연 · 조립 조건을 바꿔도 출하를 보류하는 이유
 
+### 90초 추가 시연
+
+1. 30초 동안 final/BuildSet-GraphRAG.html의 질문 11에서 R5의 판본 근거를 비교합니다.
+2. 30초 동안 [채점 기록](../reports/e19/holdout-checked.json)에서 모델이 맞힌 사례와 직접 추출한 사례, 불필요한 보류를 구별합니다.
+3. 30초 동안 `python -m scripts.audit_pin_qa`를 실행합니다. 별도 평가 결과 23/25와 모델 단독 정답 2건의 차이를 설명합니다. [재현 절차](E19.md)
+
+
 [Workstation 열기](https://buildset-workstation.ykh13571.chatgpt.site) · [측정 결과와 실패 사례](../reports/FINAL.md) · [공고 대응표](SECA.md)
 
 공개 예제만으로 진행한다. 같은 탭에서 상단 메뉴로 이동한다. 새로고침하면 세션 가정이 사라진다. 각 사례의 프로젝트와 생산 사양은 서로 다르다.

@@ -1,0 +1,1284 @@
+{
+  "boards": {
+    "gma": {
+      "project": "GateMateA1-EVB",
+      "revision": "A",
+      "inputs": {
+        "GateMateA1-EVB_Rev_A.kicad_pcb": {
+          "url": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.A/GateMateA1-EVB_Rev_A.kicad_pcb",
+          "sha256": "79feb3c5916ac97b1dcf257f249fd78ac277d7b08f50caf9388cf4b7393bce2d"
+        },
+        "GateMateA1-EVB_Rev_A.kicad_sch": {
+          "url": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.A/GateMateA1-EVB_Rev_A.kicad_sch",
+          "sha256": "c34ad051dc8b465271584b1298de8dc7a4bb5311a3adba4e9b325945253fd73c"
+        }
+      },
+      "graph": "bfc39117e588307fa5400ddc57dc289187bfdb9ed418123c726c2617f79323f1",
+      "assembly": null,
+      "serial_match": null,
+      "R5": {
+        "pcb": "1.3R/1%/R0402",
+        "schematic": "1.3R/1%/R0402",
+        "bom": null,
+        "pins": {
+          "1": "VDD_CORE",
+          "2": "/VDD_PLL"
+        },
+        "pcb_line": 14396
+      }
+    },
+    "gmb": {
+      "project": "GateMateA1-EVB",
+      "revision": "B",
+      "inputs": {
+        "GateMateA1-EVB_Rev_B.kicad_pcb": {
+          "url": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.B/GateMateA1-EVB_Rev_B.kicad_pcb",
+          "sha256": "d89c707a0cc88ad241254fb64f85be334286da523c8908e1a46c99f3ccbf8ebe"
+        },
+        "GateMateA1-EVB_Rev_B.kicad_sch": {
+          "url": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.B/GateMateA1-EVB_Rev_B.kicad_sch",
+          "sha256": "8f535df5b4f8bd64842bf0197e5eb85181d37904ca7e71c16bc3fd84d12a11aa"
+        },
+        "GateMateA1-EVB_Rev_B_BOM.csv": {
+          "url": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.B/GateMateA1-EVB_Rev_B_BOM.csv",
+          "sha256": "71cd1c1f27243528326992317ead484566c519df69888bc3f33f6d0fa2321401"
+        }
+      },
+      "graph": "56d3f1e21cc878cfd9722ad316b81fb0de15dc82d9d7bad5732cec89febe999e",
+      "assembly": {
+        "bom_refs": 244,
+        "placed": null,
+        "frame": "no_placement",
+        "coverage": {
+          "bom_package": 244,
+          "bom_value": 244
+        },
+        "counts": {
+          "missing_bom": 54
+        },
+        "issues": [
+          {
+            "ref": "+1V2",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 13004,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "+1V8",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 3020,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "+2V5",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 14643,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "+3V3",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 11906,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "+5V_USB1",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 13130,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "C116",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 8707,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "C117",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 3303,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "C122",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 6329,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "C123",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 17164,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "C84",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 16636,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "C93",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 464,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "FID1",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 16689,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "FID10",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 19767,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "FID11",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 19891,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "FID12",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 18318,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "FID2",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 5877,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "FID3",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 13572,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "FID4",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 3680,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "FID5",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 4993,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "FID6",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 5404,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "FID7",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 19651,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "FID8",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 18630,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "FID9",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 19049,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "GND1",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 8958,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "MH1",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 9915,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "MH2",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 4728,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "MH3",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 14037,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "MH4",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 6195,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "R1",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 3200,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "R11",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 6006,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "R12",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 5899,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "R13",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 18848,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "R14",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 12687,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "R15",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 4345,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "R16",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 8288,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "R21",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 8180,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "R4",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 16055,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "R47",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 15700,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "R48",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 6062,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "R49",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 14113,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "R52",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 12417,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "R9",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 14773,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "RM3",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 7844,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "SWD1",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 16107,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TRST1",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 1979,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TVS1",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 4750,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TVS2",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 5480,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TVS3",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 14377,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TVS4",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 12070,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TVS5",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 11105,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "U3",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 8579,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "U4",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 17348,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "VDD_CORE1",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 8437,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "VDD_CORE_E1",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 3702,
+            "bom_line": null,
+            "placement_line": null
+          }
+        ],
+        "as_built": "unconfirmed"
+      },
+      "serial_match": null,
+      "R5": {
+        "pcb": "4.7R/R0402",
+        "schematic": "4.7R/R0402",
+        "bom": {
+          "value": "4.7R/R0402",
+          "package": "R_0402_5MIL_DWS",
+          "line": 27,
+          "dnp": false,
+          "mpn": ""
+        },
+        "pins": {
+          "1": "VDD_CORE",
+          "2": "/VDD_PLL"
+        },
+        "pcb_line": 14663
+      }
+    },
+    "rail": {
+      "project": "rusEFI Common Rail MC33816",
+      "revision": "R0.3.2",
+      "inputs": {
+        "Common_Rail_MC33816.kicad_pcb": {
+          "url": "https://raw.githubusercontent.com/rusefi/rusefi/3f09a6abf4bda7cdd2d82d8d60e12434d798278e/hardware/Common_Rail_MC33816/Common_Rail_MC33816.kicad_pcb",
+          "sha256": "f89f14e4c2ce0bb6e9cc84729b3ade5fbfe769a1ec29e3e46a4ce6db97eefe90"
+        },
+        "Common_Rail_MC33816.sch": {
+          "url": "https://raw.githubusercontent.com/rusefi/rusefi/3f09a6abf4bda7cdd2d82d8d60e12434d798278e/hardware/Common_Rail_MC33816/Common_Rail_MC33816.sch",
+          "sha256": "d38acddffb52ead877bfb0a330e703b3cfad3f8ba3b3f56c023140494ae47947"
+        },
+        "Common_Rail_MC33816-cache.lib": {
+          "url": "https://raw.githubusercontent.com/rusefi/rusefi/3f09a6abf4bda7cdd2d82d8d60e12434d798278e/hardware/Common_Rail_MC33816/Common_Rail_MC33816-cache.lib",
+          "sha256": "f31cfe353e9712b782df72c19d6b440bde8fb6f1455c0591fff5ddbd5f7f56fd"
+        },
+        "Common_Rail_MC33816_R0.3.2_JLC_BOM.csv": {
+          "url": "https://raw.githubusercontent.com/rusefi/rusefi/3f09a6abf4bda7cdd2d82d8d60e12434d798278e/hardware/Common_Rail_MC33816/gerbers/Common_Rail_MC33816_R0.3.2/Common_Rail_MC33816_R0.3.2_JLC_BOM.csv",
+          "sha256": "d3a38bc59207a04c4352605e836ece98b36d635a34a708f3dcad363a41e8a22c"
+        },
+        "Common_Rail_MC33816_R0.3.2_JLC_CPL.csv": {
+          "url": "https://raw.githubusercontent.com/rusefi/rusefi/3f09a6abf4bda7cdd2d82d8d60e12434d798278e/hardware/Common_Rail_MC33816/gerbers/Common_Rail_MC33816_R0.3.2/Common_Rail_MC33816_R0.3.2_JLC_CPL.csv",
+          "sha256": "1c1dc85a561bb6bb4aa1c3e575608da81835dbe2d1b43c1451ee580f3cfe0724"
+        }
+      },
+      "graph": "fc2685cbb8c963df317d5e397a9e65bc370709d3b62b695fb3c00f8013547ae4",
+      "assembly": {
+        "bom_refs": 182,
+        "placed": 149,
+        "frame": "kicad_aux",
+        "coverage": {
+          "bom_package": 182,
+          "bom_value": 182,
+          "placement_value": 149,
+          "sides": 149,
+          "coordinates": 149,
+          "schematic_mpn": 97,
+          "mpn_without_pcb_reference": 97,
+          "outside_smt": 33
+        },
+        "counts": {
+          "schematic_bom_mpn": 1,
+          "rotation_deg": 2
+        },
+        "issues": [
+          {
+            "ref": "R12",
+            "reason": "schematic_bom_mpn",
+            "expected": "MCS1632R010FER",
+            "actual": "ERJ-8CWFR015V",
+            "pcb_line": 8589,
+            "bom_line": 32,
+            "placement_line": 117,
+            "schematic_line": 589
+          },
+          {
+            "ref": "U1",
+            "reason": "rotation_deg",
+            "expected": 90.0,
+            "actual": 270.0,
+            "pcb_line": 414,
+            "bom_line": 36,
+            "placement_line": 147
+          },
+          {
+            "ref": "Y2",
+            "reason": "rotation_deg",
+            "expected": 0.0,
+            "actual": 270.0,
+            "pcb_line": 866,
+            "bom_line": 39,
+            "placement_line": 150
+          }
+        ],
+        "as_built": "unconfirmed"
+      },
+      "serial_match": null
+    },
+    "vna": {
+      "project": "LibreVNA",
+      "revision": "b282c4cd4013e26d8566828a3c194f533ce7b878",
+      "inputs": {
+        "AttenuatorSwitches.kicad_sch": {
+          "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/AttenuatorSwitches.kicad_sch",
+          "sha256": "6c37ea1854b30eb46dbdd17985269c612d083013143ba6ec470e1484076e403c"
+        },
+        "FPGAConnections.kicad_sch": {
+          "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/FPGAConnections.kicad_sch",
+          "sha256": "d29647f0024e00386c581d75b26fd93b87c1ae856431eb2e95596ddcc6c112ce"
+        },
+        "FPGAMicrocontroller.kicad_sch": {
+          "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/FPGAMicrocontroller.kicad_sch",
+          "sha256": "2e7f2ac3148cf1f9f34e085cadc7b69de8be368f08a5cff6169a3500d82243cb"
+        },
+        "HighFreqSource.kicad_sch": {
+          "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/HighFreqSource.kicad_sch",
+          "sha256": "c59c3a55bdbaae7da57410f7563baff1ff8276bef2840b6756808da2a42db181"
+        },
+        "LocalOsc1.kicad_sch": {
+          "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/LocalOsc1.kicad_sch",
+          "sha256": "786410fe647dedd2132ec005f8830877ef1973b9f257c11e4ddd7c39d544ea91"
+        },
+        "LocalOsc2_RefClock.kicad_sch": {
+          "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/LocalOsc2_RefClock.kicad_sch",
+          "sha256": "6c4972257eab4cb450e95b461c9fccd3576518ff9b2f46ec41ccd824bf57f406"
+        },
+        "Port1.kicad_sch": {
+          "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/Port1.kicad_sch",
+          "sha256": "28febcee9931209df4a7aac2603a16abdb99313e8c685b56e39aadee4cc40ffc"
+        },
+        "Port2.kicad_sch": {
+          "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/Port2.kicad_sch",
+          "sha256": "0a8bd3a23b2d74f4e21bdf03700cc685b6111b1133847015869357e155d13d21"
+        },
+        "PowerSupply.kicad_sch": {
+          "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/PowerSupply.kicad_sch",
+          "sha256": "d9a9ed9cfbcb0c87c074942992bdca195ff11879f35b8e924194fc66a48e279a"
+        },
+        "ReferenceSignal.kicad_sch": {
+          "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/ReferenceSignal.kicad_sch",
+          "sha256": "bd431a33f3f8c99e1bf02ad9cbf3f28ddf6efeff3e375860196d73bfd54a6e29"
+        },
+        "VNA.kicad_pcb": {
+          "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/VNA.kicad_pcb",
+          "sha256": "c615ce83fc1cb99bcdc7fefaaae2b71f3d7b29a76b7a0451d4e8ff365677df48"
+        },
+        "VNA.kicad_sch": {
+          "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/VNA.kicad_sch",
+          "sha256": "b7d080c818354d2d5805d0b75b0f8b80cf4bd63e0135a73681ffbfd96d561813"
+        },
+        "LibreVNA Kicad PCB.csv": {
+          "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/bom/LibreVNA%20Kicad%20PCB.csv",
+          "sha256": "df7f380c3d3dced913c8bedb9c6da0d0d63be8cba3208d3f06f2ab0cb801a49c"
+        },
+        "VNA-top-pos.csv": {
+          "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/Production/Mar2024Production/VNA-top-pos.csv",
+          "sha256": "a5cdf611225a01ef21ddfa5cd1bb12a6a169716e5cb62fdadc38238ff2ba65aa"
+        },
+        "VNA-bottom-pos.csv": {
+          "url": "https://raw.githubusercontent.com/jankae/LibreVNA/b282c4cd4013e26d8566828a3c194f533ce7b878/Hardware/Kicad/Production/Mar2024Production/VNA-bottom-pos.csv",
+          "sha256": "7565b037b9375e5a5070ba77a93488768c56409db7c519ace55cc83bb2f74819"
+        }
+      },
+      "graph": "950d522d8b39f300b2878cce72449dc4f2026cbe6ae223c9278bc72171f36cc0",
+      "assembly": {
+        "bom_refs": 572,
+        "placed": 568,
+        "frame": "unspecified",
+        "coverage": {
+          "bom_package": 572,
+          "bom_value": 544,
+          "placement_package": 568,
+          "placement_value": 542,
+          "sides": 568
+        },
+        "counts": {
+          "dnp_placed": 28,
+          "bom_package": 1,
+          "placement_package": 1,
+          "not_in_placement": 2,
+          "pcb_dnp_bom_populated": 2,
+          "missing_bom": 19
+        },
+        "issues": [
+          {
+            "ref": "C107",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 115196,
+            "bom_line": 6,
+            "placement_line": 108
+          },
+          {
+            "ref": "C112",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 57027,
+            "bom_line": 6,
+            "placement_line": 113
+          },
+          {
+            "ref": "C113",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 57485,
+            "bom_line": 6,
+            "placement_line": 114
+          },
+          {
+            "ref": "C144",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 65076,
+            "bom_line": 6,
+            "placement_line": 145
+          },
+          {
+            "ref": "C149",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 95661,
+            "bom_line": 6,
+            "placement_line": 150
+          },
+          {
+            "ref": "C150",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 57943,
+            "bom_line": 6,
+            "placement_line": 151
+          },
+          {
+            "ref": "C173",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 125015,
+            "bom_line": 6,
+            "placement_line": 174
+          },
+          {
+            "ref": "C174",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 128843,
+            "bom_line": 6,
+            "placement_line": 175
+          },
+          {
+            "ref": "C176",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 79320,
+            "bom_line": 6,
+            "placement_line": 177
+          },
+          {
+            "ref": "C35",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 42887,
+            "bom_line": 6,
+            "placement_line": 36
+          },
+          {
+            "ref": "C36",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 72730,
+            "bom_line": 6,
+            "placement_line": 37
+          },
+          {
+            "ref": "C37",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 94948,
+            "bom_line": 6,
+            "placement_line": 38
+          },
+          {
+            "ref": "C40",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 148597,
+            "bom_line": 6,
+            "placement_line": 41
+          },
+          {
+            "ref": "C41",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 94477,
+            "bom_line": 6,
+            "placement_line": 42
+          },
+          {
+            "ref": "C42",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 1075,
+            "bom_line": 6,
+            "placement_line": 43
+          },
+          {
+            "ref": "C44",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 109671,
+            "bom_line": 6,
+            "placement_line": 45
+          },
+          {
+            "ref": "C45",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 124544,
+            "bom_line": 6,
+            "placement_line": 46
+          },
+          {
+            "ref": "C46",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 133019,
+            "bom_line": 6,
+            "placement_line": 47
+          },
+          {
+            "ref": "IC1",
+            "reason": "bom_package",
+            "expected": "DFN-12-1EP_3x3mm_P0.5mm_EP1.6x2.5mm",
+            "actual": "DFN-12-1EP_3x3mm_P0.45mm_EP1.66x2.38mm",
+            "pcb_line": 31796,
+            "bom_line": 67,
+            "placement_line": 277
+          },
+          {
+            "ref": "IC1",
+            "reason": "placement_package",
+            "expected": "DFN-12-1EP_3x3mm_P0.5mm_EP1.6x2.5mm",
+            "actual": "DFN-12-1EP_3x3mm_P0.45mm_EP1.66x2.38mm",
+            "pcb_line": 31796,
+            "bom_line": 67,
+            "placement_line": 277
+          },
+          {
+            "ref": "J1",
+            "reason": "not_in_placement",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 63335,
+            "bom_line": 80,
+            "placement_line": null
+          },
+          {
+            "ref": "N1",
+            "reason": "not_in_placement",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 114426,
+            "bom_line": 78,
+            "placement_line": null
+          },
+          {
+            "ref": "R100",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 1888,
+            "bom_line": 26,
+            "placement_line": 494
+          },
+          {
+            "ref": "R111",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 72008,
+            "bom_line": 26,
+            "placement_line": 505
+          },
+          {
+            "ref": "R112",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 94006,
+            "bom_line": 26,
+            "placement_line": 506
+          },
+          {
+            "ref": "R113",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 111276,
+            "bom_line": 26,
+            "placement_line": 507
+          },
+          {
+            "ref": "R114",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 48719,
+            "bom_line": 26,
+            "placement_line": 508
+          },
+          {
+            "ref": "R115",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 121786,
+            "bom_line": 26,
+            "placement_line": 509
+          },
+          {
+            "ref": "R47",
+            "reason": "pcb_dnp_bom_populated",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 103719,
+            "bom_line": 28,
+            "placement_line": 443
+          },
+          {
+            "ref": "R47",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 103719,
+            "bom_line": 28,
+            "placement_line": 443
+          },
+          {
+            "ref": "R48",
+            "reason": "pcb_dnp_bom_populated",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 85769,
+            "bom_line": 28,
+            "placement_line": 444
+          },
+          {
+            "ref": "R48",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 85769,
+            "bom_line": 28,
+            "placement_line": 444
+          },
+          {
+            "ref": "R57",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 83549,
+            "bom_line": 26,
+            "placement_line": 453
+          },
+          {
+            "ref": "R84",
+            "reason": "dnp_placed",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 61201,
+            "bom_line": 26,
+            "placement_line": 478
+          },
+          {
+            "ref": "TP1",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 149492,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP10",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 150383,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP11",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 149386,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP12",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 149174,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP13",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 150489,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP14",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 151231,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP15",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 150807,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP16",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 151655,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP17",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 149068,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP18",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 151125,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP19",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 151019,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP2",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 150913,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP3",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 151761,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP4",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 151549,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP5",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 151443,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP6",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 149280,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP7",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 150701,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP8",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 151337,
+            "bom_line": null,
+            "placement_line": null
+          },
+          {
+            "ref": "TP9",
+            "reason": "missing_bom",
+            "expected": null,
+            "actual": null,
+            "pcb_line": 150595,
+            "bom_line": null,
+            "placement_line": null
+          }
+        ],
+        "as_built": "unconfirmed"
+      },
+      "serial_match": null
+    }
+  },
+  "manufacturer_notice": "https://raw.githubusercontent.com/OLIMEX/GateMateA1-EVB/a2b3e4132a7db64adb5faff1b7263e4c48e14bc7/HARDWARE/GateMateA1-EVB-Rev.A/IMPORTANT-NOTE.txt",
+  "followup": "https://github.com/OLIMEX/GateMateA1-EVB/issues/4#issuecomment-2540864084",
+  "fixed_topology_simulation": [
+    {
+      "R_ohm": 1.3,
+      "C_uF": 2.301,
+      "f_Hz": 100000.0,
+      "tau_us": 2.9913000000000003,
+      "fc_Hz": 53205.94493761753,
+      "gain": 0.46971244252962957,
+      "gain_dB": -6.563358706899765,
+      "phase_deg": -61.98436782192827,
+      "Zout_ohm": 0.6106261752885185,
+      "vin_V": 1,
+      "load_mA": 3.0,
+      "in_mVpp": 20.0,
+      "out_mVpp": 9.394248850592591,
+      "dc_V": 0.9961,
+      "trough_V": 0.9914028755747036,
+      "peak_V": 1.0007971244252962,
+      "lower_margin_mV": 41.40287557470368,
+      "limit_by_vmin_mA": 34.848365826695186,
+      "droop_10us_mV_per_mA": 1.2540712432969972,
+      "droop_100us_mV_per_mA": 1.299999999999996
+    },
+    {
+      "R_ohm": 4.7,
+      "C_uF": 2.301,
+      "f_Hz": 100000.0,
+      "tau_us": 10.8147,
+      "fc_Hz": 14716.53796146868,
+      "gain": 0.14559717872581623,
+      "gain_dB": -16.73694080755867,
+      "phase_deg": -81.62813799191092,
+      "Zout_ohm": 0.6843067400113363,
+      "vin_V": 1,
+      "load_mA": 3.0,
+      "in_mVpp": 20.0,
+      "out_mVpp": 2.9119435745163247,
+      "dc_V": 0.9859,
+      "trough_V": 0.9844440282127418,
+      "peak_V": 0.9873559717872582,
+      "lower_margin_mV": 34.44402821274184,
+      "limit_by_vmin_mA": 10.328516641008912,
+      "droop_10us_mV_per_mA": 2.83568226990772,
+      "droop_100us_mV_per_mA": 4.699546770074977
+    },
+    {
+      "R_ohm": 22,
+      "C_uF": 2.301,
+      "f_Hz": 100000.0,
+      "tau_us": 50.622,
+      "fc_Hz": 3143.987655404673,
+      "gain": 0.031424349442155636,
+      "gain_dB": -30.0546740892961,
+      "phase_deg": -88.19922094491615,
+      "Zout_ohm": 0.6913356877274239,
+      "vin_V": 1,
+      "load_mA": 3.0,
+      "in_mVpp": 20.0,
+      "out_mVpp": 0.6284869888431127,
+      "dc_V": 0.9339999999999999,
+      "trough_V": 0.9336857565055784,
+      "peak_V": 0.9343142434944215,
+      "lower_margin_mV": -16.314243494421564,
+      "limit_by_vmin_mA": 2.258443477526295,
+      "droop_10us_mV_per_mA": 3.9436055909161327,
+      "droop_100us_mV_per_mA": 18.948550422213486
+    }
+  ]
+}

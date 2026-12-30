@@ -18,6 +18,8 @@ jobs:
           node-version: '22'
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m pytest -q
+      - run: python -m scripts.audit_pin_qa
+      - run: python -m scripts.bench_prompt reports/e19/transfer.json reports/e19/second.json --replay
       - run: node --test tests/*.test.mjs
       - run: python scripts/verify_portable.py
       - run: python -m scripts.audit_release

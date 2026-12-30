@@ -39,8 +39,13 @@ $('form').onsubmit=async e=>{
  $('#answer').textContent=x.answer;
  const a=x.assessment;
  $('#path').textContent=a?x.path.join('  —  ')+'　 /　 '+x.path[1]+' → '+a.branch+' → '+a.rail:'';
- $('#verdict').textContent=a?(a.result==='above'?'공칭값이 권장 하한을 초과합니다.':'공칭값이 권장 조건을 벗어납니다.')+' 실장 여부와 핀 동작 조건을 확인하세요. ['+a.citations.join('] [')+']':(x.citations.some(c=>c.id==='notice')?'날짜는 출하분 구분 기준입니다. 실제 실장값은 확인되지 않았습니다.':'');
+ $('#verdict').textContent=a?(a.result==='above'?'공칭값이 권장 하한을 초과합니다.':'공칭값이 권장 조건을 벗어납니다.')+' 실장 여부와 핀 동작 조건을 확인하세요. ['+a.citations.join('] [')+']':(x.citations.some(c=>c.id==='notice')?'날짜는 출하분 구분 기준입니다.':'');
  $('ul').replaceChildren();$('#heading').hidden=!x.citations.length;
+ if(x.revision_note){
+   const follow=document.createElement('a');
+   follow.textContent='제조사 후속 답변 ↗';follow.href=x.revision_note.url;follow.target='_blank';follow.rel='noopener noreferrer';
+   $('#verdict').append(' '+x.revision_note.message+' ',follow);
+ }
  for(const c of x.citations){const l=document.createElement('li'),link=document.createElement('a'),p=document.createElement('div');link.href=c.url+(c.anchor.startsWith('page=')?'#'+c.anchor:'');link.target='_blank';link.rel='noopener noreferrer';link.textContent='['+c.id+'] '+({gateAkicad_pcb:'GateMate Rev A PCB',g3:'TI TXB0108 데이터시트',gateAtxt:'제조사 출하 공지'})[c.source]+' · '+c.anchor+' ↗';p.textContent=c.excerpt;l.append(link,p);$('ul').append(l)}
  $('article').hidden=false;$('#progress').textContent='';
  }catch{$('#progress').textContent='조회하지 못했습니다. 질문과 서버 상태를 확인하세요.'}

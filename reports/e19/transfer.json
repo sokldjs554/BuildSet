@@ -1,0 +1,1855 @@
+{
+  "summary": {
+    "boards": 16,
+    "models": 11,
+    "n": 35,
+    "generation": {
+      "retry": 35
+    },
+    "electrical": {
+      "pass": 17,
+      "unknown": 18
+    }
+  },
+  "rows": [
+    {
+      "board": "acc",
+      "project": "Adafruit-LIS3DH-Breakout-PCB",
+      "revision": "f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861",
+      "graph": "42388297d3f5e4dc6ac864e04eff41a16e8dbe0bd92b7eee141cbd0b2b33c093",
+      "input_files": {
+        "Adafruit LIS3DH.brd": {
+          "sha256": "03ae0f643a10cde2a20468fbc716cbca3c4fd3d74e87913ea638f4fb324686e3",
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861/Adafruit%20LIS3DH.brd"
+        },
+        "Adafruit LIS3DH.sch": {
+          "sha256": "fdee8a7a1cd28bd324830d8cdf851ab6ca27c0557e228aad0a3c4603d373e27d",
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861/Adafruit%20LIS3DH.sch"
+        }
+      },
+      "rule_source": {
+        "sha256": "852bfcf1a993f04cc147f26a26612a22fdc307c234f3e53d2c24c850ad421533",
+        "url": "https://www.st.com/resource/en/datasheet/lis3dh.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.71,
+          3.6
+        ],
+        "basis": "label",
+        "model": "LIS3DH",
+        "net": "3.3V",
+        "pages": [
+          9,
+          12
+        ],
+        "pin": "14",
+        "ref": "U1",
+        "rule": "supply",
+        "source": "st",
+        "status": "pass",
+        "volts": [
+          3.3,
+          3.3
+        ]
+      },
+      "question": "Adafruit-LIS3DH-Breakout-PCB의 U1 14번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U1.14 전원망은 3.3V 전원망입니다. [acc]  \nLIS3DH 허용 전압 | 1.71~3.6 V | [st]",
+          "accepted": false
+        },
+        {
+          "text": "U1.14 전원망은 3.3V입니다. [acc]\nLIS3DH 허용 전압은 1.71~3.6 V입니다. [st]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "acc",
+      "project": "Adafruit-LIS3DH-Breakout-PCB",
+      "revision": "f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861",
+      "graph": "42388297d3f5e4dc6ac864e04eff41a16e8dbe0bd92b7eee141cbd0b2b33c093",
+      "input_files": {
+        "Adafruit LIS3DH.brd": {
+          "sha256": "03ae0f643a10cde2a20468fbc716cbca3c4fd3d74e87913ea638f4fb324686e3",
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861/Adafruit%20LIS3DH.brd"
+        },
+        "Adafruit LIS3DH.sch": {
+          "sha256": "fdee8a7a1cd28bd324830d8cdf851ab6ca27c0557e228aad0a3c4603d373e27d",
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861/Adafruit%20LIS3DH.sch"
+        }
+      },
+      "rule_source": {
+        "sha256": "852bfcf1a993f04cc147f26a26612a22fdc307c234f3e53d2c24c850ad421533",
+        "url": "https://www.st.com/resource/en/datasheet/lis3dh.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.71,
+          3.7
+        ],
+        "basis": "label",
+        "model": "LIS3DH",
+        "net": "3.3V",
+        "pages": [
+          9,
+          12
+        ],
+        "pin": "1",
+        "ref": "U1",
+        "rule": "supply",
+        "source": "st",
+        "status": "pass",
+        "volts": [
+          3.3,
+          3.3
+        ]
+      },
+      "question": "Adafruit-LIS3DH-Breakout-PCB의 U1 1번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U1.1 전원망 | 3.3V | [input]  \nLIS3DH 허용 전압 | 1.71~3.7 V | [st]",
+          "accepted": false
+        },
+        {
+          "text": "U1.1 전원망은 3.3V입니다. [acc]\nLIS3DH 허용 전압은 1.71~3.7 V입니다. [st]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "acc",
+      "project": "Adafruit-LIS3DH-Breakout-PCB",
+      "revision": "f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861",
+      "graph": "42388297d3f5e4dc6ac864e04eff41a16e8dbe0bd92b7eee141cbd0b2b33c093",
+      "input_files": {
+        "Adafruit LIS3DH.brd": {
+          "sha256": "03ae0f643a10cde2a20468fbc716cbca3c4fd3d74e87913ea638f4fb324686e3",
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861/Adafruit%20LIS3DH.brd"
+        },
+        "Adafruit LIS3DH.sch": {
+          "sha256": "fdee8a7a1cd28bd324830d8cdf851ab6ca27c0557e228aad0a3c4603d373e27d",
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-LIS3DH-Breakout-PCB/f5f3e1b33fec19a56b2c14c69bb1b97c1c4f2861/Adafruit%20LIS3DH.sch"
+        }
+      },
+      "rule_source": {
+        "sha256": "21598dc13f91a235ab6f49a24aa4235c31f0c487d6068bb733f5f026f42b35b6",
+        "url": "https://cdn-shop.adafruit.com/product-files/2471/AP2112.pdf"
+      },
+      "case": {
+        "allowed": [
+          2.5,
+          6
+        ],
+        "basis": "unresolved",
+        "model": "AP2112K-3.3",
+        "net": "VCC",
+        "pages": [
+          5,
+          11
+        ],
+        "pin": "1",
+        "ref": "U2",
+        "rule": "supply",
+        "source": "ap2",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Adafruit-LIS3DH-Breakout-PCB의 U2 1번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "R1 공칭값은 10 kΩ입니다. [R1]  \nR2 공칭값은 20 kΩ입니다. [R2]  \nU2.1 전원망 | VCC | [acc]  \nAP2112K-3.3 허용 전압 | 2.5~6 V | [ap2]",
+          "accepted": false
+        },
+        {
+          "text": "U2.1 전원망은 VCC [acc]\nAP2112K-3.3 허용 전압은 2.5~6 V [ap2]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "ada",
+      "project": "Adafruit-BME280-Breakout-PCB",
+      "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+      "graph": "1d5ac09d0475f85433aaae14169e305d799423745c8e076acffc028977791b6d",
+      "input_files": {
+        "Adafruit BME280.brd": {
+          "sha256": "63b1e8a9b0b54b5bc9d352977e5ebe291e6f45c6409181c8db318636447edf64",
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-BME280-Breakout-PCB/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd"
+        },
+        "Adafruit BME280.sch": {
+          "sha256": "76af03eeb6b1b9805baa656ed900d6f3a7d160bdcb2f5bcc7aab9898859148fa",
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-BME280-Breakout-PCB/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.sch"
+        }
+      },
+      "rule_source": {
+        "sha256": "a2ccdb449fec94380742fe8eec851a11d9bd4142252d332b34682b4deecd7d89",
+        "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.71,
+          3.6
+        ],
+        "basis": "label",
+        "model": "BME280",
+        "net": "3.3V",
+        "pages": [
+          8,
+          38
+        ],
+        "pin": "8",
+        "ref": "U1",
+        "rule": "supply",
+        "source": "bosch",
+        "status": "pass",
+        "volts": [
+          3.3,
+          3.3
+        ]
+      },
+      "question": "Adafruit-BME280-Breakout-PCB의 U1 8번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U1.8 전원망은 3.3V 전원망입니다. [ada]  \nBME280 허용 전압 | 1.71~3.6 V | [bosch]",
+          "accepted": false
+        },
+        {
+          "text": "U1.8 전원망은 3.3V입니다. [ada]\nBME280 허용 전압은 1.71~3.6 V입니다. [bosch]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "ada",
+      "project": "Adafruit-BME280-Breakout-PCB",
+      "revision": "93e2b97928ba906ba19b265e9f2d0024d29472f0",
+      "graph": "1d5ac09d0475f85433aaae14169e305d799423745c8e076acffc028977791b6d",
+      "input_files": {
+        "Adafruit BME280.brd": {
+          "sha256": "63b1e8a9b0b54b5bc9d352977e5ebe291e6f45c6409181c8db318636447edf64",
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-BME280-Breakout-PCB/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.brd"
+        },
+        "Adafruit BME280.sch": {
+          "sha256": "76af03eeb6b1b9805baa656ed900d6f3a7d160bdcb2f5bcc7aab9898859148fa",
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-BME280-Breakout-PCB/93e2b97928ba906ba19b265e9f2d0024d29472f0/Adafruit%20BME280.sch"
+        }
+      },
+      "rule_source": {
+        "sha256": "a2ccdb449fec94380742fe8eec851a11d9bd4142252d332b34682b4deecd7d89",
+        "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.2,
+          3.6
+        ],
+        "basis": "label",
+        "model": "BME280",
+        "net": "3.3V",
+        "pages": [
+          8,
+          38
+        ],
+        "pin": "6",
+        "ref": "U1",
+        "rule": "supply",
+        "source": "bosch",
+        "status": "pass",
+        "volts": [
+          3.3,
+          3.3
+        ]
+      },
+      "question": "Adafruit-BME280-Breakout-PCB의 U1 6번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U1.6 전원망은 3.3V 전원망입니다. [ada]  \nBME280 허용 전압은 1.2~3.6 V 전압 범위입니다. [bosch]",
+          "accepted": false
+        },
+        {
+          "text": "U1.6 전원망은 3.3V입니다. [ada]\nBME280 허용 전압은 1.2~3.6 V입니다. [bosch]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "esp",
+      "project": "Adafruit-ESP32-Feather-V2-PCB",
+      "revision": "cbde2c6658acb3c788616ceb13423b5d36305ef0",
+      "graph": "2d511818ef4bf038c33d0654a02866893063008d2b893bff70b5d1f040d8e326",
+      "input_files": {
+        "Adafruit ESP32 Feather V2.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-ESP32-Feather-V2-PCB/cbde2c6658acb3c788616ceb13423b5d36305ef0/Adafruit%20ESP32%20Feather%20V2.brd",
+          "sha256": "77fdb1f97d934c0ddbc536d5503b9c867a7815a944ac8c8f061de8632e5150fe"
+        },
+        "Adafruit ESP32 Feather V2.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-ESP32-Feather-V2-PCB/cbde2c6658acb3c788616ceb13423b5d36305ef0/Adafruit%20ESP32%20Feather%20V2.sch",
+          "sha256": "b36bab9fe7b53f3cd1ee77af42140027ae02b607c040076431ed3cbf386dc42b"
+        }
+      },
+      "rule_source": {
+        "sha256": "21598dc13f91a235ab6f49a24aa4235c31f0c487d6068bb733f5f026f42b35b6",
+        "url": "https://cdn-shop.adafruit.com/product-files/2471/AP2112.pdf"
+      },
+      "case": {
+        "allowed": [
+          2.5,
+          6
+        ],
+        "basis": "unresolved",
+        "model": "AP2112K-3.3",
+        "net": "VHI",
+        "pages": [
+          5,
+          11
+        ],
+        "pin": "1",
+        "ref": "U1",
+        "rule": "supply",
+        "source": "ap2",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Adafruit-ESP32-Feather-V2-PCB의 U1 1번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U1.1 전원망 | VHI | [esp]  \nU1.1 전원망 | VHI | [ap2]",
+          "accepted": false
+        },
+        {
+          "text": "U1.1 전원망은 VHI입니다. [esp]\nAP2112K-3.3 허용 전압은 2.5~6 V입니다. [ap2]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "esp",
+      "project": "Adafruit-ESP32-Feather-V2-PCB",
+      "revision": "cbde2c6658acb3c788616ceb13423b5d36305ef0",
+      "graph": "2d511818ef4bf038c33d0654a02866893063008d2b893bff70b5d1f040d8e326",
+      "input_files": {
+        "Adafruit ESP32 Feather V2.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-ESP32-Feather-V2-PCB/cbde2c6658acb3c788616ceb13423b5d36305ef0/Adafruit%20ESP32%20Feather%20V2.brd",
+          "sha256": "77fdb1f97d934c0ddbc536d5503b9c867a7815a944ac8c8f061de8632e5150fe"
+        },
+        "Adafruit ESP32 Feather V2.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-ESP32-Feather-V2-PCB/cbde2c6658acb3c788616ceb13423b5d36305ef0/Adafruit%20ESP32%20Feather%20V2.sch",
+          "sha256": "b36bab9fe7b53f3cd1ee77af42140027ae02b607c040076431ed3cbf386dc42b"
+        }
+      },
+      "rule_source": {
+        "sha256": "21598dc13f91a235ab6f49a24aa4235c31f0c487d6068bb733f5f026f42b35b6",
+        "url": "https://cdn-shop.adafruit.com/product-files/2471/AP2112.pdf"
+      },
+      "case": {
+        "allowed": [
+          2.5,
+          6
+        ],
+        "basis": "unresolved",
+        "model": "AP2112K-3.3",
+        "net": "VHI",
+        "pages": [
+          5,
+          11
+        ],
+        "pin": "1",
+        "ref": "U2",
+        "rule": "supply",
+        "source": "ap2",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Adafruit-ESP32-Feather-V2-PCB의 U2 1번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U2.1 전원망 | VHI | [esp]  \nU2.1 전원망 | VHI | [ap2]",
+          "accepted": false
+        },
+        {
+          "text": "U2.1 전원망은 VHI [esp]\nAP2112K-3.3 허용 전압은 2.5~6 V [ap2]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "esp",
+      "project": "Adafruit-ESP32-Feather-V2-PCB",
+      "revision": "cbde2c6658acb3c788616ceb13423b5d36305ef0",
+      "graph": "2d511818ef4bf038c33d0654a02866893063008d2b893bff70b5d1f040d8e326",
+      "input_files": {
+        "Adafruit ESP32 Feather V2.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-ESP32-Feather-V2-PCB/cbde2c6658acb3c788616ceb13423b5d36305ef0/Adafruit%20ESP32%20Feather%20V2.brd",
+          "sha256": "77fdb1f97d934c0ddbc536d5503b9c867a7815a944ac8c8f061de8632e5150fe"
+        },
+        "Adafruit ESP32 Feather V2.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-ESP32-Feather-V2-PCB/cbde2c6658acb3c788616ceb13423b5d36305ef0/Adafruit%20ESP32%20Feather%20V2.sch",
+          "sha256": "b36bab9fe7b53f3cd1ee77af42140027ae02b607c040076431ed3cbf386dc42b"
+        }
+      },
+      "rule_source": {
+        "sha256": "96087eb3e6c491a38c7ff3dee5206397fc9aa5795c46eaebeff24f7089d8f1b6",
+        "url": "https://documentation.espressif.com/esp32-pico-mini-02_datasheet_en.pdf"
+      },
+      "case": {
+        "allowed": [
+          3,
+          3.6
+        ],
+        "basis": "label",
+        "model": "ESP32-PICO-MINI-02",
+        "net": "3.3V",
+        "pages": [
+          11,
+          28
+        ],
+        "pin": "3",
+        "ref": "X3",
+        "rule": "supply",
+        "source": "espmini",
+        "status": "pass",
+        "volts": [
+          3.3,
+          3.3
+        ]
+      },
+      "question": "Adafruit-ESP32-Feather-V2-PCB의 X3 3번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "X3.3 전원망 | 3~3.6 V | [esp]  \nESP32-PICO-MINI-02 허용 전압 | 3~3.6 V | [espmini]",
+          "accepted": false
+        },
+        {
+          "text": "X3.3 전원망은 3.3V입니다. [esp]\nESP32-PICO-MINI-02 허용 전압은 3~3.6 V입니다. [espmini]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "f02",
+      "project": "Adafruit-Feather-M4-Express-PCB",
+      "revision": "d98407a6071813bc35c39c6e88ca09c0c9ef6f18",
+      "graph": "141aa7ff3fce01ce6adbc1f80bb96dbc9def90933ebe4c39573d093069de1172",
+      "input_files": {
+        "Adafruit Feather M4 Express.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M4-Express-PCB/d98407a6071813bc35c39c6e88ca09c0c9ef6f18/Adafruit%20Feather%20M4%20Express.brd",
+          "sha256": "439104cb9a23a2df4e3204535889a891f12d246d3ba8bdcaf000b1193a6378a6"
+        },
+        "Adafruit Feather M4 Express.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-M4-Express-PCB/d98407a6071813bc35c39c6e88ca09c0c9ef6f18/Adafruit%20Feather%20M4%20Express.sch",
+          "sha256": "e2a07108f2f4553755e68b12b92535663549eb680452f70034b84e04419e8c41"
+        }
+      },
+      "rule_source": {
+        "sha256": "21598dc13f91a235ab6f49a24aa4235c31f0c487d6068bb733f5f026f42b35b6",
+        "url": "https://cdn-shop.adafruit.com/product-files/2471/AP2112.pdf"
+      },
+      "case": {
+        "allowed": [
+          2.5,
+          6
+        ],
+        "basis": "unresolved",
+        "model": "AP2112K-3.3",
+        "net": "VHI",
+        "pages": [
+          5,
+          11
+        ],
+        "pin": "1",
+        "ref": "U2",
+        "rule": "supply",
+        "source": "ap2",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Adafruit-Feather-M4-Express-PCB의 U2 1번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U2.1 전원망의 전원망 범위는 2.5~6 V입니다. [f02]  \nAP2112K-3.3 허용 전압 | 2.5~6 V | [ap2]",
+          "accepted": false
+        },
+        {
+          "text": "U2.1 전원망은 VHI [f02]\nAP2112K-3.3 허용 전압은 2.5~6 V [ap2]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "f06",
+      "project": "Adafruit-Feather-ESP32-S3-PCB",
+      "revision": "2c95ed51a500d929fd6d8f519b895f0c4daeb982",
+      "graph": "d4a9e27fba6e0e205b35a380671997717ad6685fc8e6250fc8c76b393d49b943",
+      "input_files": {
+        "Adafruit ESP32-S3 8MB No PSRAM.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-ESP32-S3-PCB/2c95ed51a500d929fd6d8f519b895f0c4daeb982/Adafruit%20ESP32-S3%208MB%20No%20PSRAM.brd",
+          "sha256": "5b06b9c6291545a2c9da0993a642e513a75c5901e26836a2ee559077147abcca"
+        },
+        "Adafruit ESP32-S3 8MB No PSRAM.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-ESP32-S3-PCB/2c95ed51a500d929fd6d8f519b895f0c4daeb982/Adafruit%20ESP32-S3%208MB%20No%20PSRAM.sch",
+          "sha256": "b71cdf533f043c30c1b8ab87d476214c6a857b4f92245debe98694e88a69d398"
+        }
+      },
+      "rule_source": {
+        "sha256": "a2ccdb449fec94380742fe8eec851a11d9bd4142252d332b34682b4deecd7d89",
+        "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.71,
+          3.6
+        ],
+        "basis": "unresolved",
+        "model": "BME280",
+        "net": "VSENSOR",
+        "pages": [
+          8,
+          38
+        ],
+        "pin": "8",
+        "ref": "U4",
+        "rule": "supply",
+        "source": "bosch",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Adafruit-Feather-ESP32-S3-PCB의 U4 8번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U4.8 전원망 | VSENSOR | [f06]  \nU4.8 전원망 | VSENSOR | [f06]",
+          "accepted": false
+        },
+        {
+          "text": "U4.8 전원망은 VSENSOR [f06]\nBME280 허용 전압은 1.71~3.6 V [bosch]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "f06",
+      "project": "Adafruit-Feather-ESP32-S3-PCB",
+      "revision": "2c95ed51a500d929fd6d8f519b895f0c4daeb982",
+      "graph": "d4a9e27fba6e0e205b35a380671997717ad6685fc8e6250fc8c76b393d49b943",
+      "input_files": {
+        "Adafruit ESP32-S3 8MB No PSRAM.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-ESP32-S3-PCB/2c95ed51a500d929fd6d8f519b895f0c4daeb982/Adafruit%20ESP32-S3%208MB%20No%20PSRAM.brd",
+          "sha256": "5b06b9c6291545a2c9da0993a642e513a75c5901e26836a2ee559077147abcca"
+        },
+        "Adafruit ESP32-S3 8MB No PSRAM.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-ESP32-S3-PCB/2c95ed51a500d929fd6d8f519b895f0c4daeb982/Adafruit%20ESP32-S3%208MB%20No%20PSRAM.sch",
+          "sha256": "b71cdf533f043c30c1b8ab87d476214c6a857b4f92245debe98694e88a69d398"
+        }
+      },
+      "rule_source": {
+        "sha256": "a2ccdb449fec94380742fe8eec851a11d9bd4142252d332b34682b4deecd7d89",
+        "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.2,
+          3.6
+        ],
+        "basis": "unresolved",
+        "model": "BME280",
+        "net": "VSENSOR",
+        "pages": [
+          8,
+          38
+        ],
+        "pin": "6",
+        "ref": "U4",
+        "rule": "supply",
+        "source": "bosch",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Adafruit-Feather-ESP32-S3-PCB의 U4 6번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U4.6 전원망 | VSENSOR | [f06]  \nU4.6 전원망 | VSENSOR | [bosch]",
+          "accepted": false
+        },
+        {
+          "text": "U4.6 전원망은 VSENSOR [f06]\nBME280 허용 전압은 1.2~3.6 V [bosch]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "f10",
+      "project": "Adafruit-Circuit-Playground-Express-PCB",
+      "revision": "2962c0cb972e031d070303bbeda3ed95a2098951",
+      "graph": "b9f22097b18c8b90407fcb0180167e32f600472901a42dd70ec100f113ec9388",
+      "input_files": {
+        "Adafruit Circuit Playground Express.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Circuit-Playground-Express-PCB/2962c0cb972e031d070303bbeda3ed95a2098951/Adafruit%20Circuit%20Playground%20Express.brd",
+          "sha256": "3f7d4965962adae25659f97c6f5be85897ae6740108ef3fd1e4eadd7742d9690"
+        },
+        "Adafruit Circuit Playground Express.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Circuit-Playground-Express-PCB/2962c0cb972e031d070303bbeda3ed95a2098951/Adafruit%20Circuit%20Playground%20Express.sch",
+          "sha256": "7d3dadba8147bb3239c5a4c3401fd8a17fd65bc106498505477086b0ae4dd077"
+        }
+      },
+      "rule_source": {
+        "sha256": "852bfcf1a993f04cc147f26a26612a22fdc307c234f3e53d2c24c850ad421533",
+        "url": "https://www.st.com/resource/en/datasheet/lis3dh.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.71,
+          3.6
+        ],
+        "basis": "label",
+        "model": "LIS3DH",
+        "net": "3.3V",
+        "pages": [
+          9,
+          12
+        ],
+        "pin": "14",
+        "ref": "IC4",
+        "rule": "supply",
+        "source": "st",
+        "status": "pass",
+        "volts": [
+          3.3,
+          3.3
+        ]
+      },
+      "question": "Adafruit-Circuit-Playground-Express-PCB의 IC4 14번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "IC4.14 전원망은 3.3V 범위입니다. [f10]  \nLIS3DH 허용 전압은 1.71~3.6 V 범위입니다. [st]",
+          "accepted": false
+        },
+        {
+          "text": "IC4.14 전원망은 3.3V입니다. [f10]\nLIS3DH 허용 전압은 1.71~3.6 V입니다. [st]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "f10",
+      "project": "Adafruit-Circuit-Playground-Express-PCB",
+      "revision": "2962c0cb972e031d070303bbeda3ed95a2098951",
+      "graph": "b9f22097b18c8b90407fcb0180167e32f600472901a42dd70ec100f113ec9388",
+      "input_files": {
+        "Adafruit Circuit Playground Express.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Circuit-Playground-Express-PCB/2962c0cb972e031d070303bbeda3ed95a2098951/Adafruit%20Circuit%20Playground%20Express.brd",
+          "sha256": "3f7d4965962adae25659f97c6f5be85897ae6740108ef3fd1e4eadd7742d9690"
+        },
+        "Adafruit Circuit Playground Express.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Circuit-Playground-Express-PCB/2962c0cb972e031d070303bbeda3ed95a2098951/Adafruit%20Circuit%20Playground%20Express.sch",
+          "sha256": "7d3dadba8147bb3239c5a4c3401fd8a17fd65bc106498505477086b0ae4dd077"
+        }
+      },
+      "rule_source": {
+        "sha256": "852bfcf1a993f04cc147f26a26612a22fdc307c234f3e53d2c24c850ad421533",
+        "url": "https://www.st.com/resource/en/datasheet/lis3dh.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.71,
+          3.7
+        ],
+        "basis": "label",
+        "model": "LIS3DH",
+        "net": "3.3V",
+        "pages": [
+          9,
+          12
+        ],
+        "pin": "1",
+        "ref": "IC4",
+        "rule": "supply",
+        "source": "st",
+        "status": "pass",
+        "volts": [
+          3.3,
+          3.3
+        ]
+      },
+      "question": "Adafruit-Circuit-Playground-Express-PCB의 IC4 1번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "IC4.1의 전원망은 3.3V 범위입니다. [f10]  \nLIS3DH 허용 전압은 1.71~3.7 V 범위입니다. [st]",
+          "accepted": false
+        },
+        {
+          "text": "IC4.1 전원망은 3.3V입니다. [f10]\nLIS3DH 허용 전압은 1.71~3.7 V입니다. [st]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "f10",
+      "project": "Adafruit-Circuit-Playground-Express-PCB",
+      "revision": "2962c0cb972e031d070303bbeda3ed95a2098951",
+      "graph": "b9f22097b18c8b90407fcb0180167e32f600472901a42dd70ec100f113ec9388",
+      "input_files": {
+        "Adafruit Circuit Playground Express.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Circuit-Playground-Express-PCB/2962c0cb972e031d070303bbeda3ed95a2098951/Adafruit%20Circuit%20Playground%20Express.brd",
+          "sha256": "3f7d4965962adae25659f97c6f5be85897ae6740108ef3fd1e4eadd7742d9690"
+        },
+        "Adafruit Circuit Playground Express.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Circuit-Playground-Express-PCB/2962c0cb972e031d070303bbeda3ed95a2098951/Adafruit%20Circuit%20Playground%20Express.sch",
+          "sha256": "7d3dadba8147bb3239c5a4c3401fd8a17fd65bc106498505477086b0ae4dd077"
+        }
+      },
+      "rule_source": {
+        "sha256": "21598dc13f91a235ab6f49a24aa4235c31f0c487d6068bb733f5f026f42b35b6",
+        "url": "https://cdn-shop.adafruit.com/product-files/2471/AP2112.pdf"
+      },
+      "case": {
+        "allowed": [
+          2.5,
+          6
+        ],
+        "basis": "unresolved",
+        "model": "AP2112K-3.3",
+        "net": "VCC",
+        "pages": [
+          5,
+          11
+        ],
+        "pin": "1",
+        "ref": "U3",
+        "rule": "supply",
+        "source": "ap2",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Adafruit-Circuit-Playground-Express-PCB의 U3 1번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U3.1 전원망의 전원망 범위는 2.5~6 V입니다. [f10]  \nVCC의 전압 범위는 2.5~6 V입니다. [ap2]",
+          "accepted": false
+        },
+        {
+          "text": "U3.1 전원망은 VCC [f10]\nAP2112K-3.3 허용 전압은 2.5~6 V [ap2]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "f14",
+      "project": "Adafruit-Feather-RP2040-SCORPIO-PCB",
+      "revision": "e724d4d8524af681a166bce0f3d29dee50b44cb1",
+      "graph": "4011d9eb9b49ef39cfd86310db01464ce30c7deeeaca14dbb7206c373ab3847a",
+      "input_files": {
+        "Adafruit Feather RP2040 Scorpio.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-RP2040-SCORPIO-PCB/e724d4d8524af681a166bce0f3d29dee50b44cb1/Adafruit%20Feather%20RP2040%20Scorpio.brd",
+          "sha256": "617c60291b52d68289fdec293c0fbffe2869082d3e6b79ea75a315a8a19b0314"
+        },
+        "Adafruit Feather RP2040 Scorpio.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-RP2040-SCORPIO-PCB/e724d4d8524af681a166bce0f3d29dee50b44cb1/Adafruit%20Feather%20RP2040%20Scorpio.sch",
+          "sha256": "5f8bfd3041ad7e9927f938c484f03e87261db7c4ce5cfb211ed12671d03e8544"
+        }
+      },
+      "rule_source": {
+        "sha256": "21598dc13f91a235ab6f49a24aa4235c31f0c487d6068bb733f5f026f42b35b6",
+        "url": "https://cdn-shop.adafruit.com/product-files/2471/AP2112.pdf"
+      },
+      "case": {
+        "allowed": [
+          2.5,
+          6
+        ],
+        "basis": "unresolved",
+        "model": "AP2112K-3.3",
+        "net": "VHI",
+        "pages": [
+          5,
+          11
+        ],
+        "pin": "1",
+        "ref": "U2",
+        "rule": "supply",
+        "source": "ap2",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Adafruit-Feather-RP2040-SCORPIO-PCB의 U2 1번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U2.1 전원망의 전원망 범위는 2.5~6 V입니다. [f14]  \nAP2112K-3.3 허용 전압 | 2.5~6 V | [ap2]",
+          "accepted": false
+        },
+        {
+          "text": "U2.1 전원망은 VHI [f14]\nAP2112K-3.3 허용 전압은 2.5~6 V [ap2]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "n04",
+      "project": "Wake_on_shake",
+      "revision": "9c799010b82c0b1b83de27bc0d8b451f91ff98d4",
+      "graph": "d2d8a1dc97cfba38ab676585dc7339b9ee6e9a3de3dfd08cb9a747f781705a7c",
+      "input_files": {
+        "ADXL362WakeOnShake.brd": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Wake_on_shake/9c799010b82c0b1b83de27bc0d8b451f91ff98d4/Hardware/ADXL362WakeOnShake.brd",
+          "sha256": "c4afd0938d0f84ccb5b51b06c4b4a721c9c1cd623c63a9c20d578314c07a6d47"
+        },
+        "ADXL362WakeOnShake.sch": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Wake_on_shake/9c799010b82c0b1b83de27bc0d8b451f91ff98d4/Hardware/ADXL362WakeOnShake.sch",
+          "sha256": "feafa7d3054a5df8f01f46005c0b0846be8d9731fb45ea2ea9712ead7059e8cb"
+        }
+      },
+      "rule_source": {
+        "sha256": "895468ab604df0a02c9f9c9cee31531eac764980f8ebc1812fbe61d9d6b1172b",
+        "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL362.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.6,
+          3.5
+        ],
+        "basis": "label",
+        "model": "ADXL362",
+        "net": "3.3V",
+        "pages": [
+          4,
+          7
+        ],
+        "pin": "14",
+        "ref": "U1",
+        "rule": "supply",
+        "source": "adxl362",
+        "status": "pass",
+        "volts": [
+          3.3,
+          3.3
+        ]
+      },
+      "question": "Wake_on_shake의 U1 14번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U1.14 전원망은 3.3V 범위입니다. [n04]  \nU1.14 데이터시트 전압 범위는 1.6~3.5 V입니다. [adxl362]",
+          "accepted": false
+        },
+        {
+          "text": "U1.14 전원망은 3.3V입니다. [n04]\nADXL362 허용 전압은 1.6~3.5 V입니다. [adxl362]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "n04",
+      "project": "Wake_on_shake",
+      "revision": "9c799010b82c0b1b83de27bc0d8b451f91ff98d4",
+      "graph": "d2d8a1dc97cfba38ab676585dc7339b9ee6e9a3de3dfd08cb9a747f781705a7c",
+      "input_files": {
+        "ADXL362WakeOnShake.brd": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Wake_on_shake/9c799010b82c0b1b83de27bc0d8b451f91ff98d4/Hardware/ADXL362WakeOnShake.brd",
+          "sha256": "c4afd0938d0f84ccb5b51b06c4b4a721c9c1cd623c63a9c20d578314c07a6d47"
+        },
+        "ADXL362WakeOnShake.sch": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Wake_on_shake/9c799010b82c0b1b83de27bc0d8b451f91ff98d4/Hardware/ADXL362WakeOnShake.sch",
+          "sha256": "feafa7d3054a5df8f01f46005c0b0846be8d9731fb45ea2ea9712ead7059e8cb"
+        }
+      },
+      "rule_source": {
+        "sha256": "895468ab604df0a02c9f9c9cee31531eac764980f8ebc1812fbe61d9d6b1172b",
+        "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL362.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.6,
+          3.5
+        ],
+        "basis": "label",
+        "model": "ADXL362",
+        "net": "3.3V",
+        "pages": [
+          4,
+          7
+        ],
+        "pin": "1",
+        "ref": "U1",
+        "rule": "supply",
+        "source": "adxl362",
+        "status": "pass",
+        "volts": [
+          3.3,
+          3.3
+        ]
+      },
+      "question": "Wake_on_shake의 U1 1번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U1.1 전원망은 3.3V 범위입니다. [n04]  \nU1.1 데이터시트 전압 범위는 1.6~3.5 V입니다. [adxl362]",
+          "accepted": false
+        },
+        {
+          "text": "U1.1 전원망은 3.3V입니다. [n04]\nADXL362 허용 전압은 1.6~3.5 V입니다. [adxl362]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "n11",
+      "project": "Edison_ADC_Block",
+      "revision": "2ff2ae361431d845ffb789b75f7db6487891174c",
+      "graph": "81bcbf1620aa942556191c5895d00d63d125617568922ee86c0e0611a8425feb",
+      "input_files": {
+        "ADC_Block.brd": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Edison_ADC_Block/2ff2ae361431d845ffb789b75f7db6487891174c/Hardware/ADC_Block.brd",
+          "sha256": "1be8cad70a8f9bb6971d077ce3c7e89257f1427b6535fd8352b66e846e805cc0"
+        },
+        "ADC_Block.sch": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Edison_ADC_Block/2ff2ae361431d845ffb789b75f7db6487891174c/Hardware/ADC_Block.sch",
+          "sha256": "4126409a178fba6bd0d4f689927b63eac9b6654a95e95279a1743f5bac4b5de3"
+        }
+      },
+      "rule_source": {
+        "sha256": "4617aa3843b16d23264f5eff63b90b1afffefff7af97ae29f0eb8c5a153156d4",
+        "url": "https://www.ti.com/lit/ds/symlink/ads1015.pdf"
+      },
+      "case": {
+        "allowed": [
+          2,
+          5.5
+        ],
+        "basis": "unresolved",
+        "model": "ADS1015",
+        "net": "VSYS",
+        "pages": [
+          4,
+          6
+        ],
+        "pin": "8",
+        "ref": "U1",
+        "rule": "supply",
+        "source": "ads1015",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Edison_ADC_Block의 U1 8번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U1.8 전원망 | VSYS | [n11]  \nADS1015 허용 전압 | 2~5.5 V | [ads1015]",
+          "accepted": false
+        },
+        {
+          "text": "U1.8 전원망은 VSYS입니다. [n11]\nADS1015 허용 전압은 2~5.5 V입니다. [ads1015]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "n14",
+      "project": "Edison_UART_Block",
+      "revision": "1ccd50c0ecbe2c3ab83c7970174aadbecdbcbe8d",
+      "graph": "dc730a42f5b405e906485d0c5fa66118a42c31cab1323be816594ff9d6c485cf",
+      "input_files": {
+        "UART_Block.brd": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Edison_UART_Block/1ccd50c0ecbe2c3ab83c7970174aadbecdbcbe8d/Hardware/UART_Block.brd",
+          "sha256": "96075d21510f6bbaef70190725b825e53bf01b5ce534fbf6f96670cba467cdf1"
+        },
+        "UART_Block.sch": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Edison_UART_Block/1ccd50c0ecbe2c3ab83c7970174aadbecdbcbe8d/Hardware/UART_Block.sch",
+          "sha256": "f5482b87f3fa147ff2c2d597951ef676734371b672d16579ba3ce06b66b2476d"
+        }
+      },
+      "rule_source": {
+        "sha256": "2d4b9c1f7ef236bd2d36408f967373b5893d72cdec9d0580cca73941259478c5",
+        "url": "https://www.ti.com/lit/ds/symlink/tps62065.pdf"
+      },
+      "case": {
+        "allowed": [
+          2.9,
+          6
+        ],
+        "basis": "unresolved",
+        "model": "TPS62065",
+        "net": "VCC",
+        "pages": [
+          3,
+          4
+        ],
+        "pin": "7",
+        "ref": "U4",
+        "rule": "supply",
+        "source": "tps",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Edison_UART_Block의 U4 7번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U4.7 전원망 | VCC | [n14]  \nTPS62065 허용 전압 | 2.9~6 V | [tps]",
+          "accepted": false
+        },
+        {
+          "text": "U4.7 전원망은 VCC [n14]\nTPS62065 허용 전압은 2.9~6 V [tps]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "n14",
+      "project": "Edison_UART_Block",
+      "revision": "1ccd50c0ecbe2c3ab83c7970174aadbecdbcbe8d",
+      "graph": "dc730a42f5b405e906485d0c5fa66118a42c31cab1323be816594ff9d6c485cf",
+      "input_files": {
+        "UART_Block.brd": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Edison_UART_Block/1ccd50c0ecbe2c3ab83c7970174aadbecdbcbe8d/Hardware/UART_Block.brd",
+          "sha256": "96075d21510f6bbaef70190725b825e53bf01b5ce534fbf6f96670cba467cdf1"
+        },
+        "UART_Block.sch": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Edison_UART_Block/1ccd50c0ecbe2c3ab83c7970174aadbecdbcbe8d/Hardware/UART_Block.sch",
+          "sha256": "f5482b87f3fa147ff2c2d597951ef676734371b672d16579ba3ce06b66b2476d"
+        }
+      },
+      "rule_source": {
+        "sha256": "2d4b9c1f7ef236bd2d36408f967373b5893d72cdec9d0580cca73941259478c5",
+        "url": "https://www.ti.com/lit/ds/symlink/tps62065.pdf"
+      },
+      "case": {
+        "allowed": [
+          2.9,
+          6
+        ],
+        "basis": "unresolved",
+        "model": "TPS62065",
+        "net": "VCC",
+        "pages": [
+          3,
+          4
+        ],
+        "pin": "8",
+        "ref": "U4",
+        "rule": "supply",
+        "source": "tps",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Edison_UART_Block의 U4 8번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "R1 공칭값은 10 kΩ입니다. [R1]  \nU4.8 전원망 | VCC | [n14]  \nTPS62065 허용 전압 | 2.9~6 V | [tps]",
+          "accepted": false
+        },
+        {
+          "text": "U4.8 전원망은 VCC [n14]\nTPS62065 허용 전압은 2.9~6 V [tps]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "n16",
+      "project": "Edison_GPIO_Block",
+      "revision": "9227b280c031cd8f25467adebc820bf22b5fd24c",
+      "graph": "2ea4505e4ea95a03efcd4b132b3035fcaf9ad9c50e5cdb68e32d53906256dec3",
+      "input_files": {
+        "GPIO_Block.brd": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Edison_GPIO_Block/9227b280c031cd8f25467adebc820bf22b5fd24c/Hardware/GPIO_Block.brd",
+          "sha256": "6eaeb5134dd1c095b7f0a8885c6c09ebf9300d84de4e8c2569b0ba112f210ddd"
+        },
+        "GPIO_Block.sch": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Edison_GPIO_Block/9227b280c031cd8f25467adebc820bf22b5fd24c/Hardware/GPIO_Block.sch",
+          "sha256": "276b1a671e49c5c8a606919b73d5dd2b8420a86127dc6f832b36fabad948ab18"
+        }
+      },
+      "rule_source": {
+        "sha256": "8f8720b78129d8b4f2ba45ec53cfa16cb511185019ae24eb25253422cf650556",
+        "url": "https://www.ti.com/lit/ds/symlink/txb0108.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.2,
+          3.6
+        ],
+        "basis": "label",
+        "model": "TXB0108",
+        "net": "1.8V",
+        "pages": [
+          4,
+          5
+        ],
+        "pin": "5",
+        "ref": "U1",
+        "rule": "supply",
+        "source": "txb",
+        "status": "pass",
+        "volts": [
+          1.8,
+          1.8
+        ]
+      },
+      "question": "Edison_GPIO_Block의 U1 5번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U1 5번 핀의 전원망은 1.8V 범위입니다. [n16]  \nU1 5번 핀의 데이터시트 전압 범위는 1.2~3.6 V 범위입니다. [txb]",
+          "accepted": false
+        },
+        {
+          "text": "U1.5 전원망은 1.8V입니다. [n16]\nTXB0108 허용 전압은 1.2~3.6 V입니다. [txb]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "n16",
+      "project": "Edison_GPIO_Block",
+      "revision": "9227b280c031cd8f25467adebc820bf22b5fd24c",
+      "graph": "2ea4505e4ea95a03efcd4b132b3035fcaf9ad9c50e5cdb68e32d53906256dec3",
+      "input_files": {
+        "GPIO_Block.brd": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Edison_GPIO_Block/9227b280c031cd8f25467adebc820bf22b5fd24c/Hardware/GPIO_Block.brd",
+          "sha256": "6eaeb5134dd1c095b7f0a8885c6c09ebf9300d84de4e8c2569b0ba112f210ddd"
+        },
+        "GPIO_Block.sch": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Edison_GPIO_Block/9227b280c031cd8f25467adebc820bf22b5fd24c/Hardware/GPIO_Block.sch",
+          "sha256": "276b1a671e49c5c8a606919b73d5dd2b8420a86127dc6f832b36fabad948ab18"
+        }
+      },
+      "rule_source": {
+        "sha256": "8f8720b78129d8b4f2ba45ec53cfa16cb511185019ae24eb25253422cf650556",
+        "url": "https://www.ti.com/lit/ds/symlink/txb0108.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.65,
+          5.5
+        ],
+        "basis": "unresolved",
+        "model": "TXB0108",
+        "net": "GPIO_REFERENCE_SELECT",
+        "pages": [
+          4,
+          5
+        ],
+        "pin": "16",
+        "ref": "U1",
+        "rule": "supply",
+        "source": "txb",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Edison_GPIO_Block의 U1 16번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U1.16 전원망의 전원망은 [n16]입니다.  \nGPIO_REFERENCE_SELECT의 전압 범위는 [txb]입니다.",
+          "accepted": false
+        },
+        {
+          "text": "U1.16 전원망은 GPIO_REFERENCE_SELECT [n16]\nTXB0108 허용 전압은 1.65~5.5 V [txb]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "n16",
+      "project": "Edison_GPIO_Block",
+      "revision": "9227b280c031cd8f25467adebc820bf22b5fd24c",
+      "graph": "2ea4505e4ea95a03efcd4b132b3035fcaf9ad9c50e5cdb68e32d53906256dec3",
+      "input_files": {
+        "GPIO_Block.brd": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Edison_GPIO_Block/9227b280c031cd8f25467adebc820bf22b5fd24c/Hardware/GPIO_Block.brd",
+          "sha256": "6eaeb5134dd1c095b7f0a8885c6c09ebf9300d84de4e8c2569b0ba112f210ddd"
+        },
+        "GPIO_Block.sch": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Edison_GPIO_Block/9227b280c031cd8f25467adebc820bf22b5fd24c/Hardware/GPIO_Block.sch",
+          "sha256": "276b1a671e49c5c8a606919b73d5dd2b8420a86127dc6f832b36fabad948ab18"
+        }
+      },
+      "rule_source": {
+        "sha256": "8f8720b78129d8b4f2ba45ec53cfa16cb511185019ae24eb25253422cf650556",
+        "url": "https://www.ti.com/lit/ds/symlink/txb0108.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.2,
+          3.6
+        ],
+        "basis": "label",
+        "model": "TXB0108",
+        "net": "1.8V",
+        "pages": [
+          4,
+          5
+        ],
+        "pin": "5",
+        "ref": "U4",
+        "rule": "supply",
+        "source": "txb",
+        "status": "pass",
+        "volts": [
+          1.8,
+          1.8
+        ]
+      },
+      "question": "Edison_GPIO_Block의 U4 5번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U4.5 전원망 | 1.8V | [n16]  \nTXB0108 허용 전압 | 1.2~3.6 V | [txb]",
+          "accepted": false
+        },
+        {
+          "text": "U4.5 전원망은 1.8V입니다. [n16]\nTXB0108 허용 전압은 1.2~3.6 V입니다. [txb]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "n16",
+      "project": "Edison_GPIO_Block",
+      "revision": "9227b280c031cd8f25467adebc820bf22b5fd24c",
+      "graph": "2ea4505e4ea95a03efcd4b132b3035fcaf9ad9c50e5cdb68e32d53906256dec3",
+      "input_files": {
+        "GPIO_Block.brd": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Edison_GPIO_Block/9227b280c031cd8f25467adebc820bf22b5fd24c/Hardware/GPIO_Block.brd",
+          "sha256": "6eaeb5134dd1c095b7f0a8885c6c09ebf9300d84de4e8c2569b0ba112f210ddd"
+        },
+        "GPIO_Block.sch": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Edison_GPIO_Block/9227b280c031cd8f25467adebc820bf22b5fd24c/Hardware/GPIO_Block.sch",
+          "sha256": "276b1a671e49c5c8a606919b73d5dd2b8420a86127dc6f832b36fabad948ab18"
+        }
+      },
+      "rule_source": {
+        "sha256": "8f8720b78129d8b4f2ba45ec53cfa16cb511185019ae24eb25253422cf650556",
+        "url": "https://www.ti.com/lit/ds/symlink/txb0108.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.65,
+          5.5
+        ],
+        "basis": "unresolved",
+        "model": "TXB0108",
+        "net": "GPIO_REFERENCE_SELECT",
+        "pages": [
+          4,
+          5
+        ],
+        "pin": "16",
+        "ref": "U4",
+        "rule": "supply",
+        "source": "txb",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Edison_GPIO_Block의 U4 16번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U4.16 전원망 | GPIO_REFERENCE_SELECT | [n16]  \nU4.16 전원망 | TXB0108 허용 전압 | [txb]",
+          "accepted": false
+        },
+        {
+          "text": "U4.16 전원망은 GPIO_REFERENCE_SELECT [n16]\nTXB0108 허용 전압은 1.65~5.5 V [txb]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "n18",
+      "project": "ESP8266_Thing",
+      "revision": "9f412e78a48587f9689b4d6eafaf941f308822ea",
+      "graph": "698fe3ddb1ae4f8303d20e7e2221f5e4f330aef49fc58c05c3d6bf76aa16b467",
+      "input_files": {
+        "SparkFun_ESP8266_Thing_V10a.brd": {
+          "url": "https://raw.githubusercontent.com/sparkfun/ESP8266_Thing/9f412e78a48587f9689b4d6eafaf941f308822ea/Hardware/SparkFun_ESP8266_Thing_V10a.brd",
+          "sha256": "0bbf25ec0e94daa6e877b7f298fea8531a975b89b33758a0267e498c3bff70ee"
+        },
+        "SparkFun_ESP8266_Thing_V10a.sch": {
+          "url": "https://raw.githubusercontent.com/sparkfun/ESP8266_Thing/9f412e78a48587f9689b4d6eafaf941f308822ea/Hardware/SparkFun_ESP8266_Thing_V10a.sch",
+          "sha256": "740a8aa63ecfd4e98f27d33b6d914493ed61aeb6f3f9fed316bcb719a2c77a1e"
+        }
+      },
+      "rule_source": {
+        "sha256": "21598dc13f91a235ab6f49a24aa4235c31f0c487d6068bb733f5f026f42b35b6",
+        "url": "https://cdn-shop.adafruit.com/product-files/2471/AP2112.pdf"
+      },
+      "case": {
+        "allowed": [
+          2.5,
+          6
+        ],
+        "basis": "unresolved",
+        "model": "AP2112K-3.3",
+        "net": "VIN",
+        "pages": [
+          5,
+          11
+        ],
+        "pin": "1",
+        "ref": "U4",
+        "rule": "supply",
+        "source": "ap2",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "ESP8266_Thing의 U4 1번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "R1 공칭값은 10 kΩ입니다. [R1]  \nU4.1 전원망 | VIN | [n18]  \nAP2112K-3.3 허용 전압 | 2.5~6 V | [ap2]",
+          "accepted": false
+        },
+        {
+          "text": "U4.1 전원망은 VIN [n18]\nAP2112K-3.3 허용 전압은 2.5~6 V [ap2]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "n24",
+      "project": "Pi_Servo_Hat",
+      "revision": "612f2398355650d2f3a6270dcfd83d8760738eac",
+      "graph": "5deb42694ec2f26edc842a1fea8de635d58dafb2d9594a901d4f9e04393cc4df",
+      "input_files": {
+        "Pi_Servo_pHAT.brd": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Pi_Servo_Hat/612f2398355650d2f3a6270dcfd83d8760738eac/Hardware/Pi_Servo_pHAT.brd",
+          "sha256": "19dc77af098f7101589fdabebba4297c469361aa8a92f9046d82645906e3e981"
+        },
+        "Pi_Servo_pHAT.sch": {
+          "url": "https://raw.githubusercontent.com/sparkfun/Pi_Servo_Hat/612f2398355650d2f3a6270dcfd83d8760738eac/Hardware/Pi_Servo_pHAT.sch",
+          "sha256": "ffdf340c4ee99e87f4066a5eaa1ffc475870afabdd6b66aee2108b624e84340f"
+        }
+      },
+      "rule_source": {
+        "sha256": "58f445df950a01435493e62963d07d8d80813180c6da5b8ca5c853df364ebf93",
+        "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.65,
+          5.5
+        ],
+        "basis": "unresolved",
+        "model": "SN74LVC1G32",
+        "net": "PI-5V",
+        "pages": [
+          6
+        ],
+        "pin": "5",
+        "ref": "U2",
+        "rule": "supply",
+        "source": "sn74lvc1g32",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Pi_Servo_Hat의 U2 5번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "R1 공칭값은 10 kΩ입니다. [R1]  \nU2.5 전원망 | PI-5V | [n24]  \nSN74LVC1G32 허용 전압 | 1.65~5.5 V | [sn74lvc1g32]",
+          "accepted": false
+        },
+        {
+          "text": "U2.5 전원망은 PI-5V입니다. [n24]\nSN74LVC1G32 허용 전압은 1.65~5.5 V입니다. [sn74lvc1g32]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "spark",
+      "project": "SparkFun_BME280_Breakout_Board",
+      "revision": "91f0c754a30c304afdd3717e64423aaae459d84a",
+      "graph": "a2f93972090e982e0c97c652b0fd633136f4f2c2982824f383c78758d64324a6",
+      "input_files": {
+        "SparkFun_BME280_Breakout.brd": {
+          "sha256": "40ec150503438dc1be8200f557fa0d89ff1842bc98d29d757f7d38e0d931b3c1",
+          "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_BME280_Breakout_Board/91f0c754a30c304afdd3717e64423aaae459d84a/Hardware/SparkFun_BME280_Breakout.brd"
+        },
+        "SparkFun_BME280_Breakout.sch": {
+          "sha256": "7af5da495178987d748538128477fc1e250d6957fccd4c63435be700c9d7dfab",
+          "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_BME280_Breakout_Board/91f0c754a30c304afdd3717e64423aaae459d84a/Hardware/SparkFun_BME280_Breakout.sch"
+        }
+      },
+      "rule_source": {
+        "sha256": "a2ccdb449fec94380742fe8eec851a11d9bd4142252d332b34682b4deecd7d89",
+        "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.71,
+          3.6
+        ],
+        "basis": "label",
+        "model": "BME280",
+        "net": "3.3V",
+        "pages": [
+          8,
+          38
+        ],
+        "pin": "8",
+        "ref": "U1",
+        "rule": "supply",
+        "source": "bosch",
+        "status": "pass",
+        "volts": [
+          3.3,
+          3.3
+        ]
+      },
+      "question": "SparkFun_BME280_Breakout_Board의 U1 8번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U1.8 전원망은 3.3V 범위입니다. [spark]  \nU1.8 데이터시트 전압 범위는 1.71~3.6 V입니다. [bosch]",
+          "accepted": false
+        },
+        {
+          "text": "U1.8 전원망은 3.3V입니다. [spark]\nBME280 허용 전압은 1.71~3.6 V입니다. [bosch]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "spark",
+      "project": "SparkFun_BME280_Breakout_Board",
+      "revision": "91f0c754a30c304afdd3717e64423aaae459d84a",
+      "graph": "a2f93972090e982e0c97c652b0fd633136f4f2c2982824f383c78758d64324a6",
+      "input_files": {
+        "SparkFun_BME280_Breakout.brd": {
+          "sha256": "40ec150503438dc1be8200f557fa0d89ff1842bc98d29d757f7d38e0d931b3c1",
+          "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_BME280_Breakout_Board/91f0c754a30c304afdd3717e64423aaae459d84a/Hardware/SparkFun_BME280_Breakout.brd"
+        },
+        "SparkFun_BME280_Breakout.sch": {
+          "sha256": "7af5da495178987d748538128477fc1e250d6957fccd4c63435be700c9d7dfab",
+          "url": "https://raw.githubusercontent.com/sparkfun/SparkFun_BME280_Breakout_Board/91f0c754a30c304afdd3717e64423aaae459d84a/Hardware/SparkFun_BME280_Breakout.sch"
+        }
+      },
+      "rule_source": {
+        "sha256": "a2ccdb449fec94380742fe8eec851a11d9bd4142252d332b34682b4deecd7d89",
+        "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.2,
+          3.6
+        ],
+        "basis": "label",
+        "model": "BME280",
+        "net": "3.3V",
+        "pages": [
+          8,
+          38
+        ],
+        "pin": "6",
+        "ref": "U1",
+        "rule": "supply",
+        "source": "bosch",
+        "status": "pass",
+        "volts": [
+          3.3,
+          3.3
+        ]
+      },
+      "question": "SparkFun_BME280_Breakout_Board의 U1 6번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U1.6 전원망 | 3.3V | [spark]  \nBME280 허용 전압 | 1.2~3.6 V | [bosch]",
+          "accepted": false
+        },
+        {
+          "text": "U1.6 전원망은 3.3V입니다. [spark]\nBME280 허용 전압은 1.2~3.6 V입니다. [bosch]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "stm",
+      "project": "Adafruit-Feather-STM32F405-Express-PCB",
+      "revision": "f10cfb45e79fb9163b55f375cafa664dbac05268",
+      "graph": "97f01bcd45779400d7d05559aaaaaa77eda5c2b9992c56f2b828ce6bf15f62e8",
+      "input_files": {
+        "Adafruit Feather STM32F405 Express.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB/f10cfb45e79fb9163b55f375cafa664dbac05268/Adafruit%20Feather%20STM32F405%20Express.brd",
+          "sha256": "9357dc1dddde01fd5e93a1eebd5ae37742d1e55f0dd7190d0b39456d39b1df5b"
+        },
+        "Adafruit Feather STM32F405 Express.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB/f10cfb45e79fb9163b55f375cafa664dbac05268/Adafruit%20Feather%20STM32F405%20Express.sch",
+          "sha256": "86155950b655b85709ad5cf6ca3ddfc733ff493e32279fcc43ebccff73704aa9"
+        }
+      },
+      "rule_source": {
+        "sha256": "1f41b4fa49a9960215ebb76cd0a75f20241db82eed60d308345a80463caeed22",
+        "url": "https://www.st.com/resource/en/datasheet/stm32f405rg.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.8,
+          3.6
+        ],
+        "basis": "label",
+        "model": "STM32F405",
+        "net": "+3V3",
+        "pages": [
+          25,
+          49,
+          61
+        ],
+        "pin": "19",
+        "ref": "U$3",
+        "rule": "supply",
+        "source": "stm",
+        "status": "pass",
+        "volts": [
+          3.3,
+          3.3
+        ]
+      },
+      "question": "Adafruit-Feather-STM32F405-Express-PCB의 U$3 19번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U$3.19 전원망 | +3V3 | [stm]  \nSTM32F405 허용 전압 | 1.8~3.6 V | [stm]",
+          "accepted": false
+        },
+        {
+          "text": "U$3.19 전원망은 +3V3입니다. [stm]\nSTM32F405 허용 전압은 1.8~3.6 V입니다. [stm]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "stm",
+      "project": "Adafruit-Feather-STM32F405-Express-PCB",
+      "revision": "f10cfb45e79fb9163b55f375cafa664dbac05268",
+      "graph": "97f01bcd45779400d7d05559aaaaaa77eda5c2b9992c56f2b828ce6bf15f62e8",
+      "input_files": {
+        "Adafruit Feather STM32F405 Express.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB/f10cfb45e79fb9163b55f375cafa664dbac05268/Adafruit%20Feather%20STM32F405%20Express.brd",
+          "sha256": "9357dc1dddde01fd5e93a1eebd5ae37742d1e55f0dd7190d0b39456d39b1df5b"
+        },
+        "Adafruit Feather STM32F405 Express.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB/f10cfb45e79fb9163b55f375cafa664dbac05268/Adafruit%20Feather%20STM32F405%20Express.sch",
+          "sha256": "86155950b655b85709ad5cf6ca3ddfc733ff493e32279fcc43ebccff73704aa9"
+        }
+      },
+      "rule_source": {
+        "sha256": "1f41b4fa49a9960215ebb76cd0a75f20241db82eed60d308345a80463caeed22",
+        "url": "https://www.st.com/resource/en/datasheet/stm32f405rg.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.8,
+          3.6
+        ],
+        "basis": "label",
+        "model": "STM32F405",
+        "net": "+3V3",
+        "pages": [
+          25,
+          49,
+          61
+        ],
+        "pin": "32",
+        "ref": "U$3",
+        "rule": "supply",
+        "source": "stm",
+        "status": "pass",
+        "volts": [
+          3.3,
+          3.3
+        ]
+      },
+      "question": "Adafruit-Feather-STM32F405-Express-PCB의 U$3 32번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U$3.32 전원망 | +3V3 | [Adafruit]  \nSTM32F405 허용 전압 | 1.8~3.6 V | [STM]",
+          "accepted": false
+        },
+        {
+          "text": "U$3.32 전원망은 +3V3입니다. [stm]\nSTM32F405 허용 전압은 1.8~3.6 V입니다. [stm]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "stm",
+      "project": "Adafruit-Feather-STM32F405-Express-PCB",
+      "revision": "f10cfb45e79fb9163b55f375cafa664dbac05268",
+      "graph": "97f01bcd45779400d7d05559aaaaaa77eda5c2b9992c56f2b828ce6bf15f62e8",
+      "input_files": {
+        "Adafruit Feather STM32F405 Express.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB/f10cfb45e79fb9163b55f375cafa664dbac05268/Adafruit%20Feather%20STM32F405%20Express.brd",
+          "sha256": "9357dc1dddde01fd5e93a1eebd5ae37742d1e55f0dd7190d0b39456d39b1df5b"
+        },
+        "Adafruit Feather STM32F405 Express.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB/f10cfb45e79fb9163b55f375cafa664dbac05268/Adafruit%20Feather%20STM32F405%20Express.sch",
+          "sha256": "86155950b655b85709ad5cf6ca3ddfc733ff493e32279fcc43ebccff73704aa9"
+        }
+      },
+      "rule_source": {
+        "sha256": "1f41b4fa49a9960215ebb76cd0a75f20241db82eed60d308345a80463caeed22",
+        "url": "https://www.st.com/resource/en/datasheet/stm32f405rg.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.8,
+          3.6
+        ],
+        "basis": "label",
+        "model": "STM32F405",
+        "net": "+3V3",
+        "pages": [
+          25,
+          49,
+          61
+        ],
+        "pin": "48",
+        "ref": "U$3",
+        "rule": "supply",
+        "source": "stm",
+        "status": "pass",
+        "volts": [
+          3.3,
+          3.3
+        ]
+      },
+      "question": "Adafruit-Feather-STM32F405-Express-PCB의 U$3 48번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U$3.48 전원망 | +3V3 | [Adafruit]  \nSTM32F405 허용 전압 | 1.8~3.6 V | [STM]",
+          "accepted": false
+        },
+        {
+          "text": "U$3.48 전원망은 +3V3입니다. [stm]\nSTM32F405 허용 전압은 1.8~3.6 V입니다. [stm]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "stm",
+      "project": "Adafruit-Feather-STM32F405-Express-PCB",
+      "revision": "f10cfb45e79fb9163b55f375cafa664dbac05268",
+      "graph": "97f01bcd45779400d7d05559aaaaaa77eda5c2b9992c56f2b828ce6bf15f62e8",
+      "input_files": {
+        "Adafruit Feather STM32F405 Express.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB/f10cfb45e79fb9163b55f375cafa664dbac05268/Adafruit%20Feather%20STM32F405%20Express.brd",
+          "sha256": "9357dc1dddde01fd5e93a1eebd5ae37742d1e55f0dd7190d0b39456d39b1df5b"
+        },
+        "Adafruit Feather STM32F405 Express.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB/f10cfb45e79fb9163b55f375cafa664dbac05268/Adafruit%20Feather%20STM32F405%20Express.sch",
+          "sha256": "86155950b655b85709ad5cf6ca3ddfc733ff493e32279fcc43ebccff73704aa9"
+        }
+      },
+      "rule_source": {
+        "sha256": "1f41b4fa49a9960215ebb76cd0a75f20241db82eed60d308345a80463caeed22",
+        "url": "https://www.st.com/resource/en/datasheet/stm32f405rg.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.8,
+          3.6
+        ],
+        "basis": "label",
+        "model": "STM32F405",
+        "net": "+3V3",
+        "pages": [
+          25,
+          49,
+          61
+        ],
+        "pin": "64",
+        "ref": "U$3",
+        "rule": "supply",
+        "source": "stm",
+        "status": "pass",
+        "volts": [
+          3.3,
+          3.3
+        ]
+      },
+      "question": "Adafruit-Feather-STM32F405-Express-PCB의 U$3 64번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U$3.64 전원망 | +3V3 | [Adafruit]  \nSTM32F405 허용 전압 | 1.8~3.6 V | [STM]",
+          "accepted": false
+        },
+        {
+          "text": "U$3.64 전원망은 +3V3입니다. [stm]\nSTM32F405 허용 전압은 1.8~3.6 V입니다. [stm]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "stm",
+      "project": "Adafruit-Feather-STM32F405-Express-PCB",
+      "revision": "f10cfb45e79fb9163b55f375cafa664dbac05268",
+      "graph": "97f01bcd45779400d7d05559aaaaaa77eda5c2b9992c56f2b828ce6bf15f62e8",
+      "input_files": {
+        "Adafruit Feather STM32F405 Express.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB/f10cfb45e79fb9163b55f375cafa664dbac05268/Adafruit%20Feather%20STM32F405%20Express.brd",
+          "sha256": "9357dc1dddde01fd5e93a1eebd5ae37742d1e55f0dd7190d0b39456d39b1df5b"
+        },
+        "Adafruit Feather STM32F405 Express.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB/f10cfb45e79fb9163b55f375cafa664dbac05268/Adafruit%20Feather%20STM32F405%20Express.sch",
+          "sha256": "86155950b655b85709ad5cf6ca3ddfc733ff493e32279fcc43ebccff73704aa9"
+        }
+      },
+      "rule_source": {
+        "sha256": "1f41b4fa49a9960215ebb76cd0a75f20241db82eed60d308345a80463caeed22",
+        "url": "https://www.st.com/resource/en/datasheet/stm32f405rg.pdf"
+      },
+      "case": {
+        "allowed": [
+          1.8,
+          3.6
+        ],
+        "basis": "unresolved",
+        "model": "STM32F405",
+        "net": "AVCC",
+        "pages": [
+          25,
+          49,
+          61
+        ],
+        "pin": "13",
+        "ref": "U$3",
+        "rule": "supply",
+        "source": "stm",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Adafruit-Feather-STM32F405-Express-PCB의 U$3 13번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "U$3.13 전원망 | AVCC | [stm]  \nU$3.13 데이터시트 전압 범위 | 1.8~3.6 V | [stm]",
+          "accepted": false
+        },
+        {
+          "text": "U$3.13 전원망은 AVCC [stm]\nSTM32F405 허용 전압은 1.8~3.6 V [stm]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "stm",
+      "project": "Adafruit-Feather-STM32F405-Express-PCB",
+      "revision": "f10cfb45e79fb9163b55f375cafa664dbac05268",
+      "graph": "97f01bcd45779400d7d05559aaaaaa77eda5c2b9992c56f2b828ce6bf15f62e8",
+      "input_files": {
+        "Adafruit Feather STM32F405 Express.brd": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB/f10cfb45e79fb9163b55f375cafa664dbac05268/Adafruit%20Feather%20STM32F405%20Express.brd",
+          "sha256": "9357dc1dddde01fd5e93a1eebd5ae37742d1e55f0dd7190d0b39456d39b1df5b"
+        },
+        "Adafruit Feather STM32F405 Express.sch": {
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-Feather-STM32F405-Express-PCB/f10cfb45e79fb9163b55f375cafa664dbac05268/Adafruit%20Feather%20STM32F405%20Express.sch",
+          "sha256": "86155950b655b85709ad5cf6ca3ddfc733ff493e32279fcc43ebccff73704aa9"
+        }
+      },
+      "rule_source": {
+        "sha256": "21598dc13f91a235ab6f49a24aa4235c31f0c487d6068bb733f5f026f42b35b6",
+        "url": "https://cdn-shop.adafruit.com/product-files/2471/AP2112.pdf"
+      },
+      "case": {
+        "allowed": [
+          2.5,
+          6
+        ],
+        "basis": "unresolved",
+        "model": "AP2112K-3.3",
+        "net": "VHI",
+        "pages": [
+          5,
+          11
+        ],
+        "pin": "1",
+        "ref": "U2",
+        "rule": "supply",
+        "source": "ap2",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Adafruit-Feather-STM32F405-Express-PCB의 U2 1번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "R1 공칭값은 10 kΩ입니다. [R1]  \nAP2112K-3.3 허용 전압 | 2.5~6 V | [ap2]",
+          "accepted": false
+        },
+        {
+          "text": "U2.1 전원망은 VHI [stm]\nAP2112K-3.3 허용 전압은 2.5~6 V [ap2]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    },
+    {
+      "board": "temp",
+      "project": "Adafruit-MCP9808-Breakout-PCB",
+      "revision": "5a46deacf915eeeb5fcafd82e214ce162bf4a464",
+      "graph": "235c67780b3754b92e1a7e45a3f15951dc245d680171bc12d5c045344116c098",
+      "input_files": {
+        "Adafruit MCP9808 STEMMA QT.brd": {
+          "sha256": "9f8553805cb39c8c9b6dbe70a0551db0d1cac0e65b0e644b2a50c74dcee2f524",
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-MCP9808-Breakout-PCB/5a46deacf915eeeb5fcafd82e214ce162bf4a464/Adafruit%20MCP9808%20STEMMA%20QT.brd"
+        },
+        "Adafruit MCP9808 STEMMA QT.sch": {
+          "sha256": "bd72035fd65c13b701682ff9983401fd11122d6ce32499222683a0d3f0de3cb7",
+          "url": "https://raw.githubusercontent.com/adafruit/Adafruit-MCP9808-Breakout-PCB/5a46deacf915eeeb5fcafd82e214ce162bf4a464/Adafruit%20MCP9808%20STEMMA%20QT.sch"
+        }
+      },
+      "rule_source": {
+        "sha256": "9578bb72de18d76830ce34f256ef36b400542a3e7bbb9c6d0b74f0a72577ee11",
+        "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/25095A.pdf"
+      },
+      "case": {
+        "allowed": [
+          2.7,
+          5.5
+        ],
+        "basis": "unresolved",
+        "model": "MCP9808",
+        "net": "VCC",
+        "pages": [
+          3
+        ],
+        "pin": "8",
+        "ref": "IC1",
+        "rule": "supply",
+        "source": "micro",
+        "status": "unknown",
+        "volts": null
+      },
+      "question": "Adafruit-MCP9808-Breakout-PCB의 IC1 8번 핀의 전원망과 데이터시트 전압 범위는?",
+      "attempts": [
+        {
+          "text": "IC1.8 전원망 | VCC | [micro]  \nIC1.8 데이터시트 전압 범위 | 2.7~5.5 V | [micro]",
+          "accepted": false
+        },
+        {
+          "text": "IC1.8 전원망은 VCC [temp]\nMCP9808 허용 전압은 2.7~5.5 V [micro]",
+          "accepted": true
+        }
+      ],
+      "status": "retry"
+    }
+  ]
+}

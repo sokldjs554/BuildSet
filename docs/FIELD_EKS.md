@@ -10,8 +10,8 @@
 - 유료 모델 호출은 없습니다. 기존 컴퓨팅 부하와 감사 로그, 데이터 전송 비용은 계약과 네트워크 구성에 따릅니다. 비용 확인이 필요하면 실행하지 마세요.
 
 ```bash
-git clone --depth 1 --branch field-check-v5 https://github.com/sokldjs554/BuildSet.git BuildSet-eks-v5 &&
-cd BuildSet-eks-v5 &&
+git clone --depth 1 --branch verify/e18-graphrag https://github.com/sokldjs554/BuildSet.git BuildSet-eks-e19 &&
+cd BuildSet-eks-e19 &&
 git rev-parse HEAD
 ```
 

@@ -1,5 +1,12 @@
 # BuildSet
 
+## E-19 · 실제 회로에서 확인한 범위
+
+GateMate R5의 Rev A 설계값 1.3 Ω, 초기 출하 공지 22 Ω, Rev B BOM 4.7 Ω을 구분합니다. 특정 생산품의 실제 값은 개별 시료 기록이 있어야 확정합니다.
+
+**90초 시연** · [판본 비교](docs/E19.md) → [보드 5종에서 보류한 두 질문](reports/e19/holdout-checked.json) → `python -m scripts.audit_pin_qa`로 재채점하세요. 별도 25문항에서 모델 초안 2건과 직접 추출 11건이 근거와 일치했고, 답할 근거가 없는 10건을 모두 보류했습니다. 두 문항은 답할 수 있었으나 보류했습니다. 이 평가는 CLI에서 실행합니다.
+
+
 **PCB 설계 변경이 어떤 신호와 생산 자료에 영향을 주는지 원문까지 추적하는 검토 도구**
 
 [Workstation 열기](https://buildset-workstation.ykh13571.chatgpt.site) · [5분 시연](docs/DEMO.md) · [아키텍처](docs/ARCHITECTURE.md) · [기술 감사](reports/AUDIT.md) · [검증 재현](docs/REPRODUCE.md) · [CI](https://github.com/sokldjs554/BuildSet/actions/workflows/ci.yml)
