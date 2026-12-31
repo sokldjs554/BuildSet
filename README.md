@@ -2,6 +2,21 @@
 
 **PCB 설계 변경이 어떤 신호와 생산 자료에 영향을 주는지 원문까지 추적하는 검토 도구**
 
+## DC 진단과 새 기판 질의 결과
+
+[검증한 코드 전체 · 6e1f0d8](https://github.com/sokldjs554/BuildSet/tree/6e1f0d89e92af81a13dc5bd03943b1d9150745e2) · [개발 브랜치](https://github.com/sokldjs554/BuildSet/tree/verify/e18-graphrag) · [GitHub Actions 5개 작업](https://github.com/sokldjs554/BuildSet/actions/runs/52807597698)
+
+아래 예제는 `verify/e18-graphrag`의 검증 버전을 사용합니다. 로컬에서 재현할 때는 위 커밋의 코드를 내려받아 각 안내의 명령을 실행하세요.
+
+| 확인할 질문 | 관찰 결과 | 실행 방법과 근거 |
+| --- | --- | --- |
+| 분압기 출력이 0이면 어느 경로가 끊겼을까? | A0만으로는 전원선과 위 저항 단선이 같은 값을 냅니다. A1을 추가로 읽으면 두 후보를 구분할 수 있습니다. | [UNO 배선과 진단 예제](https://github.com/sokldjs554/BuildSet/blob/6e1f0d89e92af81a13dc5bd03943b1d9150745e2/docs/DC.md) · [ngspice 대조](https://github.com/sokldjs554/BuildSet/blob/6e1f0d89e92af81a13dc5bd03943b1d9150745e2/reports/dc-spice.json) · [합성 시험](https://github.com/sokldjs554/BuildSet/blob/6e1f0d89e92af81a13dc5bd03943b1d9150745e2/reports/dc-synthetic.json) |
+| 새 기판에서 핀의 신호를 제대로 찾을까? | E-19 별도 보드 5종의 질문 25개 중 모델 초안 2건, 원문 직접 추출 11건, 적절한 보류 10건이 기대와 일치했습니다. 답할 수 있었던 2건도 보류했습니다. | [평가 절차와 한계](https://github.com/sokldjs554/BuildSet/blob/6e1f0d89e92af81a13dc5bd03943b1d9150745e2/docs/E19.md) · [질문별 결과](https://github.com/sokldjs554/BuildSet/blob/6e1f0d89e92af81a13dc5bd03943b1d9150745e2/reports/e19/holdout-checked.json) |
+
+[Render 검토실](https://buildset-review-qerc.onrender.com)에서 DC 진단을 실행하려면 로그인이 필요합니다. 검토실은 계산 근거를 직접 표시합니다. 새 기판 질의는 별도 CLI 실험이며 Docker와 Kubernetes 재시작 시험은 [실행 기록](https://github.com/sokldjs554/BuildSet/actions/runs/52807597698/job/163460817531)에서 확인할 수 있습니다.
+
+## 공개 설계 검토 시연
+
 [Workstation 열기](https://buildset-workstation.ykh13571.chatgpt.site) · [5분 시연](docs/DEMO.md) · [아키텍처](docs/ARCHITECTURE.md) · [기술 감사](reports/AUDIT.md) · [검증 재현](docs/REPRODUCE.md) · [CI](https://github.com/sokldjs554/BuildSet/actions/workflows/ci.yml)
 
 [AI 코드 검토 사례 · 모델명 한 글자가 바꾼 규격 인용 결과](docs/DEVICE_REVIEW.md) · [모델명 직접 바꿔 보기](https://buildset-workstation.ykh13571.chatgpt.site/#model)
